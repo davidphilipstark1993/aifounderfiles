@@ -1,5 +1,7 @@
 # Operations guide for AI Founder Files Lead
 
+See also `docs/CONTENT.md` (adding, scheduling, updating and retiring content).
+
 How the site runs day to day without development work. The control plane is **Git + GitHub Actions + Supabase**: content, schedules, redirects and config are files in this repo; operational data lives in Supabase tables you can query with the Supabase MCP. This guide grows with each transformation phase.
 
 ## Scheduled workflows
@@ -7,7 +9,7 @@ How the site runs day to day without development work. The control plane is **Gi
 | Workflow | Schedule (UTC) | Does | On failure |
 |---|---|---|---|
 | `daily-ops.yml` | 05:30, 17:30 | Supabase keep-alive, live health checks, TLS expiry, Search Console fetch (once its secret exists) | `ops-alert` issue per problem (closes itself on recovery) + email |
-| `daily-rebuild.yml` | 00:10 | asks Vercel for a deploy so date-driven changes go live | (Phase 4 adds retries and alerts) |
+| `daily-rebuild.yml` | 00:10, 06:10, 12:10 | deploys only if the live `/public-set.json` differs from the repo's; then sitemap submit + IndexNow for new URLs | `ops-alert` `daily-rebuild` |
 | `weekly-newsletter-send.yml` | Sun 08:00, 10:00, 13:00 | sends the oldest approved PDF issue; one issue per ISO week | `ops-alert` issue `weekly-newsletter-send` + email |
 | `weekly-report.yml` | Mon 06:00 | weekly performance report (issue labelled `report`), rolling `freshness` issue (overdue drafts, stale content, broken sources, pre-gate items) + orphan list | `ops-alert` `weekly-report` |
 | `ci.yml` | every PR and push to `main` | the quality gate below | the PR shows red |

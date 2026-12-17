@@ -1,6 +1,5 @@
 // Reads the content collections straight from disk (no Astro), for CI checks and reports.
-// Mirrors the publishing rules in src/lib/files.ts and src/lib/blog.ts: files are public when draft is
-// false; blog posts when draft is false and publishDate has passed. `_template-*` files are skipped.
+// Uses the site's own publishing rules (src/lib/publishing.mjs). `_template-*` files are skipped.
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
@@ -20,12 +19,10 @@ export function proseOf(body) {
   return i === -1 ? noComments : noComments.slice(0, i);
 }
 
-export function isPublic(collection, data, now = new Date()) {
-  if (data.status) return data.status === 'published' || (data.status === 'scheduled' && new Date(data.publishDate) <= now);
-  if (data.draft) return false;
-  if (collection === 'blog' && new Date(data.publishDate) > now) return false;
-  return true;
-}
+import { isLive } from '../../src/lib/publishing.mjs';
+
+/** Same rules as the site (src/lib/publishing.mjs). */
+export const isPublic = (collection, data, now = new Date()) => isLive(collection, data, now);
 
 /** Every entry of the given collections: {collection, slug, file, data, body, public, url}. */
 export function loadContent(names = Object.keys(COLLECTIONS), now = new Date()) {

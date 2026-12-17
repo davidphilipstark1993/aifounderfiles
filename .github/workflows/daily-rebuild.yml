@@ -1,26 +1,46 @@
 name: Daily Rebuild
 
-# The site is static, so date-driven changes (this week's file moving on, an early read becoming
-# the latest file) only appear after a new deploy. This asks Vercel for one each morning.
-# It does nothing until the VERCEL_DEPLOY_HOOK_URL secret exists (Vercel > Settings > Git > Deploy Hooks).
-
+# The site is static, so date-driven changes (a scheduled file's day arriving, an early read becoming the
+# latest file, a blog post's date passing) only appear after a new deploy. GitHub starts scheduled jobs
+# hours late, so this runs three times a day; each run deploys only if the live /public-set.json differs
+# from the repo's (scripts/publish/rebuild.mjs), then submits new URLs to Search Console and IndexNow.
 on:
   schedule:
-    - cron: '10 0 * * *' # 00:10 UTC daily, just after midnight so a new issue date is live all day
+    - cron: '10 0 * * *'
+    - cron: '10 6 * * *'
+    - cron: '10 12 * * *'
   workflow_dispatch: {}
+
+concurrency:
+  group: daily-rebuild
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
 
 jobs:
   rebuild:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
+    env:
+      SITE_URL: https://aifounderfiles.com
+      VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+      SENDGRID_FROM_EMAIL: ${{ secrets.SENDGRID_FROM_EMAIL }}
+      SENDGRID_FROM_NAME: ${{ secrets.SENDGRID_FROM_NAME }}
+      ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
     steps:
-      - name: Trigger a Vercel deploy
-        env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
-        run: |
-          if [ -z "$HOOK" ]; then
-            echo "::notice::VERCEL_DEPLOY_HOOK_URL is not set, so no rebuild was triggered. See the README."
-            exit 0
-          fi
-          curl --fail --silent --show-error -X POST "$HOOK" > /dev/null
-          echo "Deploy requested."
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Deploy if the public set changed, then notify search engines
+        run: node scripts/publish/rebuild.mjs
+      - name: Alert on failure
+        if: failure()
+        run: node scripts/lib/alert.mjs --key daily-rebuild --title "Daily Rebuild failed" --body "The Daily Rebuild workflow failed. Open the run log."

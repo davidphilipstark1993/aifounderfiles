@@ -17,6 +17,8 @@ const factCheck = z.object({
 });
 const sponsored = z.object({ sponsor: z.string(), disclosure: z.string() });
 const editorial = {
+  // Publishing state (src/lib/publishing.mjs). Absent → derived from `draft`. Retiring needs a 301 in vercel.json.
+  status: z.enum(['draft', 'scheduled', 'published', 'retired']).optional(),
   factCheck: factCheck.optional(),
   // Last date every claim was re-checked against its sources. Until set, freshness uses updatedDate ?? publishDate.
   lastVerified: z.coerce.date().optional(),
@@ -67,6 +69,8 @@ const files = defineCollection({
       heroImage: z.object({ src: image(), alt: z.string() }).optional(),
       sources: z.array(source),
       draft: z.boolean().default(false),
+      // With status 'scheduled': publish the page before publishDate as an "early read".
+      earlyRead: z.boolean().optional(),
       ...editorial,
     }),
 });

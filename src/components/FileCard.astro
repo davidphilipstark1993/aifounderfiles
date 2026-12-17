@@ -3,19 +3,21 @@ import { fileNumberLabel, fileUrl, formatDate, isUpcoming, type FileEntry } from
 interface Props {
   entry: FileEntry;
   level?: 2 | 3;
+  /** A scheduled file whose page isn't live yet: no link, "Coming" date. */
+  teaser?: boolean;
 }
-const { entry, level = 3 } = Astro.props;
+const { entry, level = 3, teaser = false } = Astro.props;
 const { data } = entry;
 const Heading = `h${level}` as 'h2' | 'h3';
 const upcoming = isUpcoming(entry);
 ---
 <article class="card">
   <p class="label label--muted card__meta">
-    File {fileNumberLabel(data.fileNumber)} · {upcoming ? 'Out ' : ''}<time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate, 'short')}</time>
-    {upcoming && <span class="tag">Early read</span>}
+    File {fileNumberLabel(data.fileNumber)} · {teaser ? 'Coming ' : upcoming ? 'Out ' : ''}<time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate, 'short')}</time>
+    {upcoming && !teaser && <span class="tag">Early read</span>}
     {data.draft && <span class="tag tag--draft">Draft</span>}
   </p>
-  <Heading class="display card__title"><a href={fileUrl(entry)}>{data.title}</a></Heading>
+  <Heading class="display card__title">{teaser ? data.title : <a href={fileUrl(entry)}>{data.title}</a>}</Heading>
   <p class="card__standfirst">{data.standfirst}</p>
   <p class="card__who label">
     <span class="tag">{data.company.sector}</span>

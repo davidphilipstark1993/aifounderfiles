@@ -1,0 +1,53 @@
+# Content guide for AI Founder Files Lead
+
+Content is Markdown in `src/content/<collection>/`. Every change goes through a PR; CI (`ci.yml`) must be green before merging. Publishing decisions are yours, after an independent fact check.
+
+## Create
+
+```sh
+node scripts/new-content.mjs file jane-doe-acme     # Founder File, from _template-founder-file.md
+node scripts/new-content.mjs blog my-post-slug      # blog post, from _template-blog-post.md
+```
+The new file starts as `draft: true`, dated today. Templates are `_template-*.md` and are never built.
+
+## Publishing states (`src/lib/publishing.mjs`)
+
+Set `status` in the frontmatter. Old content without `status` is read from `draft` (`true` = draft, `false` = published).
+
+| status | Page | Sitemap/RSS | Notes |
+|---|---|---|---|
+| `draft` | no | no | default for new content |
+| `scheduled` | from 00:00 **Europe/London** on `publishDate` | from that moment | Before the date a Founder File shows only as a **teaser card** under "Coming up" on the home page (no link, no page). Add `earlyRead: true` to publish the page before its date as an "Early read" (Founder Files only). |
+| `published` | yes | yes | A Founder File dated in the future is an early read; a blog post dated in the future waits for its date. |
+| `retired` | no | no | needs a permanent redirect in `vercel.json` (CI fails without one) |
+
+Content can only go public with a **PASS fact-check verdict** and enough sources (see the editorial gate in `docs/OPERATIONS.md`).
+
+### Schedule a Founder File
+
+1. Record the fact-check verdict (`factCheck:` in the frontmatter, or `src/data/factcheck.json`).
+2. Set `status: scheduled` and `publishDate: 2026-12-27` (the Sunday it goes to subscribers). Remove `draft: true`, or leave it: `status` wins.
+3. PR → green → merge. The teaser appears at once. The **Daily Rebuild** (00:10, 06:10 and 12:10 UTC) notices the date has arrived, deploys, waits for the page to go live, then resubmits the sitemap and pings IndexNow.
+4. The newsletter send checks that `/files/<slug>/` answers 200 before emailing anyone.
+
+To force a deploy now: `gh workflow run daily-rebuild.yml`. To see what is public: `node scripts/publish/public-set.mjs`, or `curl https://aifounderfiles.com/public-set.json` for what is live.
+
+## Update
+
+1. Change the text.
+2. Set `updatedDate: YYYY-MM-DD` and `lastVerified: YYYY-MM-DD` (the day you re-checked every claim against its sources).
+3. For a factual correction, add a dated note at the end of the article, e.g. `**Correction, 3 January 2027:** we said X; the source says Y.` (editorial policy: no quiet rewrites).
+4. Never change a slug. If you must, retire the old one (below) and redirect.
+
+## Retire
+
+1. Set `status: retired`.
+2. Add to `redirects` in `vercel.json`: `{ "source": "/files/old-slug/", "destination": "/files/better-page/", "permanent": true }` (or to `/archive/`).
+3. PR. CI fails if the redirect is missing.
+
+## Feeds and discovery
+
+- RSS: `/rss.xml` (everything), `/files/rss.xml`, `/blog/rss.xml`.
+- Sitemaps: `/sitemap-index.xml` → `sitemap-files-0.xml`, `sitemap-blog-0.xml`, `sitemap-pages-0.xml` (more types appear as they get pages). Noindex and thin pages are excluded.
+- `/llms.txt` lists the key pages and every live file and post for AI search tools.
+- IndexNow key: `public/indexnow-key.txt` (public by design).

@@ -66,12 +66,20 @@ export function checkItem(item, { factcheck, grandfathered }) {
   return { errors: problems, warnings };
 }
 
+/** Retired content must keep its URL working: a permanent redirect from it in vercel.json. */
+export function retiredWithoutRedirect(items, redirects) {
+  const sources = new Set(redirects.filter((r) => r.permanent || [301, 308].includes(r.statusCode)).map((r) => r.source.replace(/\/?$/, '/')));
+  return items.filter((i) => i.data.status === 'retired' && !sources.has(i.url)).map((i) => `${i.collection}/${i.slug}: retired, but vercel.json has no permanent redirect from ${i.url}`);
+}
+
 export function runEditorial(now = new Date()) {
   const factcheck = readJson('src/data/factcheck.json', { verdicts: {} });
   const grandfathered = new Set(readJson('src/data/editorial-gate.json', { liveBeforeGate: [] }).liveBeforeGate);
   const errors = [];
   const warnings = [];
-  for (const item of loadContent(undefined, now).filter((i) => i.public)) {
+  const all = loadContent(undefined, now);
+  errors.push(...retiredWithoutRedirect(all, readJson('vercel.json', { redirects: [] }).redirects ?? []));
+  for (const item of all.filter((i) => i.public)) {
     const r = checkItem(item, { factcheck, grandfathered });
     errors.push(...r.errors);
     warnings.push(...r.warnings);

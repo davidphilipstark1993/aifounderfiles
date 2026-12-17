@@ -115,7 +115,9 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — new files`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: everything`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: Founder Files`} href="/files/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: blog`} href="/blog/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <link rel="preload" as="font" type="font/woff2" href={archivoLatin} crossorigin />

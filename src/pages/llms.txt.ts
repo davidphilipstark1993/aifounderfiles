@@ -1,0 +1,36 @@
+// /llms.txt: a plain-text guide to the site for AI search engines and assistants (llmstxt.org format).
+import { fileUrl, getPublishedFiles } from '../lib/files';
+import { blogUrl, getPublishedPosts } from '../lib/blog';
+import { SITE } from '../lib/site';
+
+export async function GET() {
+  const files = await getPublishedFiles();
+  const posts = await getPublishedPosts();
+  const abs = (p: string) => new URL(p, SITE.url).href;
+  const lines = [
+    `# ${SITE.name}`,
+    '',
+    `> ${SITE.description} Every figure is traced to a source and labelled by how sure we are of it.`,
+    '',
+    'Coverage is never paid for, sponsored content is always labelled, and a company that has paid us in the last 12 months is not eligible for coverage.',
+    '',
+    '## Key pages',
+    `- [Founder Files archive](${abs('/archive/')}): every published deep dive`,
+    `- [Founders](${abs('/founders/')}): founders who use AI to start and run businesses`,
+    `- [Companies](${abs('/companies/')}): the businesses behind each file`,
+    `- [Blog](${abs('/blog/')}): shorter analysis`,
+    `- [Editorial policy](${abs('/editorial-policy/')}): independence, sourcing, evidence labels and corrections`,
+    `- [About](${abs('/about/')})`,
+    '',
+    '## Founder Files',
+    ...files.map((f) => `- [${f.data.headline ?? f.data.title}](${abs(fileUrl(f))}): ${f.data.standfirst}`),
+    '',
+    '## Blog',
+    ...posts.map((p) => `- [${p.data.title}](${abs(blogUrl(p))}): ${p.data.description}`),
+    '',
+    '## Feeds',
+    `- ${abs('/rss.xml')} (everything), ${abs('/files/rss.xml')} (Founder Files), ${abs('/blog/rss.xml')} (blog)`,
+    '',
+  ];
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

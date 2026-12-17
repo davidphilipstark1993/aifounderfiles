@@ -7,6 +7,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import { formatDate, isoDate, notAfterNow, readingTime } from '../../lib/files';
 import { blogUrl, getPublishedPosts, resolveRelatedFiles, type BlogEntry } from '../../lib/blog';
 import { SITE } from '../../lib/site';
+import { blogPostLd } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -30,47 +31,7 @@ const withBrand = `${seoTitle} | ${SITE.name}`;
 const ogImage = `/og/blog/${entry.id}.png`;
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
-const authorLd =
-  data.author === SITE.name
-    ? { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url }
-    : { '@type': 'Person', name: data.author };
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { name: 'Home', path: '/' },
-    { name: 'Blog', path: '/blog/' },
-    { name: data.title, path: Astro.url.pathname },
-  ].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, SITE.url).href })),
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: data.title,
-  description: data.description,
-  image: [new URL(ogImage, SITE.url).href],
-  datePublished: notAfterNow(data.publishDate).toISOString(),
-  dateModified: notAfterNow(data.updatedDate ?? data.publishDate).toISOString(),
-  author: authorLd,
-  publisher: {
-    '@type': 'Organization',
-    '@id': `${SITE.url}/#organization`,
-    name: SITE.name,
-    url: SITE.url,
-    logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png` },
-  },
-  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
-  keywords: data.tags.join(', '),
-  articleSection: 'Blog',
-  inLanguage: 'en-GB',
-  isAccessibleForFree: true,
-  ...(data.sources.length
-    ? { citation: data.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) }
-    : {}),
-};
-const jsonLd = [articleLd, breadcrumbLd];
+const jsonLd = blogPostLd({ entry, canonical, path: Astro.url.pathname, ogImage });
 ---
 <BaseLayout
   title={seoTitle}

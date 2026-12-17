@@ -25,7 +25,7 @@ const pages = [];
 const sitemap = new Set(
   fs
     .readdirSync(DIST)
-    .filter((f) => /^sitemap-\d+\.xml$/.test(f))
+    .filter((f) => /^sitemap-(?!index)[\w-]*\d+\.xml$/.test(f))
     .flatMap((f) => [...fs.readFileSync(path.join(DIST, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])),
 );
 
