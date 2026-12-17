@@ -7,7 +7,7 @@ import SampleIssue from '../components/SampleIssue.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
 import Arrow from '../components/Arrow.astro';
 import AdSlot from '../components/AdSlot.astro';
-import { factFields, fileNumberLabel, fileUrl, getPublishedFiles, isUpcoming } from '../lib/files';
+import { factFields, fileNumberLabel, fileUrl, getPublishedFiles, getTeaserFiles, isUpcoming } from '../lib/files';
 import { SITE } from '../lib/site';
 import { currentIssue } from '../data/current-issue';
 
@@ -16,7 +16,11 @@ const files = await getPublishedFiles();
 // "early reads" and are listed under "Coming up" until their Sunday.
 const issued = files.filter((f) => !isUpcoming(f));
 const latest = issued.find((f) => !f.data.draft) ?? issued[0] ?? files.at(-1);
-const comingUp = files.filter((f) => isUpcoming(f) && f.id !== latest?.id).reverse(); // soonest first
+// Early reads (pages live before their Sunday) and teasers (scheduled, no page yet), soonest first.
+const teasers = await getTeaserFiles();
+const comingUp = [...files.filter((f) => isUpcoming(f) && f.id !== latest?.id).map((entry) => ({ entry, teaser: false })), ...teasers.map((entry) => ({ entry, teaser: true }))].sort(
+  (a, b) => a.entry.data.publishDate.getTime() - b.entry.data.publishDate.getTime(),
+);
 const previous = issued.filter((f) => f.id !== latest?.id).slice(0, 6);
 
 const archiveSoFar = [...files].filter((f) => !f.data.draft).sort((a, b) => a.data.fileNumber - b.data.fileNumber);
@@ -168,10 +172,14 @@ const jsonLd = [
           <h2 id="coming-title">Coming up</h2>
           <a class="link-arrow" href="/archive/"><span>All files</span><Arrow /></a>
         </div>
-        <p class="coming-note">Early reads. Each goes out to subscribers on the date shown. Read them now, or <a href="/subscribe/">subscribe</a> to get each one in your inbox on the day.</p>
+        <p class="coming-note">
+          {comingUp.some((c) => !c.teaser)
+            ? <>Early reads. Each goes out to subscribers on the date shown. Read them now, or <a href="/subscribe/">subscribe</a> to get each one in your inbox on the day.</>
+            : <>Each goes out to subscribers on the date shown. <a href="/subscribe/">Subscribe</a> to get each one in your inbox on the day.</>}
+        </p>
         <ul class="grid" role="list">
-          {comingUp.map((entry) => (
-            <li><FileCard entry={entry} /></li>
+          {comingUp.map(({ entry, teaser }) => (
+            <li><FileCard entry={entry} teaser={teaser} /></li>
           ))}
         </ul>
       </div>

@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { PILLARS } from './site';
+import { isLive, isTeaser } from './publishing.mjs';
 
 export type FileEntry = CollectionEntry<'files'>;
 
@@ -7,12 +8,19 @@ export type FileEntry = CollectionEntry<'files'>;
 export const showDrafts = import.meta.env.DEV && import.meta.env.PUBLIC_SHOW_DRAFTS !== 'false';
 
 export async function getPublishedFiles(): Promise<FileEntry[]> {
-  const all = await getCollection('files', ({ data }) => showDrafts || !data.draft);
+  const all = await getCollection('files', ({ data }) => showDrafts || isLive('files', data));
   return all.sort(
     (a, b) =>
       b.data.publishDate.getTime() - a.data.publishDate.getTime() ||
       b.data.fileNumber - a.data.fileNumber,
   );
+}
+
+/** Scheduled files whose date hasn't come: "Coming up" teaser cards only (no page, no sitemap). Soonest first. */
+export async function getTeaserFiles(): Promise<FileEntry[]> {
+  if (showDrafts) return [];
+  const all = await getCollection('files', ({ data }) => isTeaser('files', data));
+  return all.sort((a, b) => a.data.publishDate.getTime() - b.data.publishDate.getTime());
 }
 
 /**

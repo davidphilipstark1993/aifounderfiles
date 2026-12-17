@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getPublishedFiles, showDrafts, type FileEntry } from './files';
+import { isLive } from './publishing.mjs';
 
 export type BlogEntry = CollectionEntry<'blog'>;
 
@@ -9,12 +10,7 @@ export type BlogEntry = CollectionEntry<'blog'>;
  * Future-dated posts are also withheld from production builds until their publishDate.
  */
 export async function getPublishedPosts(): Promise<BlogEntry[]> {
-  const now = Date.now();
-  const all = await getCollection('blog', ({ data }) => {
-    if (data.draft && !showDrafts) return false;
-    if (!showDrafts && data.publishDate.getTime() > now) return false;
-    return true;
-  });
+  const all = await getCollection('blog', ({ data }) => showDrafts || isLive('blog', data));
   return all.sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
 }
 
