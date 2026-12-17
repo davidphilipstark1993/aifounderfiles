@@ -1,0 +1,11 @@
+{
+  "_note": "Content that was already live when the editorial gate (scripts/checks/editorial.mjs) was added on 17 Dec 2026. Rule breaks on these are warnings, listed in the freshness report for re-verification, instead of build failures. Never add new slugs here.",
+  "liveBeforeGate": [
+    "files/sam-altman",
+    "files/amodei-siblings",
+    "files/winston-weinberg",
+    "files/maarten-road-exemptions",
+    "blog/anthropic-ipo-founders",
+    "blog/francis-davidson-odessia-openai"
+  ]
+}

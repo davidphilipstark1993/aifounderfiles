@@ -68,7 +68,7 @@ async function main() {
     const why = flag('resume') ? 'There is no interrupted send to resume.' : 'No issue is approved for sending.';
     console.log(why);
     // Three Sunday slots: only the last one (or a manual run) emails about it, so admins get one note, not three.
-    if (!scheduledSend || flag('final-attempt')) {
+    if ((!scheduledSend && !flag('dry-run')) || flag('final-attempt')) {
       await notifyAdmin('Newsletter not sent: nothing approved', `${why}\n\nUpload a PDF and approve it at ${SITE_URL}/admin/ before Sunday.`);
     }
     return;
@@ -113,7 +113,7 @@ async function main() {
   if (!flag('resume') && ageDays > MAX_AGE_DAYS) {
     const msg = `Issue #${issue.issue_number} "${issue.title}" was approved ${Math.floor(ageDays)} days ago, so it was not emailed automatically.\n\nTo send it anyway, press "Send now" on the admin page.`;
     console.log(msg);
-    if (flag('final-attempt') || !scheduledSend) await notifyAdmin('Newsletter not sent: approval is stale', msg);
+    if (flag('final-attempt') || (!scheduledSend && !flag('dry-run'))) await notifyAdmin('Newsletter not sent: approval is stale', msg);
     return;
   }
 

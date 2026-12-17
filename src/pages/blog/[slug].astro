@@ -5,7 +5,7 @@ import FileCard from '../../components/FileCard.astro';
 import NewsletterBand from '../../components/NewsletterBand.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { formatDate, isoDate, notAfterNow, readingTime } from '../../lib/files';
-import { getPublishedPosts, resolveRelatedFiles, type BlogEntry } from '../../lib/blog';
+import { blogUrl, getPublishedPosts, resolveRelatedFiles, type BlogEntry } from '../../lib/blog';
 import { SITE } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -22,6 +22,7 @@ const { Content } = await render(entry);
 
 const minutes = readingTime(entry.body);
 const related = await resolveRelatedFiles(data.relatedFiles);
+const morePosts = (await getPublishedPosts()).filter((p) => p.id !== entry.id).slice(0, 3);
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const seoTitle = data.seoTitle ?? data.title;
 const metaDescription = data.seoDescription ?? data.description;
@@ -155,9 +156,41 @@ const jsonLd = [articleLd, breadcrumbLd];
       </div>
     </section>
   )}
+
+  {morePosts.length > 0 && (
+    <section class="section section--rule" aria-labelledby="more-posts-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="more-posts-title">More from the blog</h2></div>
+        <ul class="more-posts" role="list">
+          {morePosts.map((p) => (
+            <li>
+              <a href={blogUrl(p)}>{p.data.title}</a>
+              <time class="label label--muted" datetime={isoDate(p.data.publishDate)}>{formatDate(p.data.publishDate)}</time>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
+  .more-posts {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .more-posts li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .more-posts a {
+    font-weight: 600;
+    color: inherit;
+  }
   .post-head {
     padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem);
   }

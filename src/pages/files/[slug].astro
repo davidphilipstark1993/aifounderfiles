@@ -21,7 +21,7 @@ import {
   shortVersion,
   type FileEntry,
 } from '../../lib/files';
-import { SITE } from '../../lib/site';
+import { HUB_MIN_FILES, SITE } from '../../lib/site';
 import { placementForPillar } from '../../../lib/ads/shared';
 
 export async function getStaticPaths() {
@@ -41,6 +41,8 @@ const minutes = readingTime(entry.body);
 const upcoming = isUpcoming(entry);
 const related = relatedFiles(entry, files, 3);
 const pillar = pillarOf(entry);
+// Link the topic hub only once it is indexable (HUB_MIN_FILES), so readers never land on a thin page.
+const hubIsLive = (await getPublishedFiles()).filter((f) => f.data.pillar === pillar.slug).length >= HUB_MIN_FILES;
 const brief = shortVersion(entry);
 // Search-result title: the brand suffix is dropped when it would push the title past 60 characters.
 const seoTitle = data.seoTitle ?? data.title;
@@ -167,7 +169,7 @@ const jsonLd = [
           <nav class="crumbs label label--muted" aria-label="Breadcrumb">
             <a href="/">Home</a><span aria-hidden="true">/</span><a href="/founders/">Founders</a>
           </nav>
-          <p class="label label--signal">Founder File {fileNumberLabel(data.fileNumber)}</p>
+          <p class="label label--signal">Founder File {fileNumberLabel(data.fileNumber)}{hubIsLive && <><span aria-hidden="true"> · </span><a class="topic-link" href={`/topics/${pillar.slug}/`}>{pillar.short}</a></>}</p>
           <h1 class="display file-title">{headline}</h1>
           <p class="file-standfirst">{data.standfirst}</p>
           <p class="byline label label--muted">
@@ -245,6 +247,11 @@ const jsonLd = [
 </BaseLayout>
 
 <style>
+  .topic-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
   .early-banner {
     background: var(--manila);
     padding-block: 0.65rem;
