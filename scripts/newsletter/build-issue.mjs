@@ -33,7 +33,11 @@ export function comingSunday(now = new Date()) {
 export const FALLBACK_DAYS = 21;
 const normTitle = (t) => String(t ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
-/** Has this file already had an issue (sent or not)? Matches the page link, the PDF name or the title. */
+/**
+ * Has this file already had an issue (sent or not)? Matches the page link, the PDF name, file number or title.
+ * @param {any} file
+ * @param {Array<Record<string, any>>} issues
+ */
 export function alreadyBuilt(file, issues) {
   const num = file.data.fileNumber;
   return issues.some(
@@ -45,7 +49,11 @@ export function alreadyBuilt(file, issues) {
   );
 }
 
-/** files: loadContent entries. issues: existing newsletter_issues rows. */
+/**
+ * files: loadContent entries. issues: existing newsletter_issues rows.
+ * @param {any[]} files
+ * @param {{ sunday: string, issues?: Array<Record<string, any>>, now?: Date }} opts
+ */
 export function pickFile(files, { sunday, issues = [], now = new Date() }) {
   const ok = (f) => ['scheduled', 'published'].includes(effectiveStatus(f.data)) && !alreadyBuilt(f, issues);
   const dueSunday = files.find((f) => ok(f) && f.data.publishDate && londonDate(new Date(f.data.publishDate)) === sunday);
