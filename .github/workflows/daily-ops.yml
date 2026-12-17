@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       # No npm ci: the ops scripts use only Node built-ins, so a broken dependency can't silence the alerts.
       - name: Keep-alive, health and TLS checks
         run: node scripts/ops/daily-ops.mjs
