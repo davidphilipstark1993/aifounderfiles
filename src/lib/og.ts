@@ -35,15 +35,24 @@ function headlineSize(title: string) {
   return 56;
 }
 
-/** "Social card" from brand sheet 04: ink ground, headline, NEW FILE stamp, logo + domain. */
-export async function renderFileOg(opts: { title: string; fileNumber: number }): Promise<Buffer> {
-  const num = String(opts.fileNumber).padStart(3, '0');
+/** Founder File share card: "FOUNDER FILE #NNN" and the NEW FILE stamp. */
+export function renderFileOg(opts: { title: string; fileNumber: number }): Promise<Buffer> {
+  return renderOg({ title: opts.title, kicker: `FOUNDER FILE #${String(opts.fileNumber).padStart(3, '0')}`, stamp: 'NEW FILE' });
+}
+
+/** Blog post share card: same template, "FROM THE BLOG" kicker and stamp. */
+export function renderBlogOg(opts: { title: string }): Promise<Buffer> {
+  return renderOg({ title: opts.title, kicker: 'FROM THE BLOG', stamp: 'BLOG' });
+}
+
+/** "Social card" from brand sheet 04: ink ground, kicker, headline, stamp, logo + domain. */
+export async function renderOg(opts: { title: string; kicker: string; stamp: string }): Promise<Buffer> {
   const tree = h(
     'div',
     { width: 1200, height: 630, flexDirection: 'column', justifyContent: 'space-between', background: INK, padding: '56px 64px' },
     [
       h('div', { justifyContent: 'space-between', alignItems: 'flex-start' }, [
-        h('div', { color: INK_MUTED, fontFamily: 'JetBrains Mono', fontSize: 24, fontWeight: 500, letterSpacing: 4, paddingTop: 10 }, `FOUNDER FILE #${num}`),
+        h('div', { color: INK_MUTED, fontFamily: 'JetBrains Mono', fontSize: 24, fontWeight: 500, letterSpacing: 4, paddingTop: 10 }, opts.kicker),
         h(
           'div',
           {
@@ -56,7 +65,7 @@ export async function renderFileOg(opts: { title: string; fileNumber: number }):
             padding: '8px 22px',
             transform: 'rotate(-4deg)',
           },
-          'NEW FILE',
+          opts.stamp,
         ),
       ]),
       h(

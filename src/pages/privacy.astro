@@ -1,10 +1,13 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import { SITE } from '../lib/site';
+import { simplePageLd } from '../lib/schema';
+const description = 'How AI Founder Files collects, uses, shares and keeps personal data under UK GDPR, our lawful basis for it, and your rights.';
 ---
 <PageLayout
   title="Privacy Policy"
-  description="How AI Founder Files collects, uses, shares and keeps personal data under UK GDPR, our lawful basis for it, and your rights."
+  description={description}
+  jsonLd={simplePageLd({ name: 'Privacy policy', path: '/privacy/', description, dateModified: '2026-10-06' })}
   label="Privacy"
   heading="Privacy policy"
 >

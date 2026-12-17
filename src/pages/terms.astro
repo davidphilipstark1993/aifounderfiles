@@ -1,0 +1,55 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../lib/site';
+import { simplePageLd } from '../lib/schema';
+const description = 'The terms for using AI Founder Files: what you may do with our content, how we disclose sponsorship and affiliate links, corrections and liability.';
+---
+<PageLayout
+  title="Terms of Use"
+  description={description}
+  label="Terms"
+  heading="Terms of use"
+  jsonLd={simplePageLd({ name: 'Terms of use', path: '/terms/', description, dateModified: '2026-12-17' })}
+>
+  <p><strong>Last updated:</strong> 17 December 2026</p>
+
+  <h2>About these terms</h2>
+  <p>
+    {SITE.name} (“we”, “us”) publishes this website at {SITE.domain} and a weekly email newsletter. By using the site you agree to these terms. If you don’t agree, please don’t use the site.
+  </p>
+
+  <h2>Our content</h2>
+  <p>
+    Founder Files, blog posts and newsletter issues are written for general information. They are not financial, investment, legal or tax advice. Figures come from the sources listed with each article and are labelled by how sure we are of them, as our <a href="/editorial-policy/">editorial policy</a> explains. Businesses and markets change, so check the sources and the date on an article before you rely on it.
+  </p>
+  <p>
+    You may read, share links to and quote short extracts from our content with a link back to the page. Please don’t republish whole articles or newsletter issues without asking us first.
+  </p>
+
+  <h2>Sponsorship, adverts and affiliate links</h2>
+  <ul>
+    <li>Coverage is never paid for. A company that has paid us in the last 12 months is not eligible for editorial coverage.</li>
+    <li>Sponsored content and paid adverts are always labelled as such, and never use the Founder File format.</li>
+    <li>Some pages may contain affiliate links. If you buy through one we may earn a commission, at no extra cost to you. Any page with affiliate links says so near the top, and affiliate relationships never decide what we cover or how.</li>
+  </ul>
+  <p>The <a href="/editorial-policy/">editorial policy</a> has the full rules.</p>
+
+  <h2>Corrections</h2>
+  <p>
+    If you think something we’ve published is wrong, email <a href={`mailto:${SITE.correctionsEmail}`}>{SITE.correctionsEmail}</a> or use the <a href="/contact/">contact page</a>. When we correct a factual error we add a dated note to the article.
+  </p>
+
+  <h2>Links to other sites</h2>
+  <p>We link to sources and other websites so you can check our work. We aren’t responsible for their content, and a link isn’t an endorsement.</p>
+
+  <h2>Liability</h2>
+  <p>
+    We work to keep the site accurate and available, but we provide it “as is” and can’t promise it will always be error-free or online. Nothing in these terms limits any liability that can’t be limited under the law of England and Wales.
+  </p>
+
+  <h2>Privacy</h2>
+  <p>How we handle personal data, including newsletter subscriptions, is set out in our <a href="/privacy/">privacy policy</a>.</p>
+
+  <h2>Changes and law</h2>
+  <p>We may update these terms and will change the date at the top when we do. These terms are governed by the law of England and Wales.</p>
+</PageLayout>

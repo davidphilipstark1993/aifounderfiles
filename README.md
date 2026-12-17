@@ -20,7 +20,7 @@ Requires Node 22.12 or newer.
 
 ## Add a new file (publish an article)
 
-1. Copy `src/content/files/sample-founder-file.md` to a new file in the same folder.
+1. Copy `src/content/files/_template-founder-file.md` to a new file in the same folder.
 2. Name it after the URL you want. `acme-ai.md` publishes at `/files/acme-ai/`. Lowercase, hyphens, no spaces.
 3. Fill in the frontmatter (below) and write the body in Markdown. `.mdx` also works.
 4. Set `draft: false`.
