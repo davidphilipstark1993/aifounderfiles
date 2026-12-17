@@ -27,7 +27,7 @@ The hub pages (`/tools/`, `/ideas/`, `/compare/`) and their footer links appear 
 
 **Seeded drafts.** `node scripts/seed/entities-from-files.mjs` created draft founder and company entries from the live Founder Files (copied, nothing invented). Before publishing one, rewrite the summary as 150+ words of timeless, sourced prose: the copied lines were written for a dated article and say things like "this year".
 
-**Auto-links.** In Founder Files, blog posts and guides, the first mention of a founder, company or tool with an *indexable* page becomes a link: at most 5 per article, never in headings, existing links or Sources. Nothing to do by hand. A page that drops out of the index loses its links at the next build.
+**Auto-links.** In Founder Files, blog posts and guides, the first mention of a founder, company or tool with an *indexable* page becomes a link: at most 8 per article, never in headings, quotes, existing links or Sources. Nothing to do by hand. A page that drops out of the index loses its links at the next build.
 
 ## Publishing states (`src/lib/publishing.mjs`)
 

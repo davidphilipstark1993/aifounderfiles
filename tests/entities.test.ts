@@ -59,6 +59,7 @@ test('auto-link: first mention only, skips headings, links and Sources, never se
       { type: 'heading', depth: 2, children: [{ type: 'text', value: 'Jane Doe' }] },
       { type: 'paragraph', children: [{ type: 'text', value: 'Jane Doe founded Acme. Jane Doe and Acmeish.' }] },
       { type: 'paragraph', children: [{ type: 'link', url: '/x', children: [{ type: 'text', value: 'Acme' }] }] },
+      { type: 'blockquote', children: [{ type: 'paragraph', children: [{ type: 'text', value: 'Quoted Acme' }] }] },
       { type: 'heading', depth: 2, children: [{ type: 'text', value: 'Sources' }] },
       { type: 'paragraph', children: [{ type: 'text', value: 'Acme' }] },
     ],
@@ -67,10 +68,11 @@ test('auto-link: first mention only, skips headings, links and Sources, never se
   const p = tree.children[1].children as { type: string; url?: string; value?: string }[];
   assert.deepEqual(p.filter((c) => c.type === 'link').map((c) => c.url), ['/founders/jane-doe/', '/companies/acme/']);
   assert.equal(tree.children[0].children[0].type, 'text');
-  assert.equal(tree.children[4].children[0].type, 'text');
+  assert.equal(tree.children[3].children[0].children[0].type, 'text');
+  assert.equal(tree.children[5].children[0].type, 'text');
   const self = { type: 'root', children: [{ type: 'paragraph', children: [{ type: 'text', value: 'Jane Doe' }] }] };
   assert.equal(autolinkTree(self, targets, '/founders/jane-doe/'), 0);
-  const many = Array.from({ length: 8 }, (_, i) => ({ name: `Name${i}x`, url: `/tools/t${i}/` }));
+  const many = Array.from({ length: 12 }, (_, i) => ({ name: `Name${i}x`, url: `/tools/t${i}/` }));
   const big = { type: 'root', children: [{ type: 'paragraph', children: [{ type: 'text', value: many.map((m) => m.name).join(', ') }] }] };
   assert.equal(autolinkTree(big, many, undefined), MAX_LINKS);
   assert.equal(pageUrlFor('/abs/src/content/files/jane.md'), '/files/jane/');

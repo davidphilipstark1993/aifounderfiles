@@ -1,13 +1,13 @@
 // Markdown plugin: links the first mention of a founder, company or tool that has an INDEXABLE page
 // (src/lib/entity-index.mjs) in Founder Files, blog posts and guide bodies. Conservative by design:
 // - exact, case-sensitive, whole-word names (and aliases) of 4+ characters, longest first;
-// - only the first mention of each entity, at most MAX_LINKS per document, never to the page itself;
-// - never inside headings, links, code, HTML/JSX components, or at/after the "Sources" heading.
+// - only the first mention of each entity, at most MAX_LINKS (8) per document, never to the page itself;
+// - never inside headings, quotes, links, code, HTML/JSX components, or at/after the "Sources" heading.
 // With no indexable entity pages (today) it changes nothing.
 import { entityIndex } from './entity-index.mjs';
 
-export const MAX_LINKS = 5;
-const SKIP = new Set(['heading', 'link', 'linkReference', 'definition', 'code', 'inlineCode', 'html', 'mdxJsxFlowElement', 'mdxJsxTextElement', 'mdxFlowExpression', 'mdxTextExpression', 'image', 'imageReference', 'yaml']);
+export const MAX_LINKS = 8;
+const SKIP = new Set(['heading', 'blockquote', 'link', 'linkReference', 'definition', 'code', 'inlineCode', 'html', 'mdxJsxFlowElement', 'mdxJsxTextElement', 'mdxFlowExpression', 'mdxTextExpression', 'image', 'imageReference', 'yaml']);
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** Targets from an index: [{name, url}] for indexable founders, companies and tools. */

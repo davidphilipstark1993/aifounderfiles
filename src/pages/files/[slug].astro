@@ -22,6 +22,7 @@ import {
   type FileEntry,
 } from '../../lib/files';
 import { HUB_MIN_FILES, SITE } from '../../lib/site';
+import { blogUrl, getPublishedPosts } from '../../lib/blog';
 import { entityPagesForFile } from '../../lib/entities';
 import { founderFileLd } from '../../lib/schema';
 import { placementForPillar } from '../../../lib/ads/shared';
@@ -45,6 +46,8 @@ const related = relatedFiles(entry, files, 3);
 const pillar = pillarOf(entry);
 // Link the topic hub only once it is indexable (HUB_MIN_FILES), so readers never land on a thin page.
 const profiles = await entityPagesForFile(entry);
+// "Mentioned on the blog": published posts that list this file in relatedFiles (newest first, at most 5).
+const mentions = (await getPublishedPosts()).filter((p) => (p.data.relatedFiles ?? []).includes(entry.id)).slice(0, 5);
 const hubIsLive = (await getPublishedFiles()).filter((f) => f.data.pillar === pillar.slug).length >= HUB_MIN_FILES;
 const brief = shortVersion(entry);
 // Search-result title: the brand suffix is dropped when it would push the title past 60 characters.
@@ -161,6 +164,19 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
 
   <NewsletterBand id="file-subscribe" source={`article:${entry.id}`} heading="Get next week’s file" text="One founder, one company, one deep dive, in your inbox every week." />
 
+  {mentions.length > 0 && (
+    <section class="section" aria-labelledby="mentions-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="mentions-title">Mentioned on the blog</h2><a class="link-arrow" href="/blog/"><span>All posts</span><Arrow /></a></div>
+        <ul class="mentions" role="list">
+          {mentions.map((p) => (
+            <li><a href={blogUrl(p)}>{p.data.title}</a> <span class="label label--muted"><time datetime={isoDate(p.data.publishDate)}>{formatDate(p.data.publishDate, 'short')}</time></span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
   {related.length > 0 && (
     <section class="section" aria-labelledby="related-title">
       <div class="wrap">
@@ -174,6 +190,8 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
 </BaseLayout>
 
 <style>
+  .mentions { display: grid; gap: 0.6rem; padding: 0; list-style: none; }
+  .mentions a { font-weight: 600; }
   .topic-link {
     color: inherit;
     text-decoration: underline;
