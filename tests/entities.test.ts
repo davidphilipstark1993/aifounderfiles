@@ -68,7 +68,7 @@ test('auto-link: first mention only, skips headings, links and Sources, never se
   const p = tree.children[1].children as { type: string; url?: string; value?: string }[];
   assert.deepEqual(p.filter((c) => c.type === 'link').map((c) => c.url), ['/founders/jane-doe/', '/companies/acme/']);
   assert.equal(tree.children[0].children[0].type, 'text');
-  assert.equal(tree.children[3].children[0].children[0].type, 'text');
+  assert.equal((tree.children[3] as { children: { children: { type: string }[] }[] }).children[0].children[0].type, 'text');
   assert.equal(tree.children[5].children[0].type, 'text');
   const self = { type: 'root', children: [{ type: 'paragraph', children: [{ type: 'text', value: 'Jane Doe' }] }] };
   assert.equal(autolinkTree(self, targets, '/founders/jane-doe/'), 0);
