@@ -2,7 +2,7 @@ name: Daily Ops
 
 # Twice a day: Supabase keep-alive (free projects pause after ~7 idle days), live health checks and the
 # TLS certificate. Each problem opens or updates an `ops-alert` issue and emails ADMIN_EMAILS; the issue
-# closes itself once the check passes again. Later phases add suppression sync and the GSC fetch here.
+# closes itself once the check passes again. Also fetches Search Console data when its secret exists.
 on:
   schedule:
     - cron: '30 5 * * *'
@@ -31,6 +31,7 @@ jobs:
       ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ALERT_RAISED_FILE: /tmp/aiff-alert-raised
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,6 +40,10 @@ jobs:
       # No npm ci: the ops scripts use only Node built-ins, so a broken dependency can't silence the alerts.
       - name: Keep-alive, health and TLS checks
         run: node scripts/ops/daily-ops.mjs
+      # Skips with a notice until the owner adds GOOGLE_SERVICE_ACCOUNT_JSON (docs/OWNER-ACTIONS.md).
+      - name: Search Console fetch
+        if: ${{ !cancelled() }}
+        run: node scripts/gsc/fetch.mjs || node scripts/lib/alert.mjs --key gsc-fetch --title "Search Console fetch failed" --body "scripts/gsc/fetch.mjs failed. Open the run log."
       - name: Alert on failure
         if: failure()
         run: |

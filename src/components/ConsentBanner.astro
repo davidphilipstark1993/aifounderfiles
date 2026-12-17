@@ -1,0 +1,93 @@
+---
+/**
+ * Cookie consent for Google Analytics (UK GDPR / PECR). GA4 loads only after "Accept analytics";
+ * Consent Mode v2 defaults are "denied" (set in BaseLayout before anything else). The choice is kept
+ * in localStorage under `aiff_consent` with the date; "Cookie settings" in the footer reopens this.
+ * The two buttons are deliberately identical in size and style (equal prominence).
+ */
+---
+<div class="consent" data-consent hidden role="region" aria-label="Cookie choice">
+  <div class="wrap consent__inner">
+    <p class="consent__text">
+      We’d like to use Google Analytics cookies to understand which articles people read. They’re off unless you say yes. Without them we only keep anonymous page counts, with no cookies.
+      <a href="/privacy/#analytics">How we handle this</a>.
+    </p>
+    <div class="consent__buttons">
+      <button type="button" class="consent__btn" data-consent-choice="granted">Accept analytics</button>
+      <button type="button" class="consent__btn" data-consent-choice="denied">Reject</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var banner = document.querySelector('[data-consent]');
+    if (!banner) return;
+    var stored = null;
+    try { stored = JSON.parse(localStorage.getItem('aiff_consent') || 'null'); } catch (e) {}
+    if (!stored) banner.hidden = false;
+    banner.addEventListener('click', function (e) {
+      var choice = e.target && e.target.getAttribute && e.target.getAttribute('data-consent-choice');
+      if (!choice) return;
+      try { localStorage.setItem('aiff_consent', JSON.stringify({ analytics: choice, date: new Date().toISOString().slice(0, 10), v: 1 })); } catch (err) {}
+      if (choice === 'granted') window.aiffLoadGA && window.aiffLoadGA();
+      else {
+        window.gtag && window.gtag('consent', 'update', { analytics_storage: 'denied' });
+        // Remove GA cookies set under an earlier "accept".
+        document.cookie.split(';').forEach(function (c) {
+          var name = c.split('=')[0].trim();
+          if (/^_ga/.test(name)) document.cookie = name + '=; Max-Age=0; path=/; domain=.' + location.hostname.replace(/^www\./, '');
+        });
+      }
+      banner.hidden = true;
+    });
+    document.addEventListener('click', function (e) {
+      var opener = e.target && e.target.closest && e.target.closest('[data-consent-open]');
+      if (opener) { e.preventDefault(); banner.hidden = false; banner.querySelector('button').focus(); }
+    });
+  })();
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 50;
+    background: var(--paper, #f7f5f0);
+    border-top: 2px solid var(--ink, #0e1a2b);
+    padding-block: 1rem;
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 0.08);
+  }
+  .consent__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .consent__text {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 0.95rem;
+  }
+  .consent__buttons {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .consent__btn {
+    min-height: var(--tap, 44px);
+    min-width: 10rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--ink, #0e1a2b);
+    background: var(--paper, #f7f5f0);
+    color: var(--ink, #0e1a2b);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .consent__btn:hover,
+  .consent__btn:focus-visible {
+    background: var(--ink, #0e1a2b);
+    color: var(--paper, #f7f5f0);
+  }
+</style>

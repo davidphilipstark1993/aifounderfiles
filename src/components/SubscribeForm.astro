@@ -185,7 +185,17 @@ const { id, theme = 'light', buttonLabel = 'Subscribe', source = id } = Astro.pr
     (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', name, { source, page_path: location.pathname });
   };
 
+  // First-party cookieless counter (defined in BaseLayout). Counts only; no personal data.
+  const count = (event: string) => (window as unknown as { aiffTrack?: (e: string) => void }).aiffTrack?.(event);
+  const seen = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) {
+      count('subscribe_view');
+      seen.disconnect(); // once per page view
+    }
+  }, { threshold: 0.5 });
+
   document.querySelectorAll<HTMLFormElement>('form[data-subscribe]').forEach((form) => {
+    seen.observe(form);
     const input = form.querySelector<HTMLInputElement>('input[type="email"]')!;
     const consent = form.querySelector<HTMLInputElement>('input[name="consent"]')!;
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
@@ -222,6 +232,7 @@ const { id, theme = 'light', buttonLabel = 'Subscribe', source = id } = Astro.pr
       if (!EMAIL.test(email)) return invalid(input, 'That doesn’t look like an email address. Check it and try again.');
       if (!consent.checked) return invalid(consent, 'Please tick the box to confirm you’d like to receive the newsletter.');
       clear();
+      count('subscribe_submit');
 
       button.disabled = true;
       try {
@@ -239,6 +250,7 @@ const { id, theme = 'light', buttonLabel = 'Subscribe', source = id } = Astro.pr
         if (res.ok && data?.ok) {
           show('success', 'Thanks, you’re on the list. A welcome email is on its way.');
           track('newsletter_signup', form);
+          count('subscribe_confirmed');
           form.reset();
         } else if (res.status === 400 && data?.error) {
           invalid(input, data.error);

@@ -30,6 +30,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^26.6.4",
     "opentype.js": "^2.0.0",
     "sharp": "^0.35.5",
