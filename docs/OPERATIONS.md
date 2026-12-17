@@ -23,6 +23,7 @@ GitHub starts scheduled jobs late, sometimes by hours. That is why the send and 
 ### Useful `gh` commands
 
 ```sh
+npm run check:live                                  # read-only live verification of production (about 1 s)
 gh issue list --label ops-alert                     # anything broken right now
 gh run list --limit 10                              # recent workflow runs
 gh workflow run daily-ops.yml                       # run the checks now

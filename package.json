@@ -11,6 +11,7 @@
     "brand": "node scripts/build-brand-assets.mjs",
     "newsletter:dry-run": "tsx scripts/newsletter/weekly-send.ts --dry-run",
     "check:seo": "node scripts/check-seo.mjs",
+    "check:live": "node scripts/checks/live.mjs",
     "test": "tsx --test tests/*.test.ts",
     "ops:daily": "node scripts/ops/daily-ops.mjs"
   },
