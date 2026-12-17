@@ -1,0 +1,17 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Arrow from '../components/Arrow.astro';
+---
+<PageLayout
+  title="Check your inbox"
+  description="Confirm your subscription to AI Founder Files."
+  label="Almost there"
+  heading="Check your inbox."
+  lede="If this address isn’t already subscribed, we’ve emailed it a link. Press it to confirm. The link works for 7 days."
+  noindex
+  prose={false}
+  adSlot={false}
+>
+  <p>Nothing there after a few minutes? Check your spam or promotions folder. Still nothing? <a href="/subscribe/">Try again</a>, or <a href="/contact/">contact us</a>.</p>
+  <a class="link-arrow" href="/archive/"><span>Browse the archive while you wait</span><Arrow /></a>
+</PageLayout>

@@ -1,0 +1,67 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { SITE } from '../lib/site';
+import { simplePageLd } from '../lib/schema';
+const description = 'Sponsor AI Founder Files: labelled newsletter and site sponsorships, live audience figures and the editorial rules every sponsor agrees to.';
+---
+<PageLayout
+  title="Sponsor AI Founder Files"
+  description={description}
+  label="Sponsorship"
+  heading="Sponsor AI Founder Files"
+  lede="Reach people who are starting and running businesses with AI. Every sponsorship is labelled, and none of them buys coverage."
+  jsonLd={simplePageLd({ name: 'Sponsor AI Founder Files', path: '/sponsor/', description })}
+>
+  <h2>Who reads it</h2>
+  <p>{SITE.description} Readers come for sourced, practical case studies: the tools, the workflow, the numbers and what they can copy.</p>
+
+  <h2 id="audience">Audience, today</h2>
+  <p class="label label--muted">These figures are live: they come straight from our subscriber list and our own cookieless page counts. We never round them up.</p>
+  <dl class="entity-facts" data-metrics>
+    <dt>Newsletter subscribers</dt><dd data-metric="subscribers">Loading…</dd>
+    <dt>Page views, last 30 days</dt><dd data-metric="pageviews30d">Loading…</dd>
+    <dt>Email open rate</dt><dd>Ask us: our email provider’s figures are shared with other publications, so we don’t publish them here.</dd>
+  </dl>
+  <noscript><p>Audience figures load with JavaScript. Ask us for current figures.</p></noscript>
+
+  <h2>Formats</h2>
+  <ul>
+    <li><strong>Newsletter sponsor slot:</strong> one clearly labelled sponsor message in the weekly Founder File email.</li>
+    <li><strong>Site-wide sponsor:</strong> a labelled sponsor placement across the site for an agreed period.</li>
+    <li><strong>Sponsored post:</strong> a post you pay for, labelled “Sponsored” at the top, kept apart from Founder Files.</li>
+  </ul>
+  <p>Ask us for prices and dates.</p>
+
+  <h2>The rules every sponsor agrees to</h2>
+  <p>From our <a href="/editorial-policy/">editorial policy</a>:</p>
+  <blockquote>
+    <p>No company, founder, investor or agency can pay to be featured in a Founder File, to influence what a file says, or to see it before publication beyond the fact-check described below.</p>
+  </blockquote>
+  <blockquote>
+    <p>If we ever publish sponsored content, it will be clearly labelled as sponsored, kept separate from Founder Files, and will never use the file format, the file number or the manila “The File” fact box.</p>
+  </blockquote>
+  <blockquote>
+    <p>A company that has paid us in the last 12 months is not eligible for editorial coverage. That includes sponsorship, advertising and any other commercial arrangement.</p>
+  </blockquote>
+  <p>So sponsoring us means we won’t write a Founder File about your company for a year afterwards. Our publishing checks enforce this automatically.</p>
+
+  <EnquiryForm type="sponsorship" heading="Ask about sponsorship" id="sponsor-enquiry" />
+</PageLayout>
+
+<script>
+  type Metric = { value: number; asOf: string } | { early: true; asOf: string } | { unavailable: true };
+  const early = 'Early-stage publication: ask us for current figures.';
+  const render = (m: Metric | undefined) =>
+    !m || 'unavailable' in m ? 'Ask us for current figures.' : 'early' in m ? early : `${m.value.toLocaleString('en-GB')} (as of ${new Date(m.asOf).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })})`;
+  fetch('/api/public-metrics/')
+    .then((r) => r.json())
+    .then((d: { enabled?: boolean; subscribers?: Metric; pageviews30d?: Metric }) => {
+      for (const el of document.querySelectorAll<HTMLElement>('[data-metric]')) {
+        el.textContent = d.enabled ? render(d[el.dataset.metric as 'subscribers' | 'pageviews30d']) : 'Ask us for current figures.';
+      }
+    })
+    .catch(() => {
+      for (const el of document.querySelectorAll<HTMLElement>('[data-metric]')) el.textContent = 'Ask us for current figures.';
+    });
+</script>

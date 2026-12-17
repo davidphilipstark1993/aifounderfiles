@@ -1,6 +1,8 @@
 // PDF issues: storage helpers and the send routine shared by the admin page (send now / resume) and
 // the Sunday GitHub Action. A send is claimed with one conditional UPDATE, so an issue can never be
 // sent twice, even if two runs start at the same moment.
+import { flagEnabled } from '../ops/privacy.js';
+import { preferencesUrl } from './tokens.js';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { env, SITE_URL } from './env.js';
 import { adminClient } from './supabase.js';
@@ -43,22 +45,36 @@ export async function sendTest(supabase: SupabaseClient, issue: IssueRow): Promi
   return to.length;
 }
 
-async function activeRecipients(supabase: SupabaseClient): Promise<string[]> {
+interface Recipients {
+  emails: string[];
+  prefsFor: (email: string) => string | undefined;
+}
+
+async function activeRecipients(supabase: SupabaseClient): Promise<Recipients> {
+  // With double opt-in (migration 006) subscribers have preferences: only those who kept the weekly email get it,
+  // and each gets their own signed preferences link. Before 006 the columns don't exist, so select only email.
+  const withPrefs = await flagEnabled(supabase, 'double_opt_in', false);
+  const emails: string[] = [];
+  const ids = new Map<string, string>();
   // Stable order so "resume" can skip exactly the people already emailed.
-  const out: string[] = [];
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
       .from('newsletter_subscribers')
-      .select('email')
+      .select(withPrefs ? 'email, id, prefs' : 'email')
       .eq('status', 'active')
       .order('created_at', { ascending: true })
       .order('id', { ascending: true })
       .range(from, from + 999);
     if (error) throw new Error(`Could not load subscribers: ${error.message}`);
-    out.push(...data.map((r) => r.email));
-    if (data.length < 1000) break;
+    const rows = data as unknown as { email: string; id?: string; prefs?: { weekly?: boolean } }[];
+    for (const r of rows) {
+      if (withPrefs && r.prefs?.weekly === false) continue;
+      emails.push(r.email);
+      if (r.id) ids.set(r.email, r.id);
+    }
+    if (rows.length < 1000) break;
   }
-  return out;
+  return { emails, prefsFor: (email) => (ids.has(email) ? preferencesUrl(ids.get(email)!) : undefined) };
 }
 
 export interface SendResult {
@@ -84,7 +100,7 @@ export async function sendIssue(issueId: string, opts: { resume?: boolean } = {}
     };
   }
 
-  const recipients = await activeRecipients(supabase);
+  const { emails: recipients, prefsFor } = await activeRecipients(supabase);
   if (!recipients.length) return { ok: false, message: 'There are no active subscribers yet.' };
 
   const alreadySent = issue.status === 'approved' ? 0 : issue.sent_count;
@@ -105,7 +121,7 @@ export async function sendIssue(issueId: string, opts: { resume?: boolean } = {}
     const { sent, lastMessageId } = await sendInBatches(recipients.slice(alreadySent), message, async (soFar, messageId) => {
       sentThisRun = soFar;
       await supabase.from('newsletter_issues').update({ sent_count: alreadySent + soFar, sendgrid_message_id: messageId }).eq('id', issue.id);
-    });
+    }, prefsFor);
     const total = alreadySent + sent;
     await supabase
       .from('newsletter_issues')

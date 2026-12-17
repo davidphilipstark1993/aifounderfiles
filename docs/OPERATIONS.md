@@ -8,7 +8,7 @@ How the site runs day to day without development work. The control plane is **Gi
 
 | Workflow | Schedule (UTC) | Does | On failure |
 |---|---|---|---|
-| `daily-ops.yml` | 05:30, 17:30 | Supabase keep-alive, live health checks, TLS expiry, Search Console fetch (once its secret exists) | `ops-alert` issue per problem (closes itself on recovery) + email |
+| `daily-ops.yml` | 05:30, 17:30 | Supabase keep-alive, live health checks, TLS expiry, Search Console fetch (once its secret exists), SendGrid suppression sync (counts only) | `ops-alert` issue per problem (closes itself on recovery) + email |
 | `daily-rebuild.yml` | 00:10, 06:10, 12:10 | deploys only if the live `/public-set.json` differs from the repo's; then sitemap submit + IndexNow for new URLs | `ops-alert` `daily-rebuild` |
 | `weekly-newsletter-send.yml` | Sun 08:00, 10:00, 13:00 | sends the oldest approved PDF issue; one issue per ISO week | `ops-alert` issue `weekly-newsletter-send` + email |
 | `weekly-report.yml` | Mon 06:00 | weekly performance report (issue labelled `report`), rolling `freshness` issue (overdue drafts, stale content, broken sources, pre-gate items) + orphan list | `ops-alert` `weekly-report` |
@@ -53,6 +53,16 @@ gh workflow run weekly-newsletter-send.yml -f mode=send -f resume=true   # finis
 |---|---|---|
 | `GET /api/ops/health/` | none | `{ok, version}`: `version` is the deployed commit SHA |
 | `POST /api/csp-report/` | none | browsers' CSP violation reports; counts in `csp_reports_daily` |
+| `GET /go/<slug>/` | none | affiliate redirect from `src/data/affiliates.json` only (never an open redirect); daily click totals in `affiliate_clicks_daily`; flag `affiliate_redirects` |
+| `POST /api/subscribe/` | none | with `double_opt_in` on: saves `pending`, emails a 7-day single-use link; 10 per IP-hash per hour |
+| `GET/POST /api/confirm/` | token | GET shows a Confirm button (link scanners can't confirm); POST activates, syncs SendGrid, sends welcome |
+| `GET/POST /api/preferences/` | signed link | weekly / digest / offers; all off or "unsubscribe" = unsubscribed + SendGrid group |
+| `GET /api/download/` | signed, 7 days | lead-magnet file from the private `lead-magnets` bucket |
+| `POST /api/enquiry/` | none | contact and sponsor forms → `enquiries` + email to ADMIN_EMAILS; honeypot, 4 s minimum, 5 per IP-hash per hour; flag `enquiry_form` |
+| `GET /api/public-metrics/` | none | active subscribers and 30-day page views for /sponsor/, exact or "early" (thresholds in `lib/ops/public-metrics.ts`); flag `sponsor_metrics` |
+| `POST /api/product-webhook/` | provider signature | paid order → `orders` (→ revenue ledger) + 7-day download email; off until `PRODUCT_PROVIDER`, its secret and flag `product_webhook` |
+| `GET /api/product-download/` | signed, 7 days | product file from the private `products` bucket |
+| `GET /api/admin/subscribers-export/` | admin cookie | CSV download to your browser. Never save it in the repo or a workflow artifact |
 
 ## Supabase tables you will use
 
@@ -96,6 +106,23 @@ Run any check locally after `npm run build`, e.g. `node scripts/checks/editorial
 Files #005–#012 have passed the fact check (verdicts in your `factcheck/` folder). To publish one: record its verdict (frontmatter or `factcheck.json`), set `draft: false`, open a PR, merge when green.
 
 The six items live before the gate (`src/data/editorial-gate.json`: files #001–#004 and both blog posts) have no recorded verdict yet. They stay live, and the freshness report lists them until you record a verdict after re-checking. #004 (maarten-road-exemptions) also has 5 sources against the new minimum of 10. Never add new slugs to that list.
+
+## Subscribers (double opt-in)
+
+Statuses:
+- `pending`: signed up, not confirmed.
+- `active`: confirmed. Subscribers from before 006 count as confirmed.
+- `unsubscribed`
+- `bounced`
+- `complained`: marked the email as spam.
+
+The daily suppression sync only moves `active`/`pending` rows and never deletes. Each email carries a signed "Email preferences" link. The weekly issue goes only to `active` subscribers who have `prefs.weekly` on. To switch back to single opt-in in an emergency: `update flags set enabled = false where key = 'double_opt_in';`
+
+## Enquiries and sponsorship deals
+
+Enquiries arrive by email and in `enquiries` (status `new` → `replied` / `won` / `lost` / `spam`). For a sponsorship:
+1. Create a `sponsorship_deals` row (stage `lead` → `proposal` → `won` → `delivered` → `invoiced` → `paid`). From `won` it writes an expected `revenue_entries` row, which becomes `paid` at stage `paid`.
+2. Add the company to `src/data/sponsors.json` (CI then blocks coverage of it for 12 months) and to `sponsors`.
 
 ## Sponsors and eligibility
 

@@ -247,11 +247,18 @@ const { id, theme = 'light', buttonLabel = 'Subscribe', source = id } = Astro.pr
           }),
         });
         const data = await res.json().catch(() => null);
-        if (res.ok && data?.ok) {
+        if (res.ok && data?.ok && data?.confirm) {
+          // Double opt-in: nothing is confirmed until they press the link (counted on /subscribed/?confirmed=1).
+          show('success', 'Almost there: we’ve emailed you a link. Press it to confirm your subscription. If it isn’t there in a few minutes, check your spam folder.');
+          track('newsletter_signup', form);
+          form.reset();
+        } else if (res.ok && data?.ok) {
           show('success', 'Thanks, you’re on the list. A welcome email is on its way.');
           track('newsletter_signup', form);
           count('subscribe_confirmed');
           form.reset();
+        } else if (res.status === 429) {
+          show('error', 'Too many attempts from your connection. Please try again later.');
         } else if (res.status === 400 && data?.error) {
           invalid(input, data.error);
         } else if (res.status === 503 || res.status === 404) {

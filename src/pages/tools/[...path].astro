@@ -2,6 +2,8 @@
 // /tools/ (hub), /tools/<slug>/ (a tool) and /tools/category/<category>/ (a category).
 // Nothing is built until a tool is published. A category page is noindex until it has CATEGORY_MIN_TOOLS tools.
 import PageLayout from '../../layouts/PageLayout.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
 import { getLive, liveCategories, liveRefs, entityUrl, formatMoney, type ToolEntry } from '../../lib/entities';
 import { collectionLd, toolLd } from '../../lib/schema';
 import { TOOL_CATEGORIES } from '../../data/tool-categories';
@@ -87,12 +89,8 @@ const alternatives = props.kind === 'tool' ? await liveRefs(props.entry.data.alt
     >
       <p>{d.summary}</p>
       <p class="label label--muted">Category: {d.category.map((c, i) => (<>{i > 0 && ', '}<a href={`/tools/category/${c}/`}>{catName(c)}</a></>))}</p>
-      {d.affiliate && (
-        <aside class="disclosure" data-affiliate-disclosure>
-          Some links on this page are affiliate links: if you sign up we may earn a commission, at no cost to you. It never affects what we write. <a href="/editorial-policy/#affiliates">How we handle affiliates</a>.
-        </aside>
-      )}
-      <p><a href={d.affiliate ? `/go/${d.affiliate.slug}/` : d.website} rel={d.affiliate ? 'sponsored nofollow noopener' : 'noopener'}>Visit {d.name}</a></p>
+      {d.affiliate && <AffiliateDisclosure />}
+      <p>{d.affiliate ? <AffiliateLink slug={d.affiliate.slug} placement="tool-page">Visit {d.name}</AffiliateLink> : <a href={d.website} rel="noopener">Visit {d.name}</a>}</p>
       {d.pricing.length > 0 && (
         <section aria-labelledby="pricing-title">
           <h2 id="pricing-title">Pricing</h2>

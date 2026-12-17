@@ -20,19 +20,22 @@ const description = 'How AI Founder Files collects, uses, shares and keeps perso
 
   <h2>What we collect</h2>
   <ul>
-    <li><strong>Newsletter subscribers:</strong> your email address, the date and time you subscribed, which form you used, and that you ticked the consent box. We record when emails are sent to you and when you unsubscribe or an address bounces.</li>
+    <li><strong>Newsletter subscribers:</strong> your email address, the date and time you subscribed, which form you used, and that you ticked the consent box. We record when emails are sent to you and when you unsubscribe or an address bounces. When you sign up we email you a link to confirm, and record when you confirmed and the emails you choose on the email preferences page (the weekly file, a blog digest, product and offer emails).</li>
+    <li><strong>Messages sent through our contact form:</strong> your name, email address, company if you give one, your message and what it is about.</li>
+    <li><strong>Purchases</strong> (only once we sell products): your email address, what you bought, the amount, and the payment provider’s reference for the order. Your card details go to the payment provider; we never see them.</li>
     <li><strong>Emails you send us:</strong> your email address and whatever you tell us.</li>
     <li><strong>Server logs:</strong> our hosting provider (Vercel) processes technical data such as IP address and browser type to deliver the site and keep it secure.</li>
     <li><strong>Anonymous page counts:</strong> for every visit we count which page was viewed, the website that sent you (its domain only, such as google.com) and a few actions such as starting a newsletter signup or clicking a link to another site. We keep these only as totals per day. We set no cookie and store no IP address, browser details or any identifier for this, so the counts can’t be linked to you.</li>
     <li><strong>Google Analytics, only if you agree:</strong> if you click “Accept analytics” in the cookie notice, we load Google Analytics, which sets cookies and receives your IP address and usage data such as pages viewed, approximate location, device and browser. If you click “Reject”, or make no choice, Google Analytics is not loaded at all.</li>
   </ul>
   <p>This site doesn’t use advertising cookies.</p>
-  <p>Where we promote our other sites or a recommended resource, we count how many times each promotion was seen and clicked, as totals per day. We store no cookie, IP address or other identifier for this, so it can’t be traced to you. If you click through, the link carries a source tag (utm_source=aifounderfiles) so the destination site knows the visit came from us.</p>
+  <p>When you click an affiliate link (marked on the page), we count the click as a total per link, per page and per day, with no cookie or identifier. Where we promote our other sites or a recommended resource, we count how many times each promotion was seen and clicked, as totals per day. We store no cookie, IP address or other identifier for this, so it can’t be traced to you. If you click through, the link carries a source tag (utm_source=aifounderfiles) so the destination site knows the visit came from us.</p>
 
   <h2>Why we use it, and our lawful basis</h2>
   <ul>
     <li>To send you the weekly newsletter: <strong>your consent</strong> (UK GDPR Article 6(1)(a)). You can withdraw it at any time.</li>
-    <li>To reply to your emails and handle correction requests: <strong>legitimate interests</strong> (Article 6(1)(f)).</li>
+    <li>To reply to your emails and contact-form messages and handle correction requests: <strong>legitimate interests</strong> (Article 6(1)(f)).</li>
+    <li>To deliver something you bought and keep the records tax law requires: <strong>contract</strong> (Article 6(1)(b)) and <strong>legal obligation</strong> (Article 6(1)(c)).</li>
     <li>To keep the site secure and running: <strong>legitimate interests</strong> (Article 6(1)(f)).</li>
     <li>Google Analytics: <strong>your consent</strong> (Article 6(1)(a)), given in the cookie notice. You can withdraw it at any time with “Cookie settings” at the foot of every page.</li>
     <li>Anonymous page counts and abuse protection: <strong>legitimate interests</strong> (Article 6(1)(f)), in understanding which articles are read and keeping our forms usable. These counts don’t identify anyone.</li>
@@ -48,12 +51,12 @@ const description = 'How AI Founder Files collects, uses, shares and keeps perso
 
   <h2>Who we share it with</h2>
   <p>
-    We use Supabase to store the subscriber list, Twilio SendGrid to send the newsletter and welcome email, Vercel to host the site, Google Analytics to measure site usage, and GitHub to run the weekly send. They process data on our behalf under their own terms. We don’t sell your data. Some of these providers are based in, or process data in, the United States. Where that happens, the transfer is covered by an approved safeguard such as the UK–US data bridge or the UK’s standard contractual clauses.
+    We use Supabase to store the subscriber list, contact-form messages and any orders, Twilio SendGrid to send the newsletter and other emails, a payment provider (Stripe or Lemon Squeezy) to take payment once we sell products, Vercel to host the site, Google Analytics to measure site usage, and GitHub to run the weekly send. They process data on our behalf under their own terms. We don’t sell your data. Some of these providers are based in, or process data in, the United States. Where that happens, the transfer is covered by an approved safeguard such as the UK–US data bridge or the UK’s standard contractual clauses.
   </p>
 
   <h2>How long we keep it</h2>
   <p>
-    We keep your subscription details for as long as you are subscribed. If you unsubscribe, we keep only your email address and the date you unsubscribed, on a suppression list, so that we never email you again. If you would rather we erased that too, email us and we’ll delete it from our database and from our email provider. Emails you send us are kept for as long as needed to deal with your request.
+    We keep your subscription details for as long as you are subscribed. If you unsubscribe, we keep only your email address and the date you unsubscribed, on a suppression list, so that we never email you again. If you would rather we erased that too, email us and we’ll delete it from our database and from our email provider. If you sign up but don’t confirm, the confirmation link expires after 7 days; we keep the unconfirmed address and the time of the request until you confirm or ask us to delete it. Emails and contact-form messages you send us are kept for as long as needed to deal with your request. Records of purchases are kept for as long as UK tax law requires.
   </p>
 
   <h2>Your rights</h2>

@@ -52,3 +52,46 @@ test('measurement functions and the P&L view behave', { timeout: 120_000 }, asyn
   assert.equal(Number(pnl.unconverted), 1); // the EUR entry has no rate: reported, not guessed
   await db.close();
 });
+
+test('006: existing subscribers stay active and confirmed; suppressions, orders and deals behave', { timeout: 120_000 }, async () => {
+  const db = await freshDb();
+  const all = ups();
+  // Apply up to 005, add a pre-existing subscriber, then 006: they must stay active and become confirmed.
+  for (const f of all.filter((f) => f < '006')) await db.exec(fs.readFileSync(`${DIR}/${f}`, 'utf8'));
+  await db.exec(`insert into newsletter_subscribers (email, consent, consent_at, status) values ('old@example.test', true, '2026-11-01', 'active'), ('gone@example.test', true, '2026-11-01', 'unsubscribed')`);
+  for (const f of all.filter((f) => f >= '006')) await db.exec(fs.readFileSync(`${DIR}/${f}`, 'utf8'));
+  const one = async <T>(sql: string) => (await db.query<T>(sql)).rows[0];
+  const old = await one<{ status: string; confirmed_at: Date; prefs: { weekly: boolean; digest: boolean; offers: boolean } }>(`select status, confirmed_at, prefs from newsletter_subscribers where email = 'old@example.test'`);
+  assert.equal(old.status, 'active');
+  assert.equal(new Date(old.confirmed_at).toISOString().slice(0, 10), '2026-11-01');
+  assert.deepEqual(old.prefs, { weekly: true, digest: false, offers: false });
+  assert.equal((await one<{ enabled: boolean }>(`select enabled from flags where key = 'double_opt_in'`)).enabled, true);
+
+  await db.exec(`insert into newsletter_subscribers (email, consent, status) values ('new@example.test', true, 'pending')`);
+  const n = await one<{ n: number }>(`select apply_suppressions(array['OLD@example.test', 'gone@example.test', 'new@example.test'], 'bounced') n`);
+  assert.equal(n.n, 2); // the unsubscribed row is left alone; nothing is deleted
+  assert.equal((await one<{ c: number }>(`select count(*)::int c from newsletter_subscribers`)).c, 3);
+  await assert.rejects(db.query(`select apply_suppressions(array['x@example.test'], 'active')`));
+
+  await db.exec(`insert into analytics_daily (date, path, event, count) values (current_date, '/', 'pageview', 7), (current_date - 40, '/', 'pageview', 100), (current_date, '/', 'subscribe_view', 3)`);
+  const m = await one<{ active_subscribers: number; pageviews_30d: number }>(`select * from public_metrics()`);
+  assert.deepEqual([Number(m.active_subscribers), Number(m.pageviews_30d)], [0, 7]); // all bounced above; old days excluded
+
+  // A paid order feeds the ledger exactly once.
+  await db.exec(`insert into orders (provider, provider_ref, product_slug, email, amount, currency) values ('stripe', 'cs_1', 'kit', 'buyer@example.test', 29, 'GBP')`);
+  await db.exec(`insert into orders (provider, provider_ref, product_slug, email, amount, currency) values ('stripe', 'cs_1', 'kit', 'buyer@example.test', 29, 'GBP') on conflict do nothing`);
+  assert.equal((await one<{ c: number }>(`select count(*)::int c from revenue_entries where stream = 'product'`)).c, 1);
+
+  // A deal becomes expected revenue when won, and paid when paid; repeated updates don't duplicate it.
+  const deal = await one<{ id: string }>(`insert into sponsorship_deals (stage, value, currency) values ('lead', 500, 'GBP') returning id`);
+  assert.equal((await one<{ c: number }>(`select count(*)::int c from revenue_entries where stream = 'sponsorship'`)).c, 0);
+  await db.exec(`update sponsorship_deals set stage = 'won' where id = '${deal.id}'`);
+  await db.exec(`update sponsorship_deals set stage = 'paid' where id = '${deal.id}'`);
+  const rev = await db.query<{ status: string }>(`select status from revenue_entries where stream = 'sponsorship'`);
+  assert.deepEqual(rev.rows.map((r) => r.status), ['paid']);
+
+  // Re-importing the same network report row conflicts on the unique index.
+  await db.exec(`insert into affiliate_conversions (date, slug, programme, orders, revenue, currency, source) values ('2026-12-01', 'x', 'P', 1, 10, 'GBP', 'network-report')`);
+  await assert.rejects(db.query(`insert into affiliate_conversions (date, slug, programme, orders, revenue, currency, source) values ('2026-12-01', 'x', 'P', 2, 20, 'GBP', 'network-report')`));
+  await db.close();
+});

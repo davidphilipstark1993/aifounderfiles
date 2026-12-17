@@ -1,0 +1,78 @@
+---
+// /products/ and /products/<slug>/. Nothing is built while every product is a draft.
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { isLive } from '../../lib/publishing.mjs';
+import { showDrafts } from '../../lib/files';
+import { collectionLd, breadcrumbLd } from '../../lib/schema';
+import { SITE } from '../../lib/site';
+import type { ProductEntry } from '../../lib/entities';
+
+type Props = { kind: 'hub'; items: ProductEntry[] } | { kind: 'product'; entry: ProductEntry };
+
+export async function getStaticPaths() {
+  const items = (await getCollection('products', ({ data }) => showDrafts || isLive('products', data))) as ProductEntry[];
+  if (items.length === 0) return [];
+  return [{ params: { path: undefined }, props: { kind: 'hub', items } }, ...items.map((entry) => ({ params: { path: entry.id }, props: { kind: 'product', entry } }))];
+}
+
+const props = Astro.props as Props;
+let Content: Awaited<ReturnType<typeof render>>['Content'] | undefined;
+if (props.kind === 'product') ({ Content } = await render(props.entry));
+const statusLabel = { draft: 'Draft', 'coming-soon': 'Coming soon', 'on-sale': '' } as const;
+---
+{props.kind === 'hub' && (
+  <PageLayout
+    title="Guides and Tools from AI Founder Files"
+    description="Practical guides and templates from AI Founder Files, built from the founders we cover."
+    label="Products"
+    heading="Guides and tools"
+    lede="Our own products. They never affect what we cover: see the editorial policy."
+    prose={false}
+    jsonLd={collectionLd({ name: 'Products', path: '/products/', description: 'Products from AI Founder Files.', items: props.items.map((p) => ({ name: p.data.title, path: `/products/${p.id}/` })), trail: [{ name: 'Products', path: '/products/' }] })}
+  >
+    <ul class="index" role="list">
+      {props.items.map((p) => (
+        <li><a class="index__row" href={`/products/${p.id}/`}><span class="index__main"><span class="index__title">{p.data.title}</span><span class="index__sub">{p.data.summary}</span></span><span class="index__meta label label--muted">{statusLabel[p.data.status] || p.data.priceDisplay}</span></a></li>
+      ))}
+    </ul>
+  </PageLayout>
+)}
+
+{props.kind === 'product' && Content && (() => {
+  const d = props.entry.data;
+  const path = `/products/${props.entry.id}/`;
+  const onSale = d.status === 'on-sale' && d.checkoutUrl;
+  const ld = [
+    ...(onSale
+      ? [{
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: d.title,
+          description: d.summary,
+          url: new URL(path, SITE.url).href,
+          brand: { '@type': 'Brand', name: SITE.name },
+          ...(d.price != null && d.currency ? { offers: { '@type': 'Offer', price: d.price, priceCurrency: d.currency, availability: 'https://schema.org/InStock', url: d.checkoutUrl } } : {}),
+        }]
+      : []),
+    breadcrumbLd([{ name: 'Products', path: '/products/' }, { name: d.title, path }]),
+  ];
+  return (
+    <PageLayout title={d.title} description={d.summary.slice(0, 160)} label={statusLabel[d.status] || 'Product'} heading={d.title} lede={d.summary} jsonLd={ld}>
+      <dl class="entity-facts">
+        <dt>Format</dt><dd>{d.format}</dd>
+        <dt>Price</dt><dd>{d.priceDisplay}</dd>
+        <dt>Refunds</dt><dd>{d.refundPolicy}</dd>
+      </dl>
+      <h2>What you get</h2>
+      <ul>{d.deliverables.map((x) => <li>{x}</li>)}</ul>
+      <Content />
+      {onSale ? (
+        <p><a class="btn" href={d.checkoutUrl} rel="noopener">Buy now: {d.priceDisplay}</a></p>
+      ) : (
+        <p class="label label--muted">Not on sale yet. <a href="/subscribe/">Subscribe</a> to hear when it is.</p>
+      )}
+      <p class="label label--muted">Payments are handled by the checkout provider; we never see your card details. The download link is emailed to you after payment.</p>
+    </PageLayout>
+  );
+})()}

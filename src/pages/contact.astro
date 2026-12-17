@@ -2,6 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import { SITE } from '../lib/site';
 import { simplePageLd } from '../lib/schema';
+import EnquiryForm from '../components/EnquiryForm.astro';
 const description = 'How to contact AI Founder Files: corrections, founder and story suggestions, sponsorship enquiries and newsletter or privacy questions.';
 ---
 <PageLayout
@@ -26,11 +27,22 @@ const description = 'How to contact AI Founder Files: corrections, founder and s
 
   <h2>Sponsorship</h2>
   <p>
-    Sponsorship is always labelled and kept separate from our editorial coverage. See the <a href="/editorial-policy/">editorial policy</a> for the rules before you get in touch.
+    Sponsorship is always labelled and kept separate from our editorial coverage. See the <a href="/sponsor/">sponsorship page</a> and the <a href="/editorial-policy/">editorial policy</a> for the rules before you get in touch.
   </p>
 
   <h2>Newsletter and privacy</h2>
   <p>
-    Every newsletter email has an unsubscribe link. For anything about your data, see the <a href="/privacy/">privacy policy</a> or email us.
+    Every newsletter email has an unsubscribe link and an email preferences link. For anything about your data, see the <a href="/privacy/">privacy policy</a> or email us.
   </p>
+
+  <EnquiryForm />
 </PageLayout>
+
+<script>
+  // No-JS form posts come back here with ?sent=1 or ?problem=enquiry.
+  const q = new URLSearchParams(location.search);
+  const msg = document.querySelector<HTMLElement>('form[data-enquiry] [data-msg]');
+  if (msg && q.get('sent') === '1') msg.textContent = 'Thanks: we’ve got your message and will reply by email.';
+  if (msg && q.get('problem') === 'enquiry') msg.textContent = 'Your message didn’t go through. Please try again or email us.';
+  if (msg && q.get('problem') === 'download') msg.textContent = 'That download link has expired or isn’t valid. Tell us your order email below and we’ll send a new one.';
+</script>

@@ -10,7 +10,8 @@ export type CompanyEntry = CollectionEntry<'companies'>;
 export type ToolEntry = CollectionEntry<'tools'>;
 export type IdeaEntry = CollectionEntry<'ideas'>;
 export type ComparisonEntry = CollectionEntry<'comparisons'>;
-type EntityCollection = 'founders' | 'companies' | 'tools' | 'ideas' | 'comparisons';
+export type ProductEntry = CollectionEntry<'products'>;
+type EntityCollection = 'founders' | 'companies' | 'tools' | 'ideas' | 'comparisons' | 'products';
 
 const byName = (a: { data: { name?: string; title?: string } }, b: { data: { name?: string; title?: string } }) =>
   String(a.data.name ?? a.data.title).localeCompare(String(b.data.name ?? b.data.title), 'en-GB');
@@ -21,7 +22,7 @@ export async function getLive<C extends EntityCollection>(collection: C): Promis
   return all.sort(byName);
 }
 
-export const URL_PREFIX: Record<EntityCollection, string> = { founders: '/founders/', companies: '/companies/', tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/' };
+export const URL_PREFIX: Record<EntityCollection, string> = { founders: '/founders/', companies: '/companies/', tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', products: '/products/' };
 export const entityUrl = (e: { collection: EntityCollection; id: string }) => `${URL_PREFIX[e.collection]}${e.id}/`;
 
 /** Anti-thin rule (src/lib/entity-index.mjs): the page is noindex and out of the sitemap until it passes. */

@@ -1,4 +1,7 @@
 ---
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import { needsAffiliateDisclosure } from '../../lib/affiliate-disclosure';
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -39,6 +42,7 @@ interface Props {
 const { entry, files } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
+const affiliateDisclosure = needsAffiliateDisclosure(entry.body);
 
 const minutes = readingTime(entry.body);
 const upcoming = isUpcoming(entry);
@@ -125,6 +129,7 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
 
     <div class="file-body">
       <div class="wrap">
+        {affiliateDisclosure && <AffiliateDisclosure />}
         {(brief.who || brief.what) && (
           <section class="brief" aria-label="In brief">
             <p class="label label--signal">In brief</p>
@@ -133,7 +138,7 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
           </section>
         )}
         <div class="prose file-prose">
-          <Content />
+          <Content components={{ AffiliateLink }} />
         </div>
 
         <section class="sources" aria-labelledby="sources-title">

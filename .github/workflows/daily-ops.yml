@@ -32,6 +32,7 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ALERT_RAISED_FILE: /tmp/aiff-alert-raised
       GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      SENDGRID_UNSUBSCRIBE_GROUP_ID: ${{ secrets.SENDGRID_UNSUBSCRIBE_GROUP_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,6 +45,9 @@ jobs:
       - name: Search Console fetch
         if: ${{ !cancelled() }}
         run: node scripts/gsc/fetch.mjs || node scripts/lib/alert.mjs --key gsc-fetch --title "Search Console fetch failed" --body "scripts/gsc/fetch.mjs failed. Open the run log."
+      - name: SendGrid suppression sync (counts only, never addresses)
+        if: ${{ !cancelled() }}
+        run: node scripts/newsletter/sync-suppressions.mjs
       - name: Alert on failure
         if: failure()
         run: |

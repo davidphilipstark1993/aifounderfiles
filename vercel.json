@@ -103,7 +103,14 @@
   ],
   "functions": {
     "api/**/*.ts": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "includeFiles": "{src/content/products/**,src/data/affiliates.json}"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/go/:slug/",
+      "destination": "/api/go?slug=:slug"
+    }
+  ]
 }
