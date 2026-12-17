@@ -1,0 +1,58 @@
+name: Weekly Newsletter Build
+
+# Saturdays 09:00 and 15:00 UTC (§12): builds Sunday's issue from the scheduled Founder File (PDF via
+# scripts/issue-pdf/make-pdf.py), uploads it, and creates the issue: approved only with a PASS fact-check,
+# otherwise a draft plus an ops-alert. The 15:00 run does nothing if the 09:00 run already built one.
+on:
+  schedule:
+    - cron: '0 9 * * 6'
+    - cron: '0 15 * * 6'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only report what would be built'
+        type: boolean
+        default: true
+
+concurrency:
+  group: newsletter-build
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: https://aifounderfiles.com
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+      SENDGRID_FROM_EMAIL: ${{ secrets.SENDGRID_FROM_EMAIL }}
+      SENDGRID_FROM_NAME: ${{ secrets.SENDGRID_FROM_NAME }}
+      ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+      PYTHON: ${{ github.workspace }}/scripts/issue-pdf/.venv/bin/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: PDF builder setup (scripts/issue-pdf/README.md)
+        run: |
+          python -m venv scripts/issue-pdf/.venv
+          scripts/issue-pdf/.venv/bin/pip install -q reportlab fonttools brotli pyyaml
+          scripts/issue-pdf/.venv/bin/python scripts/issue-pdf/make-fonts.py
+      - name: Build Sunday's issue
+        run: node --import tsx scripts/newsletter/build-issue.mjs ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+      - name: Alert on failure
+        if: failure()
+        run: node scripts/lib/alert.mjs --key newsletter-build-failed --title "Weekly Newsletter Build failed" --body "Saturday's issue build failed, so Sunday's issue may be missing. Open the run log, or upload and approve a PDF on /admin/."

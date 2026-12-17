@@ -33,6 +33,11 @@ Apply in order with `applyMigration` (or `executeSql`) on project `rmheearjtbclg
      - `select count(*) from newsletter_subscribers where status = 'active' and confirmed_at is null;` returns 0.
      - Then subscribe a test address on the live site: you should get a "Confirm your subscription" email, not the welcome email.
 
+4. **`supabase/migrations/007_ops_api.sql`** (Phase 6). Needs 004–006 first.
+   - **Why:** `ops_tokens` (hashed Ops API tokens with scopes), `ops_audit_log` (every ops call and admin action), `admin_login_failures` with `admin_login_blocked()`/`record_admin_login_failure()` (5 failed sign-ins per 15 minutes), and `ops_snapshot()` (aggregates for /api/ops/metrics and the admin Overview).
+   - **Until applied:** the Ops API answers 401 to every token; admin sign-in works as before (800 ms delay, no lockout); the Overview tab says the snapshot is unavailable; admin actions are not audited.
+   - **Check:** `select ops_snapshot();` returns JSON. Then create your first token (docs/OPERATIONS.md → Ops API) and `curl -s -H "Authorization: Bearer $AIFF_OPS_TOKEN" https://aifounderfiles.com/api/ops/metrics/` returns `"ok":true`.
+
 After applying, run `getAdvisors` (security) and confirm RLS is on for the new tables.
 
 ### Lead decisions (no code needed)
@@ -41,6 +46,7 @@ After applying, run `getAdvisors` (security) and confirm RLS is on for the new t
   - **The question:** the editorial policy says a company that has paid us under "any other commercial arrangement" isn't eligible for coverage, and affiliate commission is money from the company. Decide how this applies before the first affiliate link goes live, and add a sentence to the policy.
   - **How the code behaves:** the eligibility check in CI only looks at `src/data/sponsors.json`. To treat a company whose affiliate programme pays us as a sponsor, add it there.
 - **Unconfirmed signups and enquiries:** the privacy policy says unconfirmed addresses are kept until the person confirms or asks for deletion, and enquiries for as long as needed. If you want a fixed retention period (for example 30 days for unconfirmed signups), say so and it will be added as a monthly job with the policy updated to match.
+- **Automatic newsletter approval needs a PASS verdict.** Saturday's build approves an issue only when the file has `factCheck.verdict: PASS`. The six live items are grandfathered without one, so if Saturday picks one of them it builds a **draft** and raises an alert: review it on /admin/ and approve by hand, or (better) schedule new files with a recorded PASS verdict.
 - **Products:** every product ships as `status: draft`. Writing a product, its price and refund policy is an editorial and commercial decision (see `docs/CONTENT.md`).
 
 ## For David (owner)
@@ -79,3 +85,11 @@ After applying, run `getAdvisors` (security) and confirm RLS is on for the new t
 7. **Lead magnets (optional).** Create a **private** Supabase Storage bucket `lead-magnets`, upload the PDF, and add a row to `lead_magnets` with `status = 'live'`. A signup form with `source="magnet:<slug>"` then sends confirmed subscribers a 7-day download link in the welcome email. None are live.
 8. **SendGrid event webhook: leave the existing one alone.** The account's event webhook points at softplaynearme.co.uk. AIFF doesn't need it: a daily job reads bounces, spam reports, invalid addresses and the unsubscribe group instead. SendGrid accounts can have more than one event webhook. Adding a second one for AIFF is free and optional, and would make bounces show up within minutes rather than a day. If you want it, ask and the endpoint will be extended. If the job reports "no read access", give the API key read access to Suppressions in SendGrid → Settings → API Keys.
 9. **Optional: `LINK_SIGNING_SECRET` in Vercel.** It signs preference, download and order links. Without it a secret is derived from the service-role key. Setting your own means rotating the service key won't break links already in people's inboxes.
+10. **Backup encryption key (free, five minutes). Backups do not run until this is done.**
+    - On your own computer: `brew install age`, then `age-keygen -o ~/aiff-backup-key.txt`. It prints `Public key: age1...`.
+    - Keep `~/aiff-backup-key.txt` **offline** (password manager plus a printed or USB copy). Without it no backup can ever be opened; never put it in GitHub, Vercel or Supabase.
+    - Give GitHub only the public key: `gh secret set BACKUP_AGE_RECIPIENT --body 'age1...'` (the Lead can do this step for you).
+    - Then `gh workflow run weekly-backup.yml` and check that the run uploads an `aiff-backup` artifact. Until then, the daily run raises the `backup-no-key` alert and exports nothing.
+11. **Optional: `ADMIN_SESSION_DAYS` in Vercel** (1–30; default 7) if you want admin sign-ins to last a different time.
+12. **Optional: `VERCEL_DEPLOY_HOOK_URL` in Vercel env** (as well as the GitHub secret) to let `POST /api/ops/deploy/` trigger deploys. Without it, deploys go through `gh workflow run daily-rebuild.yml`.
+13. **Done for you (17 Dec 2026):** GitHub secret scanning, push protection and Dependabot security updates are switched on for the repo (free for public repos).

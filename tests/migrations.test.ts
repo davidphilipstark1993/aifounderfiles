@@ -95,3 +95,41 @@ test('006: existing subscribers stay active and confirmed; suppressions, orders 
   await assert.rejects(db.query(`insert into affiliate_conversions (date, slug, programme, orders, revenue, currency, source) values ('2026-12-01', 'x', 'P', 2, 20, 'GBP', 'network-report')`));
   await db.close();
 });
+
+test('007: tokens are hash-only with known scopes; login blocking; snapshot aggregates', { timeout: 120_000 }, async () => {
+  const db = await freshDb();
+  for (const f of ups()) await db.exec(fs.readFileSync(`${DIR}/${f}`, 'utf8'));
+  const one = async <T>(sql: string) => (await db.query<T>(sql)).rows[0];
+  const hash = 'a'.repeat(64);
+  await db.exec(`insert into ops_tokens (name, token_hash, scopes) values ('lead', '${hash}', array['read:metrics'])`);
+  await assert.rejects(db.query(`insert into ops_tokens (name, token_hash, scopes) values ('x', 'plaintext-token', array['read:metrics'])`));
+  await assert.rejects(db.query(`insert into ops_tokens (name, token_hash, scopes) values ('x', '${'b'.repeat(64)}', array['admin:everything'])`));
+  await assert.rejects(db.query(`insert into ops_audit_log (route, method, status, summary) values ('/x', 'GET', 200, '${'x'.repeat(301)}')`));
+
+  for (let i = 0; i < 4; i++) await db.query(`select record_admin_login_failure('ip1')`);
+  assert.equal((await one<{ b: boolean }>(`select admin_login_blocked('ip1') b`)).b, false);
+  await db.query(`select record_admin_login_failure('ip1')`);
+  assert.equal((await one<{ b: boolean }>(`select admin_login_blocked('ip1') b`)).b, true);
+  assert.equal((await one<{ b: boolean }>(`select admin_login_blocked('ip2') b`)).b, false);
+
+  await db.exec(`insert into newsletter_subscribers (email, consent, status) values ('a@example.test', true, 'active'), ('b@example.test', true, 'pending');
+    insert into analytics_daily (date, path, event, count) values (current_date, '/a/', 'pageview', 5), (current_date - 10, '/b/', 'pageview', 3), (current_date, '/a/', 'subscribe_view', 2);
+    insert into enquiries (type, name, email, message) values ('general', 'N', 'n@example.test', 'hello there, a message');`);
+  const snap = (await one<{ s: Record<string, any> }>(`select ops_snapshot() s`)).s;
+  assert.deepEqual(snap.subscribers, { active: 1, pending: 1 });
+  assert.equal(Number(snap.pageviews_7d), 5);
+  assert.equal(Number(snap.pageviews_30d), 8);
+  assert.equal(snap.top_pages_30d[0].path, '/a/');
+  assert.equal(Number(snap.events_30d.subscribe_view), 2);
+  assert.equal(Number(snap.enquiries_new), 1);
+  assert.equal(Number(snap.failed_admin_logins_7d), 5);
+  await db.close();
+});
+
+test('RLS is enabled on every public table after all migrations', { timeout: 120_000 }, async () => {
+  const db = await freshDb();
+  for (const f of ups()) await db.exec(fs.readFileSync(`${DIR}/${f}`, 'utf8'));
+  const { rows } = await db.query<{ tablename: string }>(`select tablename from pg_tables where schemaname = 'public' and not rowsecurity order by 1`);
+  assert.deepEqual(rows.map((r) => r.tablename), [], 'every table must `enable row level security`');
+  await db.close();
+});

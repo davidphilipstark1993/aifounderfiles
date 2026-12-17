@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import AdsAdmin from '../components/AdsAdmin.astro';
+import OpsAdmin from '../components/OpsAdmin.astro';
 ---
 <PageLayout
   title="Admin"
@@ -28,9 +29,14 @@ import AdsAdmin from '../components/AdsAdmin.astro';
   <div data-dash hidden>
     <div class="topbar">
       <div class="tabs" role="tablist" aria-label="Admin sections">
+        <button class="tab" role="tab" id="tab-overview" aria-controls="pane-overview" aria-selected="false" data-tab="overview" type="button" tabindex="-1">Overview</button>
         <button class="tab" role="tab" id="tab-news" aria-controls="pane-news" aria-selected="true" data-tab="news" type="button">Newsletters</button>
         <button class="tab" role="tab" id="tab-subs" aria-controls="pane-subs" aria-selected="false" data-tab="subs" type="button" tabindex="-1">Subscribers</button>
         <button class="tab" role="tab" id="tab-ads" aria-controls="pane-ads" aria-selected="false" data-tab="ads" type="button" tabindex="-1">Advertisements</button>
+        <button class="tab" role="tab" id="tab-enquiries" aria-controls="pane-enquiries" aria-selected="false" data-tab="enquiries" type="button" tabindex="-1">Enquiries</button>
+        <button class="tab" role="tab" id="tab-revenue" aria-controls="pane-revenue" aria-selected="false" data-tab="revenue" type="button" tabindex="-1">Revenue</button>
+        <button class="tab" role="tab" id="tab-affiliates" aria-controls="pane-affiliates" aria-selected="false" data-tab="affiliates" type="button" tabindex="-1">Affiliates</button>
+        <button class="tab" role="tab" id="tab-content" aria-controls="pane-content" aria-selected="false" data-tab="content" type="button" tabindex="-1">Content</button>
       </div>
       <button class="btn btn--ghost" type="button" data-logout>Sign out</button>
     </div>
@@ -80,9 +86,11 @@ import AdsAdmin from '../components/AdsAdmin.astro';
           <label class="visually-hidden" for="subs-status">Status</label>
           <select class="field" id="subs-status">
             <option value="all">All statuses</option>
+            <option value="pending">Pending (not confirmed)</option>
             <option value="active">Active</option>
             <option value="unsubscribed">Unsubscribed</option>
             <option value="bounced">Bounced</option>
+            <option value="complained">Complained (spam report)</option>
             <option value="suppressed">Suppressed</option>
           </select>
         </div>
@@ -101,6 +109,7 @@ import AdsAdmin from '../components/AdsAdmin.astro';
 
     <!-- ===== Advertisements ===== -->
     <AdsAdmin />
+    <OpsAdmin />
   </div>
 </div>
 </PageLayout>
@@ -236,6 +245,7 @@ import AdsAdmin from '../components/AdsAdmin.astro';
 
   .admin .tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.25rem;
     border-bottom: 2px solid var(--ink);
   }
@@ -567,8 +577,17 @@ import AdsAdmin from '../components/AdsAdmin.astro';
   const panes = [...document.querySelectorAll<HTMLElement>('[data-pane]')];
   let subsLoaded = false;
 
-  type TabName = 'news' | 'subs' | 'ads';
-  const HASHES: Record<TabName, string> = { news: '#newsletters', subs: '#subscribers', ads: '#advertisements' };
+  type TabName = 'overview' | 'news' | 'subs' | 'ads' | 'enquiries' | 'revenue' | 'affiliates' | 'content';
+  const HASHES: Record<TabName, string> = {
+    overview: '#overview',
+    news: '#newsletters',
+    subs: '#subscribers',
+    ads: '#advertisements',
+    enquiries: '#enquiries',
+    revenue: '#revenue',
+    affiliates: '#affiliates',
+    content: '#content',
+  };
 
   function selectTab(name: TabName, focus = false) {
     for (const t of tabs) {
@@ -945,7 +964,9 @@ import AdsAdmin from '../components/AdsAdmin.astro';
 
   async function start() {
     await loadIssues();
-    if (!dash.hidden) selectTab(location.hash === '#subscribers' ? 'subs' : location.hash === '#advertisements' ? 'ads' : 'news');
+    if (dash.hidden) return;
+    const fromHash = (Object.entries(HASHES) as [TabName, string][]).find(([, h]) => h === location.hash)?.[0];
+    selectTab(fromHash ?? 'overview');
   }
   start();
 </script>

@@ -1,9 +1,10 @@
 // /api/admin/subscribers/: the subscriber list for the admin page.
-//   GET   ?status=active|unsubscribed|bounced|suppressed|all &q=text &page=1  → one page of subscribers + counts
+//   GET   ?status=pending|active|unsubscribed|bounced|complained|suppressed|all &q=text &page=1  → one page of subscribers + counts
 //   GET   ?format=csv (same filters)                                         → every matching subscriber as a CSV
 //   POST  { action: 'delete' | 'unsubscribe', id }
 // Delete erases the person from SendGrid first and from the database second. If SendGrid fails nothing is
 // deleted, so you can simply try again and never end up with an address that is gone here but still held there.
+import { adminWrite } from '../../lib/ops/admin-write.js';
 import { isAdmin } from '../../lib/newsletter/admin-auth.js';
 import { adminClient } from '../../lib/newsletter/supabase.js';
 import { addUnsubscribe, deleteContact } from '../../lib/newsletter/sendgrid.js';
@@ -12,7 +13,7 @@ const json = (body: Record<string, unknown>, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
 const PAGE_SIZE = 50;
-const STATUSES = ['active', 'unsubscribed', 'bounced', 'suppressed'];
+const STATUSES = ['pending', 'active', 'unsubscribed', 'bounced', 'complained', 'suppressed'];
 const COLUMNS = 'id,email,source,consent,consent_at,status,sendgrid_synced,welcome_sent,created_at,unsubscribed_at';
 
 /** Stops spreadsheet apps treating a cell as a formula. */
@@ -95,7 +96,7 @@ export async function GET(request: Request): Promise<Response> {
   });
 }
 
-export async function POST(request: Request): Promise<Response> {
+async function handlePost(request: Request): Promise<Response> {
   if (!isAdmin(request)) return json({ ok: false, error: 'Not signed in.' }, 401);
   if (!(request.headers.get('content-type') ?? '').includes('application/json')) return json({ ok: false, error: 'Bad request.' }, 400);
   const b = (await request.json().catch(() => ({}))) as Record<string, unknown>;
@@ -132,3 +133,6 @@ export async function POST(request: Request): Promise<Response> {
     return json({ ok: false, error: err instanceof Error ? err.message : 'Something went wrong.' }, 500);
   }
 }
+
+/** Signed in + same origin (CSRF) + audit log (lib/ops/admin-write.ts). */
+export const POST = adminWrite('/api/admin/subscribers', handlePost);

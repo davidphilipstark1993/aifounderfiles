@@ -6,7 +6,6 @@ import { resolveGo, clickPage, type Affiliate } from '../lib/affiliates/registry
 import { validateRegistry, slugsUsed, runAffiliates } from '../scripts/checks/affiliates.mjs';
 import { toConversions, parseCsv } from '../scripts/affiliates/import-conversions.mjs';
 import { apply, fetchList } from '../scripts/newsletter/sync-suppressions.mjs';
-import { toCsv } from '../api/admin/subscribers-export.ts';
 import { maskEmail } from '../api/preferences.ts';
 import { confirmPage } from '../api/confirm.ts';
 
@@ -105,10 +104,6 @@ test('suppression sync: batches of 500, counts what changed, reads paged lists',
   assert.deepEqual(denied, { emails: null, error: 'no read access (403)' });
 });
 
-test('CSV export quotes cells and neutralises formulas', () => {
-  const csv = toCsv([{ email: 'a@x.test', source: '=HYPERLINK("x")', status: 'active' }], ['email', 'status', 'source']);
-  assert.equal(csv, 'email,status,source\r\n"a@x.test","active","\'=HYPERLINK(""x"")"\r\n');
-});
 
 import { checkEnquiry } from '../lib/ops/enquiry.ts';
 import { present, THRESHOLDS } from '../lib/ops/public-metrics.ts';

@@ -1,0 +1,346 @@
+---
+// Admin tabs added in Phase 6 (§22): Overview, Enquiries, Revenue, Affiliates, Content.
+// Lives inside admin.astro's signed-in area; loads each tab the first time it is opened (admin:tab event).
+---
+
+<!-- ===== Overview ===== -->
+<section id="pane-overview" role="tabpanel" aria-labelledby="tab-overview" data-pane="overview" hidden>
+  <div class="tiles" data-ov-tiles></div>
+  <p class="label label--muted" data-ov-note></p>
+  <h2 class="section-label">Top pages, last 30 days</h2>
+  <table class="ops-table" data-ov-pages><thead><tr><th scope="col">Page</th><th scope="col">Views</th></tr></thead><tbody></tbody></table>
+  <p class="empty" data-ov-pages-empty hidden>No page views recorded yet (needs analytics consent and migration 005).</p>
+</section>
+
+<!-- ===== Enquiries ===== -->
+<section id="pane-enquiries" role="tabpanel" aria-labelledby="tab-enquiries" data-pane="enquiries" hidden>
+  <div class="toolbar">
+    <label class="visually-hidden" for="enq-status">Status</label>
+    <select class="field" id="enq-status" data-enq-filter>
+      <option value="">All statuses</option>
+      <option value="new" selected>New</option>
+      <option value="replied">Replied</option>
+      <option value="won">Won</option>
+      <option value="lost">Lost</option>
+      <option value="spam">Spam</option>
+    </select>
+  </div>
+  <ul class="list" role="list" data-enq></ul>
+  <p class="empty" data-enq-empty hidden>No enquiries match.</p>
+</section>
+
+<!-- ===== Revenue ===== -->
+<section id="pane-revenue" role="tabpanel" aria-labelledby="tab-revenue" data-pane="revenue" hidden>
+  <h2 class="section-label">Monthly profit and loss (GBP, confirmed and paid only)</h2>
+  <table class="ops-table" data-pnl>
+    <thead><tr><th scope="col">Month</th><th scope="col">Revenue</th><th scope="col">Costs</th><th scope="col">Profit</th><th scope="col">Unconverted</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="empty" data-pnl-empty hidden>No confirmed revenue or costs yet.</p>
+
+  <details class="ops-form">
+    <summary class="btn btn--ghost">Add an entry</summary>
+    <form data-ledger-form novalidate>
+      <p class="label label--muted">Record only real money with evidence (an invoice, payout or network report). Never estimates.</p>
+      <div class="ops-grid">
+        <label>Kind <select class="field" name="kind"><option value="revenue">Revenue</option><option value="cost">Cost</option></select></label>
+        <label>Date <input class="field" type="date" name="date" required /></label>
+        <label data-rev>Stream <select class="field" name="stream"><option>affiliate</option><option>sponsorship</option><option>product</option><option>ads</option><option>other</option></select></label>
+        <label data-rev>Status <select class="field" name="status"><option>expected</option><option>confirmed</option><option>paid</option><option>refunded</option></select></label>
+        <label data-cost hidden>Category <select class="field" name="category"><option>domain</option><option>hosting</option><option>email</option><option>tools</option><option>other</option></select></label>
+        <label data-cost hidden>Vendor <input class="field" name="vendor" maxlength="120" /></label>
+        <label data-cost hidden>Recurring <select class="field" name="recurring"><option>none</option><option>monthly</option><option>yearly</option></select></label>
+        <label><span data-rev>Gross</span><span data-cost hidden>Amount</span> <input class="field" type="number" step="0.01" name="amount" required /></label>
+        <label data-rev>Fees <input class="field" type="number" step="0.01" min="0" name="fees" value="0" /></label>
+        <label>Currency <input class="field" name="currency" value="GBP" maxlength="3" /></label>
+        <label class="ops-wide">Description <input class="field" name="description" maxlength="300" /></label>
+        <label class="ops-wide">Evidence URL (https) <input class="field" type="url" name="evidence_url" /></label>
+      </div>
+      <button class="btn" type="submit">Save entry</button>
+    </form>
+  </details>
+
+  <h2 class="section-label">Latest entries</h2>
+  <table class="ops-table" data-ledger>
+    <thead><tr><th scope="col">Date</th><th scope="col">Kind</th><th scope="col">What</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="empty" data-ledger-empty hidden>No entries yet.</p>
+</section>
+
+<!-- ===== Affiliates ===== -->
+<section id="pane-affiliates" role="tabpanel" aria-labelledby="tab-affiliates" data-pane="affiliates" hidden>
+  <p class="label label--muted">Links live in <code>src/data/affiliates.json</code> (change them by pull request). Clicks are counted without cookies; conversions come from the networks' own reports.</p>
+  <table class="ops-table" data-aff>
+    <thead><tr><th scope="col">Link</th><th scope="col">Programme</th><th scope="col">Status</th><th scope="col">Clicks (30 days)</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="empty" data-aff-empty hidden>No affiliate links yet: the registry is empty until a programme is approved.</p>
+  <h2 class="section-label">Conversions</h2>
+  <table class="ops-table" data-conv>
+    <thead><tr><th scope="col">Date</th><th scope="col">Link</th><th scope="col">Programme</th><th scope="col">Orders</th><th scope="col">Revenue</th><th scope="col">Source</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="empty" data-conv-empty hidden>No conversions recorded.</p>
+</section>
+
+<!-- ===== Content ===== -->
+<section id="pane-content" role="tabpanel" aria-labelledby="tab-content" data-pane="content" hidden>
+  <div class="tiles" data-ct-tiles></div>
+  <table class="ops-table" data-ct>
+    <thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Fact-check</th><th scope="col">Sources</th><th scope="col">Flags</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<style is:global>
+  .admin .ops-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.5rem 0 2rem;
+    font-size: 0.95rem;
+  }
+  .admin .ops-table th,
+  .admin .ops-table td {
+    text-align: left;
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--rule, #ddd);
+    vertical-align: top;
+  }
+  .admin .ops-table td.num,
+  .admin .ops-table th.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .admin .ops-form {
+    margin: 1rem 0 2rem;
+  }
+  .admin .ops-form summary {
+    cursor: pointer;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+  .admin .ops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 0.75rem 1rem;
+    margin: 0.75rem 0 1rem;
+  }
+  .admin .ops-grid label {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+  }
+  .admin .ops-grid .ops-wide {
+    grid-column: 1 / -1;
+  }
+  .admin .ops-flag {
+    color: var(--signal);
+    font-weight: 600;
+  }
+  .admin .enq-message {
+    white-space: pre-wrap;
+    margin: 0.5rem 0;
+  }
+</style>
+
+<script>
+  const $ = <T extends Element>(sel: string) => document.querySelector(sel) as T;
+  const msg = $<HTMLElement>('[data-msg]');
+  const say = (text: string, kind: 'error' | 'success' | '' = '') => {
+    msg.textContent = text;
+    if (kind) msg.dataset.kind = kind;
+    else delete msg.dataset.kind;
+  };
+
+  async function api(url: string, init?: { method?: string; body?: unknown }) {
+    const res = await fetch(url, {
+      method: init?.method ?? 'GET',
+      headers: init?.body ? { 'Content-Type': 'application/json' } : undefined,
+      body: init?.body ? JSON.stringify(init.body) : undefined,
+      credentials: 'same-origin',
+    });
+    if (res.status === 401) location.reload();
+    const data = (await res.json().catch(() => ({}))) as Record<string, any>;
+    return { ok: res.ok && data.ok !== false, status: res.status, data };
+  }
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, any> = {}, ...kids: (Node | string)[]) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === 'class') node.className = v;
+      else if (k in node) (node as any)[k] = v;
+      else node.setAttribute(k, String(v));
+    }
+    node.append(...kids);
+    return node;
+  }
+  const tile = (label: string, value: string | number, sub = '') =>
+    el('div', { class: 'tile' }, el('span', { class: 'label label--muted' }, label), el('span', { class: 'tile__value' }, String(value)), ...(sub ? [el('span', { class: 'tile__sub' }, sub)] : []));
+  const td = (v: unknown, cls = '') => el('td', cls ? { class: cls } : {}, v == null || v === '' ? '—' : String(v));
+  const money = (n: unknown, cur = 'GBP') => (n == null ? '—' : new Intl.NumberFormat('en-GB', { style: 'currency', currency: String(cur) }).format(Number(n)));
+  const fill = (table: string, empty: string, rows: HTMLTableRowElement[]) => {
+    const body = $<HTMLTableElement>(table).tBodies[0];
+    body.replaceChildren(...rows);
+    $<HTMLTableElement>(table).hidden = rows.length === 0;
+    $<HTMLElement>(empty).hidden = rows.length > 0;
+  };
+  const date = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+  // ---------- Overview ----------
+  async function loadOverview() {
+    const r = await api('/api/admin/overview/');
+    if (!r.ok) return say(r.data.error ?? 'Could not load the overview.', 'error');
+    const s = r.data.snapshot as Record<string, any> | null;
+    const subs = (s?.subscribers ?? {}) as Record<string, number>;
+    const tiles = [
+      tile('Deployed', r.data.version, 'commit'),
+      tile('Open alerts', r.data.openAlerts ?? '?', 'GitHub ops-alert issues'),
+    ];
+    if (s) {
+      const affClicks = (s.affiliate_clicks_30d as { clicks: number }[]).reduce((a, b) => a + Number(b.clicks), 0);
+      tiles.push(
+        tile('Active subscribers', subs.active ?? 0, `${subs.pending ?? 0} pending confirmation`),
+        tile('Page views', s.pageviews_7d, `7 days · ${s.pageviews_30d} in 30`),
+        tile('Affiliate clicks', affClicks, '30 days'),
+        tile('New enquiries', s.enquiries_new),
+        tile('Search clicks', s.gsc_28d.rows ? s.gsc_28d.clicks : '—', s.gsc_28d.rows ? `${s.gsc_28d.impressions} impressions, 30 days` : 'Search Console not connected'),
+        tile('Last issue', s.last_issue ? `#${String(s.last_issue.issue_number).padStart(3, '0')}` : '—', s.last_issue ? `${s.last_issue.status}${s.last_issue.sent_at ? ` · ${date(s.last_issue.sent_at)}` : ''}` : 'none yet'),
+        tile('Failed sign-ins', s.failed_admin_logins_7d, '7 days'),
+      );
+      if (Number(s.ops_tokens_expiring_30d) > 0) tiles.push(tile('Ops tokens expiring', s.ops_tokens_expiring_30d, 'within 30 days'));
+    }
+    $<HTMLElement>('[data-ov-tiles]').replaceChildren(...tiles);
+    $<HTMLElement>('[data-ov-note]').textContent = r.data.snapshotError ?? (s ? `Snapshot ${new Date(s.generated_at).toLocaleString('en-GB')}` : '');
+    const pages = (s?.top_pages_30d ?? []) as { path: string; views: number }[];
+    fill('[data-ov-pages]', '[data-ov-pages-empty]', pages.map((p) => el('tr', {}, el('td', {}, el('a', { href: p.path, target: '_blank', rel: 'noopener' }, p.path)), td(p.views, 'num'))));
+  }
+
+  // ---------- Enquiries ----------
+  const enqFilter = $<HTMLSelectElement>('[data-enq-filter]');
+  async function loadEnquiries() {
+    const r = await api(`/api/admin/enquiries/?status=${enqFilter.value}`);
+    if (!r.ok) return say(r.data.error ?? 'Could not load enquiries.', 'error');
+    const list = $<HTMLUListElement>('[data-enq]');
+    list.replaceChildren(
+      ...(r.data.enquiries as Record<string, string>[]).map((e) => {
+        const select = el('select', { class: 'field' }) as HTMLSelectElement;
+        for (const s of ['new', 'replied', 'won', 'lost', 'spam']) select.append(el('option', { value: s, selected: s === e.status }, s));
+        select.addEventListener('change', async () => {
+          const u = await api('/api/admin/enquiries/', { method: 'POST', body: { id: e.id, status: select.value } });
+          say(u.ok ? `Marked ${select.value}.` : (u.data.error ?? 'Could not update.'), u.ok ? 'success' : 'error');
+        });
+        const subject = encodeURIComponent(`Re: your ${e.type} enquiry to AI Founder Files`);
+        return el(
+          'li',
+          { class: 'item' },
+          el('p', { class: 'label label--signal' }, `${e.type} · ${date(e.created_at)}`),
+          el('h3', {}, `${e.name}${e.company ? ` (${e.company})` : ''}`),
+          el('p', { class: 'enq-message' }, e.message),
+          el('div', { class: 'item__actions' }, el('a', { class: 'btn btn--small', href: `mailto:${e.email}?subject=${subject}` }, `Reply to ${e.email}`), select),
+        );
+      }),
+    );
+    $<HTMLElement>('[data-enq-empty]').hidden = r.data.enquiries.length > 0;
+  }
+  enqFilter.addEventListener('change', loadEnquiries);
+
+  // ---------- Revenue ----------
+  const form = $<HTMLFormElement>('[data-ledger-form]');
+  const kindSel = form.elements.namedItem('kind') as HTMLSelectElement;
+  kindSel.addEventListener('change', () => {
+    const cost = kindSel.value === 'cost';
+    form.querySelectorAll<HTMLElement>('[data-rev]').forEach((n) => (n.hidden = cost));
+    form.querySelectorAll<HTMLElement>('[data-cost]').forEach((n) => (n.hidden = !cost));
+  });
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const cost = f.kind === 'cost';
+    const body: Record<string, unknown> = { ...f, currency: f.currency.toUpperCase() };
+    if (cost) body.amount = Number(f.amount);
+    else Object.assign(body, { gross: Number(f.amount), fees: Number(f.fees || 0) });
+    const r = await api('/api/admin/revenue/', { method: 'POST', body });
+    if (!r.ok) return say(r.data.error ?? 'Could not save.', 'error');
+    say('Entry saved.', 'success');
+    form.reset();
+    await loadRevenue();
+  });
+
+  async function loadRevenue() {
+    const r = await api('/api/admin/revenue/');
+    if (!r.ok) return say(r.data.error ?? 'Could not load the ledger.', 'error');
+    fill(
+      '[data-pnl]',
+      '[data-pnl-empty]',
+      (r.data.pnl as Record<string, any>[]).map((m) =>
+        el('tr', {}, td(String(m.month).slice(0, 7)), td(money(m.revenue_gbp), 'num'), td(money(m.costs_gbp), 'num'), td(money(m.profit_gbp), 'num'), td(m.unconverted || '', 'num')),
+      ),
+    );
+    const rows = [
+      ...(r.data.revenue as Record<string, any>[]).map((e) => ({ date: e.date, kind: `revenue · ${e.stream}`, what: e.description, amount: money(e.net, e.currency), status: e.status, ev: e.evidence_url })),
+      ...(r.data.costs as Record<string, any>[]).map((e) => ({ date: e.date, kind: `cost · ${e.category}`, what: `${e.vendor}${e.description ? `: ${e.description}` : ''}`, amount: money(-e.amount, e.currency), status: e.recurring === 'none' ? '' : e.recurring, ev: e.evidence_url })),
+    ].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    fill(
+      '[data-ledger]',
+      '[data-ledger-empty]',
+      rows.map((x) => el('tr', {}, td(x.date), td(x.kind), td(x.what), td(x.amount, 'num'), td(x.status), el('td', {}, x.ev ? el('a', { href: x.ev, target: '_blank', rel: 'noopener noreferrer' }, 'link') : '—'))),
+    );
+  }
+
+  // ---------- Affiliates ----------
+  async function loadAffiliates() {
+    const r = await api('/api/admin/affiliates/');
+    if (!r.ok) return say(r.data.error ?? 'Could not load affiliates.', 'error');
+    const clicks = r.data.clicks30d as Record<string, number>;
+    fill(
+      '[data-aff]',
+      '[data-aff-empty]',
+      (r.data.registry as Record<string, any>[]).map((a) => el('tr', {}, td(`/go/${a.slug}/`), td(a.programme), td(a.status), td(clicks[a.slug] ?? 0, 'num'))),
+    );
+    fill(
+      '[data-conv]',
+      '[data-conv-empty]',
+      (r.data.conversions as Record<string, any>[]).map((c) => el('tr', {}, td(c.date), td(c.slug), td(c.programme), td(c.orders, 'num'), td(money(c.revenue, c.currency), 'num'), td(c.source))),
+    );
+  }
+
+  // ---------- Content ----------
+  async function loadContent() {
+    const r = await api('/api/admin/content/');
+    if (!r.ok) return say(r.data.error ?? 'Could not load the content pipeline.', 'error');
+    const items = r.data.items as Record<string, any>[];
+    const count = (fn: (i: Record<string, any>) => boolean) => items.filter(fn).length;
+    $<HTMLElement>('[data-ct-tiles]').replaceChildren(
+      tile('Live', count((i) => i.live)),
+      tile('Scheduled', count((i) => i.status === 'scheduled' && !i.live)),
+      tile('Drafts', count((i) => i.status === 'draft')),
+      tile('Flagged', count((i) => i.flags.length > 0)),
+    );
+    const body = $<HTMLTableElement>('[data-ct]').tBodies[0];
+    body.replaceChildren(
+      ...items.map((i) =>
+        el(
+          'tr',
+          {},
+          el('td', {}, `${i.title}`, el('br'), el('small', {}, `${i.collection}/${i.slug}`)),
+          td(i.live ? 'live' : i.status),
+          td(i.goesLive ? `goes live ${date(i.goesLive)}` : i.publishDate),
+          td(i.factCheck),
+          td(i.sources, 'num'),
+          el('td', { class: i.flags.length ? 'ops-flag' : '' }, i.flags.join('; ') || '—'),
+        ),
+      ),
+    );
+  }
+
+  const loaders: Record<string, () => Promise<unknown>> = { overview: loadOverview, enquiries: loadEnquiries, revenue: loadRevenue, affiliates: loadAffiliates, content: loadContent };
+  const loaded = new Set<string>();
+  document.addEventListener('admin:tab', (e) => {
+    const name = (e as CustomEvent<string>).detail;
+    if (!loaders[name] || loaded.has(name)) return;
+    loaded.add(name);
+    loaders[name]().catch(() => say('Something went wrong loading this tab.', 'error'));
+  });
+  document.addEventListener('admin:signout', () => loaded.clear());
+</script>
