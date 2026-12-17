@@ -104,7 +104,7 @@
   "functions": {
     "api/**/*.ts": {
       "maxDuration": 60,
-      "includeFiles": "src/content/products/**"
+      "includeFiles": "{src/content/products/**,src/data/affiliates.json}"
     }
   },
   "rewrites": [

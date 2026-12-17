@@ -1,6 +1,7 @@
 // Affiliate registry (src/data/affiliates.json, public, no secrets) and the /go/<slug>/ decision.
 // Ships EMPTY: no affiliate link goes live until the owner has joined a programme (docs/OWNER-ACTIONS.md).
-import registry from '../../src/data/affiliates.json' with { type: 'json' };
+import fs from 'node:fs';
+import path from 'node:path';
 
 export type Affiliate = {
   slug: string;
@@ -20,7 +21,15 @@ export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const PLACEMENT_RE = /^[a-z0-9-]{1,40}$/;
 
 // The registry's shape is validated in CI (scripts/checks/affiliates.mjs).
-export const AFFILIATES = registry as Affiliate[];
+/** Read at runtime from the repo copy (bundled into the functions by vercel.json includeFiles). */
+export function loadAffiliates(file = path.join(process.cwd(), 'src/data/affiliates.json')): Affiliate[] {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8')) as Affiliate[];
+  } catch {
+    return [];
+  }
+}
+export const AFFILIATES: Affiliate[] = loadAffiliates();
 
 /**
  * Where /go/<slug>/ sends a visitor. The destination only ever comes from the registry (never the URL),
