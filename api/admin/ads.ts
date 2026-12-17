@@ -4,6 +4,7 @@
 //   POST { action: 'prepare' | 'create' | 'update' | 'set-active' | 'archive' | 'restore' | 'delete' }
 // Images never pass through this function (Vercel limits request bodies to 4.5 MB): 'prepare' returns two
 // short-lived signed URLs and the browser uploads the optimised WebP files straight to Supabase Storage.
+import { adminWrite } from '../../lib/ops/admin-write.js';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { isAdmin } from '../../lib/newsletter/admin-auth.js';
 import { adminClient } from '../../lib/newsletter/supabase.js';
@@ -45,7 +46,7 @@ export async function GET(request: Request): Promise<Response> {
   return json({ ok: true, ads });
 }
 
-export async function POST(request: Request): Promise<Response> {
+async function handlePost(request: Request): Promise<Response> {
   if (!isAdmin(request)) return json({ ok: false, error: 'Not signed in.' }, 401);
   // JSON only: together with the SameSite=Strict cookie this blocks cross-site form posts.
   if (!(request.headers.get('content-type') ?? '').includes('application/json')) return json({ ok: false, error: 'Bad request.' }, 400);
@@ -135,3 +136,6 @@ export async function POST(request: Request): Promise<Response> {
     return json({ ok: false, error: err instanceof Error ? err.message : 'Something went wrong.' }, 500);
   }
 }
+
+/** Signed in + same origin (CSRF) + audit log (lib/ops/admin-write.ts). */
+export const POST = adminWrite('/api/admin/ads', handlePost);

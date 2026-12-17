@@ -1,0 +1,86 @@
+name: Backup
+
+# Daily 03:00 UTC (§24): export every AIFF table and the Storage buckets, encrypt with age to the owner's
+# public key, and keep the encrypted file as a 30-day workflow artifact. The repo is public: without
+# BACKUP_AGE_RECIPIENT the backup is SKIPPED and an alert is raised. Plaintext is never uploaded or logged.
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      BACKUP_AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT || vars.BACKUP_AGE_RECIPIENT }}
+      SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+      SENDGRID_FROM_EMAIL: ${{ secrets.SENDGRID_FROM_EMAIL }}
+      SENDGRID_FROM_NAME: ${{ secrets.SENDGRID_FROM_NAME }}
+      ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Encryption key present?
+        id: key
+        run: |
+          if [[ "$BACKUP_AGE_RECIPIENT" =~ ^age1[0-9a-z]{58}$ ]]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::BACKUP_AGE_RECIPIENT is missing or not an age public key: backup skipped (nothing exported)."
+          fi
+      - name: Alert (backup skipped)
+        if: steps.key.outputs.ok != 'true'
+        run: node scripts/lib/alert.mjs --key backup-no-key --title "Backups are not running: BACKUP_AGE_RECIPIENT is not set" --body "The daily backup was skipped because the age public key is missing. See docs/OWNER-ACTIONS.md (backup key). Nothing was exported."
+      - name: Install age
+        if: steps.key.outputs.ok == 'true'
+        run: sudo apt-get install -y -qq age >/dev/null
+      - name: Export, encrypt, delete plaintext
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$RUNNER_TEMP/backup"
+          out="$RUNNER_TEMP/out"
+          mkdir -p "$work" "$out"
+          trap 'rm -rf "$work"' EXIT
+          node scripts/backup/export.mjs "$work"
+          name="aiff-backup-$(date -u +%Y-%m-%dT%H%MZ).tar.gz.age"
+          tar czf - -C "$RUNNER_TEMP" backup | age -r "$BACKUP_AGE_RECIPIENT" -o "$out/$name"
+          head -c 21 "$out/$name" | grep -q 'age-encryption.org/v1'
+          node -e '
+            const fs = require("fs"); const { createHash } = require("crypto");
+            const [m, a, n] = process.argv.slice(1);
+            const man = JSON.parse(fs.readFileSync(m, "utf8"));
+            man.archive = n; man.archive_sha256 = createHash("sha256").update(fs.readFileSync(a)).digest("hex");
+            fs.writeFileSync(process.argv[4], JSON.stringify(man, null, 2));
+          ' "$work/manifest.json" "$out/$name" "$name" "$out/manifest.json"
+          ls -la "$out"
+      - name: Upload encrypted backup (30 days)
+        if: steps.key.outputs.ok == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: aiff-backup
+          path: ${{ runner.temp }}/out/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Resolve earlier backup alerts
+        if: success() && steps.key.outputs.ok == 'true'
+        run: node scripts/lib/alert.mjs --resolve --key backup-failed && node scripts/lib/alert.mjs --resolve --key backup-no-key
+      - name: Alert on failure
+        if: failure()
+        run: node scripts/lib/alert.mjs --key backup-failed --title "Backup workflow failed" --body "The daily encrypted backup failed. Open the run log."

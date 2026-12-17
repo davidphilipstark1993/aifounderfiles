@@ -46,7 +46,7 @@ export function gscMovers(thisWeek, lastWeek, n = 10) {
   return rows.sort((p, q) => Math.abs(q.delta) - Math.abs(p.delta) || q.clicks - p.clicks).slice(0, n);
 }
 
-const table = (head, rows) => (rows.length ? `| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n` : 'Not enough data yet.\n');
+export const table = (head, rows) => (rows.length ? `| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n` : 'Not enough data yet.\n');
 
 async function safe(fn, label) {
   try {
@@ -107,14 +107,14 @@ export async function buildReport(now = new Date()) {
   return out.join('\n');
 }
 
-async function postIssue(title, body) {
+export async function postIssue(title, body, label = 'report') {
   const repo = process.env.GITHUB_REPOSITORY;
   const token = process.env.GITHUB_TOKEN;
   if (!repo || !token) return console.log(body);
   const res = await fetch(`https://api.github.com/repos/${repo}/issues`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'aiff-ops' },
-    body: JSON.stringify({ title, body: body.slice(0, 65_000), labels: ['report'] }),
+    body: JSON.stringify({ title, body: body.slice(0, 65_000), labels: [label] }),
   });
   if (!res.ok) throw new Error(`Could not create the report issue: ${res.status}`);
   console.log(`Report: ${(await res.json()).html_url}`);

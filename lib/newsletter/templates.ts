@@ -197,6 +197,10 @@ export interface PdfIssue {
   date: Date;
 }
 
+/** Turns our own site's URLs (already HTML-escaped) into links. Other URLs stay plain text. */
+export const linkSite = (escaped: string) =>
+  escaped.replace(new RegExp(`${SITE_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/[A-Za-z0-9/_.#?=-]*`, 'g'), (u) => `<a href="${u}" style="color:${C.ink};">${u}</a>`);
+
 /** The weekly email for one uploaded PDF issue: a short note and a download button. */
 export function renderPdfIssue(issue: PdfIssue): Message {
   const num = fileNo(issue.issueNumber);
@@ -207,7 +211,7 @@ export function renderPdfIssue(issue: PdfIssue): Message {
   const noteHtml = paragraphs
     .map(
       (p) =>
-        `<p style="margin:0 0 16px;font-family:${SERIF};font-size:17px;line-height:1.55;color:${C.ink};">${esc(p).replace(/\n/g, '<br />')}</p>`,
+        `<p style="margin:0 0 16px;font-family:${SERIF};font-size:17px;line-height:1.55;color:${C.ink};">${linkSite(esc(p)).replace(/\n/g, '<br />')}</p>`,
     )
     .join('');
 

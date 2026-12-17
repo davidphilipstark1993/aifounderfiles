@@ -1,0 +1,56 @@
+name: Monthly
+
+# 1st of the month, 07:00 UTC (§21): P&L from the ledger, dependency audit, outdated packages, ops-token
+# expiry and the rollback drill (restore.mjs --drill against the latest encrypted backup) → a
+# `monthly-report` issue.
+on:
+  schedule:
+    - cron: '0 7 1 * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: monthly
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  monthly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+      SENDGRID_FROM_EMAIL: ${{ secrets.SENDGRID_FROM_EMAIL }}
+      SENDGRID_FROM_NAME: ${{ secrets.SENDGRID_FROM_NAME }}
+      ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Dependency audit and outdated packages
+        run: |
+          npm audit --json > "$RUNNER_TEMP/audit.json" || true
+          npm outdated --json > "$RUNNER_TEMP/outdated.json" || true
+      - name: Rollback drill (latest encrypted backup, no private key needed)
+        run: |
+          run_id=$(gh run list --workflow weekly-backup.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -z "$run_id" ]; then echo "No successful backup run yet."; exit 0; fi
+          mkdir -p "$RUNNER_TEMP/bk"
+          gh run download "$run_id" --name aiff-backup --dir "$RUNNER_TEMP/bk" || { echo "Backup artifact unavailable."; exit 0; }
+          archive=$(ls "$RUNNER_TEMP"/bk/*.age | head -1)
+          node scripts/backup/restore.mjs --drill --archive "$archive" --manifest "$RUNNER_TEMP/bk/manifest.json" --json "$RUNNER_TEMP/drill.json" || true
+      - name: Monthly report issue
+        run: node scripts/reports/monthly.mjs --audit "$RUNNER_TEMP/audit.json" --outdated "$RUNNER_TEMP/outdated.json" --drill "$RUNNER_TEMP/drill.json"
+      - name: Alert on failure
+        if: failure()
+        run: node scripts/lib/alert.mjs --key monthly-failed --title "Monthly workflow failed" --body "The Monthly workflow failed. Open the run log."

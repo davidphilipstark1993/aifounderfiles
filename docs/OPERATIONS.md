@@ -10,9 +10,13 @@ How the site runs day to day without development work. The control plane is **Gi
 |---|---|---|---|
 | `daily-ops.yml` | 05:30, 17:30 | Supabase keep-alive, live health checks, TLS expiry, Search Console fetch (once its secret exists), SendGrid suppression sync (counts only) | `ops-alert` issue per problem (closes itself on recovery) + email |
 | `daily-rebuild.yml` | 00:10, 06:10, 12:10 | deploys only if the live `/public-set.json` differs from the repo's; then sitemap submit + IndexNow for new URLs | `ops-alert` `daily-rebuild` |
+| `weekly-newsletter-build.yml` | Sat 09:00, 15:00 | builds Sunday's issue from the file scheduled for Sunday (else the newest live file not yet sent): PDF, upload, issue row. **Approved only with a `factCheck.verdict: PASS`**; otherwise a draft + `ops-alert` `newsletter-build-draft` | `ops-alert` `newsletter-build-failed` |
 | `weekly-newsletter-send.yml` | Sun 08:00, 10:00, 13:00 | sends the oldest approved PDF issue; one issue per ISO week | `ops-alert` issue `weekly-newsletter-send` + email |
 | `weekly-report.yml` | Mon 06:00 | weekly performance report (issue labelled `report`), rolling `freshness` issue (overdue drafts, stale content, broken sources, pre-gate items) + orphan list | `ops-alert` `weekly-report` |
+| `weekly-backup.yml` | daily 03:00 | encrypted (age) export of every table + Storage buckets, kept 30 days as a workflow artifact. **Skips and alerts if `BACKUP_AGE_RECIPIENT` is missing** | `ops-alert` `backup-failed` / `backup-no-key` |
+| `monthly.yml` | 1st, 07:00 | `monthly-report` issue: P&L, npm audit, outdated packages, ops-token expiry, rollback drill | `ops-alert` `monthly-failed` |
 | `ci.yml` | every PR and push to `main` | the quality gate below | the PR shows red |
+| `lockfile.yml` | manual | regenerates `package-lock.json` on Linux (artifact) | |
 
 GitHub starts scheduled jobs late, sometimes by hours. That is why the send and the checks have several slots.
 
@@ -26,6 +30,11 @@ gh workflow run weekly-newsletter-send.yml -f mode=dry-run   # what would Sunday
 gh workflow run weekly-newsletter-send.yml -f mode=test      # one copy to ADMIN_EMAILS, records nothing
 gh workflow run weekly-newsletter-send.yml -f mode=send      # send now (still one issue per week)
 gh workflow run weekly-newsletter-send.yml -f mode=send -f resume=true   # finish a send that stopped part-way
+gh workflow run weekly-newsletter-build.yml                  # what would Saturday build? (dry run by default)
+gh workflow run weekly-newsletter-build.yml -f dry_run=false # build Sunday's issue now
+gh workflow run weekly-backup.yml                            # take an encrypted backup now
+gh workflow run monthly.yml                                  # monthly report now
+gh issue list --label monthly-report --limit 1               # latest monthly report
 ```
 
 ## The weekly newsletter
@@ -62,7 +71,13 @@ gh workflow run weekly-newsletter-send.yml -f mode=send -f resume=true   # finis
 | `GET /api/public-metrics/` | none | active subscribers and 30-day page views for /sponsor/, exact or "early" (thresholds in `lib/ops/public-metrics.ts`); flag `sponsor_metrics` |
 | `POST /api/product-webhook/` | provider signature | paid order → `orders` (→ revenue ledger) + 7-day download email; off until `PRODUCT_PROVIDER`, its secret and flag `product_webhook` |
 | `GET /api/product-download/` | signed, 7 days | product file from the private `products` bucket |
-| `GET /api/admin/subscribers-export/` | admin cookie | CSV download to your browser. Never save it in the repo or a workflow artifact |
+| `GET /api/ops/metrics/` | ops token `read:metrics` | aggregate snapshot (see Ops API) |
+| `GET/PATCH /api/ops/enquiries/` | `read:enquiries` / `write:enquiries` | list, change status |
+| `GET/POST /api/ops/revenue/` | `read:metrics` / `write:revenue` | P&L + ledger; add revenue or cost entries |
+| `POST /api/ops/conversions/` | `write:conversions` | affiliate network figures |
+| `POST /api/ops/newsletter/` | `run:newsletter-test` | [TEST] copy of the next issue to ADMIN_EMAILS |
+| `POST /api/ops/deploy/` | `run:deploy` | production deploy via `VERCEL_DEPLOY_HOOK_URL` (if the owner set it in Vercel) |
+| `GET /api/admin/subscribers/?format=csv` | admin cookie | CSV download to your browser (the Subscribers tab's Export button). Never save it in the repo or a workflow artifact |
 
 ## Supabase tables you will use
 
@@ -179,3 +194,76 @@ Statuses: `expected` (not counted), `confirmed`, `paid` (both counted), `refunde
 ## Dependencies and the lockfile
 
 **Never commit a `package-lock.json` generated on macOS** without checking it: `npm ci` on Linux rejects it (Astro's wasm32 fallback entries). When `package.json` changes on a branch, the `lockfile` workflow regenerates the lockfile on Linux. Download it with `gh run download <run-id> -n package-lock` and commit it. Dependabot PRs are already correct.
+
+## Ops API
+
+For actions that need the server (§20). Everything else is Git, GitHub Actions and Supabase.
+
+**Auth.** `Authorization: Bearer $AIFF_OPS_TOKEN`. Only the SHA-256 of a token is stored, in `ops_tokens`, so you create and revoke tokens through Supabase MCP; nothing changes in Vercel. Every call is limited to 60 per minute per token and written to `ops_audit_log` (route, status and a summary with no personal data). Wrong token: `401 {"ok":false}`; missing scope: `403`. Needs migration 007.
+
+**Create a token** (keep it in your own secret store; it is shown only once):
+
+```sh
+export AIFF_OPS_TOKEN=$(openssl rand -base64 48 | tr '+/' '-_' | tr -d '=')
+printf %s "$AIFF_OPS_TOKEN" | shasum -a 256 | cut -d' ' -f1     # → <hash>
+```
+
+```sql
+insert into ops_tokens (name, token_hash, scopes, expires_at)
+values ('lead-2027', '<hash>', array['read:metrics','read:enquiries','write:enquiries','write:revenue','write:conversions','run:newsletter-test'], now() + interval '180 days');
+```
+
+Rotate: insert a new one, switch, then `update ops_tokens set revoked_at = now() where name = 'lead-2026';`. The monthly report lists tokens expiring within 30 days. Grant `run:deploy` only when needed.
+
+| Scope | Allows |
+|---|---|
+| `read:metrics` | `GET /api/ops/metrics/`, `GET /api/ops/revenue/` |
+| `read:enquiries` | `GET /api/ops/enquiries/` |
+| `write:enquiries` | `PATCH /api/ops/enquiries/` |
+| `write:revenue` | `POST /api/ops/revenue/` |
+| `write:conversions` | `POST /api/ops/conversions/` |
+| `run:newsletter-test` | `POST /api/ops/newsletter/` |
+| `run:deploy` | `POST /api/ops/deploy/` |
+
+```sh
+H="Authorization: Bearer $AIFF_OPS_TOKEN"; B=https://aifounderfiles.com
+curl -s -H "$H" $B/api/ops/metrics/
+curl -s -H "$H" "$B/api/ops/enquiries/?status=new"
+curl -s -X PATCH -H "$H" -H 'Content-Type: application/json' -d '{"id":"<uuid>","status":"replied"}' $B/api/ops/enquiries/
+curl -s -H "$H" $B/api/ops/revenue/
+curl -s -X POST -H "$H" -H 'Content-Type: application/json' -d '{"kind":"revenue","date":"2027-01-31","stream":"affiliate","status":"confirmed","gross":42.10,"fees":0,"currency":"USD","description":"Example programme January payout","source_ref":"example-2027-01","evidence_url":"https://..."}' $B/api/ops/revenue/
+curl -s -X POST -H "$H" -H 'Content-Type: application/json' -d '{"kind":"cost","date":"2027-01-05","category":"domain","vendor":"Registrar","amount":9.99,"currency":"GBP","recurring":"yearly","evidence_url":"https://..."}' $B/api/ops/revenue/
+curl -s -X POST -H "$H" -H 'Content-Type: application/json' -d '{"rows":[{"date":"2027-01-31","slug":"example-tool","programme":"Example","orders":3,"revenue":36,"currency":"USD","source":"network-report"}]}' $B/api/ops/conversions/
+curl -s -X POST -H "$H" -H 'Content-Type: application/json' -d '{}' $B/api/ops/newsletter/
+```
+
+Audit: `select at, route, method, status, summary from ops_audit_log order by at desc limit 50;`
+
+## Admin page (/admin/)
+
+Tabs: **Overview** (deployed commit, open `ops-alert` issues, subscribers by status, page views, affiliate clicks, new enquiries, Search Console totals, last issue, failed sign-ins), **Newsletters**, **Subscribers** (filter by status including pending and complained; Export CSV), **Advertisements**, **Enquiries** (filter, change status, reply by email), **Revenue** (monthly P&L and ledger; add entries with evidence), **Affiliates** (registry, 30-day clicks, conversions), **Content** (every content entry: status, go-live date, fact-check verdict, sources, flags such as "scheduled without a PASS verdict" or "not verified in 180+ days"; built from the repo files, served only after sign-in).
+
+Security: one shared `ADMIN_PASSWORD` (never print or commit it). 5 failed sign-ins per 15 minutes from one address blocks that address for the rest of the window. Sessions last `ADMIN_SESSION_DAYS` (Vercel env, 1–30, default 7). Every state-changing request must come from the site itself (Origin/Referer check) and is written to `ops_audit_log` with `actor = 'admin'`. Most tabs need migrations 005–007; until then they say so.
+
+## Backups and restore
+
+`weekly-backup.yml` runs daily: all tables (except short-lived rate-limit counters) and the `issues`, `ads`, `products` and `lead-magnets` buckets (capped at 400 MB), tarred and encrypted with `age` to `BACKUP_AGE_RECIPIENT`, uploaded as the artifact `aiff-backup` (30 days) with a `manifest.json` of row counts only. Plaintext never leaves the runner. Content is in Git. Restore steps: `docs/RUNBOOK.md`.
+
+## Routines for AI Founder Files Lead (judgement work; not automated)
+
+**Daily**
+- `gh issue list --label ops-alert` and the rolling `freshness` issue; fix or escalate.
+- Search Console opportunities: `select * from gsc_opportunities limit 20;`
+- Research and write or improve content through PRs (docs/CONTENT.md; the editorial gate must pass).
+- Enquiries: the admin Enquiries tab or `GET /api/ops/enquiries/?status=new`; reply, then set the status.
+- Post to X.
+
+**Weekly**
+- One Founder File (scheduled for Sunday with a PASS verdict, so Saturday's build approves it), three SEO articles, three refreshes of existing articles.
+- Saturday: check the build (`gh run list --workflow weekly-newsletter-build.yml -L 2`); if it made a draft, review on /admin/.
+- Sunday after 08:00: confirm the send (`gh run list --workflow weekly-newsletter-send.yml -L 3`).
+- Monday: read the weekly report issue. Affiliate and backlink prospecting.
+- Supabase advisors: `getAdvisors` (security and performance); fix or record findings.
+
+**Monthly**
+- Read the `monthly-report` issue: P&L, dependency audit, rollback drill, token expiry. Strategy review; record real costs and revenue with evidence (never estimates).
