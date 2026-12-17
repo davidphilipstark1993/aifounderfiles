@@ -35,7 +35,7 @@ jobs:
       SENDGRID_UNSUBSCRIBE_GROUP_ID: ${{ secrets.SENDGRID_UNSUBSCRIBE_GROUP_ID }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       # No npm ci: the ops scripts use only Node built-ins, so a broken dependency can't silence the alerts.
