@@ -1,6 +1,7 @@
 // Saturday newsletter build (§12). Run with: node --import tsx scripts/newsletter/build-issue.mjs [--dry-run]
 //
-// 1. Picks the Founder File going live this Sunday (Europe/London), else the newest live file not sent yet.
+// 1. Picks the Founder File going live this Sunday (Europe/London), else the newest live file published in the
+//    last 21 days that has no issue yet (matched by page link, PDF name, file number or title).
 // 2. Builds its PDF with scripts/issue-pdf/make-pdf.py and uploads it to the `issues` bucket.
 // 3. Creates the newsletter_issues row: APPROVED only if the file's factCheck.verdict is PASS and its status is
 //    scheduled or published; otherwise DRAFT plus an ops-alert so the Lead reviews it on /admin/.
@@ -28,15 +29,31 @@ export function comingSunday(now = new Date()) {
   return today.toISOString().slice(0, 10);
 }
 
-/** files: loadContent entries. built: slugs that already have an issue. */
-export function pickFile(files, { sunday, built, now = new Date() }) {
-  const ok = (f) => ['scheduled', 'published'].includes(effectiveStatus(f.data)) && !built.has(f.slug);
+/** Fallback picks only files published this recently, so an old file is never re-sent by mistake. */
+export const FALLBACK_DAYS = 21;
+const normTitle = (t) => String(t ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** Has this file already had an issue (sent or not)? Matches the page link, the PDF name or the title. */
+export function alreadyBuilt(file, issues) {
+  const num = file.data.fileNumber;
+  return issues.some(
+    (i) =>
+      fileSlugForIssue(i) === file.slug ||
+      String(i.pdf_name ?? '').toLowerCase().includes(file.slug) ||
+      (num != null && new RegExp(`(^|[^0-9])0*${num}([^0-9]|$)`).test(String(i.pdf_name ?? '').replace(/\.pdf$/i, '')) && /file|issue/i.test(String(i.pdf_name ?? ''))) ||
+      (normTitle(i.title) !== '' && normTitle(i.title) === normTitle(file.data.title)),
+  );
+}
+
+/** files: loadContent entries. issues: existing newsletter_issues rows. */
+export function pickFile(files, { sunday, issues = [], now = new Date() }) {
+  const ok = (f) => ['scheduled', 'published'].includes(effectiveStatus(f.data)) && !alreadyBuilt(f, issues);
   const dueSunday = files.find((f) => ok(f) && f.data.publishDate && londonDate(new Date(f.data.publishDate)) === sunday);
   if (dueSunday) return { file: dueSunday, why: `goes live on Sunday ${sunday}` };
   const newestLive = files
-    .filter((f) => ok(f) && f.public && new Date(f.data.publishDate) <= now)
+    .filter((f) => ok(f) && f.public && new Date(f.data.publishDate) <= now && now - new Date(f.data.publishDate) <= FALLBACK_DAYS * 86_400_000)
     .sort((a, b) => new Date(b.data.publishDate) - new Date(a.data.publishDate))[0];
-  return newestLive ? { file: newestLive, why: 'newest live file not sent yet' } : null;
+  return newestLive ? { file: newestLive, why: `newest live file not sent yet (published in the last ${FALLBACK_DAYS} days)` } : null;
 }
 
 export function approvalFor(data) {
@@ -93,16 +110,15 @@ async function insertIssue(row) {
 
 export async function main({ dryRun = false, now = new Date() } = {}) {
   if (!supabaseConfigured()) return console.log('::notice::Newsletter build skipped: Supabase secrets are not set.');
-  const issues = await select('newsletter_issues', 'select=id,issue_number,status,pdf_name,note,created_at&order=issue_number.desc&limit=200');
+  const issues = await select('newsletter_issues', 'select=id,issue_number,title,status,pdf_name,note,created_at&order=issue_number.desc&limit=500');
   const recentOpen = issues.find((i) => ['draft', 'approved'].includes(i.status) && now - new Date(i.created_at) < 6 * 86_400_000);
   if (recentOpen) return console.log(`Issue #${recentOpen.issue_number} (${recentOpen.status}) was created this week: nothing to build.`);
 
-  const built = new Set(issues.map((i) => fileSlugForIssue(i)).filter(Boolean));
   const files = loadContent(['files'], now);
   const sunday = comingSunday(now);
-  const pick = pickFile(files, { sunday, built, now });
+  const pick = pickFile(files, { sunday, issues, now });
   if (!pick) {
-    await raiseAlert({ key: 'newsletter-build-nothing', title: 'Newsletter: no Founder File to build for Sunday', body: `No file is scheduled for Sunday ${sunday} and every live file has already been sent. Schedule a file (docs/CONTENT.md) or upload an issue on /admin/.` });
+    await raiseAlert({ key: 'newsletter-build-nothing', title: 'Newsletter: no Founder File to build for Sunday', body: `No file is scheduled for Sunday ${sunday}, and no file published in the last ${FALLBACK_DAYS} days is unsent. Schedule a file (docs/CONTENT.md) or upload an issue on /admin/.` });
     return;
   }
   const { file, why } = pick;

@@ -45,7 +45,8 @@ jobs:
           fi
       - name: Alert (backup skipped)
         if: steps.key.outputs.ok != 'true'
-        run: node scripts/lib/alert.mjs --key backup-no-key --title "Backups are not running: BACKUP_AGE_RECIPIENT is not set" --body "The daily backup was skipped because the age public key is missing. See docs/OWNER-ACTIONS.md (backup key). Nothing was exported."
+        run: >-
+          node scripts/lib/alert.mjs --key backup-no-key --title "Backups are not running: BACKUP_AGE_RECIPIENT is not set" --body "The daily backup was skipped because the age public key is missing. See docs/OWNER-ACTIONS.md (backup key). Nothing was exported."
       - name: Install age
         if: steps.key.outputs.ok == 'true'
         run: sudo apt-get install -y -qq age >/dev/null

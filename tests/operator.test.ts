@@ -93,3 +93,31 @@ test('content pipeline lists every content entry with its state', () => {
   }
   assert.ok(items.some((i) => i.live));
 });
+
+test('newsletter build: never re-picks a file that already had an issue; fallback is recent only', async () => {
+  const { pickFile, alreadyBuilt, approvalFor, comingSunday, composeNote } = await import('../scripts/newsletter/build-issue.mjs');
+  const f = (slug: string, n: number, date: string, extra: Record<string, unknown> = {}) => ({ slug, file: `${slug}.md`, public: true, body: '## The short version\n\n- **Who:** X\n\n## Next', data: { title: `Title ${slug}`, fileNumber: n, publishDate: new Date(date), status: 'published', standfirst: 'Stand.', ...extra } });
+  const now = new Date('2026-12-19T09:00:00Z'); // a Saturday
+  assert.equal(comingSunday(now), '2026-12-20');
+  const files = [f('old', 4, '2026-11-01'), f('recent', 6, '2026-12-10'), f('sunday', 7, '2026-12-20', { status: 'scheduled' })];
+  assert.equal(pickFile(files, { sunday: '2026-12-20', issues: [], now })!.file.slug, 'sunday');
+  assert.equal(pickFile(files, { sunday: '2026-12-20', issues: [{ pdf_name: 'file-007-sunday.pdf' }], now })!.file.slug, 'recent');
+  // matched by title or by "Issue 006" naming, not just the file-NNN-slug convention
+  assert.ok(alreadyBuilt(files[1], [{ title: 'Title recent', pdf_name: 'whatever.pdf' }]));
+  assert.ok(alreadyBuilt(files[1], [{ title: 'x', pdf_name: 'AIFF-issue-006.pdf' }]));
+  assert.ok(!alreadyBuilt(files[1], [{ title: 'x', pdf_name: 'AIFF-issue-016.pdf' }]));
+  // a file published 7 weeks ago is never the fallback
+  assert.equal(pickFile([files[0]], { sunday: '2026-12-20', issues: [], now }), null);
+  assert.equal(approvalFor({ status: 'scheduled', factCheck: { verdict: 'PASS' } }).approve, true);
+  assert.equal(approvalFor({ status: 'published' }).approve, false);
+  assert.equal(approvalFor({ status: 'draft', factCheck: { verdict: 'PASS' } }).approve, false);
+  const note = composeNote({ file: files[1] });
+  assert.match(note, /^Stand\.\n\nThe short version:\n- Who: X\n\nRead it online: https:\/\/aifounderfiles\.com\/files\/recent\/$/);
+});
+
+test('every GitHub workflow file is valid YAML', async () => {
+  const { parse } = await import('yaml');
+  for (const f of fs.readdirSync('.github/workflows')) assert.doesNotThrow(() => parse(fs.readFileSync(`.github/workflows/${f}`, 'utf8')), f);
+  const { parse: p } = await import('yaml');
+  assert.throws(() => p('run: node x --title "a: b"\n  bad: 1'), 'parser must reject the bug class');
+});
