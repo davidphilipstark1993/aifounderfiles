@@ -1,0 +1,36 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../lib/site';
+import { simplePageLd } from '../lib/schema';
+const description = 'How to contact AI Founder Files: corrections, founder and story suggestions, sponsorship enquiries and newsletter or privacy questions.';
+---
+<PageLayout
+  title="Contact Us"
+  description={description}
+  label="Contact"
+  heading="Contact us"
+  lede="One inbox for everything. Tell us what it’s about in the subject line and we’ll route it."
+  jsonLd={simplePageLd({ name: 'Contact', path: '/contact/', description, type: 'ContactPage' })}
+>
+  <p>Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+
+  <h2>Corrections</h2>
+  <p>
+    Include the article or file number, the sentence you think is wrong and, if you can, a source. Our <a href="/editorial-policy/#corrections">corrections policy</a> explains what happens next.
+  </p>
+
+  <h2>Founder and story suggestions</h2>
+  <p>
+    We cover founders who use AI to start, run or grow a business. Send a link to the business and any public sources about it. Coverage is never paid for, and suggesting a founder doesn’t mean we’ll cover them.
+  </p>
+
+  <h2>Sponsorship</h2>
+  <p>
+    Sponsorship is always labelled and kept separate from our editorial coverage. See the <a href="/editorial-policy/">editorial policy</a> for the rules before you get in touch.
+  </p>
+
+  <h2>Newsletter and privacy</h2>
+  <p>
+    Every newsletter email has an unsubscribe link. For anything about your data, see the <a href="/privacy/">privacy policy</a> or email us.
+  </p>
+</PageLayout>

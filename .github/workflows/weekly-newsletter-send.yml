@@ -1,9 +1,13 @@
 name: Weekly Newsletter Send
 
+# GitHub runs scheduled jobs hours late, so Sunday has three slots. Only one issue is sent per ISO week:
+# the first run that succeeds sends; later runs report "already sent this week" and exit 0.
+# On failure an `ops-alert` issue is opened (or updated) and ADMIN_EMAILS is emailed.
 on:
   schedule:
-    # 08:00 UTC every Sunday (08:00 GMT in winter, 09:00 BST in summer: GitHub cron is always UTC).
-    - cron: '0 8 * * 0'
+    - cron: '0 8 * * 0'  # 08:00 UTC Sunday
+    - cron: '0 10 * * 0' # 10:00 UTC retry
+    - cron: '0 13 * * 0' # 13:00 UTC final attempt (also the one that emails "nothing approved")
   workflow_dispatch:
     inputs:
       mode:
@@ -21,10 +25,25 @@ concurrency:
   group: weekly-newsletter-send
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    env:
+      SITE_URL: https://aifounderfiles.com
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+      SENDGRID_FROM_EMAIL: ${{ secrets.SENDGRID_FROM_EMAIL }}
+      SENDGRID_FROM_NAME: ${{ secrets.SENDGRID_FROM_NAME }}
+      SENDGRID_UNSUBSCRIBE_GROUP_ID: ${{ secrets.SENDGRID_UNSUBSCRIBE_GROUP_ID }}
+      ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ALERT_RAISED_FILE: /tmp/aiff-alert-raised
     steps:
       - uses: actions/checkout@v4
 
@@ -41,12 +60,12 @@ jobs:
           npx tsx scripts/newsletter/weekly-send.ts
           ${{ github.event_name == 'workflow_dispatch' && inputs.mode != 'send' && format('--{0}', inputs.mode) || '' }}
           ${{ github.event_name == 'workflow_dispatch' && inputs.resume && '--resume' || '' }}
-        env:
-          SITE_URL: https://aifounderfiles.com
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
-          SENDGRID_FROM_EMAIL: ${{ secrets.SENDGRID_FROM_EMAIL }}
-          SENDGRID_FROM_NAME: ${{ secrets.SENDGRID_FROM_NAME }}
-          SENDGRID_UNSUBSCRIBE_GROUP_ID: ${{ secrets.SENDGRID_UNSUBSCRIBE_GROUP_ID }}
-          ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+          ${{ github.event.schedule == '0 13 * * 0' && '--final-attempt' || '' }}
+
+      # Covers failures the script could not report itself (npm ci, a crash before it started).
+      - name: Alert on failure
+        if: failure()
+        run: |
+          if [ -f "$ALERT_RAISED_FILE" ]; then echo "The script already raised the alert."; exit 0; fi
+          node scripts/lib/alert.mjs --key weekly-newsletter-send --title "Weekly newsletter send failed" \
+            --body "The Weekly Newsletter Send workflow failed before the send script could report why. Open the run log."

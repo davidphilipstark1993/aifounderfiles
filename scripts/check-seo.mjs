@@ -1,7 +1,8 @@
 // Checks the built site (dist/) for search basics. Run after `npm run build`: `npm run check:seo`.
 // Fails on: missing/duplicate titles or descriptions, titles over 60 or descriptions over 155 characters,
 // a missing or non-self-referencing canonical, anything other than one <h1>, missing Open Graph/Twitter tags,
-// JSON-LD that doesn't parse, and indexable pages missing from the sitemap (or noindex pages in it).
+// JSON-LD that doesn't parse, indexable pages missing from the sitemap (or noindex pages in it),
+// <img> without alt, missing og:image dimensions, noindex pages linked from the header nav, and HTML over 1 MB.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -31,6 +32,8 @@ const sitemap = new Set(
 const errors = [];
 const seen = { title: new Map(), description: new Map() };
 const rows = [];
+const noindexPaths = new Set();
+const navLinks = [];
 for (const file of pages.sort()) {
   const html = fs.readFileSync(file, 'utf8');
   const urlPath = ('/' + path.relative(DIST, path.dirname(file)).split(path.sep).join('/') + '/').replace(/\/+/g, '/');
@@ -57,6 +60,16 @@ for (const file of pages.sort()) {
   } else if (sitemap.has(url)) err('noindex but listed in the sitemap');
   if (canonical !== url) err(`canonical is ${canonical}, expected ${url}`);
   if (h1s !== 1) err(`${h1s} <h1> elements`);
+  // Every <img> needs an alt attribute (an empty alt is right for decoration).
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt=/.test(m[0])) err(`<img> without alt: ${m[0].slice(0, 80)}`);
+  if (!meta(html, 'property', 'og:image:width') || !meta(html, 'property', 'og:image:height')) err('no og:image:width/height');
+  const bytes = Buffer.byteLength(html);
+  if (bytes > 1_000_000) err(`HTML is ${Math.round(bytes / 1024)} KB (limit 1 MB)`);
+  if (noindex) noindexPaths.add(urlPath);
+  if (urlPath === '/') {
+    const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '';
+    for (const m of header.matchAll(/href="(\/[^"#?]*)/g)) navLinks.push(m[1]);
+  }
   for (const k of ['og:title', 'og:description', 'og:url', 'og:image', 'og:type']) if (!meta(html, 'property', k)) err(`no ${k}`);
   for (const k of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) if (!meta(html, 'name', k)) err(`no ${k}`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
@@ -82,6 +95,7 @@ for (const file of pages.sort()) {
     }
   }
 }
+for (const link of new Set(navLinks)) if (noindexPaths.has(link)) errors.push(`${link}: noindex page linked from the site navigation`);
 for (const u of sitemap) {
   const p = path.join(DIST, new URL(u).pathname, 'index.html');
   if (!fs.existsSync(p)) errors.push(`sitemap lists ${u}, which was not built`);

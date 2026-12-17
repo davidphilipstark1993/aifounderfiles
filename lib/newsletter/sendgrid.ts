@@ -1,4 +1,5 @@
 import { env, requireEnv } from './env.js';
+import { fetchWithRetry } from './retry.js';
 
 const API = 'https://api.sendgrid.com/v3';
 const BATCH_SIZE = 900; // SendGrid allows up to 1000 personalizations per request
@@ -21,7 +22,7 @@ const from = () => ({
 /** Adds/updates a Marketing Contact. SendGrid processes this asynchronously and returns a job id. */
 export async function upsertContact(email: string): Promise<string> {
   const listId = env('SENDGRID_LIST_ID');
-  const res = await fetch(`${API}/marketing/contacts`, {
+  const res = await fetchWithRetry(`${API}/marketing/contacts`, {
     method: 'PUT',
     headers: headers(),
     body: JSON.stringify({ list_ids: listId ? [listId] : undefined, contacts: [{ email }] }),
@@ -34,7 +35,7 @@ export async function upsertContact(email: string): Promise<string> {
 export async function removeUnsubscribe(email: string): Promise<void> {
   const group = unsubscribeGroupId();
   if (!group) return;
-  const res = await fetch(`${API}/asm/groups/${group}/suppressions/${encodeURIComponent(email)}`, {
+  const res = await fetchWithRetry(`${API}/asm/groups/${group}/suppressions/${encodeURIComponent(email)}`, {
     method: 'DELETE',
     headers: headers(),
   });
@@ -45,7 +46,7 @@ export async function removeUnsubscribe(email: string): Promise<void> {
 export async function addUnsubscribe(email: string): Promise<void> {
   const group = unsubscribeGroupId();
   if (!group) return;
-  const res = await fetch(`${API}/asm/groups/${group}/suppressions`, {
+  const res = await fetchWithRetry(`${API}/asm/groups/${group}/suppressions`, {
     method: 'POST',
     headers: headers(),
     body: JSON.stringify({ recipient_emails: [email] }),
@@ -55,7 +56,7 @@ export async function addUnsubscribe(email: string): Promise<void> {
 
 /** Erases a Marketing Contact (used when a subscriber is deleted). A contact that isn't there is fine. */
 export async function deleteContact(email: string): Promise<void> {
-  const found = await fetch(`${API}/marketing/contacts/search/emails`, {
+  const found = await fetchWithRetry(`${API}/marketing/contacts/search/emails`, {
     method: 'POST',
     headers: headers(),
     body: JSON.stringify({ emails: [email] }),
@@ -65,7 +66,7 @@ export async function deleteContact(email: string): Promise<void> {
   const result = ((await found.json()) as { result?: Record<string, { contact?: { id: string } }> }).result ?? {};
   const id = result[email]?.contact?.id ?? Object.values(result)[0]?.contact?.id;
   if (!id) return;
-  const del = await fetch(`${API}/marketing/contacts?ids=${encodeURIComponent(id)}`, { method: 'DELETE', headers: headers() });
+  const del = await fetchWithRetry(`${API}/marketing/contacts?ids=${encodeURIComponent(id)}`, { method: 'DELETE', headers: headers() });
   if (!del.ok) throw new Error(`SendGrid contact delete error ${del.status}: ${await del.text()}`);
 }
 
@@ -82,7 +83,7 @@ export type UnsubscribeMode = 'required' | 'if-configured' | 'none';
 export async function sendBatch(recipients: string[], message: Message, opts: { unsubscribe: UnsubscribeMode }): Promise<string> {
   const group = opts.unsubscribe === 'none' ? undefined : unsubscribeGroupId();
   if (opts.unsubscribe === 'required' && !group) throw new Error('SENDGRID_UNSUBSCRIBE_GROUP_ID is required for newsletter sends');
-  const res = await fetch(`${API}/mail/send`, {
+  const res = await fetchWithRetry(`${API}/mail/send`, {
     method: 'POST',
     headers: headers(),
     body: JSON.stringify({

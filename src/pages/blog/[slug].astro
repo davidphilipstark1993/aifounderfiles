@@ -26,6 +26,7 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const seoTitle = data.seoTitle ?? data.title;
 const metaDescription = data.seoDescription ?? data.description;
 const withBrand = `${seoTitle} | ${SITE.name}`;
+const ogImage = `/og/blog/${entry.id}.png`;
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
 const authorLd =
@@ -48,7 +49,7 @@ const articleLd = {
   '@type': 'BlogPosting',
   headline: data.title,
   description: data.description,
-  image: [new URL('/og-default.png', SITE.url).href],
+  image: [new URL(ogImage, SITE.url).href],
   datePublished: notAfterNow(data.publishDate).toISOString(),
   dateModified: notAfterNow(data.updatedDate ?? data.publishDate).toISOString(),
   author: authorLd,
@@ -75,6 +76,8 @@ const jsonLd = [articleLd, breadcrumbLd];
   fullTitle={withBrand.length > 60}
   description={metaDescription}
   type="article"
+  image={ogImage}
+  imageAlt={data.title}
   noindex={data.draft}
   adSlot={false}
   jsonLd={jsonLd}

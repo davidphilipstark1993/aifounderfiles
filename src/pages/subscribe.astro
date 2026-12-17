@@ -3,10 +3,13 @@ import PageLayout from '../layouts/PageLayout.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
 import SampleIssue from '../components/SampleIssue.astro';
 import AdSlot from '../components/AdSlot.astro';
+import { simplePageLd } from '../lib/schema';
+const description = 'One founder who uses AI to start or run their business, in your inbox every Sunday: the tools, the workflow and the numbers, with every source listed.';
 ---
 <PageLayout
   title="Subscribe: How Founders Use AI, Every Sunday"
-  description="One founder who uses AI to start or run their business, in your inbox every Sunday: the tools, the workflow and the numbers, with every source listed."
+  description={description}
+  jsonLd={simplePageLd({ name: 'Subscribe', path: '/subscribe/', description })}
   label="The weekly file"
   heading="Get the file"
   lede="One founder. One company. One deep dive. Delivered to your inbox every week."

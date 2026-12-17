@@ -4,6 +4,8 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import matter from 'gray-matter';
+// One source of truth for the hub threshold, shared with the /topics/ pages.
+import { HUB_MIN_FILES } from './src/lib/site.ts';
 
 const SITE_URL = 'https://aifounderfiles.com';
 
@@ -14,7 +16,7 @@ const lastmod = new Map();
 const now = Date.now();
 for (const [dir, prefix] of [['src/content/files', '/files/'], ['src/content/blog', '/blog/']]) {
   if (!fs.existsSync(dir)) continue;
-  for (const f of fs.readdirSync(dir).filter((f) => /\.mdx?$/.test(f))) {
+  for (const f of fs.readdirSync(dir).filter((f) => /^[^_].*\.mdx?$/.test(f))) {
     const { data } = matter(fs.readFileSync(`${dir}/${f}`, 'utf8'));
     if (data.draft) continue;
     const d = new Date(data.updatedDate ?? data.publishDate);
@@ -34,7 +36,7 @@ if (blogNewest) lastmod.set(`${SITE_URL}/blog/`, blogNewest);
 // Founders, Companies and Archive are empty (and noindex) until an article is published, so keep them out of the sitemap.
 const hasPublishedFiles = fs
   .readdirSync('src/content/files')
-  .filter((f) => /\.mdx?$/.test(f))
+  .filter((f) => /^[^_].*\.mdx?$/.test(f))
   .some((f) => !/^draft:\s*true\s*$/m.test(fs.readFileSync(`src/content/files/${f}`, 'utf8')));
 const emptyIndexes = ['/founders/', '/companies/', '/archive/'];
 
@@ -43,14 +45,13 @@ const hasPublishedPosts =
   fs.existsSync(blogDir) &&
   fs
     .readdirSync(blogDir)
-    .filter((f) => /\.mdx?$/.test(f))
+    .filter((f) => /^[^_].*\.mdx?$/.test(f))
     .some((f) => !/^draft:\s*true\s*$/m.test(fs.readFileSync(`${blogDir}/${f}`, 'utf8')));
 
-// Topic hubs are noindex until they hold HUB_MIN_FILES articles (see src/lib/site.ts), so keep thin ones out of the sitemap too.
-const HUB_MIN_FILES = 3;
+// Topic hubs are noindex until they hold HUB_MIN_FILES articles, so keep thin ones out of the sitemap too.
 /** @type {Record<string, number>} */
 const pillarCounts = {};
-for (const f of fs.readdirSync('src/content/files').filter((f) => /\.mdx?$/.test(f))) {
+for (const f of fs.readdirSync('src/content/files').filter((f) => /^[^_].*\.mdx?$/.test(f))) {
   const text = fs.readFileSync(`src/content/files/${f}`, 'utf8');
   if (/^draft:\s*true\s*$/m.test(text)) continue;
   const pillar = text.match(/^pillar:\s*"?([\w-]+)"?\s*$/m)?.[1] ?? 'founder-files';

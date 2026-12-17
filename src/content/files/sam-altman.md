@@ -80,7 +80,7 @@ This is the story of how that happens: a Missouri kid with a Mac, a first startu
 
 ## The short version
 
-- **Who:** Sam Altman, 41, co-founder and CEO of OpenAI.
+- **Who:** Sam Altman, born 1985, co-founder and CEO of OpenAI.
 - **What:** OpenAI builds the AI models and products behind ChatGPT, which had 900 million weekly users by February this year.
 - **Why it matters:** every other AI founder is now racing, copying or negotiating with the company Altman runs. It is also the clearest case study you will find of leading a company without owning it.
 - **The number to remember:** $0. That is Altman's direct stake in OpenAI, according to Forbes and the evidence in his own court case.

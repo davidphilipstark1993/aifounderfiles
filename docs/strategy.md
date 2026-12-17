@@ -65,7 +65,7 @@ Not done, deliberately: no commit, push or deploy; no migration; no email sent; 
 - `src/components/NewsletterBand.astro`, `SubscribeForm.astro`: `source` prop; GA events `newsletter_signup` and `newsletter_signup_error` (no email address sent to GA).
 - `astro.config.mjs`: thin topic hubs excluded from the sitemap.
 - `src/pages/editorial-policy.astro`: "How we label evidence".
-- `src/content/files/sample-founder-file.md`: pillar field, evidence-label comment, customers/competitors/lessons sections.
+- `src/content/files/_template-founder-file.md`: pillar field, evidence-label comment, customers/competitors/lessons sections.
 - `src/content/files/maarten-road-exemptions.md` (draft): `pillar: how-they-built-it`.
 
 ## 4. Recommended first 10 flagship articles
