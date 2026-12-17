@@ -2,6 +2,27 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// Editorial-policy fields shared by every collection (master prompt §19). All optional, so existing content still builds;
+// scripts/checks/editorial.mjs decides what public content must have.
+const source = z.object({
+  title: z.string(),
+  url: z.url(),
+  accessed: z.coerce.date().optional(),
+  type: z.enum(['primary', 'news', 'company', 'other']).optional(),
+});
+const factCheck = z.object({
+  verdict: z.enum(['PASS', 'FAIL']),
+  checkedBy: z.string(),
+  checkedDate: z.coerce.date(),
+});
+const sponsored = z.object({ sponsor: z.string(), disclosure: z.string() });
+const editorial = {
+  factCheck: factCheck.optional(),
+  // Last date every claim was re-checked against its sources. Until set, freshness uses updatedDate ?? publishDate.
+  lastVerified: z.coerce.date().optional(),
+  sponsored: sponsored.optional(),
+};
+
 const files = defineCollection({
   loader: glob({ pattern: ['**/*.{md,mdx}', '!**/_*'], base: './src/content/files' }),
   schema: ({ image }) =>
@@ -44,8 +65,9 @@ const files = defineCollection({
       pillar: z.enum(['founder-files', 'company-files', 'how-they-built-it', 'business-models']).default('founder-files'),
       tags: z.array(z.string()),
       heroImage: z.object({ src: image(), alt: z.string() }).optional(),
-      sources: z.array(z.object({ title: z.string(), url: z.url() })),
+      sources: z.array(source),
       draft: z.boolean().default(false),
+      ...editorial,
     }),
 });
 
@@ -62,9 +84,10 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     author: z.string(),
     tags: z.array(z.string()).default([]),
-    sources: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
+    sources: z.array(source).default([]),
     relatedFiles: z.array(z.string()).optional(),
     draft: z.boolean().default(false),
+    ...editorial,
   }),
 });
 

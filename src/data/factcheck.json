@@ -1,0 +1,4 @@
+{
+  "_note": "Fact-check verdicts the Lead records without editing article frontmatter. Key: <collection>/<slug>. A factCheck block in the article's own frontmatter takes precedence. Example: \"files/tony-dinh-typingmind\": {\"verdict\": \"PASS\", \"checkedBy\": \"Fact Checker\", \"checkedDate\": \"2026-11-14\"}",
+  "verdicts": {}
+}

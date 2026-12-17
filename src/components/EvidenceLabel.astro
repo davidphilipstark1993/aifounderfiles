@@ -1,0 +1,26 @@
+---
+/** Inline badge for the five evidence labels in the editorial policy (/editorial-policy/#evidence). */
+export const EVIDENCE_LABELS = ['Confirmed', 'Company-reported', 'Independently reported', 'Estimate', 'Our view'] as const;
+export type EvidenceKind = (typeof EVIDENCE_LABELS)[number];
+interface Props {
+  kind: EvidenceKind;
+}
+const { kind } = Astro.props;
+---
+<a class="evidence" data-evidence={kind} href="/editorial-policy/#evidence" title="How we label evidence">{kind}</a>
+
+<style>
+  .evidence {
+    display: inline-block;
+    padding: 0.05em 0.45em;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    vertical-align: 0.1em;
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,42 @@
+name: Weekly Report
+
+# Mondays 06:00 UTC: the rolling `freshness` issue (stale content, overdue drafts, broken sources) and the
+# orphan-page list. Phase 3 adds the traffic/GSC report here.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch: {}
+
+concurrency:
+  group: weekly-report
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: https://aifounderfiles.com
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+      SENDGRID_FROM_EMAIL: ${{ secrets.SENDGRID_FROM_EMAIL }}
+      SENDGRID_FROM_NAME: ${{ secrets.SENDGRID_FROM_NAME }}
+      ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Freshness report (rolling issue)
+        run: node scripts/checks/freshness.mjs
+      - name: Orphan pages
+        run: npm run build >/dev/null && node scripts/checks/orphans.mjs --report
+      - name: Alert on failure
+        if: failure()
+        run: node scripts/lib/alert.mjs --key weekly-report --title "Weekly Report workflow failed" --body "The Weekly Report workflow failed. Open the run log."

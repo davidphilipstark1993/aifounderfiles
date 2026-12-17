@@ -1,0 +1,56 @@
+name: ci
+
+# Quality gate for every PR and every push to main (master prompt §18). All steps block.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history for the secret scan
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: TypeScript (astro check)
+        run: npx astro check
+      - name: Unit tests
+        run: npm test
+      - name: Build (Zod validates all content)
+        run: npm run build
+      - name: SEO checks
+        run: npm run check:seo
+      - name: JSON-LD
+        run: node scripts/checks/jsonld.mjs
+      - name: Internal links and assets
+        run: node scripts/checks/links.mjs
+      - name: Orphan pages
+        run: node scripts/checks/orphans.mjs
+      - name: Editorial policy
+        run: node scripts/checks/editorial.mjs
+      - name: Affiliate disclosure
+        run: node scripts/checks/affiliate-disclosure.mjs
+      - name: Sponsor eligibility
+        run: node scripts/checks/eligibility.mjs
+      - name: Performance budget
+        run: node scripts/checks/budget.mjs
+      - name: Dependency audit (high and critical)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Secret scan (gitleaks)
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks git --redact --no-banner --exit-code 1 .
