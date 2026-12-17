@@ -1,0 +1,56 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import EntityRelated from '../../components/EntityRelated.astro';
+import EvidenceLabel from '../../components/EvidenceLabel.astro';
+import { getLive, isIndexable, liveRefs, relatedContent, entityUrl } from '../../lib/entities';
+import { companyLd } from '../../lib/schema';
+import { formatDate } from '../../lib/files';
+
+export async function getStaticPaths() {
+  const companies = await getLive('companies');
+  return companies.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const founders = await liveRefs(d.founders);
+const tools = await liveRefs(d.tools);
+const { files, posts } = await relatedContent(entry);
+const indexable = isIndexable(entry);
+const lede = [d.sector, d.businessModel].filter(Boolean).join(' · ');
+const description = `${d.name}: ${d.sector}. What the company does, who founded it and how it uses AI, from sourced reporting.`.slice(0, 160);
+const jsonLd = companyLd({
+  path: Astro.url.pathname,
+  name: d.name,
+  description,
+  website: d.website,
+  founded: d.founded,
+  founders: founders.map((f) => ({ name: f.data.name, path: entityUrl(f) })),
+  lastVerified: d.lastVerified,
+  updated: d.updatedDate,
+});
+---
+<PageLayout title={`${d.name}: company profile`} description={description} label="Company" heading={d.name} lede={lede} noindex={!indexable} jsonLd={jsonLd}>
+  <dl class="entity-facts">
+    {d.founded && (<><dt>Founded</dt><dd>{d.founded}</dd></>)}
+    {d.hq && (<><dt>Headquarters</dt><dd>{d.hq}</dd></>)}
+    {d.stage && (<><dt>Stage</dt><dd>{d.stage}</dd></>)}
+    {d.funding && (<><dt>Funding</dt><dd>{d.funding.source ? <a href={d.funding.source} rel="noopener">{d.funding.amount}</a> : d.funding.amount}</dd></>)}
+    {founders.length > 0 && (<><dt>Founders</dt><dd>{founders.map((f, i) => (<>{i > 0 && ', '}<a href={entityUrl(f)}>{f.data.name}</a></>))}</dd></>)}
+    {tools.length > 0 && (<><dt>AI tools</dt><dd>{tools.map((t, i) => (<>{i > 0 && ', '}<a href={entityUrl(t)}>{t.data.name}</a></>))}</dd></>)}
+    {d.website && (<><dt>Website</dt><dd><a href={d.website} rel="noopener">{new URL(d.website).hostname.replace(/^www\./, '')}</a></dd></>)}
+  </dl>
+  <p>{d.summary}</p>
+  {d.revenueClaims.length > 0 && (
+    <section aria-labelledby="revenue-title">
+      <h2 id="revenue-title">Revenue figures</h2>
+      <ul>
+        {d.revenueClaims.map((r) => (
+          <li><a href={r.source} rel="noopener">{r.value}</a> <EvidenceLabel kind={r.label} /> <span class="label label--muted">as of {formatDate(r.date, 'short')}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <EntityRelated files={files} posts={posts} sources={d.sources} lastVerified={d.lastVerified} />
+  <p><a href="/companies/">All companies</a> · <a href="/founders/">All founders</a></p>
+</PageLayout>

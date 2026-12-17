@@ -1,0 +1,97 @@
+---
+// /ideas/ (hub) and /ideas/<slug>/. Nothing is built until an idea is published.
+import { render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getLive, liveRefs, entityUrl, type IdeaEntry } from '../../lib/entities';
+import { collectionLd, guideLd } from '../../lib/schema';
+import { fileUrl, formatDate, getPublishedFiles } from '../../lib/files';
+
+type Props = { kind: 'hub'; ideas: IdeaEntry[] } | { kind: 'idea'; entry: IdeaEntry };
+
+export async function getStaticPaths() {
+  const ideas = await getLive('ideas');
+  if (ideas.length === 0) return [];
+  return [{ params: { path: undefined }, props: { kind: 'hub', ideas } }, ...ideas.map((entry) => ({ params: { path: entry.id }, props: { kind: 'idea', entry } }))];
+}
+
+const props = Astro.props as Props;
+const files = await getPublishedFiles();
+const skill = { beginner: 'Beginner', intermediate: 'Some experience', advanced: 'Advanced' } as const;
+let Content: Awaited<ReturnType<typeof render>>['Content'] | undefined;
+let tools: Awaited<ReturnType<typeof liveRefs<'tools'>>> = [];
+if (props.kind === 'idea') {
+  ({ Content } = await render(props.entry));
+  tools = await liveRefs(props.entry.data.tools);
+}
+---
+{props.kind === 'hub' && (
+  <PageLayout
+    title="AI Business Ideas, Backed by Real Founders"
+    description="AI business ideas with evidence: what each costs to start, the skills it needs and the founders in our files who have done it."
+    label="Ideas"
+    heading="AI business ideas, backed by evidence"
+    lede="Each idea links to a founder who has done it or to reliable reporting. No made-up income figures."
+    prose={false}
+    jsonLd={collectionLd({ name: 'AI business ideas', path: '/ideas/', description: 'AI business ideas backed by evidence.', items: props.ideas.map((i) => ({ name: i.data.title, path: entityUrl(i) })), trail: [{ name: 'Ideas', path: '/ideas/' }] })}
+  >
+    <ul class="index" role="list">
+      {props.ideas.map((i) => (
+        <li><a class="index__row" href={entityUrl(i)}><span class="index__main"><span class="index__title">{i.data.title}</span><span class="index__sub">{i.data.summary}</span></span><span class="index__meta label label--muted">{i.data.startupCost.band} · {skill[i.data.skillLevel]}{i.data.codingRequired ? ' · Coding' : ' · No code'}</span></a></li>
+      ))}
+    </ul>
+  </PageLayout>
+)}
+
+{props.kind === 'idea' && Content && (() => {
+  const d = props.entry.data;
+  const path = entityUrl(props.entry);
+  return (
+    <PageLayout
+      title={d.title}
+      description={d.summary.slice(0, 160)}
+      label="Business idea"
+      heading={d.title}
+      lede={d.summary}
+      jsonLd={guideLd({ path, headline: d.title, description: d.summary, published: d.publishDate, modified: d.updatedDate ?? d.lastVerified, section: { name: 'Ideas', path: '/ideas/' }, faq: d.faq })}
+    >
+      <dl class="entity-facts">
+        <dt>Cost to start</dt><dd>{d.startupCost.band}{d.startupCost.notes ? ` (${d.startupCost.notes})` : ''}</dd>
+        <dt>Skill level</dt><dd>{skill[d.skillLevel]}</dd>
+        <dt>Coding</dt><dd>{d.codingRequired ? 'Needed' : 'Not needed'}</dd>
+        <dt>Time to first revenue</dt><dd>{d.timeToFirstRevenue === 'unknown' ? 'Unknown: we have no reliable figure' : d.timeToFirstRevenue}</dd>
+        <dt>How it makes money</dt><dd>{d.monetisation.join(', ')}</dd>
+        {tools.length > 0 && (<><dt>Tools</dt><dd>{tools.map((t, i) => (<>{i > 0 && ', '}<a href={entityUrl(t)}>{t.data.name}</a></>))}</dd></>)}
+      </dl>
+      <Content />
+      {d.evidence.length > 0 && (
+        <section aria-labelledby="evidence-title">
+          <h2 id="evidence-title">The evidence</h2>
+          <ul>
+            {d.evidence.map((e) => {
+              const f = e.type === 'founder-file' ? files.find((x) => x.id === e.ref) : undefined;
+              return f ? <li><a href={fileUrl(f)}>{e.label}</a></li> : e.url ? <li><a href={e.url} rel="noopener">{e.label}</a></li> : null;
+            })}
+          </ul>
+        </section>
+      )}
+      {d.steps.length > 0 && (
+        <section aria-labelledby="steps-title">
+          <h2 id="steps-title">How to start</h2>
+          <ol>{d.steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}</ol>
+        </section>
+      )}
+      {d.risks.length > 0 && (
+        <section aria-labelledby="risks-title"><h2 id="risks-title">Risks</h2><ul>{d.risks.map((r) => <li>{r}</li>)}</ul></section>
+      )}
+      {d.faq.length > 0 && (
+        <section aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2>{d.faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</section>
+      )}
+      <section aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources</h2>
+        <p class="label label--muted">Last checked {formatDate(d.lastVerified, 'long')}.</p>
+        <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
+      </section>
+      <p><a href="/ideas/">All ideas</a></p>
+    </PageLayout>
+  );
+})()}

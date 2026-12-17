@@ -7,6 +7,16 @@ import matter from 'gray-matter';
 // One source of truth for the hub threshold, shared with the /topics/ pages.
 import { HUB_MIN_FILES } from './src/lib/site.ts';
 import { isLive } from './src/lib/publishing.mjs';
+import { entityIndex, thinEntityUrls, thinCategoryUrls } from './src/lib/entity-index.mjs';
+import { CATEGORY_MIN_TOOLS } from './src/data/tool-categories.ts';
+import { autolinkPlugin, targetsFrom } from './src/lib/remark-autolink.mjs';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+
+// The Markdown processor Astro itself depends on (not a separately pinned copy), extended with one plugin.
+const astroRequire = createRequire(createRequire(import.meta.url).resolve('astro/package.json'));
+const { satteri } = await import(pathToFileURL(astroRequire.resolve('@astrojs/markdown-satteri')).href);
 
 const SITE_URL = 'https://aifounderfiles.com';
 
@@ -64,11 +74,33 @@ const isThinHub = (page) => {
   return slug !== undefined && (pillarCounts[slug] ?? 0) < HUB_MIN_FILES;
 };
 
+// Astro caches each entry's rendered Markdown keyed on that entry alone (node_modules/.astro/data-store.json,
+// which Vercel's build cache keeps). Auto-links depend on OTHER entries, so when the set of link targets
+// changes, drop the cache and re-render everything rather than serve stale or broken links.
+{
+  const hash = createHash('sha256').update(JSON.stringify(targetsFrom(entityIndex()))).digest('hex');
+  const marker = 'node_modules/.astro/aiff-autolink-targets.hash';
+  const previous = fs.existsSync(marker) ? fs.readFileSync(marker, 'utf8') : '';
+  if (previous !== hash) {
+    fs.rmSync('node_modules/.astro/data-store.json', { force: true });
+    fs.mkdirSync('node_modules/.astro', { recursive: true });
+    fs.writeFileSync(marker, hash);
+  }
+}
+
+// Entity pages that fail the anti-thin rule, and tool categories with too few tools, are noindex: keep them out.
+const thinPaths = new Set([...thinEntityUrls(entityIndex()), ...thinCategoryUrls(CATEGORY_MIN_TOOLS, entityIndex())]);
+
 export default defineConfig({
   site: 'https://aifounderfiles.com',
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  markdown: {
+    // Astro's default processor (Sätteri) with one addition: link the first mention of a founder, company or
+    // tool that has an indexable page (src/lib/remark-autolink.mjs). No indexable pages = no change.
+    processor: satteri({ mdastPlugins: [autolinkPlugin] }),
+  },
   integrations: [
     mdx(),
     sitemap({
@@ -76,6 +108,7 @@ export default defineConfig({
         !page.includes('/subscribed/') &&
         !page.includes('/admin/') &&
         !isThinHub(page) &&
+        !thinPaths.has(new URL(page).pathname) &&
         (hasPublishedFiles || !emptyIndexes.some((p) => page.endsWith(p))) &&
         (hasPublishedPosts || !page.endsWith('/blog/')),
       // One sitemap per content type (sitemap-files-0.xml, sitemap-blog-0.xml, ...); everything else goes to

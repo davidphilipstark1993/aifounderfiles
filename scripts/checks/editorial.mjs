@@ -66,6 +66,60 @@ export function checkItem(item, { factcheck, grandfathered }) {
   return { errors: problems, warnings };
 }
 
+export const MAX_PRICE_AGE_DAYS = 90;
+const daysOld = (d, now) => (now.getTime() - new Date(d).getTime()) / 86_400_000;
+
+/**
+ * Rules for the directory types (master prompt §8–§10). Returns problems for one public item.
+ * - tools: every price has a source and was verified in the last 90 days; pros/cons say how we know
+ *   (schema enforces basis + source); an affiliate tool is marked disclosed.
+ * - comparisons: every criterion has a source for both tools, verified in the last 90 days; at least
+ *   3 criteria and one verdict; the two tools differ.
+ * - ideas: time to first revenue is either "unknown" or backed by the sources; at least one piece of
+ *   evidence; at least 3 steps.
+ * - all three: searchIntent (ideas, comparisons) is unique across the site.
+ */
+export function checkTypeRules(item, now = new Date()) {
+  const id = `${item.collection}/${item.slug}`;
+  const d = item.data;
+  const out = [];
+  if (item.collection === 'tools') {
+    for (const p of d.pricing ?? []) {
+      if (!p.sourceUrl) out.push(`${id}: price "${p.plan}" has no sourceUrl`);
+      if (!p.verifiedDate || daysOld(p.verifiedDate, now) > MAX_PRICE_AGE_DAYS) out.push(`${id}: price "${p.plan}" not verified in the last ${MAX_PRICE_AGE_DAYS} days`);
+    }
+    if (d.affiliate && d.affiliate.disclosed !== true) out.push(`${id}: affiliate tool must set affiliate.disclosed: true`);
+  }
+  if (item.collection === 'comparisons') {
+    if (d.toolA === d.toolB) out.push(`${id}: toolA and toolB are the same`);
+    if ((d.criteria ?? []).length < 3) out.push(`${id}: needs at least 3 sourced criteria`);
+    if ((d.verdicts ?? []).length < 1) out.push(`${id}: needs at least one verdict by use case`);
+    for (const c of d.criteria ?? []) {
+      if (!c.sourceA || !c.sourceB) out.push(`${id}: criterion "${c.name}" needs a source for both tools`);
+      if (!c.verifiedDate || daysOld(c.verifiedDate, now) > MAX_PRICE_AGE_DAYS) out.push(`${id}: criterion "${c.name}" not verified in the last ${MAX_PRICE_AGE_DAYS} days`);
+    }
+  }
+  if (item.collection === 'ideas') {
+    if ((d.evidence ?? []).length < 1) out.push(`${id}: needs at least one piece of evidence (a Founder File or a source)`);
+    if ((d.steps ?? []).length < 3) out.push(`${id}: needs at least 3 steps`);
+    if (!d.timeToFirstRevenue) out.push(`${id}: timeToFirstRevenue must be sourced or "unknown"`);
+  }
+  return out;
+}
+
+/** searchIntent must be unique across ideas and comparisons, so two pages never compete for one search. */
+export function duplicateIntents(items) {
+  const seen = new Map();
+  const out = [];
+  for (const i of items) {
+    const intent = String(i.data.searchIntent ?? '').trim().toLowerCase();
+    if (!intent) continue;
+    if (seen.has(intent)) out.push(`${i.collection}/${i.slug}: searchIntent "${i.data.searchIntent}" is already used by ${seen.get(intent)}`);
+    else seen.set(intent, `${i.collection}/${i.slug}`);
+  }
+  return out;
+}
+
 /** Retired content must keep its URL working: a permanent redirect from it in vercel.json. */
 export function retiredWithoutRedirect(items, redirects) {
   const sources = new Set(redirects.filter((r) => r.permanent || [301, 308].includes(r.statusCode)).map((r) => r.source.replace(/\/?$/, '/')));
@@ -79,7 +133,9 @@ export function runEditorial(now = new Date()) {
   const warnings = [];
   const all = loadContent(undefined, now);
   errors.push(...retiredWithoutRedirect(all, readJson('vercel.json', { redirects: [] }).redirects ?? []));
+  errors.push(...duplicateIntents(all.filter((i) => i.data.status !== 'retired')));
   for (const item of all.filter((i) => i.public)) {
+    errors.push(...checkTypeRules(item, now));
     const r = checkItem(item, { factcheck, grandfathered });
     errors.push(...r.errors);
     warnings.push(...r.warnings);

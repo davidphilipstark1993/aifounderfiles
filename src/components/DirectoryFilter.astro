@@ -1,0 +1,35 @@
+---
+// Filter buttons for a directory list. Works without JavaScript (everything shows); with it, a button hides
+// rows whose data-sector doesn't match. Only shown when there are at least two values to choose from.
+interface Props {
+  values: string[];
+  label?: string;
+}
+const { values, label = 'Filter by sector' } = Astro.props;
+const unique = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en-GB'));
+---
+{unique.length >= 2 && (
+  <div class="dir-filter" role="group" aria-label={label} data-dir-filter hidden>
+    <button type="button" class="tag" aria-pressed="true" data-value="">All</button>
+    {unique.map((v) => <button type="button" class="tag" aria-pressed="false" data-value={v}>{v}</button>)}
+  </div>
+)}
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>('[data-dir-filter]')) {
+    group.hidden = false;
+    const scope = group.parentElement!;
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-value]');
+      if (!btn) return;
+      const value = btn.dataset.value;
+      for (const b of group.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === btn));
+      for (const row of scope.querySelectorAll<HTMLElement>('[data-sector]')) row.hidden = Boolean(value) && row.dataset.sector !== value;
+      for (const sec of scope.querySelectorAll<HTMLElement>('[data-filter-section]')) sec.hidden = !sec.querySelector('[data-sector]:not([hidden])');
+    });
+  }
+</script>
+<style>
+  .dir-filter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+  .dir-filter button { cursor: pointer; font: inherit; }
+  .dir-filter button[aria-pressed='true'] { background: var(--ink); color: var(--white); }
+</style>

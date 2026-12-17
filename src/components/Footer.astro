@@ -3,9 +3,16 @@ import Logo from './Logo.astro';
 import { SITE } from '../lib/site';
 import { getPublishedFiles } from '../lib/files';
 import { getPublishedPosts } from '../lib/blog';
+import { getLive } from '../lib/entities';
 const hasFiles = (await getPublishedFiles()).length > 0;
 const hasPosts = (await getPublishedPosts()).length > 0;
 const year = new Date().getFullYear();
+// Directory sections appear in the footer once they have published entries.
+const sections = [
+  { href: '/tools/', label: 'Tools', live: (await getLive('tools')).length > 0 },
+  { href: '/ideas/', label: 'Ideas', live: (await getLive('ideas')).length > 0 },
+  { href: '/compare/', label: 'Compare', live: (await getLive('comparisons')).length > 0 },
+].filter((x) => x.live);
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -18,6 +25,7 @@ const year = new Date().getFullYear();
         <ul role="list">
           <li><a class="label" href="/about/">About</a></li>
           <li><a class="label" href="/blog/">Blog</a></li>
+          {sections.map((x) => <li><a class="label" href={x.href}>{x.label}</a></li>)}
           <li><a class="label" href="/editorial-policy/">Editorial policy</a></li>
           <li><a class="label" href="/subscribe/">Subscribe</a></li>
           {(hasFiles || hasPosts) && <li><a class="label" href="/rss.xml">RSS</a></li>}

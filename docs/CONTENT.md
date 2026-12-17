@@ -7,8 +7,27 @@ Content is Markdown in `src/content/<collection>/`. Every change goes through a 
 ```sh
 node scripts/new-content.mjs file jane-doe-acme     # Founder File, from _template-founder-file.md
 node scripts/new-content.mjs blog my-post-slug      # blog post, from _template-blog-post.md
+node scripts/new-content.mjs tool lovable           # also: founder, company, idea, comparison
 ```
 The new file starts as `draft: true`, dated today. Templates are `_template-*.md` and are never built.
+
+## Founders, companies, tools, ideas and comparisons
+
+These collections are in `src/content/{founders,companies,tools,ideas,comparisons}/`, and each has a `_template-*.md` that explains its fields. Nothing in them is published yet; the pages appear as soon as you publish an entry.
+
+| Type | URL | Must have before publishing (CI enforces) |
+|---|---|---|
+| Founder | `/founders/<slug>/` | PASS verdict, 2+ sources. To be **indexed**: 150+ word summary and a published Founder File or blog post about them; otherwise the page is noindex and out of the sitemap |
+| Company | `/companies/<slug>/` | same as founders. Every revenue figure is labelled, dated and sourced |
+| Tool | `/tools/<slug>/`, `/tools/category/<cat>/` | PASS verdict, 2+ sources. Every price has a source and was checked in the last 90 days. Pros and cons say how we know. Affiliate tools set `affiliate.disclosed: true`. Categories come from `src/data/tool-categories.ts`; a category page is indexed at 3+ tools |
+| Idea | `/ideas/<slug>/` | PASS verdict, 3+ sources, 1+ evidence, 3+ steps, a unique `searchIntent`, and time to first revenue sourced or "unknown" |
+| Comparison | `/compare/<slug>/` | PASS verdict, 4+ sources, 3+ criteria sourced for both tools and checked in the last 90 days, a verdict by use case, a unique `searchIntent` |
+
+The hub pages (`/tools/`, `/ideas/`, `/compare/`) and their footer links appear with the first published entry.
+
+**Seeded drafts.** `node scripts/seed/entities-from-files.mjs` created draft founder and company entries from the live Founder Files (copied, nothing invented). Before publishing one, rewrite the summary as 150+ words of timeless, sourced prose: the copied lines were written for a dated article and say things like "this year".
+
+**Auto-links.** In Founder Files, blog posts and guides, the first mention of a founder, company or tool with an *indexable* page becomes a link: at most 8 per article, never in headings, quotes, existing links or Sources. Nothing to do by hand. A page that drops out of the index loses its links at the next build.
 
 ## Publishing states (`src/lib/publishing.mjs`)
 

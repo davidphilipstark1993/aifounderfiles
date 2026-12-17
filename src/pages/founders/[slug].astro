@@ -1,0 +1,41 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import EntityRelated from '../../components/EntityRelated.astro';
+import { getLive, isIndexable, liveRefs, relatedContent, entityUrl } from '../../lib/entities';
+import { founderProfileLd } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const founders = await getLive('founders');
+  return founders.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const companies = await liveRefs(d.companies);
+const { files, posts } = await relatedContent(entry);
+const indexable = isIndexable(entry);
+const roleLine = `${d.roles.join(', ')}${companies.length ? `, ${companies.map((c) => c.data.name).join(' and ')}` : ''}`;
+const description = `${d.name}: ${roleLine}. ${d.aiUseCase ?? 'How they use AI in their business, from sourced reporting.'}`.slice(0, 160);
+const jsonLd = founderProfileLd({
+  path: Astro.url.pathname,
+  name: d.name,
+  description,
+  roles: d.roles,
+  birthYear: d.birthYear,
+  links: d.links,
+  companies: companies.map((c) => ({ name: c.data.name, path: entityUrl(c) })),
+  lastVerified: d.lastVerified,
+  updated: d.updatedDate,
+});
+---
+<PageLayout title={`${d.name}: ${d.roles[0]}`} description={description} label="Founder" heading={d.name} lede={roleLine} noindex={!indexable} jsonLd={jsonLd}>
+  <dl class="entity-facts">
+    {d.birthYear && (<><dt>Born</dt><dd>{d.birthYear}</dd></>)}
+    {d.location && (<><dt>Based in</dt><dd>{d.location}</dd></>)}
+    {companies.length > 0 && (<><dt>Company</dt><dd>{companies.map((c, i) => (<>{i > 0 && ', '}<a href={entityUrl(c)}>{c.data.name}</a></>))}</dd></>)}
+    {d.aiUseCase && (<><dt>How they use AI</dt><dd>{d.aiUseCase}</dd></>)}
+  </dl>
+  <p>{d.summary}</p>
+  <EntityRelated files={files} posts={posts} sources={d.sources} lastVerified={d.lastVerified} />
+  <p><a href="/founders/">All founders</a> · <a href="/companies/">All companies</a></p>
+</PageLayout>

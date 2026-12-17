@@ -1,6 +1,8 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { reference } from 'astro:content';
+import { TOOL_CATEGORY_SLUGS } from './data/tool-categories';
 
 // Editorial-policy fields shared by every collection (master prompt §19). All optional, so existing content still builds;
 // scripts/checks/editorial.mjs decides what public content must have.
@@ -95,4 +97,125 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { files, blog };
+// ---------- Entity and directory collections (master prompt §7–§10) ----------
+const loaderFor = (dir: string) => glob({ pattern: ['**/*.{md,mdx}', '!**/_*'], base: `./src/content/${dir}` });
+const EVIDENCE = z.enum(['Confirmed', 'Company-reported', 'Independently reported', 'Estimate', 'Our view']);
+const pubStatus = z.enum(['draft', 'scheduled', 'published', 'retired']).default('draft');
+const common = {
+  status: pubStatus,
+  publishDate: z.coerce.date().optional(),
+  updatedDate: z.coerce.date().optional(),
+  lastVerified: z.coerce.date(),
+  sources: z.array(source),
+  factCheck: factCheck.optional(),
+  sponsored: sponsored.optional(),
+};
+
+const founders = defineCollection({
+  loader: loaderFor('founders'),
+  schema: z.object({
+    name: z.string(),
+    aliases: z.array(z.string()).default([]),
+    roles: z.array(z.string()).min(1),
+    companies: z.array(reference('companies')).default([]),
+    birthYear: z.number().int().min(1900).max(2020).optional(),
+    location: z.string().optional(),
+    links: z.object({ site: z.url().optional(), x: z.url().optional(), linkedin: z.url().optional() }).default({}),
+    // Plain prose, at least 150 words before the page is indexed (scripts/checks/editorial.mjs, src/lib/entity-rules.mjs).
+    summary: z.string(),
+    aiUseCase: z.string().optional(),
+    coverage: z.enum(['built-with-ai', 'behind-the-tools']).default('built-with-ai'),
+    builtWithoutCode: z.boolean().optional(),
+    team: z.enum(['solo', 'team']).optional(),
+    tags: z.array(z.string()).default([]),
+    ...common,
+  }),
+});
+
+const companies = defineCollection({
+  loader: loaderFor('companies'),
+  schema: z.object({
+    name: z.string(),
+    aliases: z.array(z.string()).default([]),
+    website: z.url().optional(),
+    founded: z.coerce.string().optional(),
+    hq: z.string().optional(),
+    sector: z.string(),
+    businessModel: z.string().optional(),
+    stage: z.string().optional(),
+    funding: z.object({ amount: z.string(), date: z.coerce.date().optional(), source: z.url().optional() }).optional(),
+    // Every figure is labelled with the editorial policy's evidence labels and sourced.
+    revenueClaims: z.array(z.object({ value: z.string(), label: EVIDENCE, date: z.coerce.date(), source: z.url() })).default([]),
+    founders: z.array(reference('founders')).default([]),
+    tools: z.array(reference('tools')).default([]),
+    builtWithoutCode: z.boolean().optional(),
+    team: z.enum(['solo', 'team']).optional(),
+    summary: z.string(),
+    ...common,
+  }),
+});
+
+const basis = z.enum(['tested', 'documented', 'reported']);
+const tools = defineCollection({
+  loader: loaderFor('tools'),
+  schema: z.object({
+    name: z.string(),
+    aliases: z.array(z.string()).default([]),
+    vendor: z.string(),
+    website: z.url(),
+    category: z.array(z.enum(TOOL_CATEGORY_SLUGS)).min(1),
+    useCases: z.array(z.string()).default([]),
+    noCode: z.boolean(),
+    summary: z.string(),
+    pricing: z
+      .array(z.object({ plan: z.string(), price: z.number().nonnegative(), currency: z.string().regex(/^[A-Z]{3}$/), period: z.enum(['month', 'year', 'one-off', 'usage']), sourceUrl: z.url(), verifiedDate: z.coerce.date() }))
+      .default([]),
+    freePlan: z.boolean().optional(),
+    freeTrial: z.boolean().optional(),
+    pros: z.array(z.object({ text: z.string(), basis, source: z.url() })).default([]),
+    cons: z.array(z.object({ text: z.string(), basis, source: z.url() })).default([]),
+    affiliate: z.object({ slug: z.string(), programme: z.string(), disclosed: z.literal(true) }).optional(),
+    alternatives: z.array(reference('tools')).default([]),
+    usedBy: z.array(z.object({ founder: reference('founders').optional(), company: reference('companies').optional(), file: z.string(), note: z.string().optional() })).default([]),
+    ...common,
+  }),
+});
+
+const ideas = defineCollection({
+  loader: loaderFor('ideas'),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    // One line, unique across the site: the search this page answers.
+    searchIntent: z.string(),
+    startupCost: z.object({ band: z.enum(['£0', '<£100', '<£1k', '£1k+']), notes: z.string().optional() }),
+    skillLevel: z.enum(['beginner', 'intermediate', 'advanced']),
+    codingRequired: z.boolean(),
+    // Give a source in `sources`, or write "unknown".
+    timeToFirstRevenue: z.string(),
+    monetisation: z.array(z.enum(['affiliate', 'digital-product', 'service', 'saas', 'ads', 'sponsorship'])).min(1),
+    tools: z.array(reference('tools')).default([]),
+    evidence: z.array(z.object({ type: z.enum(['founder-file', 'source']), ref: z.string().optional(), url: z.url().optional(), label: z.string() })).default([]),
+    risks: z.array(z.string()).default([]),
+    steps: z.array(z.object({ name: z.string(), text: z.string() })).default([]),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    ...common,
+  }),
+});
+
+const comparisons = defineCollection({
+  loader: loaderFor('comparisons'),
+  schema: z.object({
+    toolA: reference('tools'),
+    toolB: reference('tools'),
+    searchIntent: z.string(),
+    title: z.string(),
+    description: z.string(),
+    criteria: z.array(z.object({ name: z.string(), a: z.string(), b: z.string(), sourceA: z.url(), sourceB: z.url(), verifiedDate: z.coerce.date() })).default([]),
+    verdicts: z.array(z.object({ useCase: z.string(), pick: z.enum(['a', 'b', 'depends']), reasoning: z.string() })).default([]),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    ...common,
+  }),
+});
+
+export const collections = { files, blog, founders, companies, tools, ideas, comparisons };
