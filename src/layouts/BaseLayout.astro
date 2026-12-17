@@ -12,6 +12,7 @@ import serifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AdSlot from '../components/AdSlot.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { SITE } from '../lib/site';
 
 interface Props {
@@ -56,14 +57,52 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>document.documentElement.classList.add('js');</script>
 
-    <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-1Z82S4LNVM"></script>
+    <!--
+      Google Analytics 4 only after consent (see ConsentBanner). Consent Mode v2 defaults are all "denied",
+      set before gtag.js can exist; gtag.js itself is injected only when the visitor accepts.
+    -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-1Z82S4LNVM');
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+      window.aiffLoadGA = function () {
+        if (window.__aiffGA) return;
+        window.__aiffGA = true;
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-1Z82S4LNVM';
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', 'G-1Z82S4LNVM');
+      };
+      try { var c = JSON.parse(localStorage.getItem('aiff_consent') || 'null'); if (c && c.analytics === 'granted') window.aiffLoadGA(); } catch (e) {}
+    </script>
+    <!-- First-party, cookieless counts (api/collect.ts): path, event and referring host only. -->
+    <script is:inline>
+      (function () {
+        if (!/aifounderfiles\.com$/.test(location.hostname)) { window.aiffTrack = function () {}; return; }
+        var ref = '';
+        try { if (document.referrer) { var h = new URL(document.referrer).hostname; if (h !== location.hostname) ref = h; } } catch (e) {}
+        var send = function (event, props) {
+          try {
+            var body = JSON.stringify({ path: location.pathname, referrerHost: ref, event: event, props: props || {} });
+            if (navigator.sendBeacon) navigator.sendBeacon('/api/collect/', new Blob([body], { type: 'text/plain' }));
+            else fetch('/api/collect/', { method: 'POST', body: body, keepalive: true });
+          } catch (e) {}
+        };
+        window.aiffTrack = send;
+        if (location.pathname.indexOf('/admin') !== 0) send('pageview');
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest && e.target.closest('a[href]');
+          if (!a) return;
+          var u;
+          try { u = new URL(a.href, location.href); } catch (x) { return; }
+          if (a.dataset.track) send(a.dataset.track);
+          else if (u.hostname === location.hostname && u.pathname.indexOf('/go/') === 0) send('affiliate_click');
+          else if (u.hostname !== location.hostname && /^https?:$/.test(u.protocol)) send('outbound_click', { host: u.hostname });
+        }, true);
+      })();
     </script>
 
     <title>{pageTitle}</title>
@@ -118,5 +157,6 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     </main>
     {adSlot && <AdSlot placement="sitewide" tone="rule" />}
     <Footer />
+    <ConsentBanner />
   </body>
 </html>

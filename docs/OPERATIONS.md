@@ -6,10 +6,10 @@ How the site runs day to day without development work. The control plane is **Gi
 
 | Workflow | Schedule (UTC) | Does | On failure |
 |---|---|---|---|
-| `daily-ops.yml` | 05:30, 17:30 | Supabase keep-alive, live health checks, TLS expiry | `ops-alert` issue per problem (closes itself on recovery) + email |
+| `daily-ops.yml` | 05:30, 17:30 | Supabase keep-alive, live health checks, TLS expiry, Search Console fetch (once its secret exists) | `ops-alert` issue per problem (closes itself on recovery) + email |
 | `daily-rebuild.yml` | 00:10 | asks Vercel for a deploy so date-driven changes go live | (Phase 4 adds retries and alerts) |
 | `weekly-newsletter-send.yml` | Sun 08:00, 10:00, 13:00 | sends the oldest approved PDF issue; one issue per ISO week | `ops-alert` issue `weekly-newsletter-send` + email |
-| `weekly-report.yml` | Mon 06:00 | rolling `freshness` issue (overdue drafts, stale content, broken sources, pre-gate items) + orphan list | `ops-alert` `weekly-report` |
+| `weekly-report.yml` | Mon 06:00 | weekly performance report (issue labelled `report`), rolling `freshness` issue (overdue drafts, stale content, broken sources, pre-gate items) + orphan list | `ops-alert` `weekly-report` |
 | `ci.yml` | every PR and push to `main` | the quality gate below | the PR shows red |
 
 GitHub starts scheduled jobs late, sometimes by hours. That is why the send and the checks have several slots.
@@ -106,3 +106,47 @@ The `freshness` issue is rewritten every Monday. Work through it top to bottom. 
 ## Dependencies
 
 Dependabot opens weekly PRs for npm and GitHub Actions. Merge them when CI is green. 7 moderate advisories remain (css-what and fflate, through satori and the OG image tooling); their fixes need major upgrades, so they wait for Dependabot. CI blocks only high and critical advisories.
+
+## Measurement
+
+**Cookieless counts (always on).** Every page sends one beacon to `/api/collect/`: `{path, referrerHost, event}`. Events: `pageview`, `subscribe_view` (form half visible), `subscribe_submit`, `subscribe_confirmed`, `affiliate_click` (links to `/go/`), `outbound_click` (destination host only), `sponsor_enquiry`, `product_click`. Add `data-track="product_click"` (or another event from the list) to any link to count it. Stored as daily totals in `analytics_daily`: no cookie, IP, user agent or ID. Bots are dropped, and each IP hash is limited to 60 events a minute. Kill switch: `flags.collect`.
+
+**Google Analytics** loads only after a visitor clicks "Accept analytics" in the cookie notice (Consent Mode v2 defaults to denied). Expect GA numbers well below the first-party counts.
+
+```sql
+-- page views per day, last 14 days
+select date, sum(count) from analytics_daily where event = 'pageview' and date > current_date - 14 group by 1 order by 1;
+-- top pages this week
+select path, sum(count) v from analytics_daily where event = 'pageview' and date > current_date - 7 group by 1 order by 2 desc limit 20;
+-- where readers come from
+select ref_host, sum(count) from analytics_daily where event = 'pageview' and ref_host <> '' and date > current_date - 30 group by 1 order by 2 desc;
+```
+
+**Search Console.** `scripts/gsc/fetch.mjs` (in daily-ops) fills `gsc_daily`: 16 months on the first run, then the last 10 days on each run. Daily SEO work starts from:
+```sql
+select * from gsc_opportunities limit 30;   -- positions 5–20, 50+ impressions, CTR under 3%, last 28 days
+```
+Without the API secret, import CSV exports with `scripts/gsc/import-csv.mjs` (rows go to `gsc_import_rows`). Resubmit the sitemap: `node scripts/gsc/submit-sitemap.mjs` (needs the secret).
+
+**Weekly report.** Every Monday an issue labelled `report` ("Weekly report 2026-W52") lists traffic, top pages and referrers, the subscribe funnel, affiliate and outbound clicks, subscriber counts, and GSC totals, movers and opportunities. Read it with `gh issue list --label report` and `gh issue view <n>`. Run it now: `gh workflow run weekly-report.yml`.
+
+## Revenue and costs (ledger)
+
+Nothing is seeded. Record only real, evidenced figures; never estimates.
+
+```sql
+insert into cost_entries (date, category, vendor, description, amount, currency, recurring, evidence_url)
+values ('2026-12-01', 'domain', 'Namecheap', 'aifounderfiles.com renewal', 0.00, 'GBP', 'yearly', 'link to the invoice');
+
+insert into revenue_entries (date, stream, source_ref, description, gross, fees, currency, status, evidence_url, created_by)
+values ('2027-01-31', 'affiliate', 'network-statement-2027-01', 'Example network January statement', 0.00, 0.00, 'USD', 'confirmed', 'link', 'lead');
+
+insert into fx_rates (date, currency, gbp_rate, source) values ('2027-01-31', 'USD', 0.79, 'ECB reference rate');  -- GBP per 1 unit
+
+select * from v_monthly_pnl;   -- GBP per month; `unconverted` counts entries whose currency has no rate yet
+```
+Statuses: `expected` (not counted), `confirmed`, `paid` (both counted), `refunded` (not counted). Affiliate network figures go in `affiliate_conversions` (source `network-report` or `manual`) as well as `revenue_entries` once paid.
+
+## Dependencies and the lockfile
+
+**Never commit a `package-lock.json` generated on macOS** without checking it: `npm ci` on Linux rejects it (Astro's wasm32 fallback entries). When `package.json` changes on a branch, the `lockfile` workflow regenerates the lockfile on Linux. Download it with `gh run download <run-id> -n package-lock` and commit it. Dependabot PRs are already correct.

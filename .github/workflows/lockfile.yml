@@ -1,0 +1,35 @@
+name: lockfile
+
+# npm on macOS writes a package-lock.json that `npm ci` on Linux rejects (it leaves out nested optional
+# entries for Astro's wasm32 fallback packages). Whenever package.json changes on a branch, this
+# regenerates the lockfile on Linux and uploads it as the `package-lock` artifact:
+#   gh run download <run-id> -n package-lock   →  commit that package-lock.json to the branch.
+# Dependabot already runs on Linux, so its PRs don't need this.
+on:
+  push:
+    branches-ignore: [main]
+    paths: [package.json]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Regenerate and prove it installs
+        run: |
+          npm install --package-lock-only --no-audit --no-fund
+          npm ci --no-audit --no-fund
+          if git diff --quiet package-lock.json; then echo "::notice::package-lock.json was already correct for Linux."; else echo "::warning::package-lock.json needed regenerating: download the artifact and commit it."; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-lock
+          path: package-lock.json
+          retention-days: 3

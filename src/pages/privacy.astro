@@ -7,11 +7,11 @@ const description = 'How AI Founder Files collects, uses, shares and keeps perso
 <PageLayout
   title="Privacy Policy"
   description={description}
-  jsonLd={simplePageLd({ name: 'Privacy policy', path: '/privacy/', description, dateModified: '2026-10-06' })}
+  jsonLd={simplePageLd({ name: 'Privacy policy', path: '/privacy/', description, dateModified: '2026-12-17' })}
   label="Privacy"
   heading="Privacy policy"
 >
-  <p><strong>Last updated:</strong> 6 October 2026</p>
+  <p><strong>Last updated:</strong> 17 December 2026</p>
 
   <h2>Who we are</h2>
   <p>
@@ -23,7 +23,8 @@ const description = 'How AI Founder Files collects, uses, shares and keeps perso
     <li><strong>Newsletter subscribers:</strong> your email address, the date and time you subscribed, which form you used, and that you ticked the consent box. We record when emails are sent to you and when you unsubscribe or an address bounces.</li>
     <li><strong>Emails you send us:</strong> your email address and whatever you tell us.</li>
     <li><strong>Server logs:</strong> our hosting provider (Vercel) processes technical data such as IP address and browser type to deliver the site and keep it secure.</li>
-    <li><strong>Analytics:</strong> we use Google Analytics to see how visitors use the site, such as which pages are viewed, roughly where visitors are located, and what device and browser they use. Google Analytics sets cookies and receives your IP address and this usage data.</li>
+    <li><strong>Anonymous page counts:</strong> for every visit we count which page was viewed, the website that sent you (its domain only, such as google.com) and a few actions such as starting a newsletter signup or clicking a link to another site. We keep these only as totals per day. We set no cookie and store no IP address, browser details or any identifier for this, so the counts can’t be linked to you.</li>
+    <li><strong>Google Analytics, only if you agree:</strong> if you click “Accept analytics” in the cookie notice, we load Google Analytics, which sets cookies and receives your IP address and usage data such as pages viewed, approximate location, device and browser. If you click “Reject”, or make no choice, Google Analytics is not loaded at all.</li>
   </ul>
   <p>This site doesn’t use advertising cookies.</p>
   <p>Where we promote our other sites or a recommended resource, we count how many times each promotion was seen and clicked, as totals per day. We store no cookie, IP address or other identifier for this, so it can’t be traced to you. If you click through, the link carries a source tag (utm_source=aifounderfiles) so the destination site knows the visit came from us.</p>
@@ -33,8 +34,17 @@ const description = 'How AI Founder Files collects, uses, shares and keeps perso
     <li>To send you the weekly newsletter: <strong>your consent</strong> (UK GDPR Article 6(1)(a)). You can withdraw it at any time.</li>
     <li>To reply to your emails and handle correction requests: <strong>legitimate interests</strong> (Article 6(1)(f)).</li>
     <li>To keep the site secure and running: <strong>legitimate interests</strong> (Article 6(1)(f)).</li>
-    <li>To understand how the site is used and improve it (Google Analytics): <strong>legitimate interests</strong> (Article 6(1)(f)).</li>
+    <li>Google Analytics: <strong>your consent</strong> (Article 6(1)(a)), given in the cookie notice. You can withdraw it at any time with “Cookie settings” at the foot of every page.</li>
+    <li>Anonymous page counts and abuse protection: <strong>legitimate interests</strong> (Article 6(1)(f)), in understanding which articles are read and keeping our forms usable. These counts don’t identify anyone.</li>
   </ul>
+
+  <h2 id="analytics">Cookies and analytics</h2>
+  <p>
+    The only cookies on this site are Google Analytics cookies (names beginning <code>_ga</code>), and they are set only after you click “Accept analytics”. Your choice is saved in your browser’s local storage (the key <code>aiff_consent</code>, holding your choice and the date) so we don’t ask on every page. To change it, use <a href="#analytics" data-consent-open>Cookie settings</a>; choosing “Reject” also deletes any Google Analytics cookies already set. Google Consent Mode is set to “denied” for everything by default.
+  </p>
+  <p>
+    To stop our forms and counters being flooded by automated traffic, we briefly work out a one-way code from your IP address, mixed with a secret value that changes every day. We store that code for no more than two days, never the IP address itself, and it can’t be turned back into your address.
+  </p>
 
   <h2>Who we share it with</h2>
   <p>

@@ -1,7 +1,7 @@
 name: Weekly Report
 
 # Mondays 06:00 UTC: the rolling `freshness` issue (stale content, overdue drafts, broken sources) and the
-# orphan-page list. Phase 3 adds the traffic/GSC report here.
+# orphan-page list, and the weekly performance report (traffic, subscribers, affiliate clicks, GSC).
 on:
   schedule:
     - cron: '0 6 * * 1'
@@ -22,6 +22,8 @@ jobs:
     env:
       SITE_URL: https://aifounderfiles.com
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
       SENDGRID_FROM_EMAIL: ${{ secrets.SENDGRID_FROM_EMAIL }}
       SENDGRID_FROM_NAME: ${{ secrets.SENDGRID_FROM_NAME }}
@@ -33,6 +35,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Weekly performance report (issue labelled report)
+        run: node scripts/reports/weekly.mjs
       - name: Freshness report (rolling issue)
         run: node scripts/checks/freshness.mjs
       - name: Orphan pages
