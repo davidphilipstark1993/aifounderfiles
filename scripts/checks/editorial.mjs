@@ -99,6 +99,12 @@ export function checkTypeRules(item, now = new Date()) {
       if (!c.verifiedDate || daysOld(c.verifiedDate, now) > MAX_PRICE_AGE_DAYS) out.push(`${id}: criterion "${c.name}" not verified in the last ${MAX_PRICE_AGE_DAYS} days`);
     }
   }
+  if (item.collection === 'products') {
+    // On sale needs a real checkout link and a delivery file; nothing can be "on sale" without both.
+    if (d.status === 'on-sale' && (!d.checkoutUrl || d.checkoutProvider === 'none')) out.push(`${id}: on sale but no checkoutProvider/checkoutUrl`);
+    if (d.status === 'on-sale' && !d.deliveryFile) out.push(`${id}: on sale but no deliveryFile`);
+    if (d.status === 'on-sale' && (d.price == null || !d.currency)) out.push(`${id}: on sale needs a numeric price and currency (shown in structured data)`);
+  }
   if (item.collection === 'ideas') {
     if ((d.evidence ?? []).length < 1) out.push(`${id}: needs at least one piece of evidence (a Founder File or a source)`);
     if ((d.steps ?? []).length < 3) out.push(`${id}: needs at least 3 steps`);
@@ -136,6 +142,7 @@ export function runEditorial(now = new Date()) {
   errors.push(...duplicateIntents(all.filter((i) => i.data.status !== 'retired')));
   for (const item of all.filter((i) => i.public)) {
     errors.push(...checkTypeRules(item, now));
+    if (COLLECTIONS[item.collection].ownProduct) continue;
     const r = checkItem(item, { factcheck, grandfathered });
     errors.push(...r.errors);
     warnings.push(...r.warnings);

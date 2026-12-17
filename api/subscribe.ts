@@ -1,10 +1,16 @@
 // POST /api/subscribe — runs as a Vercel Function; the rest of the site stays static.
-// Order matters (same as listentruecrime.com): save the subscriber FIRST, then sync to SendGrid,
-// then send the welcome email. A provider failure is logged and never loses the subscriber.
+// Double opt-in (flag double_opt_in, on once migration 006 is applied): save the address as `pending` with a
+// hashed, 7-day, single-use token and email the confirm link. /api/confirm activates it, syncs it to SendGrid
+// and sends the welcome email. Already-active addresses get no email and the same response (no enumeration).
+// Single opt-in (flag off / before 006), unchanged from before: save FIRST, then sync to SendGrid, then welcome.
+// A provider failure is logged and never loses the subscriber.
 import { env, SITE_URL } from '../lib/newsletter/env.js';
 import { adminClient } from '../lib/newsletter/supabase.js';
 import { removeUnsubscribe, sendBatch, unsubscribeGroupId, upsertContact } from '../lib/newsletter/sendgrid.js';
-import { renderWelcome } from '../lib/newsletter/templates.js';
+import { renderConfirm, renderWelcome } from '../lib/newsletter/templates.js';
+import { newConfirmToken } from '../lib/newsletter/tokens.js';
+import { planSubscribe, type ExistingSubscriber } from '../lib/newsletter/optin.js';
+import { flagEnabled, ipHash, withinRateLimit } from '../lib/ops/privacy.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -64,6 +70,41 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const supabase = adminClient();
+
+  // 10 attempts per IP per hour (hashed, daily salt; fails open if the limiter is unavailable).
+  if (!(await withinRateLimit(supabase, ipHash(request, 'subscribe'), 10, 3600))) return fail('Too many attempts. Please try again later.', 429);
+
+  if (await flagEnabled(supabase, 'double_opt_in', false)) {
+    const { data: row } = await supabase.from('newsletter_subscribers').select('id, status, welcome_sent').eq('email', email).maybeSingle();
+    const plan = planSubscribe(row as ExistingSubscriber | null, true);
+    if (plan.action === 'pending') {
+      const t = newConfirmToken();
+      const { error } = await supabase.from('newsletter_subscribers').upsert(
+        {
+          email,
+          source: (input.source || 'unknown').slice(0, 60),
+          consent: true,
+          consent_at: new Date().toISOString(),
+          status: 'pending',
+          status_changed_at: new Date().toISOString(),
+          confirm_token_hash: t.hash,
+          confirm_expires_at: t.expiresAt,
+        },
+        { onConflict: 'email' },
+      );
+      if (error) {
+        console.error('subscribe: could not save pending subscriber:', error.message);
+        return fail('Something went wrong. Please try again in a moment.', 500);
+      }
+      try {
+        await sendBatch([email], renderConfirm(`${SITE_URL}/api/confirm/?token=${t.token}`), { unsubscribe: 'none' });
+      } catch (err) {
+        console.error('subscribe: confirmation email failed:', err instanceof Error ? err.message : err);
+        return fail('We couldn’t send the confirmation email. Please try again in a moment.', 503);
+      }
+    }
+    return isForm ? redirect('/check-your-inbox/') : json({ ok: true, confirm: true });
+  }
 
   const { data: existing } = await supabase
     .from('newsletter_subscribers')

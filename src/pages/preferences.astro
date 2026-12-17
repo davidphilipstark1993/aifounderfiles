@@ -1,0 +1,77 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+<PageLayout
+  title="Email preferences"
+  description="Choose which emails you get from AI Founder Files."
+  label="Your emails"
+  heading="Email preferences"
+  lede="Choose what we send you. Every option is off unless you turn it on, apart from the weekly Founder File you signed up for."
+  noindex
+  prose={false}
+  adSlot={false}
+>
+  <div class="prefs" data-prefs>
+    <noscript><p>This page needs JavaScript. To stop all emails, use the “Unsubscribe” link at the bottom of any email from us.</p></noscript>
+    <p class="prefs__status" data-status role="status">Loading your preferences…</p>
+    <form class="prefs__form" data-form hidden>
+      <p class="label label--muted">For <span data-email></span></p>
+      <label><input type="checkbox" name="weekly" /> <strong>The weekly Founder File</strong>: one founder, every Sunday.</label>
+      <label><input type="checkbox" name="digest" /> <strong>Blog digest</strong>: our shorter posts, at most once a week.</label>
+      <label><input type="checkbox" name="offers" /> <strong>Products and offers</strong>: occasional emails about our own guides and tools. Never anyone else’s.</label>
+      <div class="prefs__actions">
+        <button type="submit" class="btn">Save preferences</button>
+        <button type="button" class="btn btn--ghost" data-unsubscribe>Unsubscribe from everything</button>
+      </div>
+    </form>
+  </div>
+</PageLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-prefs]')!;
+  const status = root.querySelector<HTMLElement>('[data-status]')!;
+  const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+  const q = new URLSearchParams(location.search);
+  const s = q.get('s') ?? '';
+  const t = q.get('t') ?? '';
+  const names = ['weekly', 'digest', 'offers'] as const;
+  const say = (text: string) => (status.textContent = text);
+
+  async function call(method: 'GET' | 'POST', body?: Record<string, unknown>) {
+    const url = method === 'GET' ? `/api/preferences/?s=${encodeURIComponent(s)}&t=${encodeURIComponent(t)}` : '/api/preferences/';
+    const res = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify({ s, t, ...body }) : undefined });
+    return (await res.json().catch(() => ({ ok: false, error: 'Something went wrong. Please try again.' }))) as { ok: boolean; error?: string; email?: string; status?: string; prefs?: Record<string, boolean> };
+  }
+
+  function show(data: Awaited<ReturnType<typeof call>>) {
+    if (!data.ok) return say(data.error ?? 'Something went wrong.');
+    if (data.email) root.querySelector('[data-email]')!.textContent = data.email;
+    for (const n of names) (form.elements.namedItem(n) as HTMLInputElement).checked = Boolean(data.prefs?.[n]);
+    form.hidden = false;
+    say(data.status === 'unsubscribed' ? 'You’re unsubscribed. To get emails again, subscribe on the Subscribe page.' : '');
+    if (data.status === 'unsubscribed') form.hidden = true;
+  }
+
+  if (!s || !t) say('Open this page from the “Email preferences” link in one of our emails.');
+  else call('GET').then(show).catch(() => say('We couldn’t reach the server. Please try again.'));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const prefs = Object.fromEntries(names.map((n) => [n, (form.elements.namedItem(n) as HTMLInputElement).checked]));
+    say('Saving…');
+    const data = await call('POST', { prefs });
+    show(data);
+    if (data.ok && data.status !== 'unsubscribed') say('Saved.');
+  });
+  root.querySelector('[data-unsubscribe]')!.addEventListener('click', async () => {
+    say('Unsubscribing…');
+    show(await call('POST', { prefs: { weekly: false, digest: false, offers: false }, unsubscribe: true }));
+  });
+</script>
+
+<style>
+  .prefs__form { display: grid; gap: 1rem; max-width: 40rem; }
+  .prefs__form label { display: flex; gap: 0.6rem; align-items: baseline; }
+  .prefs__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+  .prefs__status:empty { display: none; }
+</style>

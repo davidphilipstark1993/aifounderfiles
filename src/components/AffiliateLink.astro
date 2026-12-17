@@ -1,0 +1,17 @@
+---
+// <AffiliateLink slug="tool-name" placement="tool-page">Try Tool</AffiliateLink>
+// Always goes through /go/<slug>/ (counted, no PII) with rel="sponsored nofollow noopener".
+// The page must also render <AffiliateDisclosure /> near the top: pages do this automatically for
+// content whose body uses <AffiliateLink> or links to /go/ (src/lib/affiliate-disclosure.ts).
+import { AFFILIATES } from '../../lib/affiliates/registry';
+interface Props {
+  slug: string;
+  placement?: string;
+  class?: string;
+}
+const { slug, placement = 'inline', class: className } = Astro.props;
+const known = AFFILIATES.some((a) => a.slug === slug);
+if (!known && import.meta.env.PROD) throw new Error(`AffiliateLink: "${slug}" is not in src/data/affiliates.json`);
+const href = `/go/${slug}/${placement ? `?p=${encodeURIComponent(placement)}` : ''}`;
+---
+<a href={href} class={className} rel="sponsored nofollow noopener" target="_blank" data-affiliate={slug}><slot /><span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>

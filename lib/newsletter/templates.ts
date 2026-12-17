@@ -20,6 +20,8 @@ const MONO = "'JetBrains Mono','Courier New',Courier,monospace";
 
 /** SendGrid swaps this tag for the recipient's one-click unsubscribe URL (needs an unsubscribe group). */
 export const UNSUBSCRIBE_TAG = '%asm_group_unsubscribe_raw_url%';
+/** Replaced per recipient with their signed /preferences/ link (sendBatch `prefsFor`). */
+export const PREFS_TAG = '-aiff_prefs_url-';
 
 export const esc = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -79,7 +81,7 @@ const footerHtml = (reason: string, withUnsubscribe: boolean) => `
 <p style="margin:0;font-family:${MONO};font-size:11px;letter-spacing:1px;text-transform:uppercase;color:${C.graphite};">
   <a href="${SITE_URL}/" style="color:${C.ink};">aifounderfiles.com</a>${
     withUnsubscribe
-      ? ` &nbsp;·&nbsp; <a href="${UNSUBSCRIBE_TAG}" style="color:${C.ink};">Unsubscribe</a>`
+      ? ` &nbsp;·&nbsp; <a href="${PREFS_TAG}" style="color:${C.ink};">Email preferences</a> &nbsp;·&nbsp; <a href="${UNSUBSCRIBE_TAG}" style="color:${C.ink};">Unsubscribe</a>`
       : ''
   }
 </p>`;
@@ -92,12 +94,14 @@ const button = (href: string, label: string) => `
 </tr></table>`;
 
 /** Welcome email sent when someone subscribes. */
-export function renderWelcome(opts: { unsubscribeAvailable: boolean }): Message {
+export function renderWelcome(opts: { unsubscribeAvailable: boolean; downloads?: { title: string; url: string }[] }): Message {
+  const downloads = opts.downloads ?? [];
   const body = `
 <p style="margin:0 0 14px;font-family:${MONO};font-weight:700;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:${C.signal};">You're on the list</p>
 <h1 style="margin:0 0 18px;font-family:${SANS};font-weight:900;font-size:34px;line-height:1;letter-spacing:-0.8px;text-transform:uppercase;color:${C.ink};">${esc(SITE_TAGLINE)}</h1>
 <p style="margin:0 0 16px;font-family:${SERIF};font-size:17px;line-height:1.55;color:${C.ink};">Thanks for subscribing. Every week we open one file: the founder, the product, the funding and the business model behind a new AI company, told in full.</p>
 <p style="margin:0 0 24px;font-family:${SERIF};font-size:17px;line-height:1.55;color:${C.ink};">Each file arrives in your inbox on Sunday as a PDF you can read, save or share.</p>
+${downloads.map((d) => `<p style="margin:0 0 12px;font-family:${SERIF};font-size:17px;line-height:1.55;color:${C.ink};">Your download: <a href="${d.url}" style="color:${C.signal};">${esc(d.title)}</a> (link valid for 7 days)</p>`).join('')}
 ${button(SITE_URL + '/about/', 'About AI Founder Files')}`;
   const text = `You're on the list.
 
@@ -105,10 +109,10 @@ ${SITE_TAGLINE}
 
 Thanks for subscribing. Every week we open one file: the founder, the product, the funding and the business model behind a new AI company, told in full.
 
-Each file arrives in your inbox on Sunday as a PDF you can read, save or share.\n\nAbout AI Founder Files: ${SITE_URL}/about/
+Each file arrives in your inbox on Sunday as a PDF you can read, save or share.\n${downloads.map((d) => `\nYour download: ${d.title} (link valid for 7 days): ${d.url}`).join('')}\n\nAbout AI Founder Files: ${SITE_URL}/about/
 
 --
-You're receiving this because you subscribed at aifounderfiles.com.${opts.unsubscribeAvailable ? `\nUnsubscribe: ${UNSUBSCRIBE_TAG}` : ''}
+You're receiving this because you subscribed at aifounderfiles.com.${opts.unsubscribeAvailable ? `\nEmail preferences: ${PREFS_TAG}\nUnsubscribe: ${UNSUBSCRIBE_TAG}` : ''}
 `;
   return {
     subject: "You're on the list: AI Founder Files",
@@ -168,6 +172,7 @@ Read the file: ${url}
 
 --
 You're receiving this because you subscribed at aifounderfiles.com.
+Email preferences: ${PREFS_TAG}
 Unsubscribe: ${UNSUBSCRIBE_TAG}
 `;
 
@@ -221,6 +226,7 @@ ${paragraphs.join('\n\n')}${paragraphs.length ? '\n\n' : ''}Download the PDF: ${
 
 --
 You're receiving this because you subscribed at aifounderfiles.com.
+Email preferences: ${PREFS_TAG}
 Unsubscribe: ${UNSUBSCRIBE_TAG}
 `;
 
@@ -235,4 +241,40 @@ Unsubscribe: ${UNSUBSCRIBE_TAG}
     text,
     categories: [`issue-${issue.issueNumber}`],
   };
+}
+
+/** Double opt-in: the one email someone gets before they confirm. Transactional: no unsubscribe needed. */
+export function renderConfirm(confirmUrl: string): Message {
+  const body = `
+<p style="margin:0 0 14px;font-family:${MONO};font-weight:700;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:${C.signal};">One more step</p>
+<h1 style="margin:0 0 18px;font-family:${SANS};font-weight:900;font-size:30px;line-height:1.05;letter-spacing:-0.6px;text-transform:uppercase;color:${C.ink};">Confirm your subscription</h1>
+<p style="margin:0 0 16px;font-family:${SERIF};font-size:17px;line-height:1.55;color:${C.ink};">Someone, hopefully you, asked to get AI Founder Files by email. Press the button to confirm. The link works for 7 days.</p>
+${button(confirmUrl, 'Confirm my subscription')}
+<p style="margin:0;font-family:${SERIF};font-size:15px;line-height:1.5;color:${C.graphite};">If it wasn't you, ignore this email: you won't hear from us again.</p>`;
+  const text = `Confirm your subscription to AI Founder Files
+
+Someone, hopefully you, asked to get AI Founder Files by email. Open this link to confirm (it works for 7 days):
+
+${confirmUrl}
+
+If it wasn't you, ignore this email: you won't hear from us again.
+`;
+  return {
+    subject: 'Confirm your subscription: AI Founder Files',
+    html: shell({ preheader: 'Confirm your subscription to AI Founder Files.', headerRight: 'Confirm', body, footer: footerHtml('You are receiving this because this address was entered at aifounderfiles.com.', false) }),
+    text,
+    categories: ['confirm'],
+  };
+}
+
+/** Product delivery (§14): sent once per paid order, with a 7-day download link. Transactional. */
+export function renderOrder(o: { title: string; url: string }): Message {
+  const body = `
+<p style="margin:0 0 14px;font-family:${MONO};font-weight:700;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:${C.signal};">Thank you</p>
+<h1 style="margin:0 0 18px;font-family:${SANS};font-weight:900;font-size:30px;line-height:1.05;letter-spacing:-0.6px;text-transform:uppercase;color:${C.ink};">${esc(o.title)}</h1>
+<p style="margin:0 0 16px;font-family:${SERIF};font-size:17px;line-height:1.55;color:${C.ink};">Your download is ready. The link works for 7 days; save the file somewhere safe.</p>
+${button(o.url, 'Download')}
+<p style="margin:0;font-family:${SERIF};font-size:15px;line-height:1.5;color:${C.graphite};">Problem with the download, or want a refund? Reply to this email.</p>`;
+  const text = `Thank you for buying ${o.title}.\n\nDownload (the link works for 7 days): ${o.url}\n\nProblem with the download, or want a refund? Reply to this email.\n`;
+  return { subject: `Your download: ${o.title}`, html: shell({ preheader: 'Your download is ready.', headerRight: 'Order', body, footer: footerHtml('You are receiving this because you bought this product from aifounderfiles.com.', false) }), text, categories: ['order'] };
 }

@@ -44,6 +44,8 @@ jobs:
         run: node scripts/checks/editorial.mjs
       - name: Affiliate disclosure
         run: node scripts/checks/affiliate-disclosure.mjs
+      - name: Affiliate registry
+        run: node scripts/checks/affiliates.mjs
       - name: Sponsor eligibility
         run: node scripts/checks/eligibility.mjs
       - name: Performance budget

@@ -116,3 +116,15 @@ export function autolinkPlugin(factoryCtx) {
     },
   };
 }
+
+/**
+ * Sätteri mdast plugin: a Markdown link to /go/<slug>/ is an affiliate link, so it gets
+ * rel="sponsored nofollow noopener" and opens in a new tab, like <AffiliateLink>.
+ */
+export const affiliateLinkPlugin = {
+  name: 'aiff-affiliate-links',
+  link(node, ctx) {
+    if (!/^\/go\/[a-z0-9-]+\/?/.test(node.url ?? '')) return;
+    ctx.setProperty(node, 'data', { ...(node.data ?? {}), hProperties: { rel: 'sponsored nofollow noopener', target: '_blank' } });
+  },
+};

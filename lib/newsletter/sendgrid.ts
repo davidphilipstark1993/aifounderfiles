@@ -80,14 +80,20 @@ export interface Message {
 /** Sends one message per recipient (each in its own personalization, so no one sees other addresses). */
 export type UnsubscribeMode = 'required' | 'if-configured' | 'none';
 
-export async function sendBatch(recipients: string[], message: Message, opts: { unsubscribe: UnsubscribeMode }): Promise<string> {
+/** Each recipient's signed preferences link (see lib/newsletter/tokens.ts). Missing → the generic page. */
+export type PrefsFor = (email: string) => string | undefined;
+const PREFS_TAG = '-aiff_prefs_url-';
+
+export async function sendBatch(recipients: string[], message: Message, opts: { unsubscribe: UnsubscribeMode; prefsFor?: PrefsFor }): Promise<string> {
+  const usesPrefs = message.html.includes(PREFS_TAG) || message.text.includes(PREFS_TAG);
+  const prefs = (email: string) => (usesPrefs ? { substitutions: { [PREFS_TAG]: opts.prefsFor?.(email) ?? `${env('SITE_URL') || 'https://aifounderfiles.com'}/preferences/` } } : {});
   const group = opts.unsubscribe === 'none' ? undefined : unsubscribeGroupId();
   if (opts.unsubscribe === 'required' && !group) throw new Error('SENDGRID_UNSUBSCRIBE_GROUP_ID is required for newsletter sends');
   const res = await fetchWithRetry(`${API}/mail/send`, {
     method: 'POST',
     headers: headers(),
     body: JSON.stringify({
-      personalizations: recipients.map((email) => ({ to: [{ email }] })),
+      personalizations: recipients.map((email) => ({ to: [{ email }], ...prefs(email) })),
       from: from(),
       subject: message.subject,
       content: [
@@ -106,12 +112,13 @@ export async function sendInBatches(
   recipients: string[],
   message: Message,
   onBatch?: (sentSoFar: number, messageId: string) => Promise<void> | void,
+  prefsFor?: PrefsFor,
 ): Promise<{ sent: number; lastMessageId: string }> {
   let sent = 0;
   let lastMessageId = '';
   for (let i = 0; i < recipients.length; i += BATCH_SIZE) {
     const batch = recipients.slice(i, i + BATCH_SIZE);
-    lastMessageId = (await sendBatch(batch, message, { unsubscribe: 'required' })) || lastMessageId;
+    lastMessageId = (await sendBatch(batch, message, { unsubscribe: 'required', prefsFor })) || lastMessageId;
     sent += batch.length;
     await onBatch?.(sent, lastMessageId);
   }

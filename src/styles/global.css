@@ -541,3 +541,5 @@ a {
   font-size: 0.95em;
 }
 .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+.btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+.btn--ghost:hover { border-color: var(--ink); }

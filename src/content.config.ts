@@ -218,4 +218,27 @@ const comparisons = defineCollection({
   }),
 });
 
-export const collections = { files, blog, founders, companies, tools, ideas, comparisons };
+// Our own digital products (§14). Nothing is on sale until the owner opens a checkout account.
+const products = defineCollection({
+  loader: loaderFor('products'),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    deliverables: z.array(z.string()).min(1),
+    format: z.string(),
+    priceDisplay: z.string(),
+    // For Product JSON-LD offers: only when on sale, and only the real price.
+    price: z.number().nonnegative().optional(),
+    currency: z.string().regex(/^[A-Z]{3}$/).optional(),
+    checkoutProvider: z.enum(['stripe-payment-link', 'lemonsqueezy', 'gumroad', 'none']).default('none'),
+    checkoutUrl: z.url().optional(),
+    // Path of the file in the PRIVATE "products" storage bucket, emailed as an expiring link after payment.
+    deliveryFile: z.string().optional(),
+    status: z.enum(['draft', 'coming-soon', 'on-sale']).default('draft'),
+    refundPolicy: z.string(),
+    sources: z.array(source).default([]),
+    lastVerified: z.coerce.date().optional(),
+  }),
+});
+
+export const collections = { files, blog, founders, companies, tools, ideas, comparisons, products };

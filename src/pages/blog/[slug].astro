@@ -1,4 +1,7 @@
 ---
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import { needsAffiliateDisclosure } from '../../lib/affiliate-disclosure';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FileCard from '../../components/FileCard.astro';
@@ -20,6 +23,7 @@ interface Props {
 const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
+const affiliateDisclosure = needsAffiliateDisclosure(entry.body);
 
 const minutes = readingTime(entry.body);
 const related = await resolveRelatedFiles(data.relatedFiles);
@@ -78,8 +82,9 @@ const jsonLd = blogPostLd({ entry, canonical, path: Astro.url.pathname, ogImage 
 
     <div class="post-body">
       <div class="wrap">
+        {affiliateDisclosure && <AffiliateDisclosure />}
         <div class="prose post-prose">
-          <Content />
+          <Content components={{ AffiliateLink }} />
         </div>
 
         {data.sources.length > 0 && (

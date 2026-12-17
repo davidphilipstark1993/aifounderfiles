@@ -41,10 +41,12 @@ const description = 'One founder who uses AI to start or run their business, in 
   const msg = document.querySelector<HTMLElement>('form[data-subscribe] [data-msg]');
   if (problem && msg) {
     msg.dataset.kind = 'error';
-    msg.textContent =
-      problem === 'invalid'
-        ? 'Check your email address and that you’ve ticked the consent box, then try again.'
-        : 'Signup isn’t available just yet. Please check back soon.';
+    const messages: Record<string, string> = {
+      invalid: 'Check your email address and that you’ve ticked the consent box, then try again.',
+      expired: 'That confirmation link has expired (they last 7 days). Enter your email again and we’ll send a new one.',
+      'bad-link': 'That confirmation link isn’t valid, or it has already been used. If you’re not getting emails from us, subscribe again below.',
+    };
+    msg.textContent = messages[problem] ?? 'Signup isn’t available just yet. Please check back soon.';
   }
 </script>
 

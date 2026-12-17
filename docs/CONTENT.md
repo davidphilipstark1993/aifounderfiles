@@ -70,3 +70,17 @@ To force a deploy now: `gh workflow run daily-rebuild.yml`. To see what is publi
 - Sitemaps: `/sitemap-index.xml` → `sitemap-files-0.xml`, `sitemap-blog-0.xml`, `sitemap-pages-0.xml` (more types appear as they get pages). Noindex and thin pages are excluded.
 - `/llms.txt` lists the key pages and every live file and post for AI search tools.
 - IndexNow key: `public/indexnow-key.txt` (public by design).
+
+## Affiliate links
+
+- Only programmes listed in `src/data/affiliates.json` can be linked (empty today).
+- In content, use `<AffiliateLink slug="tool" placement="inline">text</AffiliateLink>` (MDX) or a Markdown link to `/go/tool/`. Both get `rel="sponsored nofollow"`.
+- The page shows the disclosure box at the top automatically, and CI fails if a page has a `/go/` link without it.
+- Affiliate relationships never decide coverage, order or verdicts (editorial policy, "Affiliate links").
+
+## Products
+
+`node scripts/new-content.mjs product my-guide` makes a draft from `src/content/products/_template-product.md`. Statuses:
+- `draft`: no page.
+- `coming-soon`: a page with no buy button.
+- `on-sale`: needs a checkout link, a numeric price and a delivery file (CI enforces all three). It also needs the checkout set-up in `docs/OWNER-ACTIONS.md`.

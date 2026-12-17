@@ -9,7 +9,7 @@ import { HUB_MIN_FILES } from './src/lib/site.ts';
 import { isLive } from './src/lib/publishing.mjs';
 import { entityIndex, thinEntityUrls, thinCategoryUrls } from './src/lib/entity-index.mjs';
 import { CATEGORY_MIN_TOOLS } from './src/data/tool-categories.ts';
-import { autolinkPlugin, targetsFrom } from './src/lib/remark-autolink.mjs';
+import { affiliateLinkPlugin, autolinkPlugin, targetsFrom } from './src/lib/remark-autolink.mjs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
@@ -97,15 +97,17 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   markdown: {
-    // Astro's default processor (Sätteri) with one addition: link the first mention of a founder, company or
-    // tool that has an indexable page (src/lib/remark-autolink.mjs). No indexable pages = no change.
-    processor: satteri({ mdastPlugins: [autolinkPlugin] }),
+    // Astro's default processor (Sätteri) with two additions: link the first mention of a founder, company or
+    // tool that has an indexable page, and mark /go/ links as sponsored (src/lib/remark-autolink.mjs).
+    processor: satteri({ mdastPlugins: [autolinkPlugin, affiliateLinkPlugin] }),
   },
   integrations: [
     mdx(),
     sitemap({
       filter: (page) =>
         !page.includes('/subscribed/') &&
+        !page.includes('/check-your-inbox/') &&
+        !page.includes('/preferences/') &&
         !page.includes('/admin/') &&
         !isThinHub(page) &&
         !thinPaths.has(new URL(page).pathname) &&

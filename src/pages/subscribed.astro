@@ -16,3 +16,10 @@ import AdSlot from '../components/AdSlot.astro';
   <a class="link-arrow" href="/archive/"><span>Browse the archive</span><Arrow /></a>
   <div slot="after"><AdSlot placement="subscribed" tone="rule" /></div>
 </PageLayout>
+
+<script>
+  // Arriving from a confirmation link (/api/confirm → /subscribed/?confirmed=1): count it, cookieless.
+  if (new URLSearchParams(location.search).get('confirmed') === '1') {
+    (window as unknown as { aiffTrack?: (e: string) => void }).aiffTrack?.('subscribe_confirmed');
+  }
+</script>

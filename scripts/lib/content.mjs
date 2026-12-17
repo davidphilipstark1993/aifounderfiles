@@ -12,6 +12,8 @@ export const COLLECTIONS = {
   ideas: { dir: 'src/content/ideas', urlPrefix: '/ideas/', minSources: 3 },
   founders: { dir: 'src/content/founders', urlPrefix: '/founders/', minSources: 2 },
   companies: { dir: 'src/content/companies', urlPrefix: '/companies/', minSources: 2 },
+  // Products are our own: no source minimum or fact-check verdict (checked by checkTypeRules instead).
+  products: { dir: 'src/content/products', urlPrefix: '/products/', minSources: 0, ownProduct: true },
 };
 
 /** Body text without HTML comments, code blocks or the "Sources" section: what a reader sees as prose. */
