@@ -110,7 +110,7 @@
   "rewrites": [
     {
       "source": "/go/:slug/",
-      "destination": "/api/go?slug=:slug"
+      "destination": "/api/go/?slug=:slug"
     }
   ]
 }
