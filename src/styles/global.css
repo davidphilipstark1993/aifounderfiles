@@ -513,3 +513,31 @@ a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* ---------- Entity and directory pages ---------- */
+.entity-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.25rem;
+  margin: 0 0 2rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.entity-facts dt { font-weight: 600; }
+.entity-facts dd { margin: 0; }
+@media (max-width: 34rem) {
+  .entity-facts { grid-template-columns: 1fr; }
+  .entity-facts dd { margin-bottom: 0.5rem; }
+}
+.entity-related,
+.entity-sources { margin-top: 2.5rem; }
+.disclosure {
+  margin: 1.25rem 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--signal, currentColor);
+  background: var(--white);
+  font-size: 0.95em;
+}
+.filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }

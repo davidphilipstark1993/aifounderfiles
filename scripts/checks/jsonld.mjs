@@ -12,6 +12,7 @@ export const REQUIRED = {
   WebPage: ['name', 'url'],
   AboutPage: ['name', 'url'],
   ContactPage: ['name', 'url'],
+  ProfilePage: ['name', 'url', 'mainEntity'],
   CollectionPage: ['name', 'url'],
   ItemList: ['itemListElement'],
   BreadcrumbList: ['itemListElement'],

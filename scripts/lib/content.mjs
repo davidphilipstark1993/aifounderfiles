@@ -10,6 +10,8 @@ export const COLLECTIONS = {
   tools: { dir: 'src/content/tools', urlPrefix: '/tools/', minSources: 2 },
   comparisons: { dir: 'src/content/comparisons', urlPrefix: '/compare/', minSources: 4 },
   ideas: { dir: 'src/content/ideas', urlPrefix: '/ideas/', minSources: 3 },
+  founders: { dir: 'src/content/founders', urlPrefix: '/founders/', minSources: 2 },
+  companies: { dir: 'src/content/companies', urlPrefix: '/companies/', minSources: 2 },
 };
 
 /** Body text without HTML comments, code blocks or the "Sources" section: what a reader sees as prose. */

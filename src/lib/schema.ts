@@ -182,3 +182,128 @@ export function blogPostLd(o: { entry: BlogEntry; canonical: string; path: strin
   const jsonLd: Ld[] = [articleLd, breadcrumbLd];
   return jsonLd;
 }
+
+// ---------- Entity and directory pages (Phase 4b) ----------
+const iso = (d?: Date) => (d ? d.toISOString().slice(0, 10) : undefined);
+
+export function collectionLd(o: { name: string; path: string; description: string; items: { name: string; path: string }[]; trail: { name: string; path: string }[] }): Ld[] {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: o.name,
+      url: abs(o.path),
+      description: o.description,
+      inLanguage: 'en-GB',
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      mainEntity: { '@type': 'ItemList', numberOfItems: o.items.length, itemListElement: o.items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(it.path), name: it.name })) },
+    },
+    breadcrumbLd(o.trail) /* trail excludes Home */,
+  ];
+}
+
+export function founderProfileLd(o: {
+  path: string;
+  name: string;
+  description: string;
+  roles: string[];
+  birthYear?: number;
+  links: Record<string, string | undefined>;
+  companies: { name: string; path: string }[];
+  lastVerified: Date;
+  updated?: Date;
+}): Ld[] {
+  const url = abs(o.path);
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      name: o.name,
+      url,
+      description: o.description,
+      inLanguage: 'en-GB',
+      dateModified: iso(o.updated ?? o.lastVerified),
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      mainEntity: {
+        '@type': 'Person',
+        '@id': `${url}#person`,
+        name: o.name,
+        jobTitle: o.roles[0],
+        ...(o.birthYear ? { birthDate: String(o.birthYear) } : {}),
+        ...(o.companies.length ? { worksFor: o.companies.map((c) => ({ '@type': 'Organization', name: c.name, url: abs(c.path) })) } : {}),
+        sameAs: Object.values(o.links).filter(Boolean),
+      },
+    },
+    breadcrumbLd([{ name: 'Founders', path: '/founders/' }, { name: o.name, path: o.path }]),
+  ];
+}
+
+export function companyLd(o: { path: string; name: string; description: string; website?: string; founded?: string; founders: { name: string; path: string }[]; lastVerified: Date; updated?: Date }): Ld[] {
+  const url = abs(o.path);
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: o.name,
+      url,
+      description: o.description,
+      inLanguage: 'en-GB',
+      dateModified: iso(o.updated ?? o.lastVerified),
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      about: {
+        '@type': 'Organization',
+        '@id': `${url}#organization`,
+        name: o.name,
+        ...(o.website ? { url: o.website, sameAs: [o.website] } : {}),
+        ...(o.founded && /^\d{4}$/.test(o.founded) ? { foundingDate: o.founded } : {}),
+        ...(o.founders.length ? { founder: o.founders.map((f) => ({ '@type': 'Person', name: f.name, url: abs(f.path) })) } : {}),
+      },
+    },
+    breadcrumbLd([{ name: 'Companies', path: '/companies/' }, { name: o.name, path: o.path }]),
+  ];
+}
+
+/** No aggregateRating or review: we don't score tools (editorial policy). Offers only from sourced prices. */
+export function toolLd(o: { path: string; name: string; description: string; website: string; category: string; vendor: string; prices: { plan: string; price: number; currency: string; sourceUrl: string }[]; lastVerified: Date }): Ld[] {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: o.name,
+      url: o.website,
+      description: o.description,
+      applicationCategory: 'BusinessApplication',
+      applicationSubCategory: o.category,
+      operatingSystem: 'Web',
+      publisher: { '@type': 'Organization', name: o.vendor },
+      ...(o.prices.length
+        ? { offers: o.prices.map((p) => ({ '@type': 'Offer', name: p.plan, price: p.price, priceCurrency: p.currency, url: p.sourceUrl })) }
+        : {}),
+      mainEntityOfPage: abs(o.path),
+    },
+    breadcrumbLd([{ name: 'Tools', path: '/tools/' }, { name: o.name, path: o.path }]),
+  ];
+}
+
+export function guideLd(o: { path: string; headline: string; description: string; published?: Date; modified: Date; section: { name: string; path: string }; faq?: { q: string; a: string }[] }): Ld[] {
+  const url = abs(o.path);
+  const out: Ld[] = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: o.headline,
+      description: o.description,
+      url,
+      mainEntityOfPage: url,
+      image: abs('/og-default.png'),
+      datePublished: iso(o.published ?? o.modified),
+      dateModified: iso(o.modified),
+      author: publisherLd(),
+      publisher: publisherLd(),
+      inLanguage: 'en-GB',
+    },
+    breadcrumbLd([o.section, { name: o.headline, path: o.path }]),
+  ];
+  if (o.faq?.length) out.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: o.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+  return out;
+}

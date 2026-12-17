@@ -1,0 +1,82 @@
+---
+// /compare/ (hub) and /compare/<slug>/. Nothing is built until a comparison is published.
+import { getEntry, render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getLive, entityUrl, type ComparisonEntry } from '../../lib/entities';
+import { collectionLd, guideLd } from '../../lib/schema';
+import { formatDate } from '../../lib/files';
+
+type Props = { kind: 'hub'; items: ComparisonEntry[] } | { kind: 'comparison'; entry: ComparisonEntry };
+
+export async function getStaticPaths() {
+  const items = await getLive('comparisons');
+  if (items.length === 0) return [];
+  return [{ params: { path: undefined }, props: { kind: 'hub', items } }, ...items.map((entry) => ({ params: { path: entry.id }, props: { kind: 'comparison', entry } }))];
+}
+
+const props = Astro.props as Props;
+let Content: Awaited<ReturnType<typeof render>>['Content'] | undefined;
+let names = { a: '', b: '', aUrl: '', bUrl: '' };
+if (props.kind === 'comparison') {
+  ({ Content } = await render(props.entry));
+  const a = await getEntry(props.entry.data.toolA);
+  const b = await getEntry(props.entry.data.toolB);
+  names = { a: a?.data.name ?? '', b: b?.data.name ?? '', aUrl: a ? entityUrl(a) : '', bUrl: b ? entityUrl(b) : '' };
+}
+---
+{props.kind === 'hub' && (
+  <PageLayout
+    title="AI Tool Comparisons for Founders"
+    description="Side-by-side comparisons of the AI tools founders use, with every price and feature linked to the vendor's own page."
+    label="Compare"
+    heading="AI tool comparisons"
+    lede="Every criterion is sourced from both vendors and re-checked at least every 90 days. Verdicts are by use case, not scores."
+    prose={false}
+    jsonLd={collectionLd({ name: 'AI tool comparisons', path: '/compare/', description: 'Comparisons of AI tools for founders.', items: props.items.map((c) => ({ name: c.data.title, path: entityUrl(c) })), trail: [{ name: 'Compare', path: '/compare/' }] })}
+  >
+    <ul class="index" role="list">
+      {props.items.map((c) => <li><a class="index__row" href={entityUrl(c)}><span class="index__main"><span class="index__title">{c.data.title}</span><span class="index__sub">{c.data.description}</span></span></a></li>)}
+    </ul>
+  </PageLayout>
+)}
+
+{props.kind === 'comparison' && Content && (() => {
+  const d = props.entry.data;
+  const path = entityUrl(props.entry);
+  const pick = (p: 'a' | 'b' | 'depends') => (p === 'a' ? names.a : p === 'b' ? names.b : 'It depends');
+  return (
+    <PageLayout
+      title={d.title}
+      description={d.description}
+      label="Compare"
+      heading={d.title}
+      lede={d.description}
+      jsonLd={guideLd({ path, headline: d.title, description: d.description, published: d.publishDate, modified: d.updatedDate ?? d.lastVerified, section: { name: 'Compare', path: '/compare/' }, faq: d.faq })}
+    >
+      {d.criteria.length > 0 && (
+        <table>
+          <thead><tr><th scope="col">Criterion</th><th scope="col"><a href={names.aUrl}>{names.a}</a></th><th scope="col"><a href={names.bUrl}>{names.b}</a></th></tr></thead>
+          <tbody>
+            {d.criteria.map((c) => <tr><th scope="row">{c.name}</th><td><a href={c.sourceA} rel="noopener">{c.a}</a></td><td><a href={c.sourceB} rel="noopener">{c.b}</a></td></tr>)}
+          </tbody>
+        </table>
+      )}
+      <p class="label label--muted">Every cell links to its source. Last checked {formatDate(d.lastVerified, 'long')}.</p>
+      {d.verdicts.length > 0 && (
+        <section aria-labelledby="verdict-title">
+          <h2 id="verdict-title">Which to pick</h2>
+          <ul>{d.verdicts.map((v) => <li><strong>{v.useCase}: {pick(v.pick)}.</strong> {v.reasoning}</li>)}</ul>
+        </section>
+      )}
+      <Content />
+      {d.faq.length > 0 && (
+        <section aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2>{d.faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</section>
+      )}
+      <section aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources</h2>
+        <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
+      </section>
+      <p><a href="/compare/">All comparisons</a></p>
+    </PageLayout>
+  );
+})()}

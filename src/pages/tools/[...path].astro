@@ -1,0 +1,146 @@
+---
+// /tools/ (hub), /tools/<slug>/ (a tool) and /tools/category/<category>/ (a category).
+// Nothing is built until a tool is published. A category page is noindex until it has CATEGORY_MIN_TOOLS tools.
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getLive, liveCategories, liveRefs, entityUrl, formatMoney, type ToolEntry } from '../../lib/entities';
+import { collectionLd, toolLd } from '../../lib/schema';
+import { TOOL_CATEGORIES } from '../../data/tool-categories';
+import { fileUrl, formatDate, getPublishedFiles } from '../../lib/files';
+
+type Props =
+  | { kind: 'hub'; tools: ToolEntry[]; categories: Awaited<ReturnType<typeof liveCategories>> }
+  | { kind: 'tool'; entry: ToolEntry }
+  | { kind: 'category'; category: Awaited<ReturnType<typeof liveCategories>>[number] };
+
+export async function getStaticPaths() {
+  const tools = await getLive('tools');
+  if (tools.length === 0) return [];
+  const categories = await liveCategories(tools);
+  return [
+    { params: { path: undefined }, props: { kind: 'hub', tools, categories } },
+    ...tools.map((entry) => ({ params: { path: entry.id }, props: { kind: 'tool', entry } })),
+    ...categories.map((category) => ({ params: { path: `category/${category.slug}` }, props: { kind: 'category', category } })),
+  ];
+}
+
+const props = Astro.props as Props;
+const catName = (slug: string) => TOOL_CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
+const basisText = { tested: 'We tested this', documented: 'From the vendor’s documentation', reported: 'Reported by others' } as const;
+const files = await getPublishedFiles();
+// Related content for a tool page: its comparisons and the ideas that use it.
+const toolId = props.kind === 'tool' ? props.entry.id : '';
+const comparisons = toolId ? (await getLive('comparisons')).filter((c) => c.data.toolA.id === toolId || c.data.toolB.id === toolId) : [];
+const ideas = toolId ? (await getLive('ideas')).filter((i) => i.data.tools.some((t) => t.id === toolId)) : [];
+const alternatives = props.kind === 'tool' ? await liveRefs(props.entry.data.alternatives) : [];
+---
+{props.kind === 'hub' && (
+  <PageLayout
+    title="AI Tools Founders Use"
+    description="The AI tools the founders in our files use to build and run their businesses, with sourced prices and what each is good and bad at."
+    label="Tools"
+    heading="AI tools founders use"
+    lede="Every price is linked to the vendor’s own page and re-checked at least every 90 days."
+    prose={false}
+    jsonLd={collectionLd({ name: 'AI tools founders use', path: '/tools/', description: 'AI tools used by founders in our files.', items: props.tools.map((t) => ({ name: t.data.name, path: entityUrl(t) })), trail: [{ name: 'Tools', path: '/tools/' }] })}
+  >
+    <nav class="filters" aria-label="Tool categories">
+      {props.categories.map((c) => <a class="tag" href={`/tools/category/${c.slug}/`}>{c.name} ({c.tools.length})</a>)}
+    </nav>
+    <ul class="index" role="list">
+      {props.tools.map((t) => (
+        <li><a class="index__row" href={entityUrl(t)}><span class="index__main"><span class="index__title">{t.data.name}</span><span class="index__sub">{t.data.summary}</span></span><span class="index__meta label label--muted">{t.data.category.map(catName).join(', ')}{t.data.noCode ? ' · No code' : ''}</span></a></li>
+      ))}
+    </ul>
+  </PageLayout>
+)}
+
+{props.kind === 'category' && (
+  <PageLayout
+    title={`${props.category.name}: AI tools founders use`}
+    description={`${props.category.name} used by founders in our files, with sourced prices and pros and cons.`}
+    label="Tools"
+    heading={props.category.name}
+    noindex={!props.category.indexable}
+    prose={false}
+    jsonLd={collectionLd({ name: props.category.name, path: `/tools/category/${props.category.slug}/`, description: props.category.name, items: props.category.tools.map((t) => ({ name: t.data.name, path: entityUrl(t) })), trail: [{ name: 'Tools', path: '/tools/' }, { name: props.category.name, path: `/tools/category/${props.category.slug}/` }] })}
+  >
+    <ul class="index" role="list">
+      {props.category.tools.map((t) => (
+        <li><a class="index__row" href={entityUrl(t)}><span class="index__main"><span class="index__title">{t.data.name}</span><span class="index__sub">{t.data.summary}</span></span></a></li>
+      ))}
+    </ul>
+    <p><a href="/tools/">All tools</a></p>
+  </PageLayout>
+)}
+
+{props.kind === 'tool' && (() => {
+  const d = props.entry.data;
+  const path = entityUrl(props.entry);
+  return (
+    <PageLayout
+      title={`${d.name}: prices, pros and cons for founders`}
+      description={`${d.summary}`.slice(0, 160)}
+      label="Tool"
+      heading={d.name}
+      lede={`${d.vendor} · ${d.category.map(catName).join(', ')}${d.noCode ? ' · No code needed' : ''}`}
+      jsonLd={toolLd({ path, name: d.name, description: d.summary, website: d.website, category: catName(d.category[0]), vendor: d.vendor, prices: d.pricing, lastVerified: d.lastVerified })}
+    >
+      <p>{d.summary}</p>
+      <p class="label label--muted">Category: {d.category.map((c, i) => (<>{i > 0 && ', '}<a href={`/tools/category/${c}/`}>{catName(c)}</a></>))}</p>
+      {d.affiliate && (
+        <aside class="disclosure" data-affiliate-disclosure>
+          Some links on this page are affiliate links: if you sign up we may earn a commission, at no cost to you. It never affects what we write. <a href="/editorial-policy/#affiliates">How we handle affiliates</a>.
+        </aside>
+      )}
+      <p><a href={d.affiliate ? `/go/${d.affiliate.slug}/` : d.website} rel={d.affiliate ? 'sponsored nofollow noopener' : 'noopener'}>Visit {d.name}</a></p>
+      {d.pricing.length > 0 && (
+        <section aria-labelledby="pricing-title">
+          <h2 id="pricing-title">Pricing</h2>
+          <table>
+            <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Checked</th></tr></thead>
+            <tbody>
+              {d.pricing.map((p) => (
+                <tr><td>{p.plan}</td><td><a href={p.sourceUrl} rel="noopener">{formatMoney(p.price, p.currency)}{p.price > 0 && p.period !== 'one-off' && p.period !== 'usage' ? ` a ${p.period}` : p.period === 'usage' ? ' (usage-based)' : ''}</a></td><td>{formatDate(p.verifiedDate, 'short')}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="label label--muted">Prices change. Check the vendor’s page before you buy.{d.freePlan ? ' There is a free plan.' : ''}{d.freeTrial ? ' There is a free trial.' : ''}</p>
+        </section>
+      )}
+      {(d.pros.length > 0 || d.cons.length > 0) && (
+        <section aria-labelledby="procon-title">
+          <h2 id="procon-title">Good and bad</h2>
+          {d.pros.length > 0 && <><h3>Good at</h3><ul>{d.pros.map((p) => <li>{p.text} <a class="label label--muted" href={p.source} rel="noopener">{basisText[p.basis]}</a></li>)}</ul></>}
+          {d.cons.length > 0 && <><h3>Watch out for</h3><ul>{d.cons.map((p) => <li>{p.text} <a class="label label--muted" href={p.source} rel="noopener">{basisText[p.basis]}</a></li>)}</ul></>}
+        </section>
+      )}
+      {d.usedBy.length > 0 && (
+        <section aria-labelledby="used-title">
+          <h2 id="used-title">Founders who use it</h2>
+          <ul>
+            {d.usedBy.map((u) => {
+              const f = files.find((x) => x.id === u.file);
+              return f ? <li><a href={fileUrl(f)}>{f.data.founder.name}, {f.data.company.name}</a>{u.note ? `: ${u.note}` : ''}</li> : null;
+            })}
+          </ul>
+        </section>
+      )}
+      {(comparisons.length > 0 || ideas.length > 0 || alternatives.length > 0) && (
+        <section aria-labelledby="more-title">
+          <h2 id="more-title">Related</h2>
+          <ul>
+            {comparisons.map((c) => <li><a href={entityUrl(c)}>{c.data.title}</a></li>)}
+            {ideas.map((i) => <li><a href={entityUrl(i)}>{i.data.title}</a></li>)}
+            {alternatives.map((t) => <li>Alternative: <a href={entityUrl(t)}>{t.data.name}</a></li>)}
+          </ul>
+        </section>
+      )}
+      <section aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources</h2>
+        <p class="label label--muted">Last checked {formatDate(d.lastVerified, 'long')}.</p>
+        <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
+      </section>
+      <p><a href="/tools/">All tools</a></p>
+    </PageLayout>
+  );
+})()}

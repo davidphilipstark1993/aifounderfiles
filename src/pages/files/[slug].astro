@@ -22,6 +22,7 @@ import {
   type FileEntry,
 } from '../../lib/files';
 import { HUB_MIN_FILES, SITE } from '../../lib/site';
+import { entityPagesForFile } from '../../lib/entities';
 import { founderFileLd } from '../../lib/schema';
 import { placementForPillar } from '../../../lib/ads/shared';
 
@@ -43,6 +44,7 @@ const upcoming = isUpcoming(entry);
 const related = relatedFiles(entry, files, 3);
 const pillar = pillarOf(entry);
 // Link the topic hub only once it is indexable (HUB_MIN_FILES), so readers never land on a thin page.
+const profiles = await entityPagesForFile(entry);
 const hubIsLive = (await getPublishedFiles()).filter((f) => f.data.pillar === pillar.slug).length >= HUB_MIN_FILES;
 const brief = shortVersion(entry);
 // Search-result title: the brand suffix is dropped when it would push the title past 60 characters.
@@ -143,6 +145,11 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
           </ol>
         </section>
 
+        {profiles.length > 0 && (
+          <p class="hubs label label--muted">
+            Profiles: {profiles.map((p, i) => (<>{i > 0 && ' · '}<a href={p.url}>{p.name}</a></>))}
+          </p>
+        )}
         <p class="hubs label label--muted">
           Browse <a href="/founders/">all founders</a> · <a href="/companies/">all companies</a> · <a href="/archive/">the archive</a>
         </p>

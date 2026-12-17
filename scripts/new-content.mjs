@@ -29,7 +29,7 @@ export function scaffold(type, slug, { root = '.', today = new Date() } = {}) {
   let text = fs.readFileSync(path.join(dir, template), 'utf8');
   // Every new file starts as a draft, dated today; the Lead sets status/publishDate when it is ready.
   text = text.replace(/^draft:\s*\w+\s*$/m, 'draft: true');
-  if (!/^draft:/m.test(text)) text = text.replace(/^---\n/, '---\ndraft: true\n');
+  if (!/^draft:/m.test(text) && !/^status:/m.test(text)) text = text.replace(/^---\n/, '---\ndraft: true\n');
   text = text.replace(/^status:.*$/m, 'status: draft');
   text = text.replace(/^publishDate:.*$/m, `publishDate: ${today.toISOString().slice(0, 10)}`);
   fs.writeFileSync(target, text);

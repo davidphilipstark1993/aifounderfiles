@@ -1,6 +1,8 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import Arrow from '../components/Arrow.astro';
+import DirectoryFilter from '../components/DirectoryFilter.astro';
+import { profileUrlFor } from '../lib/entities';
 import { SITE } from '../lib/site';
 import { fileNumberLabel, fileUrl, formatDate, getCompanies, isoDate, shortVersion } from '../lib/files';
 const companies = await getCompanies();
@@ -50,10 +52,11 @@ const detail = (c: (typeof companies)[number]) =>
     <>
     <p class="hub-intro">{companies.length} {companies.length === 1 ? 'company' : 'companies'} profiled so far. Each entry links to the full, sourced file. See also <a href="/founders/">the founders</a> and <a href="/archive/">the archive</a>.</p>
     <h2 class="index__year">Companies profiled</h2>
+    <DirectoryFilter values={companies.map((c) => c.sector)} />
     <ul class="index" role="list">
       {companies.map((c) => (
-        <li>
-          <a class="index__row" href={fileUrl(c.entry)}>
+        <li data-sector={c.sector}>
+          <a class="index__row" href={profileUrlFor('companies', c.name) ?? fileUrl(c.entry)}>
             <span class="index__num label label--muted">{fileNumberLabel(c.entry.data.fileNumber)}</span>
             <span class="index__main">
               <span class="index__title">{c.name}</span>

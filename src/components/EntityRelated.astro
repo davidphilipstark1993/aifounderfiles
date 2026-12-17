@@ -1,0 +1,34 @@
+---
+// Related Founder Files and blog posts for an entity page, and its sources. Shared by founder and company pages.
+import { fileNumberLabel, fileUrl, formatDate, type FileEntry } from '../lib/files';
+import { blogUrl, type BlogEntry } from '../lib/blog';
+interface Props {
+  files: FileEntry[];
+  posts: BlogEntry[];
+  sources: { title: string; url: string }[];
+  lastVerified: Date;
+}
+const { files, posts, sources, lastVerified } = Astro.props;
+---
+{(files.length > 0 || posts.length > 0) && (
+  <section class="entity-related" aria-labelledby="related-title">
+    <h2 id="related-title">Read the full story</h2>
+    <ul role="list">
+      {files.map((f) => (
+        <li><a href={fileUrl(f)}>Founder File {fileNumberLabel(f.data.fileNumber)}: {f.data.title}</a></li>
+      ))}
+      {posts.map((p) => (
+        <li><a href={blogUrl(p)}>{p.data.title}</a></li>
+      ))}
+    </ul>
+  </section>
+)}
+<section class="entity-sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <p class="label label--muted">Last checked against these sources on <time datetime={lastVerified.toISOString().slice(0, 10)}>{formatDate(lastVerified, 'long')}</time>.</p>
+  <ol>
+    {sources.map((s) => (
+      <li><a href={s.url} rel="noopener">{s.title}</a></li>
+    ))}
+  </ol>
+</section>

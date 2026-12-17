@@ -1,0 +1,10 @@
+export type IndexedEntity = { collection: string; slug: string; url: string; names: string[]; related: { files: string[]; posts: string[] }; indexable: boolean; tags: string[]; category: string[] };
+export const MIN_SUMMARY_WORDS: number;
+export const MIN_ENTITY_SOURCES: number;
+export function words(s?: string): number;
+export function norm(s?: string): string;
+export function fileFounderNames(data: Record<string, unknown>): string[];
+export function buildIndex(opts?: { root?: string; now?: Date }): { entities: IndexedEntity[]; byUrl: Map<string, IndexedEntity> };
+export function entityIndex(): { entities: IndexedEntity[]; byUrl: Map<string, IndexedEntity> };
+export function thinEntityUrls(index?: { entities: IndexedEntity[] }): Set<string>;
+export function thinCategoryUrls(min: number, index?: { entities: IndexedEntity[] }): Set<string>;

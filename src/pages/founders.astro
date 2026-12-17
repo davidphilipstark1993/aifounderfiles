@@ -1,6 +1,8 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import Arrow from '../components/Arrow.astro';
+import DirectoryFilter from '../components/DirectoryFilter.astro';
+import { profileUrlFor } from '../lib/entities';
 import { SITE } from '../lib/site';
 import { fileNumberLabel, fileUrl, formatDate, getFounders, isoDate, type Founder } from '../lib/files';
 
@@ -75,14 +77,15 @@ const groups: { id: string; heading: string; note: string; list: Founder[] }[] =
         {builders.length === 1 ? ' founder' : ' founders'} profiled so far, with a new one every Sunday. See also
         <a href="/companies/">the companies</a> and <a href="/archive/">the archive</a>.
       </p>
+      <DirectoryFilter values={ordered.map((f) => f.sector)} />
       {groups.filter((g) => g.list.length > 0).map((g) => (
-        <section aria-labelledby={`${g.id}-title`}>
+        <section aria-labelledby={`${g.id}-title`} data-filter-section>
           <h2 id={`${g.id}-title`} class="index__year">{g.heading}</h2>
           <p class="hub-intro">{g.note}</p>
           <ul class="index" role="list">
             {g.list.map((f) => (
-              <li>
-                <a class="index__row" href={fileUrl(f.entry)}>
+              <li data-sector={f.sector}>
+                <a class="index__row" href={profileUrlFor('founders', f.name) ?? fileUrl(f.entry)}>
                   <span class="index__num label label--muted">{fileNumberLabel(f.entry.data.fileNumber)}</span>
                   <span class="index__main">
                     <span class="index__title">{f.name}</span>
