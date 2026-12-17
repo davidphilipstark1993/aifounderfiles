@@ -119,13 +119,16 @@ async function insertIssue(row) {
 export async function main({ dryRun = false, now = new Date() } = {}) {
   if (!supabaseConfigured()) return console.log('::notice::Newsletter build skipped: Supabase secrets are not set.');
   const issues = await select('newsletter_issues', 'select=id,issue_number,title,status,pdf_name,note,created_at&order=issue_number.desc&limit=500');
-  const recentOpen = issues.find((i) => ['draft', 'approved'].includes(i.status) && now - new Date(i.created_at) < 6 * 86_400_000);
-  if (recentOpen) return console.log(`Issue #${recentOpen.issue_number} (${recentOpen.status}) was created this week: nothing to build.`);
+  const approved = issues.find((i) => i.status === 'approved');
+  if (approved) return console.log(`Issue #${approved.issue_number} is already approved for Sunday: nothing to build.`);
+  const recentDraft = issues.find((i) => i.status === 'draft' && now - new Date(i.created_at) < 6 * 86_400_000);
+  if (recentDraft) return console.log(`Issue #${recentDraft.issue_number} (draft) was created this week: nothing to build.`);
 
   const files = loadContent(['files'], now);
   const sunday = comingSunday(now);
   const pick = pickFile(files, { sunday, issues, now });
   if (!pick) {
+    if (dryRun) return console.log(`Dry run: nothing to build for Sunday ${sunday} (a real run would raise an alert).`);
     await raiseAlert({ key: 'newsletter-build-nothing', title: 'Newsletter: no Founder File to build for Sunday', body: `No file is scheduled for Sunday ${sunday}, and no file published in the last ${FALLBACK_DAYS} days is unsent. Schedule a file (docs/CONTENT.md) or upload an issue on /admin/.` });
     return;
   }
