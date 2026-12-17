@@ -1,0 +1,22 @@
+name: tmp-linux-lock
+# Temporary: regenerates package-lock.json on Linux (npm writes platform-specific optional entries). Removed in the next commit.
+on:
+  push:
+    branches: [transform/phase-2-quality-gates]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: rm -rf node_modules && npm install --package-lock-only --no-audit --no-fund && npm ci --dry-run --no-audit >/dev/null && npm ci --no-audit --no-fund && npm audit --omit=dev --audit-level=high
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-lock
+          path: package-lock.json
+          retention-days: 1
