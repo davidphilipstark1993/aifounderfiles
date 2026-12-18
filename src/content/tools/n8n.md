@@ -1,0 +1,54 @@
+---
+name: "n8n"
+aliases: ["n8n.io", "n8n Cloud"]
+vendor: "n8n"
+website: https://n8n.io
+category: [automation]
+useCases:
+  - "Execution-based workflow automation with unlimited steps per run"
+  - "Building multi-step AI agents with native MCP client and server triggers"
+  - "Self-hosted automation via Docker or Docker Compose"
+  - "Combining visual nodes with custom JavaScript and Python code steps"
+noCode: false
+summary: "n8n is a fair-code automation platform with 2,000+ integrations; n8n Cloud bills per workflow execution, and a Community Edition can be self-hosted."
+pricing:
+  - { plan: "Starter (Cloud, billed annually, 2,500 executions/mo)", price: 20, currency: EUR, period: month, sourceUrl: "https://n8n.io/pricing/", verifiedDate: 2026-12-18 }
+  - { plan: "Pro (Cloud, billed annually, up to 50 concurrent runs)", price: 50, currency: EUR, period: month, sourceUrl: "https://n8n.io/pricing/", verifiedDate: 2026-12-18 }
+  - { plan: "Business (Self-hosted, billed annually)", price: 667, currency: EUR, period: month, sourceUrl: "https://n8n.io/pricing/", verifiedDate: 2026-12-18 }
+freePlan: false
+freeTrial: true
+pros:
+  - { text: "Cloud pricing is based on monthly workflow executions with unlimited steps, unlimited users, and unlimited workflows.", basis: documented, source: "https://n8n.io/pricing/" }
+  - { text: "Includes JavaScript and Python code steps, HTTP/GraphQL requests, AI Agent nodes, and MCP client/server triggers on all cloud plans.", basis: documented, source: "https://n8n.io/pricing/" }
+  - { text: "Community Edition can be self-hosted via Docker, npm, or Docker Compose under the fair-code Sustainable Use License.", basis: documented, source: "https://docs.n8n.io/hosting/" }
+cons:
+  - { text: "No free hosted cloud tier; Starter Cloud starts at €20/month billed annually.", basis: documented, source: "https://n8n.io/pricing/" }
+  - { text: "Self-hosting requires managing your own server, database, environment variables, and upgrades.", basis: documented, source: "https://docs.n8n.io/hosting/" }
+  - { text: "Smaller pre-built integration catalogue (2,000+ integrations) than Make's 3,500+ apps, though custom HTTP and code nodes cover gaps.", basis: documented, source: "https://n8n.io/integrations/" }
+alternatives: [make]
+usedBy: []
+status: published
+publishDate: 2026-12-18
+lastVerified: 2026-12-18
+factCheck:
+  verdict: PASS
+  checkedBy: "AI Founder Files Lead (primary-source verification)"
+  checkedDate: 2026-12-18
+sources:
+  - { title: "n8n Plans and Pricing", url: "https://n8n.io/pricing/", accessed: 2026-12-18, type: primary }
+  - { title: "n8n Self-Hosting Documentation", url: "https://docs.n8n.io/hosting/", accessed: 2026-12-18, type: primary }
+  - { title: "n8n Community License (Sustainable Use License)", url: "https://docs.n8n.io/sustainable-use-license/", accessed: 2026-12-18, type: primary }
+  - { title: "n8n Integrations Directory", url: "https://n8n.io/integrations/", accessed: 2026-12-18, type: primary }
+---
+
+## Why technical and AI-first founders choose n8n
+
+n8n is built for workflows that outgrow pure drag-and-drop tools. Every cloud plan on [n8n's pricing page](https://n8n.io/pricing/) includes unlimited users, unlimited workflows, AI Agent nodes, MCP client and server triggers, and inline JavaScript or Python code steps. Because n8n bills per **completed workflow execution** rather than per individual module step, a 25-step AI research and enrichment pipeline counts as one execution — making complex agentic workflows far more predictable to budget.
+
+## Cloud vs self-hosted Community Edition
+
+Founders who do not want to maintain servers can start on n8n Cloud Starter at €20/month (billed annually) for 2,500 executions and 5 concurrent runs, or Pro at €50/month for up to 50 concurrent runs and 7 days of insights. Technical founders comfortable with Docker can self-host the [Community Edition](https://docs.n8n.io/hosting/) under n8n's fair-code [Sustainable Use License](https://docs.n8n.io/sustainable-use-license/), which also unlocks bash script execution and custom community nodes.
+
+## Comparing n8n and Make
+
+For a criterion-by-criterion breakdown of pricing, billing units, integrations, and AI agent tooling, read [Make vs n8n for Solo AI Founders](/compare/make-vs-n8n/).
