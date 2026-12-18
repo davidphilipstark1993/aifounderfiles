@@ -65,7 +65,13 @@ sources:
     url: "https://remarkablemag.com/maor-shlomo-base44-solo-exit/"
   - title: "Solo founder, $80M exit, 6 months: the Base44 bootstrapped startup success story, Lenny's Podcast (episode notes)"
     url: "https://www.lennysnewsletter.com/p/the-base44-bootstrapped-startup-success-story-maor-shlomo"
-draft: true
+draft: false
+status: published
+lastVerified: 2026-11-11
+factCheck:
+  verdict: PASS
+  checkedBy: "Senior Fact Checker / Editor"
+  checkedDate: 2026-11-11
 ---
 
 Hello again, and welcome to File #009. Thank you for reading.

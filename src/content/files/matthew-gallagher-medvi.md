@@ -51,7 +51,13 @@ sources:
     url: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medvi-llc-dba-medvi-721455-02202026"
   - title: "Medvi statement on the New York Times article and the FDA letter (8 April 2026)"
     url: "https://home.medvi.org/communication"
-draft: true
+draft: false
+status: published
+lastVerified: 2026-11-11
+factCheck:
+  verdict: PASS
+  checkedBy: "Senior Fact Checker / Editor"
+  checkedDate: 2026-11-11
 ---
 
 Hello again, and welcome to File #006. Thank you for staying with us.

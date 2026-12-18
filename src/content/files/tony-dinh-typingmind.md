@@ -65,7 +65,13 @@ sources:
     url: "https://blackmagic.so"
   - title: "TypingMind"
     url: "https://www.typingmind.com"
-draft: true
+draft: false
+status: published
+lastVerified: 2026-11-12
+factCheck:
+  verdict: PASS
+  checkedBy: "Senior Fact Checker / Editor"
+  checkedDate: 2026-11-12
 ---
 
 Hello again, and welcome to File #005.

@@ -53,7 +53,13 @@ sources:
     url: "https://www.indiehackers.com/post/marc-lou-issues-an-apology-for-shipfast-bugs-yOAhRHuVG7pUApsywGDW"
   - title: "Ship or Die review, Preuve AI (secondary)"
     url: "https://preuve.ai/blog/ship-or-die-review"
-draft: true
+draft: false
+status: published
+lastVerified: 2026-11-11
+factCheck:
+  verdict: PASS
+  checkedBy: "Senior Fact Checker / Editor"
+  checkedDate: 2026-11-11
 ---
 
 Hello again, and welcome to File #007. Thank you for reading.
