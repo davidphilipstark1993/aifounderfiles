@@ -71,7 +71,13 @@ sources:
     url: "https://x.com/dannypostma/status/2120304926874280084"
   - title: "Danny Postma's profile, X"
     url: "https://x.com/dannypostma"
-draft: true
+draft: false
+status: published
+lastVerified: 2026-11-11
+factCheck:
+  verdict: PASS
+  checkedBy: "Senior Fact Checker / Editor"
+  checkedDate: 2026-11-11
 ---
 
 Hello again, and welcome to File #010. Thank you for reading.

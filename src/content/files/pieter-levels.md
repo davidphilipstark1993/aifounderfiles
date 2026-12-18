@@ -71,7 +71,13 @@ sources:
     url: "https://vgtimes.com/tech-and-hardware/122582-dutch-startup-founder-creates-game-using-ai-in-180-minutes-and-earns-87000-in-one-month.html"
   - title: "Is Pieter Levels making less money now?, Steal What Works (updated 27 August 2026)"
     url: "https://stealwhatworks.com/blogs/news/pieter-levels-still-making-money"
-draft: true
+draft: false
+status: published
+lastVerified: 2026-11-11
+factCheck:
+  verdict: PASS
+  checkedBy: "Senior Fact Checker / Editor"
+  checkedDate: 2026-11-11
 ---
 
 Hello again, and welcome to File #008.
