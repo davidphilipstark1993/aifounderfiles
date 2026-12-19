@@ -1,6 +1,7 @@
 ---
 // /tools/ (hub), /tools/<slug>/ (a tool) and /tools/category/<category>/ (a category).
 // Nothing is built until a tool is published. A category page is noindex until it has CATEGORY_MIN_TOOLS tools.
+import { render } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
@@ -34,6 +35,8 @@ const toolId = props.kind === 'tool' ? props.entry.id : '';
 const comparisons = toolId ? (await getLive('comparisons')).filter((c) => c.data.toolA.id === toolId || c.data.toolB.id === toolId) : [];
 const ideas = toolId ? (await getLive('ideas')).filter((i) => i.data.tools.some((t) => t.id === toolId)) : [];
 const alternatives = props.kind === 'tool' ? await liveRefs(props.entry.data.alternatives) : [];
+// The tool's Markdown body, shown after "Good and bad". Nothing is rendered when the body is empty.
+const Content = props.kind === 'tool' && props.entry.body?.trim() ? (await render(props.entry)).Content : undefined;
 ---
 {props.kind === 'hub' && (
   <PageLayout
@@ -85,7 +88,7 @@ const alternatives = props.kind === 'tool' ? await liveRefs(props.entry.data.alt
       label="Tool"
       heading={d.name}
       lede={`${d.vendor} · ${d.category.map(catName).join(', ')}${d.noCode ? ' · No code needed' : ''}`}
-      jsonLd={toolLd({ path, name: d.name, description: d.summary, website: d.website, category: catName(d.category[0]), vendor: d.vendor, prices: d.pricing, lastVerified: d.lastVerified })}
+      jsonLd={toolLd({ path, name: d.name, description: d.summary, website: d.website, category: catName(d.category[0]), vendor: d.vendor, prices: d.pricing, lastVerified: d.lastVerified, faq: d.faq })}
     >
       <p>{d.summary}</p>
       <p class="label label--muted">Category: {d.category.map((c, i) => (<>{i > 0 && ', '}<a href={`/tools/category/${c}/`}>{catName(c)}</a></>))}</p>
@@ -111,6 +114,10 @@ const alternatives = props.kind === 'tool' ? await liveRefs(props.entry.data.alt
           {d.pros.length > 0 && <><h3>Good at</h3><ul>{d.pros.map((p) => <li>{p.text} <a class="label label--muted" href={p.source} rel="noopener">{basisText[p.basis]}</a></li>)}</ul></>}
           {d.cons.length > 0 && <><h3>Watch out for</h3><ul>{d.cons.map((p) => <li>{p.text} <a class="label label--muted" href={p.source} rel="noopener">{basisText[p.basis]}</a></li>)}</ul></>}
         </section>
+      )}
+      {Content && <Content />}
+      {d.faq.length > 0 && (
+        <section aria-labelledby="faq-title"><h2 id="faq-title">Questions</h2>{d.faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</section>
       )}
       {d.usedBy.length > 0 && (
         <section aria-labelledby="used-title">

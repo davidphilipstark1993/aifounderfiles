@@ -73,6 +73,8 @@ const files = defineCollection({
       draft: z.boolean().default(false),
       // With status 'scheduled': publish the page before publishDate as an "early read".
       earlyRead: z.boolean().optional(),
+      // Tools the file talks about, listed under "Tools in this file". Only live tools are shown.
+      toolsMentioned: z.array(reference('tools')).default([]),
       ...editorial,
     }),
 });
@@ -177,6 +179,8 @@ const tools = defineCollection({
     affiliate: z.object({ slug: z.string(), programme: z.string(), disclosed: z.literal(true) }).optional(),
     alternatives: z.array(reference('tools')).default([]),
     usedBy: z.array(z.object({ founder: reference('founders').optional(), company: reference('companies').optional(), file: z.string(), note: z.string().optional() })).default([]),
+    // Shown as "Questions" on the tool page, with FAQPage JSON-LD.
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     ...common,
   }),
 });

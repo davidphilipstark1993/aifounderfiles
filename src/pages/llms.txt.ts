@@ -2,10 +2,13 @@
 import { fileUrl, getPublishedFiles } from '../lib/files';
 import { blogUrl, getPublishedPosts } from '../lib/blog';
 import { SITE } from '../lib/site';
+import { entityUrl, getLive } from '../lib/entities';
 
 export async function GET() {
   const files = await getPublishedFiles();
   const posts = await getPublishedPosts();
+  const tools = await getLive('tools');
+  const comparisons = await getLive('comparisons');
   const abs = (p: string) => new URL(p, SITE.url).href;
   const lines = [
     `# ${SITE.name}`,
@@ -28,6 +31,12 @@ export async function GET() {
     '## Blog',
     ...posts.map((p) => `- [${p.data.title}](${abs(blogUrl(p))}): ${p.data.description}`),
     '',
+    ...(tools.length
+      ? ['## Tools', `- [AI tools founders use](${abs('/tools/')}): every tool, with sourced prices and pros and cons`, ...tools.map((t) => `- [${t.data.name}](${abs(entityUrl(t))}): ${t.data.summary}`), '']
+      : []),
+    ...(comparisons.length
+      ? ['## Comparisons', `- [AI tool comparisons](${abs('/compare/')}): side-by-side comparisons, with every criterion sourced`, ...comparisons.map((c) => `- [${c.data.title}](${abs(entityUrl(c))}): ${c.data.description}`), '']
+      : []),
     '## Feeds',
     `- ${abs('/rss.xml')} (everything), ${abs('/files/rss.xml')} (Founder Files), ${abs('/blog/rss.xml')} (blog)`,
     '',
