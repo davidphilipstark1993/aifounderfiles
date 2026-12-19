@@ -2,11 +2,20 @@
 import Logo from './Logo.astro';
 import { SITE } from '../lib/site';
 import { getPublishedFiles } from '../lib/files';
+import { getLive } from '../lib/entities';
 
 const hasFiles = (await getPublishedFiles()).length > 0;
 // Founders, Companies and Archive are indexes of published articles, so they only appear once there are some.
 const needsFiles = ['/founders/', '/companies/', '/archive/'];
-const navItems = SITE.nav.filter((item) => hasFiles || !needsFiles.includes(item.href));
+// The Tools and Comparisons hubs are only built once a tool or comparison is published, so link them only then.
+const hubs = [
+  { label: 'Tools', href: '/tools/', live: (await getLive('tools')).length > 0 },
+  { label: 'Comparisons', href: '/compare/', live: (await getLive('comparisons')).length > 0 },
+];
+const navItems: { label: string; href: string }[] = [
+  ...SITE.nav.filter((item) => hasFiles || !needsFiles.includes(item.href)),
+  ...hubs.filter((h) => h.live),
+];
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href);
 ---

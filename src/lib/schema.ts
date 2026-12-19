@@ -264,8 +264,8 @@ export function companyLd(o: { path: string; name: string; description: string; 
 }
 
 /** No aggregateRating or review: we don't score tools (editorial policy). Offers only from sourced prices. */
-export function toolLd(o: { path: string; name: string; description: string; website: string; category: string; vendor: string; prices: { plan: string; price: number; currency: string; sourceUrl: string }[]; lastVerified: Date }): Ld[] {
-  return [
+export function toolLd(o: { path: string; name: string; description: string; website: string; category: string; vendor: string; prices: { plan: string; price: number; currency: string; sourceUrl: string }[]; lastVerified: Date; faq?: { q: string; a: string }[] }): Ld[] {
+  const out: Ld[] = [
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
@@ -283,6 +283,13 @@ export function toolLd(o: { path: string; name: string; description: string; web
     },
     breadcrumbLd([{ name: 'Tools', path: '/tools/' }, { name: o.name, path: o.path }]),
   ];
+  if (o.faq?.length) out.push(faqLd(o.faq));
+  return out;
+}
+
+/** FAQPage for a page's "Questions" section: only questions and answers that appear on the page. */
+function faqLd(faq: { q: string; a: string }[]): Ld {
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 }
 
 export function guideLd(o: { path: string; headline: string; description: string; published?: Date; modified: Date; section: { name: string; path: string }; faq?: { q: string; a: string }[] }): Ld[] {
@@ -304,6 +311,6 @@ export function guideLd(o: { path: string; headline: string; description: string
     },
     breadcrumbLd([o.section, { name: o.headline, path: o.path }]),
   ];
-  if (o.faq?.length) out.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: o.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+  if (o.faq?.length) out.push(faqLd(o.faq));
   return out;
 }

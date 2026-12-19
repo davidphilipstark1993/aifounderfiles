@@ -20,21 +20,38 @@ const { satteri } = await import(pathToFileURL(astroRequire.resolve('@astrojs/ma
 
 const SITE_URL = 'https://aifounderfiles.com';
 
-// <lastmod> for the sitemap: each file and post's updatedDate (or publishDate); index pages take the newest of those.
-// Pages with no content date (about, privacy, etc.) get no lastmod rather than a made-up one.
+// <lastmod> for the sitemap: each file and post's updatedDate (or publishDate); each tool and comparison's
+// updatedDate ?? lastVerified ?? publishDate; index pages take the newest of those. A date in the future is skipped
+// for the next candidate. Pages with no content date (about, privacy, etc.) get no lastmod rather than a made-up one.
 /** @type {Map<string, Date>} */
 const lastmod = new Map();
 const now = Date.now();
-for (const [dir, prefix] of [['src/content/files', '/files/'], ['src/content/blog', '/blog/']]) {
+/** The first of `dates` that is a real date not in the future. @param {unknown[]} dates */
+const pastDate = (dates) => dates.filter(Boolean).map((v) => new Date(/** @type {string} */ (v))).find((d) => !Number.isNaN(d.getTime()) && d.getTime() <= now);
+/** @type {Map<string, Date>} newest live tool date per /tools/category/<slug>/ */
+const categoryLastmod = new Map();
+for (const [dir, prefix, collection] of [['src/content/files', '/files/', 'files'], ['src/content/blog', '/blog/', 'blog'], ['src/content/tools', '/tools/', 'tools'], ['src/content/comparisons', '/compare/', 'comparisons']]) {
   if (!fs.existsSync(dir)) continue;
   for (const f of fs.readdirSync(dir).filter((f) => /^[^_].*\.mdx?$/.test(f))) {
     const { data } = matter(fs.readFileSync(`${dir}/${f}`, 'utf8'));
-    if (!isLive(prefix === '/blog/' ? 'blog' : 'files', data)) continue;
-    const d = new Date(data.updatedDate ?? data.publishDate);
-    if (Number.isNaN(d.getTime()) || d.getTime() > now) continue;
+    if (!isLive(collection, data)) continue;
+    const d =
+      collection === 'files'
+        ? // A Founder File dated in the future is a live early read: fall back to when it was last checked, then to the build.
+          (pastDate([data.updatedDate, data.publishDate, data.lastVerified, data.factCheck?.checkedDate]) ?? new Date(now))
+        : collection === 'blog'
+          ? pastDate([data.updatedDate ?? data.publishDate])
+          : pastDate([data.updatedDate, data.lastVerified, data.publishDate]);
+    if (!d) continue;
     lastmod.set(`${SITE_URL}${prefix}${f.replace(/\.mdx?$/, '')}/`, d);
+    if (collection === 'tools')
+      for (const c of data.category ?? []) {
+        const prev = categoryLastmod.get(c);
+        if (!prev || d > prev) categoryLastmod.set(c, d);
+      }
   }
 }
+for (const [c, d] of categoryLastmod) lastmod.set(`${SITE_URL}/tools/category/${c}/`, d);
 const newest = (/** @type {string} */ prefix) =>
   [...lastmod].filter(([u]) => u.startsWith(`${SITE_URL}${prefix}`)).reduce((/** @type {Date | undefined} */ a, [, d]) => (!a || d > a ? d : a), undefined);
 const newestFile = newest('/files/');
@@ -43,6 +60,10 @@ for (const p of ['/founders/', '/companies/', '/archive/', '/topics/']) if (newe
 if (newestAny) lastmod.set(`${SITE_URL}/`, newestAny);
 const blogNewest = newest('/blog/');
 if (blogNewest) lastmod.set(`${SITE_URL}/blog/`, blogNewest);
+for (const p of ['/tools/', '/compare/']) {
+  const d = newest(p);
+  if (d) lastmod.set(`${SITE_URL}${p}`, d);
+}
 
 // Founders, Companies and Archive are empty (and noindex) until an article is published, so keep them out of the sitemap.
 const hasPublishedFiles = fs
