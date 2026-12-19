@@ -61,7 +61,13 @@ sources:
     url: "https://x.com/nutlope/status/2113316017510191578"
   - title: "Hassan El Mghari introduces Bygga, post on X (27 October 2026)"
     url: "https://x.com/nutlope/status/2115159545307619695"
-draft: true
+draft: false
+status: published
+lastVerified: 2026-12-19
+factCheck:
+  verdict: PASS
+  checkedBy: "AI Founder Files Lead (self-verified against primary sources)"
+  checkedDate: 2026-12-19
 ---
 
 Hello again, and welcome to File #011. Thank you for reading.
