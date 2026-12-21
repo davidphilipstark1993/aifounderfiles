@@ -24,7 +24,7 @@ cons:
   - { text: "Site redirects, staging, and branch previews require the Pro plan ($30/month billed yearly) rather than Basic.", basis: documented, source: "https://www.framer.com/pricing/" }
   - { text: "Additional editor seats cost $20/month per editor on top of the site plan.", basis: documented, source: "https://www.framer.com/pricing/" }
   - { text: "Localization ($20/locale) and A/B testing are paid add-ons rather than included in base site plans.", basis: documented, source: "https://www.framer.com/pricing/" }
-alternatives: []
+alternatives: [webflow]
 usedBy: []
 status: published
 publishDate: 2026-12-18

@@ -26,7 +26,7 @@ cons:
   - { text: "Basic is described as being for simple sites that don't need a CMS, and the plan table shows no CMS items on Basic, so a blog or changelog needs Premium.", basis: documented, source: "https://webflow.com/pricing" }
   - { text: "The free Starter plan publishes only to a webflow.io domain, allows 2 static pages, 50 CMS items, 1 GB of monthly bandwidth, and 50 form submissions.", basis: documented, source: "https://webflow.com/pricing" }
   - { text: "301 redirects are not available on Starter, and Webflow Optimize, Analyze, and Localize are optional paid add-ons on Basic and Premium.", basis: documented, source: "https://webflow.com/pricing" }
-alternatives: []
+alternatives: [framer]
 usedBy: []
 status: published
 publishDate: 2026-12-19

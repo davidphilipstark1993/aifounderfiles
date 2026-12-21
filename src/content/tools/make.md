@@ -27,6 +27,13 @@ cons:
   - { text: "No self-hosted option; all scenarios run on Make's managed cloud.", basis: documented, source: "https://www.make.com/en/product" }
 alternatives: [n8n]
 usedBy: []
+faq:
+  - q: "How does Make's credit billing work?"
+    a: "According to Make's pricing page, each module action inside a scenario (such as fetching an email or writing a row) consumes one credit. The Free plan includes 1,000 credits/month, and Core includes 10,000 credits/month for $12/month."
+  - q: "Does Make have a free plan and MCP support?"
+    a: "Yes. Make's Free plan includes 1,000 credits/month, access to 3,500+ apps, the Maia AI builder, and the Make MCP Server, with scheduled scenarios limited to a 15-minute minimum interval."
+  - q: "Can you self-host Make?"
+    a: "No. Make is a managed cloud platform with no self-hosted edition. Founders who want self-hosted Docker automation typically compare Make against n8n's Community Edition."
 status: published
 publishDate: 2026-12-18
 lastVerified: 2026-12-18
