@@ -1,7 +1,7 @@
 ---
 title: "The Solo AI Founder Stack: Verified December 2026 Pricing for Sites, Newsletters, and Automation"
 seoTitle: "Solo AI Founder Stack: Verified Dec 2026 Tool Pricing"
-seoDescription: "What a marketing site, newsletter, and AI workflow stack actually costs in Dec 2026. Verified vendor pricing for Framer, Webflow, beehiiv, Kit, Make, and n8n."
+seoDescription: "What a marketing site, newsletter, and AI workflow stack costs in Dec 2026. Verified vendor pricing for Framer, Webflow, beehiiv, Kit, Make, and n8n."
 description: "Three layers cover most solo AI founder launches: a marketing site, a newsletter, and workflow automation. Here is what Framer, Webflow, beehiiv, Kit, Make, and n8n actually cost in December 2026 — verified directly against vendor pricing pages."
 publishDate: 2026-12-21
 updatedDate: 2026-12-21
