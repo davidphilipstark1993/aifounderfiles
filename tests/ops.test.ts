@@ -39,3 +39,17 @@ test('CSP reports keep only directive and host', () => {
   assert.deepEqual(parseReports(JSON.stringify([{ type: 'csp-violation', body: { effectiveDirective: 'img-src', blockedURL: 'data' } }])), [{ directive: 'img-src', host: 'data' }]);
   assert.deepEqual(parseReports('not json'), []);
 });
+
+test('CSP reports from Vercel previews are dropped; production reports are kept', () => {
+  const legacy = (doc: string | undefined, blocked: string) =>
+    parseReports(JSON.stringify({ 'csp-report': { 'document-uri': doc, 'effective-directive': 'connect-src', 'blocked-uri': blocked } }));
+  const preview = 'https://aifounderfiles-abc123-hull-trades.vercel.app';
+  assert.deepEqual(legacy(`${preview}/tools/`, `${preview}/api/collect/`), []);
+  assert.deepEqual(legacy(`${preview}/tools/`, 'data'), []);
+  assert.deepEqual(legacy(undefined, `${preview}/api/collect/`), []);
+  assert.deepEqual(parseReports(JSON.stringify([{ type: 'csp-violation', body: { documentURL: `${preview}/`, effectiveDirective: 'font-src', blockedURL: 'data' } }])), []);
+  // A production page reaching for a preview host is a real problem, and lookalike hosts are not previews.
+  assert.equal(legacy('https://aifounderfiles.com/', `${preview}/x.js`).length, 1);
+  assert.equal(legacy('https://aifounderfiles.com/', 'data').length, 1);
+  assert.equal(legacy(undefined, 'https://notvercel.app/x.js').length, 1);
+});

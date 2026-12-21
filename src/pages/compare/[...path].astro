@@ -2,6 +2,7 @@
 // /compare/ (hub) and /compare/<slug>/. Nothing is built until a comparison is published.
 import { getEntry, render } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
+import NewsletterBand from '../../components/NewsletterBand.astro';
 import { getLive, entityUrl, type ComparisonEntry } from '../../lib/entities';
 import { collectionLd, guideLd } from '../../lib/schema';
 import { formatDate } from '../../lib/files';
@@ -37,6 +38,7 @@ if (props.kind === 'comparison') {
     <ul class="index" role="list">
       {props.items.map((c) => <li><a class="index__row" href={entityUrl(c)}><span class="index__main"><span class="index__title">{c.data.title}</span><span class="index__sub">{c.data.description}</span></span></a></li>)}
     </ul>
+    <NewsletterBand slot="after" id="compare-subscribe" source="compare-hub" heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
   </PageLayout>
 )}
 
@@ -77,6 +79,7 @@ if (props.kind === 'comparison') {
         <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
       </section>
       <p><a href="/compare/">All comparisons</a></p>
+      <NewsletterBand slot="after" id="comparison-subscribe" source={`compare:${props.entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
     </PageLayout>
   );
 })()}

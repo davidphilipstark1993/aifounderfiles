@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import Arrow from '../components/Arrow.astro';
+import NewsletterBand from '../components/NewsletterBand.astro';
 import DirectoryFilter from '../components/DirectoryFilter.astro';
 import { profileUrlFor } from '../lib/entities';
 import { SITE } from '../lib/site';
@@ -14,7 +15,7 @@ const ordered = [...builders, ...toolmakers];
 
 const url = `${SITE.url}/founders/`;
 const description =
-  'Every founder we have profiled and how they use AI in their business: the industry, the AI tools and the use case, each linked to a full, sourced file.';
+  'A curated list of AI founders and the businesses they built: who they are, the AI tools they use and how, each linked to a fully sourced case study.';
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -61,8 +62,8 @@ const groups: { id: string; heading: string; note: string; list: Founder[] }[] =
 ---
 <PageLayout
   noindex={founders.length === 0}
-  title="Founders Who Use AI to Build Their Business"
-  description="Every founder we’ve profiled and how they use AI in their business: the industry, the AI tools and the use case, each linked to a full, sourced file."
+  title="AI Founders List: Sourced Case Studies"
+  description={description}
   label="The founders"
   heading="Founders who use AI to build their business"
   lede="Real people using AI to start, build and run real businesses, and what you can learn from each of them."
@@ -72,9 +73,9 @@ const groups: { id: string; heading: string; note: string; list: Founder[] }[] =
   {founders.length > 0 ? (
     <>
       <p class="hub-intro">
-        Each founder below has a full, sourced Founder File: what the business does, which AI tools they use and how, what it
+        This is our curated list of AI founders, each with a full, sourced case study we call a Founder File: what the business does, which AI tools they use and how, what it
         earns, and what a new founder can copy. Every line here comes from that file. {builders.length}
-        {builders.length === 1 ? ' founder' : ' founders'} profiled so far, with a new one every Sunday. See also
+        {builders.length === 1 ? ' founder' : ' founders'} profiled so far, with a new one every Sunday. See also{' '}
         <a href="/companies/">the companies</a> and <a href="/archive/">the archive</a>.
       </p>
       <DirectoryFilter values={ordered.map((f) => f.sector)} />
@@ -108,4 +109,5 @@ const groups: { id: string; heading: string; note: string; list: Founder[] }[] =
       <a class="link-arrow" href="/subscribe/"><span>Subscribe to hear first</span><Arrow /></a>
     </div>
   )}
+  <NewsletterBand slot="after" id="founders-subscribe" source="founders" heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
 </PageLayout>

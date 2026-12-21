@@ -1,5 +1,6 @@
 // POST /api/csp-report/ ← browsers send Content-Security-Policy violation reports here.
 // Only aggregate counts are kept (day, directive, blocked host): no page URL query strings, IPs or user agents.
+// Reports from Vercel preview deployments are dropped, so the counts describe the production site only.
 // It always answers 204, and fails quietly if Supabase or migration 004 is not there yet.
 import { adminClient } from '../lib/newsletter/supabase.js';
 
@@ -19,6 +20,20 @@ export function blockedHost(raw: unknown): string {
   }
 }
 
+const isPreviewHost = (host: string) => /(^|\.)vercel\.app$/i.test(host);
+
+/**
+ * True for a report raised on a Vercel preview. The page that raised it decides: a production page blocked from
+ * loading something on vercel.app is a real violation and is kept. The blocked host is used only when the page is unknown.
+ */
+export function fromPreview(documentUrl: unknown, blocked: string): boolean {
+  try {
+    return isPreviewHost(new URL(String(documentUrl)).hostname);
+  } catch {
+    return isPreviewHost(blocked);
+  }
+}
+
 /** Accepts both the legacy {"csp-report": {...}} body and the Reporting API's [{type, body}] list. */
 export function parseReports(text: string): { directive: string; host: string }[] {
   let data: unknown;
@@ -32,13 +47,19 @@ export function parseReports(text: string): { directive: string; host: string }[
     : data && typeof data === 'object' && 'csp-report' in data
       ? [((data as Record<string, unknown>)['csp-report'] ?? {}) as Record<string, unknown>]
       : [];
-  return bodies.slice(0, 20).map((b) => ({
-    directive: String(b['effective-directive'] ?? b.effectiveDirective ?? b['violated-directive'] ?? 'unknown').split(' ')[0].slice(0, 60),
-    host: blockedHost(b['blocked-uri'] ?? b.blockedURL),
-  }));
+  return bodies
+    .slice(0, 20)
+    .map((b) => ({
+      directive: String(b['effective-directive'] ?? b.effectiveDirective ?? b['violated-directive'] ?? 'unknown').split(' ')[0].slice(0, 60),
+      host: blockedHost(b['blocked-uri'] ?? b.blockedURL),
+      document: b['document-uri'] ?? b.documentURL,
+    }))
+    .filter((r) => !fromPreview(r.document, r.host))
+    .map(({ directive, host }) => ({ directive, host }));
 }
 
 export async function POST(request: Request): Promise<Response> {
+  if (process.env.VERCEL_ENV === 'preview') return done(); // previews share the production database
   const text = await request.text().catch(() => '');
   if (!text || text.length > MAX_BYTES) return done();
   const reports = parseReports(text);

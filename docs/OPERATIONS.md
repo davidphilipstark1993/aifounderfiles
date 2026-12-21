@@ -88,7 +88,12 @@ gh issue list --label monthly-report --limit 1               # latest monthly re
 
 ## Security headers
 
-`vercel.json` sets X-Content-Type-Options, Referrer-Policy, Permissions-Policy and X-Frame-Options on every page, and `no-store` + `X-Robots-Tag: noindex` on `/admin/` and `/api/` (except the cached public `/api/ads/`). The Content-Security-Policy ships as **Report-Only** first. After at least one deploy, check `csp_reports_daily`; once it shows only expected noise, rename the header key to `Content-Security-Policy` in a PR.
+`vercel.json` sets X-Content-Type-Options, Referrer-Policy, Permissions-Policy and X-Frame-Options on every page, and `no-store` + `X-Robots-Tag: noindex` on `/admin/` and `/api/` (except the cached public `/api/ads/`). The Content-Security-Policy ships as **Report-Only** first. Keep it Report-Only until `csp_reports_daily` has been clean for 7 consecutive days of production traffic, then rename the header key to `Content-Security-Policy` in a PR.
+
+Reading the counts:
+- Reports from Vercel previews (`*.vercel.app`) are dropped by `/api/csp-report/`. Rows recorded before that change stay in the table, so count the 7 days from its deploy.
+- `font-src` / `data`: until December 2026 the build inlined six small JetBrains Mono subsets as `data:` URIs. `astro.config.mjs` now keeps every font as a file, so `data:` is not needed in `font-src`. Reports that continue after the deploy come from cached pages at first, then most likely browser extensions.
+- `script-src` / `wasm-eval`: our bundle has no WebAssembly, so don't add `'wasm-unsafe-eval'` for it.
 
 ## Quality gate (CI)
 
@@ -171,6 +176,10 @@ select ref_host, sum(count) from analytics_daily where event = 'pageview' and re
 ```sql
 select * from gsc_opportunities limit 30;   -- positions 5–20, 50+ impressions, CTR under 3%, last 28 days
 ```
+It needs one GitHub Actions secret, `GOOGLE_SERVICE_ACCOUNT_JSON`, whose service account is a user on the `sc-domain:aifounderfiles.com` property (steps: `docs/OWNER-ACTIONS.md`). While `gsc_daily` is empty, check the latest daily-ops log: "GSC fetch skipped" means the secret is missing; a 403 (and a `gsc-fetch` alert) means the service account has not been added to the property or the API is not enabled. After adding the secret: `gh workflow run daily-ops.yml`.
+
+`gsc_opportunities` is a view over `gsc_daily`, so it needs no job of its own. It can be correctly empty while traffic is small: one page + query pair needs 50+ impressions in 28 days. Search Console also withholds rare queries, so `gsc_daily` totals are lower than the ones in its own interface.
+
 Without the API secret, import CSV exports with `scripts/gsc/import-csv.mjs` (rows go to `gsc_import_rows`). Resubmit the sitemap: `node scripts/gsc/submit-sitemap.mjs` (needs the secret).
 
 **Weekly report.** Every Monday an issue labelled `report` ("Weekly report 2026-W52") lists traffic, top pages and referrers, the subscribe funnel, affiliate and outbound clicks, subscriber counts, and GSC totals, movers and opportunities. Read it with `gh issue list --label report` and `gh issue view <n>`. Run it now: `gh workflow run weekly-report.yml`.

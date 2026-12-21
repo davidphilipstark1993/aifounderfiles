@@ -64,6 +64,8 @@ After applying, run `getAdvisors` (security) and confirm RLS is on for the new t
      3. IAM & Admin → Service Accounts → Create (for example `aiff-gsc`). No roles needed. Open it → Keys → Add key → JSON. A file downloads.
      4. https://search.google.com/search-console → property `aifounderfiles.com` (Domain) → Settings → Users and permissions → Add user → the service account's email → **Owner** (Owner is needed to submit sitemaps; "Full" is enough for data only).
      5. GitHub → repo → Settings → Secrets and variables → Actions → New repository secret → name `GOOGLE_SERVICE_ACCOUNT_JSON`, value: the whole JSON file. Then delete the downloaded file.
+   - **Status, 21 December 2026:** not done. The secret is not in the repo, so every daily-ops run logs "GSC fetch skipped" and `gsc_daily`, `gsc_opportunities` and `ops_snapshot().gsc_28d` are empty. Nothing else is missing: the workflow already passes the secret to the script.
+   - **Then check:** `gh workflow run daily-ops.yml`; the log should say "GSC: N rows upserted".
    - **What stays off until done:** the GSC fetch and sitemap submit skip with a notice. Fallback without it: export Performance → Queries/Pages/Dates CSVs from Search Console and run `node scripts/gsc/import-csv.mjs --from … --to … Queries.csv Pages.csv Dates.csv` locally (never commit the CSVs).
 4. **Optional: `IP_HASH_SALT` in Vercel.** The rate limiters already work without it (the salt is derived from the service-role key). Set it only if you want a salt you can rotate on its own: Vercel → aifounderfiles → Settings → Environment Variables → `IP_HASH_SALT` = any long random string, Production.
 5. **Affiliate programmes (free to join).**
