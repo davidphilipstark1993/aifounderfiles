@@ -10,6 +10,7 @@ import { isLive } from './src/lib/publishing.mjs';
 import { entityIndex, thinEntityUrls, thinCategoryUrls } from './src/lib/entity-index.mjs';
 import { CATEGORY_MIN_TOOLS } from './src/data/tool-categories.ts';
 import { affiliateLinkPlugin, autolinkPlugin, targetsFrom } from './src/lib/remark-autolink.mjs';
+import { gitDates } from './scripts/lib/git-dates.mjs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
@@ -22,7 +23,8 @@ const SITE_URL = 'https://aifounderfiles.com';
 
 // <lastmod> for the sitemap: each file and post's updatedDate (or publishDate); each tool and comparison's
 // updatedDate ?? lastVerified ?? publishDate; index pages take the newest of those. A date in the future is skipped
-// for the next candidate. Pages with no content date (about, privacy, etc.) get no lastmod rather than a made-up one.
+// for the next candidate. Static pages (about, privacy, etc.) take the date
+// their source file last changed in Git; if that can't be known they get no lastmod rather than a made-up one.
 /** @type {Map<string, Date>} */
 const lastmod = new Map();
 const now = Date.now();
@@ -64,6 +66,9 @@ for (const p of ['/tools/', '/compare/']) {
   const d = newest(p);
   if (d) lastmod.set(`${SITE_URL}${p}`, d);
 }
+
+const STATIC_PAGES = ['about', 'contact', 'editorial-policy', 'privacy', 'sponsor', 'subscribe', 'terms'];
+for (const [file, d] of gitDates(STATIC_PAGES.map((p) => `src/pages/${p}.astro`))) lastmod.set(`${SITE_URL}/${file.slice('src/pages/'.length, -'.astro'.length)}/`, d);
 
 // Founders, Companies and Archive are empty (and noindex) until an article is published, so keep them out of the sitemap.
 const hasPublishedFiles = fs
@@ -122,6 +127,9 @@ export default defineConfig({
     // tool that has an indexable page, and mark /go/ links as sponsored (src/lib/remark-autolink.mjs).
     processor: satteri({ mdastPlugins: [autolinkPlugin, affiliateLinkPlugin] }),
   },
+  // Vite inlines assets under 4 KB as data: URIs, which our CSP's font-src 'self' blocks (small JetBrains Mono
+  // subsets were caught by this). Fonts are always served as files; everything else keeps the default.
+  vite: { build: { assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined) } },
   integrations: [
     mdx(),
     sitemap({
