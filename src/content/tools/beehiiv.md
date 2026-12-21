@@ -25,8 +25,15 @@ cons:
   - { text: "Removing beehiiv branding requires the Pro plan ($95/month billed yearly), not Lite.", basis: documented, source: "https://www.beehiiv.com/pricing" }
   - { text: "Free plan analytics lookback is capped at 30 days (12 months on Lite, unlimited on Pro).", basis: documented, source: "https://www.beehiiv.com/pricing" }
   - { text: "Webhooks and dynamic content are gated behind the Pro tier.", basis: documented, source: "https://www.beehiiv.com/pricing" }
-alternatives: []
+alternatives: [kit]
 usedBy: []
+faq:
+  - q: "How many subscribers are included on beehiiv's free plan?"
+    a: "According to beehiiv's pricing page, the Free plan supports up to 2,500 subscribers with unlimited email sends, landing pages, API access, and the recommendation network."
+  - q: "Does beehiiv take a cut of paid newsletter subscriptions?"
+    a: "No. beehiiv's paid plans (Lite at $49/month billed yearly and Pro at $95/month billed yearly) charge a 0% platform take rate on paid subscriptions."
+  - q: "Which beehiiv plan removes beehiiv branding?"
+    a: "Removing beehiiv branding requires the Pro plan ($95/month billed yearly), which also unlocks webhooks, dynamic content, and unlimited analytics lookback."
 status: published
 publishDate: 2026-12-18
 lastVerified: 2026-12-18

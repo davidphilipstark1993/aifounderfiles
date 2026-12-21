@@ -27,6 +27,13 @@ cons:
   - { text: "Smaller pre-built integration catalogue (2,000+ integrations) than Make's 3,500+ apps, though custom HTTP and code nodes cover gaps.", basis: documented, source: "https://n8n.io/integrations/" }
 alternatives: [make]
 usedBy: []
+faq:
+  - q: "How does n8n Cloud bill for workflows?"
+    a: "According to n8n's pricing page, n8n Cloud bills per completed workflow execution with unlimited steps, unlimited workflows, and unlimited users. Starter Cloud is €20/month billed annually for 2,500 executions/month."
+  - q: "Does n8n have a free cloud plan or self-hosted option?"
+    a: "n8n Cloud does not offer a free hosted tier (it offers a free trial), but its Community Edition can be self-hosted via Docker, npm, or Docker Compose under the fair-code Sustainable Use License."
+  - q: "Does n8n support AI agents and MCP?"
+    a: "Yes. All n8n Cloud plans include AI Agent nodes, inline JavaScript and Python code steps, and native MCP client and server triggers."
 status: published
 publishDate: 2026-12-18
 lastVerified: 2026-12-18

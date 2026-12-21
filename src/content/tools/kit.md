@@ -28,7 +28,7 @@ cons:
   - { text: "Visual automations, automated email sequences, RSS campaigns, apps and integrations, and Kit MCP are not included on the Free plan; they start on Creator.", basis: documented, source: "https://kit.com/pricing" }
   - { text: "Paid plan prices rise with subscriber count: Creator costs $39/month billed monthly at up to 1,000 subscribers and $139/month billed monthly at up to 10,000.", basis: documented, source: "https://kit.com/pricing" }
   - { text: "Kit charges 3.5% + 30c per transaction on digital products and subscriptions (inclusive of card processing), and takes a 23.5% fee on Paid Recommendations earnings.", basis: documented, source: "https://kit.com/pricing" }
-alternatives: []
+alternatives: [beehiiv]
 usedBy: []
 status: published
 publishDate: 2026-12-19
