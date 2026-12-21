@@ -87,4 +87,4 @@ Adding up the documented vendor prices above gives three realistic starting poin
 
 Start on the **$0/month** validation stack until you have real reader or customer pull, then upgrade only the bottleneck you actually hit first. In practice, that usually means paying $10–$15/month for a custom domain before paying anything for newsletter software, and staying on Make Free or Core until multi-step AI loops justify moving to n8n Cloud or a self-hosted Docker instance.
 
-Want one sourced case study every Sunday showing how real AI founders built and monetised lean businesses? [Subscribe to the free weekly AI Founder Files briefing](/newsletter/).
+Want one sourced case study every Sunday showing how real AI founders built and monetised lean businesses? [Subscribe to the free weekly AI Founder Files briefing](/subscribe/).
