@@ -26,6 +26,13 @@ cons:
   - { text: "Localization ($20/locale) and A/B testing are paid add-ons rather than included in base site plans.", basis: documented, source: "https://www.framer.com/pricing/" }
 alternatives: [webflow]
 usedBy: []
+faq:
+  - q: "Does Framer's Basic plan include a custom domain and CMS?"
+    a: "Yes. According to Framer's pricing page, the Basic plan ($10/month billed yearly) includes a custom domain, built-in SEO, 30 pages, 2 CMS collections (up to 1,000 items), 50 GB of monthly bandwidth, and 1,000 monthly AI credits."
+  - q: "When do you need Framer Pro instead of Basic?"
+    a: "Upgrade to Framer Pro ($30/month billed yearly) when you need site redirects, a staging environment, branch previews, up to 150 pages, 10 CMS collections (2,500 items), 90-day analytics history, or 100 GB of monthly bandwidth."
+  - q: "How much do extra editors and localization cost in Framer?"
+    a: "Framer's site plans include free viewer seats, but each additional editor seat costs $20/month on top of the site plan. Localization is a paid add-on at $20 per locale per month."
 status: published
 publishDate: 2026-12-18
 lastVerified: 2026-12-18
@@ -45,3 +52,7 @@ For early-stage AI products, speed to a credible marketing site matters more tha
 ## Choosing between Basic and Pro
 
 Basic is enough for a lean landing page and a small blog or changelog. Founders running active SEO programmes — where URL redirects, staging tests, 90-day analytics history, and up to 10 CMS collections (2,500 items) matter — will need the **Pro** plan at $30/month billed yearly. Keep an eye on team and add-on costs: viewers are free, but additional editors cost $20/month each, and localization is $20 per locale per month.
+
+## Framer vs Webflow
+
+Comparing visual builders for an AI startup site? See our [Framer vs Webflow comparison](/compare/framer-vs-webflow/), the [Webflow tool page](/tools/webflow/), and our [Solo AI Founder Stack pricing guide](/blog/solo-ai-founder-stack-pricing-2026/).

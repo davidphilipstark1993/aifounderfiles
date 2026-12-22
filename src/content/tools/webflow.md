@@ -28,6 +28,13 @@ cons:
   - { text: "301 redirects are not available on Starter, and Webflow Optimize, Analyze, and Localize are optional paid add-ons on Basic and Premium.", basis: documented, source: "https://webflow.com/pricing" }
 alternatives: [framer]
 usedBy: []
+faq:
+  - q: "Does Webflow's Basic plan include the CMS for a blog?"
+    a: "No. According to Webflow's pricing page, Basic ($15/month billed yearly or $25/month monthly) is for simple static sites and lists no CMS items. Running a blog, changelog, or resource library requires Premium ($25/month billed yearly or $39/month monthly), which includes 20,000 CMS items and 40 collections."
+  - q: "What are the limits on Webflow's free Starter plan?"
+    a: "Webflow's Starter plan ($0/month) publishes only to a webflow.io subdomain and includes 2 static pages, 50 CMS items, 1 GB of monthly bandwidth, and 50 form submissions."
+  - q: "Which Webflow plans include the Webflow MCP server?"
+    a: "According to Webflow's Help Center, the Webflow MCP server — which lets compatible AI tools like Claude create and edit pages and CMS collections — is available on all Site plans, including the free Starter plan."
 status: published
 publishDate: 2026-12-19
 lastVerified: 2026-12-19
@@ -58,4 +65,4 @@ Webflow Cloud app hosting is also listed on all Site plans, with 5 apps on Start
 
 ## Webflow vs Framer
 
-For a side-by-side look at the two builders, see [Framer vs Webflow](/compare/framer-vs-webflow/) and the [Framer tool page](/tools/framer/).
+For a side-by-side look at the two builders, see [Framer vs Webflow](/compare/framer-vs-webflow/), the [Framer tool page](/tools/framer/), and our [Solo AI Founder Stack pricing guide](/blog/solo-ai-founder-stack-pricing-2026/).

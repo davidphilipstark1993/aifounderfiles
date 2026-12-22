@@ -30,6 +30,13 @@ cons:
   - { text: "Kit charges 3.5% + 30c per transaction on digital products and subscriptions (inclusive of card processing), and takes a 23.5% fee on Paid Recommendations earnings.", basis: documented, source: "https://kit.com/pricing" }
 alternatives: [beehiiv]
 usedBy: []
+faq:
+  - q: "How many subscribers does Kit's Free plan include?"
+    a: "According to Kit's pricing page, the Free plan ($0/month) supports up to 10,000 subscribers with unlimited email broadcasts, unlimited landing pages and forms, tagging and segmentation, and selling digital products or subscriptions."
+  - q: "What features require upgrading from Kit Free to Creator?"
+    a: "Visual automations, automated email sequences, RSS campaigns, apps and integrations, Kit MCP, branding removal, Paid Recommendations, and newsletter sponsorships all start on the Creator plan ($33/month billed yearly or $39/month monthly at up to 1,000 subscribers)."
+  - q: "What transaction fee does Kit charge on digital products?"
+    a: "Kit lists a 3.5% + 30c transaction fee on digital products and subscriptions across every plan (including Free), which Kit states is inclusive of credit card processing so Kit keeps 0.6%."
 status: published
 publishDate: 2026-12-19
 lastVerified: 2026-12-19
@@ -65,4 +72,4 @@ On commerce, [Kit's pricing page](https://kit.com/pricing) lists a 3.5% + 30c tr
 
 ## Kit vs beehiiv
 
-If you are choosing a newsletter platform, see our [beehiiv vs Kit comparison](/compare/beehiiv-vs-kit/) and the [beehiiv tool page](/tools/beehiiv/).
+If you are choosing a newsletter platform, see our [beehiiv vs Kit comparison](/compare/beehiiv-vs-kit/), the [beehiiv tool page](/tools/beehiiv/), and our [Solo AI Founder Stack pricing guide](/blog/solo-ai-founder-stack-pricing-2026/).
