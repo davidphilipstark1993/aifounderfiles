@@ -4,8 +4,8 @@ seoTitle: "Solo AI Founder Stack: Verified Dec 2026 Tool Pricing"
 seoDescription: "What a marketing site, newsletter, and AI workflow stack costs in Dec 2026. Verified vendor pricing for Framer, Webflow, beehiiv, Kit, Make, and n8n."
 description: "Three layers cover most solo AI founder launches: a marketing site, a newsletter, and workflow automation. Here is what Framer, Webflow, beehiiv, Kit, Make, and n8n actually cost in December 2026 — verified directly against vendor pricing pages."
 publishDate: 2026-12-21
-updatedDate: 2026-12-21
-lastVerified: 2026-12-21
+updatedDate: 2026-12-23
+lastVerified: 2026-12-23
 author: "AI Founder Files"
 tags: ["solo-founders", "ai-tools", "no-code", "pricing", "automation", "newsletters"]
 relatedFiles: ["danny-postma-headshotpro", "marc-lou-portfolio", "pieter-levels", "tony-dinh-typingmind"]
@@ -14,7 +14,7 @@ draft: false
 factCheck:
   verdict: PASS
   checkedBy: "AI Founder Files Lead (primary-source verification)"
-  checkedDate: 2026-12-21
+  checkedDate: 2026-12-23
 sources:
   - title: "Framer Pricing"
     url: "https://www.framer.com/pricing/"
@@ -39,6 +39,18 @@ sources:
   - title: "n8n Plans and Pricing"
     url: "https://n8n.io/pricing/"
     accessed: 2026-12-21
+    type: primary
+  - title: "Bolt.new Plans & Pricing"
+    url: "https://bolt.new/pricing"
+    accessed: 2026-12-23
+    type: primary
+  - title: "ElevenLabs Pricing"
+    url: "https://elevenlabs.io/pricing"
+    accessed: 2026-12-22
+    type: primary
+  - title: "Descript Pricing"
+    url: "https://www.descript.com/pricing"
+    accessed: 2026-12-22
     type: primary
 ---
 
@@ -82,6 +94,15 @@ Adding up the documented vendor prices above gives three realistic starting poin
 | **1. Zero-budget validation** | Framer Free ($0) or Webflow Starter ($0) | beehiiv Free ($0, up to 2,500 subs) or Kit Free ($0, up to 10,000 subs) | Make Free ($0, 1,000 credits/mo) | **$0/month** |
 | **2. Lean paid solo launch** | Framer Basic ($10/mo yearly) | beehiiv Free or Kit Free ($0/mo) | Make Core ($12/mo, 10,000 credits) | **$22/month** (or $27/mo with Webflow Basic at $15/mo yearly) |
 | **3. Scaling solo (CMS + paid email + heavy AI)** | Webflow Premium ($25/mo yearly) or Framer Pro ($30/mo yearly) | Kit Creator ($33/mo yearly, up to 1k subs) or beehiiv Lite ($49/mo yearly) | Make Pro ($21/mo) or n8n Starter Cloud (€20/mo yearly) | **$79–$100/month** (USD stacks using Make Pro; n8n Cloud billed separately in EUR) |
+
+## Optional add-on layers: AI app prototyping and audio/video
+
+Once your core site, newsletter, and automation layers are working, two adjacent categories frequently appear in solo AI founder stacks:
+
+- **Browser-based AI app prototyping:** [Bolt.new](/tools/bolt-new/) offers a Free plan (1M tokens/month, 300K daily cap) and a **Pro** plan at $25/month (10M tokens/month with rollover, custom domains, and MCP connectors), verified 23 December 2026 on [Bolt's pricing page](https://bolt.new/pricing).
+- **AI audio, voice, and video production:** Compare [ElevenLabs](/tools/elevenlabs/) (voice synthesis and dubbing) against [Descript](/tools/descript/) (text-based podcast and video editing) in [ElevenLabs vs Descript](/compare/elevenlabs-vs-descript/).
+
+For step-by-step ways to turn this stack into a business, see our verified guides on launching an [AI Newsletter Business](/ideas/ai-newsletter-business/) or a [No-Code AI Automation Agency](/ideas/no-code-ai-automation-agency/).
 
 ## How to avoid overpaying in month one
 

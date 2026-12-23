@@ -76,3 +76,8 @@ No. Its website says the service is no longer available as part of the transitio
 
 **How much money did Odessia raise?**
 About $6 million, led by Sequoia, according to TechCrunch, BetaKit and Skift. TechCrunch calls it a pre-seed round and Skift calls it seed funding.
+
+## Further reading on AI Founder Files
+
+- Read our full profiles on [Sam Altman](/founders/sam-altman/) and [OpenAI](/companies/openai/), or compare Davidson's "no process" claim with Maarten's workflow rebuild in [File #004](/files/maarten-road-exemptions/).
+- Building automated client or internal workflows with AI agents? See our [No-Code AI Automation Agency guide](/ideas/no-code-ai-automation-agency/), browse [verified AI tools](/tools/), or [subscribe to the free weekly AI Founder Files briefing](/subscribe/).

@@ -66,3 +66,8 @@ Anthropic has applied to list on the Nasdaq Global Select Market under the ticke
 
 **What is Anthropic valued at in the IPO?**
 The filing does not state a valuation, and the price is not set. At $78, 13,086,672,593 shares outstanding after the offering and placement imply about $1.02 trillion, or about $1.24 trillion including options and unvested RSUs. TechCrunch's $1.404 trillion fully diluted figure is not in the filing, and we could not reproduce it.
+
+## Further reading on AI Founder Files
+
+- Read our full sourced profile of [Dario and Daniela Amodei](/files/amodei-siblings/), or view entity profiles for [Dario Amodei](/founders/dario-amodei/), [Daniela Amodei](/founders/daniela-amodei/), and [Anthropic](/companies/anthropic/).
+- Exploring how lean, bootstrapped AI founders build without mega-rounds? Compare verified tool stacks in our [Solo AI Founder Stack pricing guide](/blog/solo-ai-founder-stack-pricing-2026/) or [subscribe to the free weekly AI Founder Files briefing](/subscribe/).
