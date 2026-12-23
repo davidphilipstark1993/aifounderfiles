@@ -98,7 +98,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           if (!a) return;
           var u;
           try { u = new URL(a.href, location.href); } catch (x) { return; }
-          if (a.dataset.track) send(a.dataset.track);
+          if (a.dataset.track) send(a.dataset.track, a.dataset.trackSlug ? { slug: a.dataset.trackSlug } : {});
           else if (u.hostname === location.hostname && u.pathname.indexOf('/go/') === 0) send('affiliate_click');
           else if (u.hostname !== location.hostname && /^https?:$/.test(u.protocol)) send('outbound_click', { host: u.hostname });
         }, true);

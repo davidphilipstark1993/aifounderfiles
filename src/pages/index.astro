@@ -7,6 +7,9 @@ import SampleIssue from '../components/SampleIssue.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
 import Arrow from '../components/Arrow.astro';
 import AdSlot from '../components/AdSlot.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import ServicesCta from '../components/ServicesCta.astro';
+import { SERVICES } from '../lib/services';
 import { factFields, fileNumberLabel, fileUrl, getPublishedFiles, getTeaserFiles, isUpcoming } from '../lib/files';
 import { SITE } from '../lib/site';
 import { currentIssue } from '../data/current-issue';
@@ -163,6 +166,17 @@ const jsonLd = [
 
   <div id="sample" class="section--rule"><SampleIssue id="home-sample" /></div>
 
+  <section class="section section--rule" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-title">{SERVICES.home.heading}</h2>
+        <a class="link-arrow" href="/services/"><span>Compare services</span><Arrow /></a>
+      </div>
+      <p class="coming-note">{SERVICES.home.text}</p>
+      <ServiceCards compact />
+    </div>
+  </section>
+
   <AdSlot placement="home-between" tone="manila" />
 
   {comingUp.length > 0 && (
@@ -203,6 +217,8 @@ const jsonLd = [
   )}
 
   <AdSlot placement="home-promo" tone="rule" heading="Also from the publisher" />
+
+  <ServicesCta />
 
   <NewsletterBand id="home-subscribe" />
 </BaseLayout>

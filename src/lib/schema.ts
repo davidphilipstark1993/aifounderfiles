@@ -287,6 +287,23 @@ export function toolLd(o: { path: string; name: string; description: string; web
   return out;
 }
 
+/** /services/: the page, one Service per tier with its price, and the questions shown on the page. No ratings or reviews. */
+export function servicesLd(o: { name: string; path: string; description: string; currency: string; tiers: { slug: string; name: string; summary: string; price: number }[]; faq: { q: string; a: string }[] }): Ld[] {
+  return [
+    ...simplePageLd({ name: o.name, path: o.path, description: o.description }),
+    ...o.tiers.map((t) => ({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${abs(o.path)}#${t.slug}`,
+      name: t.name,
+      description: t.summary,
+      provider: publisherLd(),
+      offers: { '@type': 'Offer', price: t.price, priceCurrency: o.currency, url: `${abs(o.path)}#${t.slug}` },
+    })),
+    faqLd(o.faq),
+  ];
+}
+
 /** FAQPage for a page's "Questions" section: only questions and answers that appear on the page. */
 function faqLd(faq: { q: string; a: string }[]): Ld {
   return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };

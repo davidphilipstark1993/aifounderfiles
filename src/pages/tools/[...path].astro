@@ -4,6 +4,7 @@
 import { render } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
 import NewsletterBand from '../../components/NewsletterBand.astro';
+import ServicesCta from '../../components/ServicesCta.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
 import { getLive, liveCategories, liveRefs, entityUrl, formatMoney, type ToolEntry } from '../../lib/entities';
@@ -57,6 +58,7 @@ const Content = props.kind === 'tool' && props.entry.body?.trim() ? (await rende
         <li><a class="index__row" href={entityUrl(t)}><span class="index__main"><span class="index__title">{t.data.name}</span><span class="index__sub">{t.data.summary}</span></span><span class="index__meta label label--muted">{t.data.category.map(catName).join(', ')}{t.data.noCode ? ' · No code' : ''}</span></a></li>
       ))}
     </ul>
+    <ServicesCta slot="after" />
     <NewsletterBand slot="after" id="tools-subscribe" source="tools-hub" heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
   </PageLayout>
 )}
@@ -77,6 +79,7 @@ const Content = props.kind === 'tool' && props.entry.body?.trim() ? (await rende
       ))}
     </ul>
     <p><a href="/tools/">All tools</a></p>
+    <ServicesCta slot="after" />
   </PageLayout>
 )}
 
@@ -148,6 +151,7 @@ const Content = props.kind === 'tool' && props.entry.body?.trim() ? (await rende
         <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
       </section>
       <p><a href="/tools/">All tools</a></p>
+      <ServicesCta slot="after" />
       <NewsletterBand slot="after" id="tool-subscribe" source={`tool:${props.entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
     </PageLayout>
   );

@@ -106,6 +106,7 @@ test('suppression sync: batches of 500, counts what changed, reads paged lists',
 
 
 import { checkEnquiry } from '../lib/ops/enquiry.ts';
+import { SERVICES, SERVICE_TIERS, formatPrice, serviceAction } from '../src/lib/services.ts';
 import { present, THRESHOLDS } from '../lib/ops/public-metrics.ts';
 import { verifyStripe, verifyLemonSqueezy, parseStripe, parseLemonSqueezy } from '../lib/products/webhooks.ts';
 import { productBySlug } from '../lib/products/catalog.ts';
@@ -123,6 +124,28 @@ test('enquiries: honeypot and too-fast posts are spam; fields are capped', () =>
   assert.deepEqual(checkEnquiry({ ...ok, started: undefined }, now), { ok: false, spam: true });
   assert.equal((checkEnquiry({ ...ok, message: 'short' }, now) as { error: string }).error.includes('20'), true);
   assert.equal(checkEnquiry({ ...ok, type: 'admin' }, now).ok && (checkEnquiry({ ...ok, type: 'admin' }, now) as { value: { type: string } }).value.type, 'general');
+});
+
+test('enquiries: a known service tier heads the message; unknown ones are ignored', () => {
+  const now = 1_000_000_000;
+  const base = { type: 'general', name: 'Jane', email: 'jane@example.com', message: 'I would like to know more.', started: now - 10_000 };
+  const r = checkEnquiry({ ...base, service: 'ai-workflow-build' }, now);
+  assert.ok(r.ok);
+  assert.equal(r.service, 'AI Workflow Build');
+  assert.equal(r.value.message, 'Service: AI Workflow Build\n\nI would like to know more.');
+  assert.ok(!('service' in r.value)); // the row is inserted as is, and the table has no such column
+  const unknown = checkEnquiry({ ...base, service: 'free-money' }, now);
+  assert.ok(unknown.ok && unknown.service === undefined && unknown.value.message === base.message);
+});
+
+test('services: three GBP tiers, one recommended; the button follows checkoutUrl', () => {
+  assert.equal(SERVICES.currency, 'GBP');
+  assert.deepEqual(SERVICE_TIERS.map((t) => formatPrice(t.price)), ['£249', '£1,250', '£5,000']);
+  assert.deepEqual(SERVICE_TIERS.filter((t) => t.recommended).map((t) => t.slug), ['ai-workflow-build']);
+  for (const t of SERVICE_TIERS) assert.doesNotThrow(() => serviceAction(t));
+  assert.deepEqual(serviceAction({ slug: 'x', checkoutUrl: '' }), { href: '/contact/?service=x#enquiry-title', label: 'Ask about this' });
+  assert.deepEqual(serviceAction({ slug: 'x', checkoutUrl: 'https://pay.example/x' }), { href: 'https://pay.example/x', label: 'Book this' });
+  assert.throws(() => serviceAction({ slug: 'x', checkoutUrl: 'http://pay.example/x' }));
 });
 
 test('public metrics: exact above the threshold, "early" below, never padded', () => {

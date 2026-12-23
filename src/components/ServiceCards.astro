@@ -1,0 +1,115 @@
+---
+// The service tiers side by side. `compact` is the home page version: no feature list, and it links to /services/.
+import { SERVICE_TIERS, formatPrice, serviceAction } from '../lib/services';
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+<ul class="tiers" role="list">
+  {SERVICE_TIERS.map((tier) => {
+    const action = serviceAction(tier);
+    return (
+      <li class:list={['tier', tier.recommended && 'tier--recommended']} id={compact ? undefined : tier.slug}>
+        <p class:list={['label', 'tier__badge', tier.recommended ? 'label--signal' : 'label--muted']}>{tier.badge}</p>
+        <h3 class="display tier__name">{compact ? <a href={`/services/#${tier.slug}`}>{tier.name}</a> : tier.name}</h3>
+        <p class="tier__price"><span class="display tier__amount">{formatPrice(tier.price)}</span> <span class="label label--muted">{tier.priceNote}</span></p>
+        <p class="tier__summary">{tier.summary}</p>
+        {!compact && (
+          <>
+            <div class="tier__includes">
+              <p><strong>{tier.includesFrom || 'Includes:'}</strong></p>
+              <ul>{tier.includes.map((x) => <li>{x}</li>)}</ul>
+            </div>
+            <p class="tier__delivery"><strong>Delivery:</strong> {tier.delivery}</p>
+            <a class="btn tier__btn" href={action.href} data-track="service_cta_click" data-track-slug={tier.slug}>{action.label}<span class="visually-hidden">: {tier.name}</span></a>
+          </>
+        )}
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .tiers {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 900px) {
+    .tiers {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .tier {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    scroll-margin-top: 1rem;
+  }
+  .tier--recommended {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 1px var(--ink);
+  }
+  .tier__name {
+    margin-top: 0.4rem;
+    font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  }
+  .tier__name a {
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+  .tier__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.9rem;
+  }
+  .tier__amount {
+    font-size: clamp(2.25rem, 4vw, 3rem);
+  }
+  .tier__summary {
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--slate);
+  }
+  .tier__includes {
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+  .tier__includes ul {
+    margin-top: 0.5rem;
+    padding-left: 1.2em;
+  }
+  .tier__includes li + li {
+    margin-top: 0.4rem;
+  }
+  .tier__includes li::marker {
+    color: var(--signal);
+  }
+  .tier__delivery {
+    margin-block: 1.1rem 1.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+  .tier__btn {
+    margin-top: auto;
+  }
+  @media (min-width: 900px) {
+    /* Keep the names level when a tier has no badge. */
+    .tier__badge {
+      min-height: 1.4em;
+    }
+  }
+</style>

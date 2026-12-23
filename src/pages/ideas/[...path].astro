@@ -2,6 +2,7 @@
 // /ideas/ (hub) and /ideas/<slug>/. Nothing is built until an idea is published.
 import { render } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
+import ServicesCta from '../../components/ServicesCta.astro';
 import { getLive, liveRefs, entityUrl, type IdeaEntry } from '../../lib/entities';
 import { collectionLd, guideLd } from '../../lib/schema';
 import { fileUrl, formatDate, getPublishedFiles } from '../../lib/files';
@@ -39,6 +40,7 @@ if (props.kind === 'idea') {
         <li><a class="index__row" href={entityUrl(i)}><span class="index__main"><span class="index__title">{i.data.title}</span><span class="index__sub">{i.data.summary}</span></span><span class="index__meta label label--muted">{i.data.startupCost.band} · {skill[i.data.skillLevel]}{i.data.codingRequired ? ' · Coding' : ' · No code'}</span></a></li>
       ))}
     </ul>
+    <ServicesCta slot="after" />
   </PageLayout>
 )}
 
@@ -92,6 +94,7 @@ if (props.kind === 'idea') {
         <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
       </section>
       <p><a href="/ideas/">All ideas</a></p>
+      <ServicesCta slot="after" />
     </PageLayout>
   );
 })()}

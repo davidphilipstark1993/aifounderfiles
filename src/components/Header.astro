@@ -15,6 +15,7 @@ const hubs = [
 const navItems: { label: string; href: string }[] = [
   ...SITE.nav.filter((item) => hasFiles || !needsFiles.includes(item.href)),
   ...hubs.filter((h) => h.live),
+  { label: 'Services', href: '/services/' },
 ];
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href);
@@ -123,7 +124,7 @@ const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href)
     display: inline;
   }
 
-  @media (max-width: 899px) {
+  @media (max-width: 1239px) {
     :global(.js) .menu-toggle {
       display: inline-flex;
     }
@@ -190,7 +191,7 @@ const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href)
         button.focus();
       }
     });
-    window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => {
+    window.matchMedia('(min-width: 1240px)').addEventListener('change', (e) => {
       if (e.matches) setOpen(false);
     });
   }

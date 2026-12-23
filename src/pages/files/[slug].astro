@@ -8,6 +8,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import FactBox from '../../components/FactBox.astro';
 import FileCard from '../../components/FileCard.astro';
 import NewsletterBand from '../../components/NewsletterBand.astro';
+import ServicesCta from '../../components/ServicesCta.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Arrow from '../../components/Arrow.astro';
 import {
@@ -168,6 +169,8 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
   </article>
 
   <AdSlot placement={placementForPillar(pillar.slug)} tone="rule" />
+
+  <ServicesCta />
 
   <NewsletterBand id="file-subscribe" source={`article:${entry.id}`} heading="Get next week’s file" text="One founder, one company, one deep dive, in your inbox every week." />
 

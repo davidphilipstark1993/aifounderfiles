@@ -1,0 +1,45 @@
+---
+// Compact link to /services/ near the end of articles, tools, comparisons, ideas and the home page.
+// It sits beside the newsletter form and never replaces it.
+import { SERVICES, SERVICE_TIERS, formatPrice } from '../lib/services';
+const { cta } = SERVICES;
+const tier = SERVICE_TIERS.find((t) => t.slug === cta.tier) ?? SERVICE_TIERS[0];
+---
+<aside class="services-cta on-manila" aria-labelledby="services-cta-title">
+  <div class="wrap services-cta__inner">
+    <div>
+      <p class="label label--signal">{tier.name} from {formatPrice(tier.price)}</p>
+      <h2 id="services-cta-title" class="display services-cta__title">{cta.heading}</h2>
+      <p class="services-cta__text">{cta.text}</p>
+    </div>
+    <a class="btn" href="/services/">{cta.button}</a>
+  </div>
+</aside>
+
+<style>
+  .services-cta {
+    background: var(--manila);
+    padding-block: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .services-cta__inner {
+    display: grid;
+    gap: 1.25rem 3rem;
+    justify-items: start;
+    align-items: center;
+  }
+  .services-cta__title {
+    margin-top: 0.5rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+  .services-cta__text {
+    margin-top: 0.6rem;
+    max-width: 60ch;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  @media (min-width: 800px) {
+    .services-cta__inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+</style>
