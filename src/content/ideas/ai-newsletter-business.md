@@ -11,9 +11,9 @@ timeToFirstRevenue: "unknown"
 monetisation: [sponsorship, affiliate, digital-product]
 tools: [beehiiv, kit, make, elevenlabs]
 evidence:
-  - { type: founder-file, ref: danny-postma-headshotpro, label: Company-reported }
-  - { type: source, url: "https://www.beehiiv.com/pricing", label: Confirmed }
-  - { type: source, url: "https://kit.com/pricing", label: Confirmed }
+  - { type: founder-file, ref: danny-postma-headshotpro, label: Company-reported, text: "Danny Postma checks real search demand before building, rather than guessing what audiences want." }
+  - { type: source, url: "https://www.beehiiv.com/pricing", label: Confirmed, text: "beehiiv Free supports up to 2,500 subscribers; Lite ($49/mo yearly) adds native ads and 0% take rate on paid subscriptions." }
+  - { type: source, url: "https://kit.com/pricing", label: Confirmed, text: "Kit Free supports up to 10,000 subscribers with unlimited landing pages and email broadcasts." }
 risks:
   - "Broad 'daily AI news' newsletters face heavy competition and high churn; narrow role- or workflow-specific angles retain readers better."
   - "Relying solely on sponsorships delays revenue until list size and open rates justify sponsor budgets."

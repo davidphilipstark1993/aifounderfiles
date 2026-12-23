@@ -99,6 +99,10 @@
       "a": "We confirm the refund terms in writing, together with the scope, before you pay anything. Your statutory rights are not affected."
     },
     {
+      "q": "Are the tools included in the price?",
+      "a": "No. You pay for your own third-party tool and software subscriptions directly. Our fee covers only the audit, build or partnership work."
+    },
+    {
       "q": "Does buying a service get my business covered?",
       "a": "No. Coverage is never paid for. A company that has paid us in the last 12 months, including for a service, is not eligible for editorial coverage."
     }

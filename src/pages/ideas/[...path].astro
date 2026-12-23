@@ -71,7 +71,8 @@ if (props.kind === 'idea') {
           <ul>
             {d.evidence.map((e) => {
               const f = e.type === 'founder-file' ? files.find((x) => x.id === e.ref) : undefined;
-              return f ? <li><a href={fileUrl(f)}>{e.label}</a></li> : e.url ? <li><a href={e.url} rel="noopener">{e.label}</a></li> : null;
+              const badge = e.text && <> <span class="label label--muted">{e.label}</span></>;
+              return f ? <li><a href={fileUrl(f)}>{e.text ?? e.label}</a>{badge}</li> : e.url ? <li><a href={e.url} rel="noopener">{e.text ?? e.label}</a>{badge}</li> : null;
             })}
           </ul>
         </section>

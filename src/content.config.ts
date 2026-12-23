@@ -199,7 +199,7 @@ const ideas = defineCollection({
     timeToFirstRevenue: z.string(),
     monetisation: z.array(z.enum(['affiliate', 'digital-product', 'service', 'saas', 'ads', 'sponsorship'])).min(1),
     tools: z.array(reference('tools')).default([]),
-    evidence: z.array(z.object({ type: z.enum(['founder-file', 'source']), ref: z.string().optional(), url: z.url().optional(), label: z.string() })).default([]),
+    evidence: z.array(z.object({ type: z.enum(['founder-file', 'source']), ref: z.string().optional(), url: z.url().optional(), /* one of the editorial policy's evidence labels */ label: z.string(), /* visible link text; falls back to the label */ text: z.string().optional() })).default([]),
     risks: z.array(z.string()).default([]),
     steps: z.array(z.object({ name: z.string(), text: z.string() })).default([]),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
