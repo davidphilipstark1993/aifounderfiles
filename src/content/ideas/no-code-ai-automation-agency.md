@@ -11,9 +11,9 @@ timeToFirstRevenue: "unknown"
 monetisation: [service, affiliate]
 tools: [make, n8n, framer, bolt-new]
 evidence:
-  - { type: founder-file, ref: maarten-road-exemptions, label: "Maarten automated a five-year manual road-exemption admin workflow and stressed that understanding the underlying process comes before the tools." }
-  - { type: source, url: "https://www.make.com/en/pricing", label: "Make Core starts at $12/month for 10,000 credits/month with unlimited active scenarios and Make MCP Server access." }
-  - { type: source, url: "https://n8n.io/pricing/", label: "n8n Cloud Starter starts at €20/month billed yearly for 2,500 workflow executions with unlimited steps and AI Agent nodes." }
+  - { type: founder-file, ref: maarten-road-exemptions, label: Company-reported }
+  - { type: source, url: "https://www.make.com/en/pricing", label: Confirmed }
+  - { type: source, url: "https://n8n.io/pricing/", label: Confirmed }
 risks:
   - "Selling generic 'AI automation' without knowing a client's real operational bottleneck leads to fragile workflows nobody uses."
   - "Third-party API changes, rate limits, and model cost spikes require clear maintenance retainers and error alerting."
