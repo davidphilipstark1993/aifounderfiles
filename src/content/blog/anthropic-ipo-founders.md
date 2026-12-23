@@ -69,5 +69,5 @@ The filing does not state a valuation, and the price is not set. At $78, 13,086,
 
 ## Further reading on AI Founder Files
 
-- Read our full sourced profile of [Dario and Daniela Amodei](/files/amodei-siblings/), or view entity profiles for [Dario Amodei](/founders/dario-amodei/), [Daniela Amodei](/founders/daniela-amodei/), and [Anthropic](/companies/anthropic/).
+- Read our full sourced case study of [Dario and Daniela Amodei](/files/amodei-siblings/), or browse every live profile in the [AI Founders directory](/founders/).
 - Exploring how lean, bootstrapped AI founders build without mega-rounds? Compare verified tool stacks in our [Solo AI Founder Stack pricing guide](/blog/solo-ai-founder-stack-pricing-2026/) or [subscribe to the free weekly AI Founder Files briefing](/subscribe/).

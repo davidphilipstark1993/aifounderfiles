@@ -79,5 +79,5 @@ About $6 million, led by Sequoia, according to TechCrunch, BetaKit and Skift. Te
 
 ## Further reading on AI Founder Files
 
-- Read our full profiles on [Sam Altman](/founders/sam-altman/) and [OpenAI](/companies/openai/), or compare Davidson's "no process" claim with Maarten's workflow rebuild in [File #004](/files/maarten-road-exemptions/).
+- Read our full case study on [Sam Altman](/files/sam-altman/), or compare Davidson's "no process" claim with Maarten's workflow rebuild in [File #004](/files/maarten-road-exemptions/).
 - Building automated client or internal workflows with AI agents? See our [No-Code AI Automation Agency guide](/ideas/no-code-ai-automation-agency/), browse [verified AI tools](/tools/), or [subscribe to the free weekly AI Founder Files briefing](/subscribe/).
