@@ -73,7 +73,7 @@ jobs:
           ls -la "$out"
       - name: Upload encrypted backup (30 days)
         if: steps.key.outputs.ok == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: aiff-backup
           path: ${{ runner.temp }}/out/
