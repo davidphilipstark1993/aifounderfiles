@@ -11,9 +11,9 @@ timeToFirstRevenue: "unknown"
 monetisation: [service, affiliate]
 tools: [make, n8n, framer, bolt-new]
 evidence:
-  - { type: founder-file, ref: maarten-road-exemptions, label: "Maarten automated a five-year manual road-exemption admin workflow and stressed that understanding the underlying process comes before the tools." }
-  - { type: source, url: "https://www.make.com/en/pricing", label: "Make Core starts at $12/month for 10,000 credits/month with unlimited active scenarios and Make MCP Server access." }
-  - { type: source, url: "https://n8n.io/pricing/", label: "n8n Cloud Starter starts at €20/month billed yearly for 2,500 workflow executions with unlimited steps and AI Agent nodes." }
+  - { type: founder-file, ref: maarten-road-exemptions, label: Company-reported }
+  - { type: source, url: "https://www.make.com/en/pricing", label: Confirmed }
+  - { type: source, url: "https://n8n.io/pricing/", label: Confirmed }
 risks:
   - "Selling generic 'AI automation' without knowing a client's real operational bottleneck leads to fragile workflows nobody uses."
   - "Third-party API changes, rate limits, and model cost spikes require clear maintenance retainers and error alerting."
@@ -37,16 +37,17 @@ faq:
   - q: "How much does it cost to set up a solo automation agency stack?"
     a: "Verified December 2026 software costs can stay under £100/month: Make Free ($0) or Core ($12/month), n8n Starter Cloud (€20/month billed yearly), and a Framer Basic site ($10/month billed yearly), excluding LLM API usage and domain registration."
 status: published
-lastVerified: 2026-12-23
+updatedDate: 2026-12-24
+lastVerified: 2026-12-24
 factCheck:
   verdict: PASS
   checkedBy: "AI Founder Files Lead (primary-source verification)"
-  checkedDate: 2026-12-23
+  checkedDate: 2026-12-24
 sources:
-  - { title: "Make Pricing & Subscription Packages", url: "https://www.make.com/en/pricing", accessed: 2026-12-23, type: primary }
-  - { title: "n8n Plans and Pricing", url: "https://n8n.io/pricing/", accessed: 2026-12-23, type: primary }
-  - { title: "Framer Pricing", url: "https://www.framer.com/pricing/", accessed: 2026-12-23, type: primary }
-  - { title: "Bolt.new Plans & Pricing", url: "https://bolt.new/pricing", accessed: 2026-12-23, type: primary }
+  - { title: "Make Pricing & Subscription Packages", url: "https://www.make.com/en/pricing", accessed: 2026-12-24, type: primary }
+  - { title: "n8n Plans and Pricing", url: "https://n8n.io/pricing/", accessed: 2026-12-24, type: primary }
+  - { title: "Framer Pricing", url: "https://www.framer.com/pricing/", accessed: 2026-12-24, type: primary }
+  - { title: "Bolt.new Plans & Pricing", url: "https://bolt.new/pricing", accessed: 2026-12-24, type: primary }
 ---
 
 Small businesses rarely want "AI" for its own sake—they want fewer hours spent copying data between forms, inboxes, spreadsheets, and CRMs. A lean no-code AI automation agency packages that operational relief into fixed-scope workflow builds plus optional monthly maintenance, without requiring venture funding or a large engineering team.
@@ -60,3 +61,11 @@ In [File #004](/files/maarten-road-exemptions/), Dutch solo founder Maarten ran 
 Compare the two primary workflow engines in [Make vs n8n](/compare/make-vs-n8n/), or inspect full verified pricing on [Make](/tools/make/) and [n8n](/tools/n8n/). For client-facing landing pages and rapid custom portals, see [Framer](/tools/framer/) and [Bolt.new](/tools/bolt-new/), or review the full monthly cost breakdown in our [Solo AI Founder Stack pricing guide](/blog/solo-ai-founder-stack-pricing-2026/).
 
 Looking for another zero-code business model? Compare this service path with our [AI Newsletter Business guide](/ideas/ai-newsletter-business/), or [subscribe to AI Founder Files](/subscribe/) for one sourced founder case study every Sunday.
+
+## Pricing client work around billing units (updated 24 December 2026)
+
+Before quoting a client, estimate their monthly usage in the platform's own billing unit. Make counts each module action as one credit, while n8n Cloud counts each completed workflow run as one execution with unlimited steps. A short lead-routing scenario favours Make's lower entry price; a long AI workflow that runs often can use far fewer n8n executions than Make credits. Our guide to the [best no-code AI automation tools for solopreneurs](/blog/best-no-code-ai-automation-tools-solopreneurs-2026/) shows the arithmetic for three monthly workloads, and [Make vs n8n](/compare/make-vs-n8n/) compares the platforms criterion by criterion. Where possible, run client workflows in the client's own account so usage costs stay with them.
+
+## Agency or product?
+
+An agency sells your time and expertise; a product sells software repeatedly. If you are weighing the second route, read our [AI Micro-SaaS guide](/ideas/ai-micro-saas-wrapper/), which draws on how Tony Dinh, Danny Postma, and Pieter Levels built products on other companies' AI models.
