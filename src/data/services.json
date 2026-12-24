@@ -105,6 +105,10 @@
     {
       "q": "Does buying a service get my business covered?",
       "a": "No. Coverage is never paid for. A company that has paid us in the last 12 months, including for a service, is not eligible for editorial coverage."
+    },
+    {
+      "q": "Can you keep supporting us after the Audit or Build?",
+      "a": "Yes, if you want to. After an Audit or Build, you can move onto an optional ongoing AI Operations Retainer from £300/month, covering monitoring, workflow tweaks and new small automations. We confirm the scope in writing before it starts, and there is no long-term lock-in."
     }
   ]
 }

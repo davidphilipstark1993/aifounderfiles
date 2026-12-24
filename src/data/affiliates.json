@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "slug": "n8n",
+    "name": "n8n",
+    "destinationUrl": "https://n8n.partnerlinks.io/wsg57rpvqho4",
+    "programme": "n8n Cloud Affiliate Program",
+    "network": "PartnerStack",
+    "commissionNote": "30% recurring revenue share for the first 12 months of each n8n Cloud customer; 90-day cookie window",
+    "status": "active",
+    "addedDate": "2026-12-24",
+    "disclosureRequired": true,
+    "fallbackPath": "/tools/"
+  }
+]
