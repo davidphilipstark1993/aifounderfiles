@@ -37,7 +37,7 @@ export async function POST(request: Request): Promise<Response> {
     return fail('Something went wrong. Please email us instead.', 500);
   }
   await notifyAdmin(
-    `New ${e.type} enquiry`,
+    check.service ? `New service enquiry: ${check.service}` : `New ${e.type} enquiry`,
     `Type: ${e.type}\nName: ${e.name}\nEmail: ${e.email}\nCompany: ${e.company ?? '-'}\n\n${e.message}\n\nReply by email. Status is tracked in the enquiries table (/admin/).`,
   );
   return done();

@@ -19,6 +19,9 @@ test('collect: accepts site paths and known events only', () => {
   assert.equal(validPath('/../etc'), false);
   assert.equal(cleanHost('aifounderfiles.com'), '');
   assert.equal(parseCollect(JSON.stringify({ path: '/', event: 'outbound_click', props: { host: 'example.com' } }))?.refHost, 'example.com');
+  const click = (slug: string) => parseCollect(JSON.stringify({ path: '/services/', event: 'service_cta_click', referrerHost: 'google.com', props: { slug } }))?.refHost;
+  assert.equal(click('ai-operations-audit'), 'ai-operations-audit');
+  assert.equal(click('not-a-tier'), '');
 });
 
 test('IP hashes rotate daily and never contain the IP', () => {

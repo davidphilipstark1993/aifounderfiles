@@ -10,7 +10,7 @@ codingRequired: false
 timeToFirstRevenue: unknown        # or a sourced statement
 monetisation: [service]            # affiliate, digital-product, service, saas, ads, sponsorship
 tools: []                          # tool slugs
-evidence: []                       # - { type: founder-file, ref: maarten-road-exemptions, label: "…" } or { type: source, url: https://…, label: "…" }
+evidence: []                       # - { type: founder-file, ref: maarten-road-exemptions, label: Company-reported, text: "[what it shows: the link text]" } or { type: source, url: https://…, label: Confirmed, text: "…" }. label = an evidence label from the editorial policy
 risks: []
 steps: []                          # - { name: "…", text: "…" } (3+; used for HowTo-style structure, not HowTo schema)
 faq: []                            # - { q: "…", a: "…" }

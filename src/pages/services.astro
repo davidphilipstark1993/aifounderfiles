@@ -1,0 +1,70 @@
+---
+// Paid services. Everything on this page (prices, copy, FAQ, checkout links) comes from src/data/services.json.
+import PageLayout from '../layouts/PageLayout.astro';
+import NewsletterBand from '../components/NewsletterBand.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import { SERVICES, SERVICE_TIERS } from '../lib/services';
+import { servicesLd } from '../lib/schema';
+const { page, steps, faq, currency } = SERVICES;
+---
+<PageLayout
+  title={page.seoTitle}
+  description={page.metaDescription}
+  label={page.label}
+  heading={page.heading}
+  lede={page.lede}
+  prose={false}
+  jsonLd={servicesLd({ name: page.seoTitle, path: '/services/', description: page.metaDescription, currency, tiers: SERVICE_TIERS, faq })}
+>
+  <section aria-labelledby="tiers-title">
+    <div class="section-head"><h2 id="tiers-title">{page.tiersHeading}</h2></div>
+    <ServiceCards />
+  </section>
+
+  <section class="block" aria-labelledby="steps-title">
+    <div class="section-head"><h2 id="steps-title">How it works</h2></div>
+    <ol class="steps" role="list">
+      {steps.map((s, i) => (
+        <li>
+          <span class="label label--signal">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="display steps__title">{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="faq-title">
+    <div class="section-head"><h2 id="faq-title">Questions</h2></div>
+    <div class="prose">
+      {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
+      <p>Our <a href="/editorial-policy/">editorial policy</a> has the full rules on coverage. For anything else, <a href="/contact/">contact us</a>.</p>
+    </div>
+  </section>
+
+  <NewsletterBand slot="after" id="services-subscribe" source="services" heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
+</PageLayout>
+
+<style>
+  .block {
+    margin-top: clamp(3rem, 7vw, 4.5rem);
+  }
+  .steps {
+    display: grid;
+    gap: 1.75rem 2.5rem;
+  }
+  .steps__title {
+    margin: 0.4rem 0 0.5rem;
+    font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  }
+  .steps p {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--slate);
+  }
+  @media (min-width: 800px) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

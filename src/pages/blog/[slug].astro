@@ -6,6 +6,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FileCard from '../../components/FileCard.astro';
 import NewsletterBand from '../../components/NewsletterBand.astro';
+import ServicesCta from '../../components/ServicesCta.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { formatDate, isoDate, notAfterNow, readingTime } from '../../lib/files';
 import { blogUrl, getPublishedPosts, resolveRelatedFiles, type BlogEntry } from '../../lib/blog';
@@ -109,6 +110,8 @@ const jsonLd = blogPostLd({ entry, canonical, path: Astro.url.pathname, ogImage 
   </article>
 
   <AdSlot placement="sitewide" tone="rule" />
+
+  <ServicesCta />
 
   <NewsletterBand id="blog-subscribe" source={`blog:${entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
 

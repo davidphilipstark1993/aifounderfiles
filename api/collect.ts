@@ -4,9 +4,10 @@
 // salted, daily-rotating IP hash (lib/ops/privacy.ts). Kill switch: flags.collect.
 import { adminClient } from '../lib/newsletter/supabase.js';
 import { looksLikeBot } from '../lib/ads/shared.js';
+import { serviceBySlug } from '../lib/services/catalog.js';
 import { flagEnabled, ipHash, withinRateLimit } from '../lib/ops/privacy.js';
 
-export const EVENTS = ['pageview', 'subscribe_view', 'subscribe_submit', 'subscribe_confirmed', 'affiliate_click', 'outbound_click', 'sponsor_enquiry', 'product_click'] as const;
+export const EVENTS = ['pageview', 'subscribe_view', 'subscribe_submit', 'subscribe_confirmed', 'affiliate_click', 'outbound_click', 'sponsor_enquiry', 'product_click', 'service_cta_click'] as const;
 const MAX_BYTES = 1024;
 const PER_MINUTE = 60;
 const none = (status = 204) => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -31,7 +32,7 @@ export interface CollectEvent {
 
 export function parseCollect(raw: string): CollectEvent | null {
   if (!raw || raw.length > MAX_BYTES) return null;
-  let b: { path?: unknown; referrerHost?: unknown; event?: unknown; props?: { host?: unknown } };
+  let b: { path?: unknown; referrerHost?: unknown; event?: unknown; props?: { host?: unknown; slug?: unknown } };
   try {
     b = JSON.parse(raw);
   } catch {
@@ -39,8 +40,10 @@ export function parseCollect(raw: string): CollectEvent | null {
   }
   const event = typeof b.event === 'string' && (EVENTS as readonly string[]).includes(b.event) ? (b.event as CollectEvent['event']) : null;
   if (!event || !validPath(b.path)) return null;
-  // For outbound clicks the "ref host" column holds the destination host; otherwise the referrer's.
-  const refHost = event === 'outbound_click' ? cleanHost(b.props?.host) : cleanHost(b.referrerHost);
+  // The "ref host" column holds the destination host for outbound clicks and the tier slug for service clicks
+  // (only slugs in services.json); otherwise the referrer's host.
+  const refHost =
+    event === 'outbound_click' ? cleanHost(b.props?.host) : event === 'service_cta_click' ? (serviceBySlug(b.props?.slug)?.slug ?? '') : cleanHost(b.referrerHost);
   return { path: b.path, event, refHost };
 }
 

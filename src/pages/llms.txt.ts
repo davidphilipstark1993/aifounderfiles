@@ -3,6 +3,7 @@ import { fileUrl, getPublishedFiles } from '../lib/files';
 import { blogUrl, getPublishedPosts } from '../lib/blog';
 import { SITE } from '../lib/site';
 import { entityUrl, getLive } from '../lib/entities';
+import { SERVICE_TIERS, formatPrice } from '../lib/services';
 
 export async function GET() {
   const files = await getPublishedFiles();
@@ -22,6 +23,7 @@ export async function GET() {
     `- [Founders](${abs('/founders/')}): founders who use AI to start and run businesses`,
     `- [Companies](${abs('/companies/')}): the businesses behind each file`,
     `- [Blog](${abs('/blog/')}): shorter analysis`,
+    `- [Services](${abs('/services/')}): paid AI operations services for founders and small businesses: ${SERVICE_TIERS.map((t) => `${t.name} (${formatPrice(t.price)}, ${t.priceNote})`).join('; ')}`,
     `- [Editorial policy](${abs('/editorial-policy/')}): independence, sourcing, evidence labels and corrections`,
     `- [About](${abs('/about/')})`,
     '',

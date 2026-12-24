@@ -2,12 +2,15 @@
 // Enquiry form → /api/enquiry/. Needs JavaScript (it records when the form was opened, a spam check);
 // without it, people are pointed at the email address instead.
 import { SITE } from '../lib/site';
+import { SERVICE_TIERS, formatPrice } from '../lib/services';
 interface Props {
   type?: 'sponsorship' | 'correction' | 'submission' | 'general';
   heading?: string;
   id?: string;
+  /** Show the optional service picker. /contact/?service=<slug> preselects a tier. */
+  services?: boolean;
 }
-const { type = 'general', heading = 'Send us a message', id = 'enquiry' } = Astro.props;
+const { type = 'general', heading = 'Send us a message', id = 'enquiry', services = false } = Astro.props;
 ---
 <section class="enquiry" aria-labelledby={`${id}-title`}>
   <h2 id={`${id}-title`}>{heading}</h2>
@@ -21,6 +24,14 @@ const { type = 'general', heading = 'Send us a message', id = 'enquiry' } = Astr
         <option value="submission" selected={type === 'submission'}>Suggesting a founder</option>
       </select>
     </label>
+    {services && (
+      <label>Service (optional)
+        <select name="service">
+          <option value="">Not about a service</option>
+          {SERVICE_TIERS.map((t) => <option value={t.slug}>{t.name} ({formatPrice(t.price)})</option>)}
+        </select>
+      </label>
+    )}
     <label>Your name <input name="name" autocomplete="name" maxlength="100" required /></label>
     <label>Email <input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
     <label>Company (optional) <input name="company" autocomplete="organization" maxlength="150" /></label>
@@ -37,6 +48,9 @@ const { type = 'general', heading = 'Send us a message', id = 'enquiry' } = Astr
   for (const form of document.querySelectorAll<HTMLFormElement>('form[data-enquiry]')) {
     form.hidden = false;
     (form.elements.namedItem('started') as HTMLInputElement).value = String(Date.now());
+    const service = form.elements.namedItem('service') as HTMLSelectElement | null;
+    const wanted = new URLSearchParams(location.search).get('service');
+    if (service && wanted && [...service.options].some((o) => o.value === wanted)) service.value = wanted;
     const msg = form.querySelector<HTMLElement>('[data-msg]')!;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();

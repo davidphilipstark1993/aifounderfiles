@@ -159,7 +159,7 @@ Dependabot opens weekly PRs for npm and GitHub Actions. Merge them when CI is gr
 
 ## Measurement
 
-**Cookieless counts (always on).** Every page sends one beacon to `/api/collect/`: `{path, referrerHost, event}`. Events: `pageview`, `subscribe_view` (form half visible), `subscribe_submit`, `subscribe_confirmed`, `affiliate_click` (links to `/go/`), `outbound_click` (destination host only), `sponsor_enquiry`, `product_click`. Add `data-track="product_click"` (or another event from the list) to any link to count it. Stored as daily totals in `analytics_daily`: no cookie, IP, user agent or ID. Bots are dropped, and each IP hash is limited to 60 events a minute. Kill switch: `flags.collect`.
+**Cookieless counts (always on).** Every page sends one beacon to `/api/collect/`: `{path, referrerHost, event}`. Events: `pageview`, `subscribe_view` (form half visible), `subscribe_submit`, `subscribe_confirmed`, `affiliate_click` (links to `/go/`), `outbound_click` (destination host only), `sponsor_enquiry`, `product_click`, `service_cta_click` (a tier button on /services/; the tier slug is stored in `ref_host`). Add `data-track="product_click"` (or another event from the list) to any link to count it. Stored as daily totals in `analytics_daily`: no cookie, IP, user agent or ID. Bots are dropped, and each IP hash is limited to 60 events a minute. Kill switch: `flags.collect`.
 
 **Google Analytics** loads only after a visitor clicks "Accept analytics" in the cookie notice (Consent Mode v2 defaults to denied). Expect GA numbers well below the first-party counts.
 
@@ -168,6 +168,8 @@ Dependabot opens weekly PRs for npm and GitHub Actions. Merge them when CI is gr
 select date, sum(count) from analytics_daily where event = 'pageview' and date > current_date - 14 group by 1 order by 1;
 -- top pages this week
 select path, sum(count) v from analytics_daily where event = 'pageview' and date > current_date - 7 group by 1 order by 2 desc limit 20;
+-- service button clicks by tier
+select ref_host as tier, sum(count) from analytics_daily where event = 'service_cta_click' and date > current_date - 30 group by 1 order by 2 desc;
 -- where readers come from
 select ref_host, sum(count) from analytics_daily where event = 'pageview' and ref_host <> '' and date > current_date - 30 group by 1 order by 2 desc;
 ```

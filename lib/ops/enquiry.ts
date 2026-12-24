@@ -1,5 +1,7 @@
 // Validation for /api/enquiry (pure, tested). Spam protection: honeypot, minimum time on the form,
 // size caps (plus a hashed per-IP rate limit in the endpoint).
+import { serviceBySlug } from '../services/catalog.js';
+
 export const ENQUIRY_TYPES = ['sponsorship', 'correction', 'submission', 'general'] as const;
 export type EnquiryType = (typeof ENQUIRY_TYPES)[number];
 export const MIN_SECONDS = 4;
@@ -14,7 +16,7 @@ export interface EnquiryInput {
   message: string;
 }
 
-export type EnquiryCheck = { ok: true; value: EnquiryInput } | { ok: false; spam: true } | { ok: false; spam: false; error: string };
+export type EnquiryCheck = { ok: true; value: EnquiryInput; service?: string } | { ok: false; spam: true } | { ok: false; spam: false; error: string };
 
 export function checkEnquiry(raw: Record<string, unknown>, now = Date.now()): EnquiryCheck {
   const str = (k: string) => (typeof raw[k] === 'string' ? (raw[k] as string).trim() : '');
@@ -31,5 +33,8 @@ export function checkEnquiry(raw: Record<string, unknown>, now = Date.now()): En
   if (!EMAIL_RE.test(email) || email.length > 254) return { ok: false, spam: false, error: 'Please give a valid email address so we can reply.' };
   if (company.length > 150) return { ok: false, spam: false, error: 'Company name is too long.' };
   if (message.length < 20 || message.length > 5000) return { ok: false, spam: false, error: 'Please write a message of 20 to 5,000 characters.' };
-  return { ok: true, value: { type, name, email, company: company || null, message } };
+  // A chosen service goes at the top of the stored message, so it shows in /admin/, the Ops API and the email
+  // without a new database column. Unknown slugs are ignored.
+  const service = serviceBySlug(str('service'));
+  return { ok: true, value: { type, name, email, company: company || null, message: service ? `Service: ${service.name}\n\n${message}` : message }, ...(service ? { service: service.name } : {}) };
 }

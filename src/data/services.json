@@ -1,0 +1,110 @@
+{
+  "currency": "GBP",
+  "page": {
+    "seoTitle": "AI Operations Services for Founders",
+    "metaDescription": "AI operations services for solo founders and small businesses: a written audit, a workflow build or a three-month partnership, each with a set price.",
+    "label": "Services",
+    "heading": "Put AI to work in your business",
+    "lede": "For solo founders and small businesses that want to know where AI is worth using, and want it working. Choose a written plan, a set of working workflows, or a full operating setup.",
+    "tiersHeading": "Three ways to work with us"
+  },
+  "home": {
+    "heading": "AI operations services",
+    "text": "Want this in your own business? We plan it, build it or run the whole setup with you."
+  },
+  "cta": {
+    "tier": "ai-operations-audit",
+    "heading": "Find out where AI is worth using in your business",
+    "text": "We review your tools and weekly workflows, then write you a plan: what to automate, with which tools, and in what order.",
+    "button": "See our services"
+  },
+  "tiers": [
+    {
+      "slug": "ai-operations-audit",
+      "name": "AI Operations Audit",
+      "shortName": "Audit",
+      "price": 249,
+      "priceNote": "one-off",
+      "badge": "",
+      "recommended": false,
+      "summary": "For a solo founder or small business that wants to know where AI is worth using.",
+      "includesFrom": "",
+      "includes": [
+        "A review of your current tools and weekly workflows.",
+        "A written plan naming the workflows worth automating, the tools to use, and the order to do it in.",
+        "Verified tool costs from vendor pricing pages.",
+        "One follow-up call of up to 45 minutes."
+      ],
+      "delivery": "Within 7 days of the intake being complete.",
+      "checkoutUrl": ""
+    },
+    {
+      "slug": "ai-workflow-build",
+      "name": "AI Workflow Build",
+      "shortName": "Build",
+      "price": 1250,
+      "priceNote": "one-off",
+      "badge": "Recommended",
+      "recommended": true,
+      "summary": "For an owner who wants the plan and the workflows built, set up and handed over.",
+      "includesFrom": "Everything in the Audit, plus:",
+      "includes": [
+        "Up to three working AI workflows, built and handed over.",
+        "Setup of the accounts and automations needed for those workflows.",
+        "A handover guide so you can run them yourself."
+      ],
+      "delivery": "Within 14 days of the intake being complete.",
+      "checkoutUrl": ""
+    },
+    {
+      "slug": "full-ai-operations-partnership",
+      "name": "Full AI Operations Partnership",
+      "shortName": "Partnership",
+      "price": 5000,
+      "priceNote": "three-month engagement",
+      "badge": "The complete engagement",
+      "recommended": false,
+      "summary": "For a business that wants AI set up across its operations, with support while it beds in.",
+      "includesFrom": "Everything in the Build, plus:",
+      "includes": [
+        "A full operating setup across the business.",
+        "Up to eight workflows.",
+        "Monthly reviews for three months.",
+        "Priority support during that period."
+      ],
+      "delivery": "A three-month engagement.",
+      "checkoutUrl": ""
+    }
+  ],
+  "steps": [
+    { "title": "Choose a service", "text": "Pick the one that fits and tell us about your business. Not sure which? Ask, and say what you want to fix." },
+    { "title": "Complete the intake", "text": "You tell us which tools you use and how your week runs. The delivery time starts once we have everything we asked for." },
+    { "title": "Get the work", "text": "You get the written plan, the working workflows or the full setup, depending on the service you chose." }
+  ],
+  "faq": [
+    {
+      "q": "What is in scope?",
+      "a": "The items listed under each service. The Audit is a review and a written plan, and we don’t build anything as part of it. The Build covers up to three workflows, and the Partnership covers up to eight. If you need something that isn’t listed, ask before you book."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "The Audit is delivered within 7 days of the intake being complete, and the Build within 14 days. The Partnership runs for three months. The intake is complete when we have the information we asked you for."
+    },
+    {
+      "q": "What do you need from me?",
+      "a": "A list of the tools you use, a description of your weekly workflows, and someone who can answer questions and make decisions. For the Build and the Partnership we also need access to the accounts the workflows run on."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "We confirm the refund terms in writing, together with the scope, before you pay anything. Your statutory rights are not affected."
+    },
+    {
+      "q": "Are the tools included in the price?",
+      "a": "No. You pay for your own third-party tool and software subscriptions directly. Our fee covers only the audit, build or partnership work."
+    },
+    {
+      "q": "Does buying a service get my business covered?",
+      "a": "No. Coverage is never paid for. A company that has paid us in the last 12 months, including for a service, is not eligible for editorial coverage."
+    }
+  ]
+}

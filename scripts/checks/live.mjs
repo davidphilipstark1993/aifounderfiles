@@ -37,7 +37,7 @@ async function pool(jobs, n = 8) {
   }));
 }
 
-const PAGES_200 = ['/', '/archive/', '/founders/', '/companies/', '/blog/', '/about/', '/editorial-policy/', '/privacy/', '/terms/', '/contact/', '/sponsor/', '/subscribe/', '/rss.xml', '/sitemap-index.xml', '/robots.txt', '/llms.txt', '/files/rss.xml', '/blog/rss.xml'];
+const PAGES_200 = ['/', '/archive/', '/founders/', '/companies/', '/blog/', '/about/', '/editorial-policy/', '/privacy/', '/terms/', '/contact/', '/sponsor/', '/services/', '/subscribe/', '/rss.xml', '/sitemap-index.xml', '/robots.txt', '/llms.txt', '/files/rss.xml', '/blog/rss.xml'];
 const HUBS = { tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', products: '/products/' };
 
 export async function runLive() {

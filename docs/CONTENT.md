@@ -29,6 +29,14 @@ The hub pages (`/tools/`, `/ideas/`, `/compare/`) and their footer links appear 
 
 **Auto-links.** In Founder Files, blog posts and guides, the first mention of a founder, company or tool with an *indexable* page becomes a link: at most 8 per article, never in headings, quotes, existing links or Sources. Nothing to do by hand. A page that drops out of the index loses its links at the next build.
 
+## Services (`src/data/services.json`)
+
+Prices, copy, FAQ and checkout links for `/services/`, the home page section and the services link at the end of articles all come from this one file. No code change is needed to edit them.
+
+- **To start taking payment for a tier:** set its `checkoutUrl` to the full `https://` checkout address. The button changes from "Ask about this" to "Book this". Empty means the button opens the enquiry form with that tier selected. Before you do, check that the refund answer in `faq` matches what the checkout says.
+- **Enquiries:** the chosen tier is the first line of the message in /admin/ and in the notification email.
+- **Slugs:** clicks are counted by `slug`, so changing one starts a new count.
+
 ## Publishing states (`src/lib/publishing.mjs`)
 
 Set `status` in the frontmatter. Old content without `status` is read from `draft` (`true` = draft, `false` = published).
