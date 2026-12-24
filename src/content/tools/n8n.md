@@ -12,9 +12,10 @@ useCases:
 noCode: false
 summary: "n8n is a fair-code automation platform with 2,000+ integrations; n8n Cloud bills per workflow execution, and a Community Edition can be self-hosted."
 pricing:
-  - { plan: "Starter (Cloud, billed annually, 2,500 executions/mo)", price: 20, currency: EUR, period: month, sourceUrl: "https://n8n.io/pricing/", verifiedDate: 2026-12-18 }
-  - { plan: "Pro (Cloud, billed annually, up to 50 concurrent runs)", price: 50, currency: EUR, period: month, sourceUrl: "https://n8n.io/pricing/", verifiedDate: 2026-12-18 }
-  - { plan: "Business (Self-hosted, billed annually)", price: 667, currency: EUR, period: month, sourceUrl: "https://n8n.io/pricing/", verifiedDate: 2026-12-18 }
+  - { plan: "Starter (Cloud, billed annually, 2,500 executions/mo)", price: 20, currency: EUR, period: month, sourceUrl: "https://n8n.io/pricing/", verifiedDate: 2026-12-24 }
+  - { plan: "Starter (Cloud, billed monthly, 2,500 executions/mo)", price: 24, currency: EUR, period: month, sourceUrl: "https://n8n.io/pricing/", verifiedDate: 2026-12-24 }
+  - { plan: "Pro (Cloud, billed annually, 10,000 executions/mo, up to 50 concurrent runs)", price: 50, currency: EUR, period: month, sourceUrl: "https://n8n.io/pricing/", verifiedDate: 2026-12-24 }
+  - { plan: "Business (Self-hosted, billed annually, 40,000 executions/mo)", price: 667, currency: EUR, period: month, sourceUrl: "https://n8n.io/pricing/", verifiedDate: 2026-12-24 }
 freePlan: false
 freeTrial: true
 pros:
@@ -36,16 +37,17 @@ faq:
     a: "Yes. All n8n Cloud plans include AI Agent nodes, inline JavaScript and Python code steps, and native MCP client and server triggers."
 status: published
 publishDate: 2026-12-18
-lastVerified: 2026-12-18
+updatedDate: 2026-12-24
+lastVerified: 2026-12-24
 factCheck:
   verdict: PASS
   checkedBy: "AI Founder Files Lead (primary-source verification)"
-  checkedDate: 2026-12-18
+  checkedDate: 2026-12-24
 sources:
-  - { title: "n8n Plans and Pricing", url: "https://n8n.io/pricing/", accessed: 2026-12-18, type: primary }
-  - { title: "n8n Self-Hosting Documentation", url: "https://docs.n8n.io/hosting/", accessed: 2026-12-18, type: primary }
-  - { title: "n8n Community License (Sustainable Use License)", url: "https://docs.n8n.io/sustainable-use-license/", accessed: 2026-12-18, type: primary }
-  - { title: "n8n Integrations Directory", url: "https://n8n.io/integrations/", accessed: 2026-12-18, type: primary }
+  - { title: "n8n Plans and Pricing", url: "https://n8n.io/pricing/", accessed: 2026-12-24, type: primary }
+  - { title: "n8n Self-Hosting Documentation", url: "https://docs.n8n.io/hosting/", accessed: 2026-12-24, type: primary }
+  - { title: "n8n Community License (Sustainable Use License)", url: "https://docs.n8n.io/sustainable-use-license/", accessed: 2026-12-24, type: primary }
+  - { title: "n8n Integrations Directory", url: "https://n8n.io/integrations/", accessed: 2026-12-24, type: primary }
 ---
 
 ## Why technical and AI-first founders choose n8n
@@ -54,8 +56,24 @@ n8n is built for workflows that outgrow pure drag-and-drop tools. Every cloud pl
 
 ## Cloud vs self-hosted Community Edition
 
-Founders who do not want to maintain servers can start on n8n Cloud Starter at €20/month (billed annually) for 2,500 executions and 5 concurrent runs, or Pro at €50/month for up to 50 concurrent runs and 7 days of insights. Technical founders comfortable with Docker can self-host the [Community Edition](https://docs.n8n.io/hosting/) under n8n's fair-code [Sustainable Use License](https://docs.n8n.io/sustainable-use-license/), which also unlocks bash script execution and custom community nodes.
+Founders who do not want to maintain servers can start on n8n Cloud Starter at €20/month (billed annually) for 2,500 executions and 5 concurrent runs, or Pro at €50/month (billed annually) for 10,000 executions, up to 50 concurrent runs, and 7 days of insights. Paying monthly instead of annually, Starter is €24/month. Technical founders comfortable with Docker can self-host the [Community Edition](https://docs.n8n.io/hosting/) under n8n's fair-code [Sustainable Use License](https://docs.n8n.io/sustainable-use-license/), which also unlocks bash script execution and custom community nodes.
 
 ## Comparing n8n and Make
 
 For a criterion-by-criterion breakdown of pricing, billing units, integrations, and AI agent tooling, read [Make vs n8n for Solo AI Founders](/compare/make-vs-n8n/).
+
+## Which plan fits a solo founder? (checked 24 December 2026)
+
+According to [n8n's pricing page](https://n8n.io/pricing/), Starter allows a maximum execution duration of 5 minutes and 5 concurrent executions, while Pro raises those limits to 40 minutes and up to 50 concurrent executions. For most solo founders running scheduled or webhook-triggered automations, Starter's 2,500 executions a month is the sensible starting point. Move to Pro when individual runs regularly exceed 5 minutes or many runs start at the same moment.
+
+Because billing is per completed execution, the number that matters is how many times your workflows run, not how many steps they contain. Our guide to the [best no-code AI automation tools for solopreneurs](/blog/best-no-code-ai-automation-tools-solopreneurs-2026/) works through three monthly workloads and compares executions, Make credits, and Bolt.new tokens side by side.
+
+## Where n8n fits in a solo business
+
+- Selling automation to clients: see our [No-Code AI Automation Agency guide](/ideas/no-code-ai-automation-agency/).
+- Building a small AI product and automating onboarding or support around it: see our [AI Micro-SaaS guide](/ideas/ai-micro-saas-wrapper/).
+- Budgeting the whole stack: see the [Solo AI Founder Stack pricing guide](/blog/solo-ai-founder-stack-pricing-2026/).
+
+*Disclosure: AI Founder Files has been accepted into the n8n Cloud affiliate programme. This does not affect our assessment, pricing, or comparisons.*
+
+[Subscribe to the weekly AI Founder Files briefing](/subscribe/) for one sourced founder case study every Sunday.
