@@ -4,6 +4,7 @@ import { blogUrl, getPublishedPosts } from '../lib/blog';
 import { SITE } from '../lib/site';
 import { entityUrl, getLive } from '../lib/entities';
 import { SERVICE_TIERS, formatPrice } from '../lib/services';
+import { OTHER_SITES } from '../lib/other-sites';
 
 export async function GET() {
   const files = await getPublishedFiles();
@@ -41,6 +42,9 @@ export async function GET() {
       : []),
     '## Feeds',
     `- ${abs('/rss.xml')} (everything), ${abs('/files/rss.xml')} (Founder Files), ${abs('/blog/rss.xml')} (blog)`,
+    '',
+    '## Related sites',
+    ...OTHER_SITES.map((s) => `- [${s.name}](${s.url}): run by the same publisher`),
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
