@@ -36,7 +36,7 @@
         "One follow-up call of up to 45 minutes."
       ],
       "delivery": "Within 7 days of the intake being complete.",
-      "checkoutUrl": ""
+      "checkoutUrl": "https://buy.stripe.com/cNidR2cGTcnG8v9bTz6sw00"
     },
     {
       "slug": "ai-workflow-build",
@@ -54,7 +54,7 @@
         "A handover guide so you can run them yourself."
       ],
       "delivery": "Within 14 days of the intake being complete.",
-      "checkoutUrl": ""
+      "checkoutUrl": "https://buy.stripe.com/4gM28k8qDgDW9zde1H6sw01"
     },
     {
       "slug": "full-ai-operations-partnership",
@@ -109,6 +109,10 @@
     {
       "q": "Can you keep supporting us after the Audit or Build?",
       "a": "Yes, if you want to. After an Audit or Build, you can move onto an optional ongoing AI Operations Retainer from £300/month, covering monitoring, workflow tweaks and new small automations. We confirm the scope in writing before it starts, and there is no long-term lock-in."
+    },
+    {
+      "q": "Do you charge VAT?",
+      "a": "No. We are not VAT-registered, so the price shown is the total you pay."
     }
   ]
 }
