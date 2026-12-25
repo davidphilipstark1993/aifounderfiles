@@ -4,6 +4,7 @@ import { SITE } from '../lib/site';
 import { getPublishedFiles } from '../lib/files';
 import { getPublishedPosts } from '../lib/blog';
 import { getLive } from '../lib/entities';
+import { OTHER_SITES } from '../lib/other-sites';
 const hasFiles = (await getPublishedFiles()).length > 0;
 const hasPosts = (await getPublishedPosts()).length > 0;
 const year = new Date().getFullYear();
@@ -35,6 +36,14 @@ const sections = [
           <li><a class="label" href="/terms/">Terms</a></li>
           <li><a class="label" href="/contact/">Contact</a></li>
           <li><a class="label" href="/privacy/#analytics" data-consent-open>Cookie settings</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__sites">
+      <p class="label label--muted" id="footer-other-sites">Our other sites</p>
+      <nav aria-labelledby="footer-other-sites">
+        <ul role="list">
+          {OTHER_SITES.map((s) => <li><a class="label" href={s.url}>{s.name}</a></li>)}
         </ul>
       </nav>
     </div>
@@ -82,6 +91,11 @@ const sections = [
   }
   nav a:hover {
     border-bottom-color: var(--ink);
+  }
+  .site-footer__sites {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
   }
   .site-footer__legal {
     margin-top: 1.5rem;
