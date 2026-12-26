@@ -40,9 +40,9 @@ import { QUALIFICATION } from '../../lib/ops/enquiry';
 </script>
 
 <style>
-  .enquiry__form { display: grid; gap: 1.1rem; max-width: 38rem; }
-  .enquiry__form label { display: grid; gap: 0.3rem; font-weight: 600; }
-  .enquiry__form input, .enquiry__form select, .enquiry__form textarea { font: inherit; font-weight: 400; min-height: 2.75rem; padding: 0.6rem 0.7rem; border: 1px solid var(--graphite); border-radius: var(--radius); background: var(--white); color: var(--ink); }
+  .enquiry__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; max-width: 38rem; }
+  .enquiry__form label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; font-weight: 600; }
+  .enquiry__form input, .enquiry__form select, .enquiry__form textarea { width: 100%; min-width: 0; font: inherit; font-weight: 400; min-height: 2.75rem; padding: 0.6rem 0.7rem; border: 1px solid var(--graphite); border-radius: var(--radius); background: var(--white); color: var(--ink); }
   .enquiry__form .btn { justify-self: start; }
   .enquiry__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .enquiry__msg:empty { display: none; }

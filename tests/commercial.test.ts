@@ -23,7 +23,7 @@ test('records: unknown fields, bad values and fixed fields are refused', () => {
   assert.deepEqual(v('leads', { name: ' A ', email: 'A@Example.test' }), { ok: true, value: { name: 'A', email: 'a@example.test' } });
 });
 
-test('records: every table, view and field exists in the migrated database', async () => {
+test('records: every table, view and field exists in the migrated database', { timeout: 120_000 }, async () => {
   const { db } = await migratedDb();
   for (const [type, r] of Object.entries(RESOURCES)) {
     const cols = new Set((await db.query<{ column_name: string }>(`select column_name from information_schema.columns where table_name = $1`, [r.table])).rows.map((x) => x.column_name));
@@ -39,7 +39,7 @@ test('records: every table, view and field exists in the migrated database', asy
     assert.equal((await db.query<{ a: boolean }>(`select has_table_privilege('anon', 'public.${t}', 'select') a`)).rows[0].a, false, `${t} is closed to anon`);
   }
   await db.close();
-}, { timeout: 120_000 });
+});
 
 test('records: agreements can’t undercut the published price; database refusals are explained', async () => {
   const [status, body] = await saveRecord({} as never, 'agreements', { lead_id: '6f1c2b3a-1111-4222-8333-944455556666', service_slug: 'ai-operations-management', billing: 'monthly', amount: 100, scope: 'x'.repeat(50) }, true);
