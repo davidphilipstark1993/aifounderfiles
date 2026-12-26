@@ -40,7 +40,7 @@ const ask = `/services/consultation/?service=${tier.slug}`;
   <ol>{m.steps.map((s) => <li><strong>{s.title}.</strong> {s.text}</li>)}</ol>
 
   <h2>What this looks like in practice</h2>
-  <p>We run this site on scheduled automations, and we watch them the same way. Two examples, with the checks and the limits: <a href="/solutions/newsletter-content-workflows/">newsletter and content workflows</a> and <a href="/solutions/business-reporting/">business reporting</a>.</p>
+  <p>We run this site on scheduled automations, and failures alert us. Two examples, with the checks and the limits: <a href="/solutions/newsletter-content-workflows/">newsletter and content workflows</a> and <a href="/solutions/business-reporting/">business reporting</a>.</p>
 
   <h2>Questions</h2>
   {m.faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}

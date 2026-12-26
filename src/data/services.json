@@ -3,7 +3,7 @@
   "directCheckout": false,
   "page": {
     "seoTitle": "AI Operations Services for Founders",
-    "metaDescription": "AI operations services for solo founders and small businesses: an audit, a workflow build, a three-month partnership or monthly management, each with a set price.",
+    "metaDescription": "AI operations services for solo founders and small businesses: an audit, a workflow build, a partnership or monthly management, all priced.",
     "label": "Services",
     "heading": "Put AI to work in your business",
     "lede": "For solo founders and small businesses that want to know where AI is worth using, and want it working. Choose a written plan, a set of working workflows, a full operating setup, or monthly care for what you already run.",
@@ -135,7 +135,7 @@
     },
     {
       "q": "Are the tools included in the price?",
-      "a": "No. You pay for your own third-party tool and software subscriptions directly. Our fee covers only the audit, build or partnership work."
+      "a": "No. You pay for your own third-party tool and software subscriptions directly. Our fee covers only the audit, build, partnership or management work."
     },
     {
       "q": "Does buying a service get my business covered?",
@@ -152,7 +152,7 @@
   ],
   "management": {
     "seoTitle": "AI Operations Management: Monthly Support from £300",
-    "metaDescription": "Monthly AI operations management for small businesses: we monitor your automations, fix failures, report every month and make minor improvements. From £300 a month.",
+    "metaDescription": "Monthly AI operations management for small businesses: we monitor your automations, fix failures and report every month. From £300 a month.",
     "heading": "AI operations management for small businesses",
     "lede": "Automations break quietly: a login expires, an app changes, a form gains a field. We watch the workflows you rely on, fix them when they fail and tell you each month how they are doing.",
     "who": [
@@ -202,7 +202,7 @@
       },
       {
         "title": "Read, accept, pay",
-        "text": "You get a private page with the scope and the service terms. The subscription starts only after you accept both and pay by card."
+        "text": "We send you the scope and the service terms. The subscription starts only after you accept both and pay."
       },
       {
         "title": "We take over the watching",
@@ -216,11 +216,11 @@
       },
       {
         "q": "Is there a minimum contract?",
-        "a": "No long-term lock-in. It is a monthly rolling subscription. The terms you accept before paying say how cancelling works."
+        "a": "No long-term lock-in. It is a monthly rolling subscription. It runs month to month."
       },
       {
         "q": "How do I cancel?",
-        "a": "Your agreement page has a billing button that opens Stripe’s secure portal, where you can manage your card and invoices and cancel. You can also email us."
+        "a": "The service terms set out how cancelling works, and you see them before you pay. You can always email us."
       },
       {
         "q": "Do you only manage workflows you built?",

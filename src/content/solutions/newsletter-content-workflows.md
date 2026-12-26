@@ -9,26 +9,26 @@ useCase:
   text: "This is the workflow behind AI Founder Files itself. A scheduled job builds the issue on Saturday, a fact check decides whether it may go out, and another job sends it on Sunday."
   label: Confirmed
 steps:
-  - { name: "Write in one place", text: "Each article is a single text file with its title, date, sources and fact-check result at the top. The website page and the email issue are both made from that file, so they can’t drift apart.", check: "A person decides what gets covered. Software never picks the subject." }
-  - { name: "Let rules block bad copy", text: "Before anything is published, automatic checks count the sources, look for a recorded fact check and test every internal link. If one fails, the page doesn’t go live.", check: "The fact check is a judgement. The rule only confirms that someone recorded one." }
-  - { name: "Build the issue early", text: "On Saturday morning a scheduled job turns the article due on Sunday into a PDF and saves it as the next issue. If there is no passed fact check, it saves a draft and raises an alert instead.", check: "Saturday leaves time to read the issue and stop it." }
+  - { name: "Write in one place", text: "Each article is a single text file with its title, date, sources and fact-check result at the top. The website page and the email issue are both made from that file, so they start out the same.", check: "If the page changes after the issue is built, somebody has to decide whether to rebuild it." }
+  - { name: "Let rules flag bad copy", text: "Before anything is published, automatic checks count the sources, look for a recorded fact check and test every internal link. If one fails, the change is flagged and shouldn’t be merged.", check: "The fact check is a judgement. The rule only confirms that someone recorded one." }
+  - { name: "Build the issue early", text: "On Saturday a scheduled job turns the article due on Sunday into a PDF and saves it as the next issue. If there is no passed fact check, it saves a draft and raises an alert instead.", check: "Saturday leaves time to read the issue and stop it." }
   - { name: "Send with a safety catch", text: "On Sunday the sending job looks for an approved issue, confirms that the article page is live and checks that nothing has already gone out that week. Only then does it send.", check: "If the page isn’t live, the job stops and tells us." }
-  - { name: "Try again, but never twice", text: "The job has several start times on Sunday in case one is late. A database record of the week’s send stops the later runs from emailing people again.", check: "We look at the send record, not at whether the job went green." }
+  - { name: "Try again, but never twice", text: "The job has several start times on Sunday in case one is late. A database record of the week’s send stops the later runs from emailing people again.", check: "Check the send record, and not only whether the job finished." }
   - { name: "Respect every opt-out", text: "Unsubscribes, bounces and spam complaints are copied back from the email provider twice a day, so the next send leaves those people out.", check: "Anyone who asks to be deleted is handled by a person." }
 limits:
   - "It doesn’t write good articles. It moves finished ones along."
-  - "It can’t tell a true claim from a false one. It can only refuse to publish when no check has been recorded."
-  - "It depends on three outside services: one that runs the jobs, a database and an email provider. When one is down, the issue is late."
+  - "It can’t tell a true claim from a false one. It can only hold an issue back when no check has been recorded."
+  - "It depends on three outside services: one that runs the jobs, a database and an email provider. When one is down, the issue is late or doesn’t go out."
   - "It took development work to set up. For a short weekly email with one writer, your newsletter tool’s own scheduler is probably enough."
 tools: [beehiiv, kit]
 faq:
   - { q: "Can AI write the newsletter for me?", a: "It can draft, but we wouldn’t send a draft without a person checking every claim. The safest things to automate are the steps around the writing: formatting, checking links, building the issue and sending it on time." }
-  - { q: "Do I need custom code for this?", a: "No. A newsletter platform can schedule a send and handle unsubscribes. We built our own because we wanted the fact check to be able to block the send. Compare two platforms in our beehiiv vs Kit guide before you build anything." }
+  - { q: "Do I need custom code for this?", a: "No. A newsletter platform can schedule a send and handle unsubscribes. We built our own because we wanted the fact check to be able to hold back the issue. Compare two platforms in our beehiiv vs Kit guide before you build anything." }
   - { q: "What should I automate first?", a: "The step you most often forget. For many publishers that is checking links or cleaning the list, not the writing." }
 status: published
 publishDate: 2026-12-26
 lastVerified: 2026-12-26
-factCheck: { verdict: PASS, checkedBy: "Claude Code (AI), against this site’s own code and the linked sources", checkedDate: 2026-12-26 }
+factCheck: { verdict: PASS, checkedBy: "a separate AI fact-check pass (Claude Code) against this site’s code and the linked sources", checkedDate: 2026-12-26 }
 sources:
   - { title: "GitHub Docs: Events that trigger workflows (schedule)", url: "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows", accessed: 2026-12-26, type: primary }
   - { title: "Google: Email sender guidelines", url: "https://support.google.com/a/answer/81126?hl=en", accessed: 2026-12-26, type: primary }
@@ -44,7 +44,9 @@ We know this one from the inside. The workflow below is how this publication get
 
 Split the work into two lists before you touch any software.
 
-**Keep for a person:** choosing the subject, checking the facts, approving the issue, replying to readers.
+**Keep for a person:** choosing the subject, judging the facts, stopping an issue that isn’t ready, replying to readers.
+
+In our case a recorded pass on the fact check approves the issue automatically. That makes the fact check the step to protect.
 
 **Hand to software:** building the page, checking the links, making the issue, sending on time, removing people who unsubscribe.
 

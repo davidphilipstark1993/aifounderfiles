@@ -23,6 +23,8 @@ update flags set enabled = false, updated_at = now() where key = 'sponsor_metric
 select key, enabled, updated_at from flags order by key;
 ```
 
+To stop **new** service payments: `update flags set enabled = false, updated_at = now() where key = 'service_billing';`. Existing subscriptions keep renewing in Stripe, and their payments keep being recorded.
+
 ## 2. Roll back code
 
 A bad deploy (pages broken, a function erroring):

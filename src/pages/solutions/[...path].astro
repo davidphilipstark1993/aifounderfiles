@@ -75,6 +75,7 @@ if (props.kind === 'guide') {
       <h2>Sources</h2>
       <p class="label label--muted">Last checked {formatDate(d.lastVerified, 'long')}{d.factCheck && ` by ${d.factCheck.checkedBy}`}.</p>
       <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
+      <p><a href="/solutions/">All workflow guides</a></p>
       {others.length > 0 && <><h2>More guides</h2><ul>{others.map((s) => <li><a href={entityUrl(s)}>{s.data.title}</a></li>)}</ul></>}
       <ServicesCta slot="after" related={{ href: '/services/ai-operations-management/', text: 'Already running automations? See monthly management' }} />
       <NewsletterBand slot="after" id="solution-subscribe" source="solution" />

@@ -1,10 +1,12 @@
 // Fails when two indexable pages share a title or description, or when their own text is mostly the same (doorway pages),
-// or when a guide page is thin. Compares runs of five words in <main>, leaving out runs found on many pages (shared panels).
+// or when a guide page is thin. Index pages (home, hubs, topics, categories) repeat their entries' summaries by design,
+// so only article-like pages are compared for text; titles and descriptions must be unique everywhere. Compares runs of five words in <main>, leaving out runs found on many pages (shared panels).
 import { builtPages, isNoindex, mainOf, report } from '../lib/dist.mjs';
 
 export const MAX_OVERLAP = 0.35;
 export const MIN_WORDS = 250;
 const GUIDES = /^\/(solutions|services|ideas|compare|tools)\/(?!category\/)[^/]+\/$/;
+const ARTICLES = /^\/(files|blog|founders|companies|solutions|services|ideas|compare|tools)\/(?!category\/)[^/]+\/$/;
 const TOOL_PAGES = new Set(['/services/automation-calculator/', '/services/consultation/']); // a form or a tool, not an article
 
 const wordsOf = (html) => mainOf(html).replace(/<(script|style|form|noscript)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[#\w]+;/g, ' ').toLowerCase().match(/[\p{L}\p{N}’']+/gu) ?? [];
@@ -21,10 +23,11 @@ export function findDuplicates(pages) {
     }
   }
   for (const p of list) if (GUIDES.test(p.path) && !TOOL_PAGES.has(p.path) && p.words.length < MIN_WORDS) errors.push(`${p.path} is thin: ${p.words.length} words (minimum ${MIN_WORDS})`);
-  const sets = list.map((p) => shingles(p.words));
+  const articles = list.filter((p) => ARTICLES.test(p.path));
+  const sets = articles.map((p) => shingles(p.words));
   const freq = new Map();
   for (const s of sets) for (const x of s) freq.set(x, (freq.get(x) ?? 0) + 1);
-  const common = Math.max(4, list.length * 0.1);
+  const common = Math.max(4, articles.length * 0.1);
   const own = sets.map((s) => new Set([...s].filter((x) => freq.get(x) <= common)));
   for (let i = 0; i < own.length; i++)
     for (let j = i + 1; j < own.length; j++) {
@@ -33,7 +36,7 @@ export function findDuplicates(pages) {
       if (small.size < 100) continue;
       let shared = 0;
       for (const x of small) if (big.has(x)) shared++;
-      if (shared / small.size > MAX_OVERLAP) errors.push(`${list[i].path} and ${list[j].path} share ${Math.round((shared / small.size) * 100)}% of their text`);
+      if (shared / small.size > MAX_OVERLAP) errors.push(`${articles[i].path} and ${articles[j].path} share ${Math.round((shared / small.size) * 100)}% of their text`);
     }
   return errors;
 }

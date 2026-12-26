@@ -17,9 +17,9 @@ export function encodeForm(params: Record<string, unknown>, prefix = ''): string
   });
 }
 
-export const stripeReady = () => /^(sk|rk)_(live|test)_/.test(env('STRIPE_SECRET_KEY')) && /^whsec_/.test(env('STRIPE_WEBHOOK_SECRET'));
+export const stripeReady = () => /^(sk|rk[a-z]*)_(live|test)_/.test(env('STRIPE_SECRET_KEY')) && /^whsec_/.test(env('STRIPE_WEBHOOK_SECRET'));
 /** Production only acts on live events; a test key makes the whole billing flow a test, and nothing reaches the ledger. */
-export const stripeLive = () => /^(sk|rk)_live_/.test(env('STRIPE_SECRET_KEY'));
+export const stripeLive = () => /^(sk|rk[a-z]*)_live_/.test(env('STRIPE_SECRET_KEY'));
 
 export const stripeCall: StripeCall = async (method, path, params = {}, idempotencyKey) => {
   const form = encodeForm(params).join('&');

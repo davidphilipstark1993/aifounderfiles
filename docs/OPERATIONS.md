@@ -1,5 +1,7 @@
 # Operations guide for AI Founder Files Lead
 
+**Sales, leads, billing and revenue: `docs/GROK-HANDOVER.md`.**
+
 See also `docs/CONTENT.md` (adding, scheduling, updating and retiring content).
 
 How the site runs day to day without development work. The control plane is **Git + GitHub Actions + Supabase**: content, schedules, redirects and config are files in this repo; operational data lives in Supabase tables you can query with the Supabase MCP. This guide grows with each transformation phase.
@@ -12,7 +14,7 @@ How the site runs day to day without development work. The control plane is **Gi
 | `daily-rebuild.yml` | 00:10, 06:10, 12:10 | deploys only if the live `/public-set.json` differs from the repo's; then sitemap submit + IndexNow for new URLs | `ops-alert` `daily-rebuild` |
 | `weekly-newsletter-build.yml` | Sat 09:00, 15:00 | builds Sunday's issue from the file scheduled for Sunday (else the newest live file not yet sent): PDF, upload, issue row. **Approved only with a `factCheck.verdict: PASS`**; otherwise a draft + `ops-alert` `newsletter-build-draft` | `ops-alert` `newsletter-build-failed` |
 | `weekly-newsletter-send.yml` | Sun 08:00, 10:00, 13:00 | sends the oldest approved PDF issue; one issue per ISO week | `ops-alert` issue `weekly-newsletter-send` + email |
-| `weekly-report.yml` | Mon 06:00 | weekly performance report (issue labelled `report`), rolling `freshness` issue (overdue drafts, stale content, broken sources, pre-gate items) + orphan list | `ops-alert` `weekly-report` |
+| `weekly-report.yml` | Mon 06:00 | weekly performance report (issue labelled `report`), the private commercial summary (`commercial_summaries`, never printed), rolling `freshness` issue (overdue drafts, stale content, broken sources, pre-gate items) + orphan list | `ops-alert` `weekly-report` |
 | `weekly-backup.yml` | daily 03:00 | encrypted (age) export of every table + Storage buckets, kept 30 days as a workflow artifact. **Skips and alerts if `BACKUP_AGE_RECIPIENT` is missing** | `ops-alert` `backup-failed` / `backup-no-key` |
 | `monthly.yml` | 1st, 07:00 | `monthly-report` issue: P&L, npm audit, outdated packages, ops-token expiry, rollback drill | `ops-alert` `monthly-failed` |
 | `ci.yml` | every PR and push to `main` | the quality gate below | the PR shows red |
@@ -71,6 +73,11 @@ gh issue list --label monthly-report --limit 1               # latest monthly re
 | `POST /api/enquiry/` | none | contact and sponsor forms → `enquiries` + email to ADMIN_EMAILS; honeypot, 4 s minimum, 5 per IP-hash per hour; flag `enquiry_form` |
 | `GET /api/public-metrics/` | none | active subscribers and 30-day page views for /sponsor/, exact or "early" (thresholds in `lib/ops/public-metrics.ts`); flag `sponsor_metrics` |
 | `POST /api/product-webhook/` | provider signature | paid order → `orders` (→ revenue ledger) + 7-day download email; off until `PRODUCT_PROVIDER`, its secret and flag `product_webhook` |
+| `POST /api/stripe-webhook/` | Stripe signature | subscriptions, service payments, product orders, refunds, disputes; each event handled once (`stripe_events`). 503 until both Stripe variables are set |
+| `GET/POST /api/agreement/` | signed private link | one customer's scope, price and terms; acceptance → Stripe Checkout; billing portal. Payment needs approved terms, Stripe and flag `service_billing` |
+| `GET /api/sponsor-packages/` | none | packages shown on /sponsor/ |
+| `GET/POST/PATCH /api/ops/records/` | per type: `read:`/`write:` `crm`, `billing`, `affiliates`, `sponsorship`, `ads` | commercial records (GROK-HANDOVER) |
+| `GET /api/ops/dashboard/` | `read:billing` | commercial figures now, or `?week=latest`; `?format=md` |
 | `GET /api/product-download/` | signed, 7 days | product file from the private `products` bucket |
 | `GET /api/ops/metrics/` | ops token `read:metrics` | aggregate snapshot (see Ops API) |
 | `GET/PATCH /api/ops/enquiries/` | `read:enquiries` / `write:enquiries` | list, change status |
@@ -101,7 +108,7 @@ Reading the counts:
 
 1. `npx astro check` (TypeScript) · 2. `npm test` · 3. `npm run build` (Zod validates every content file) · 4. `npm run check:seo`
 5. `scripts/checks/jsonld.mjs` · 6. `links.mjs` (internal links and assets resolve) · 7. `orphans.mjs` (every indexable page has 2+ inbound links from page content)
-8. `editorial.mjs` · 9. `affiliate-disclosure.mjs` · 10. `eligibility.mjs` · 11. `budget.mjs` (JS under 50 KB gzipped per page, HTML under 1 MB)
+8. `editorial.mjs` and `duplicates.mjs` (unique titles and descriptions, no near-copies, no thin guides) · 9. `affiliate-disclosure.mjs` · 10. `eligibility.mjs` · 11. `budget.mjs` (JS under 50 KB gzipped per page, HTML under 1 MB)
 12. `npm audit --omit=dev --audit-level=high` · 13. gitleaks secret scan over the full history
 
 Run any check locally after `npm run build`, e.g. `node scripts/checks/editorial.mjs`.
@@ -159,7 +166,7 @@ Dependabot opens weekly PRs for npm and GitHub Actions. Merge them when CI is gr
 
 ## Measurement
 
-**Cookieless counts (always on).** Every page sends one beacon to `/api/collect/`: `{path, referrerHost, event}`. Events: `pageview`, `subscribe_view` (form half visible), `subscribe_submit`, `subscribe_confirmed`, `affiliate_click` (links to `/go/`), `outbound_click` (destination host only), `sponsor_enquiry`, `product_click`, `service_cta_click` (a tier button on /services/; the tier slug is stored in `ref_host`). Add `data-track="product_click"` (or another event from the list) to any link to count it. Stored as daily totals in `analytics_daily`: no cookie, IP, user agent or ID. Bots are dropped, and each IP hash is limited to 60 events a minute. Kill switch: `flags.collect`.
+**Cookieless counts (always on).** Every page sends one beacon to `/api/collect/`: `{path, referrerHost, event}`. Events: `pageview`, `subscribe_view` (form half visible), `subscribe_submit`, `subscribe_confirmed`, `affiliate_click` (links to `/go/`), `outbound_click` (destination host only), `sponsor_enquiry`, `product_click`, `consultation_submit`, `calculator_used`, `service_cta_click` (a tier button on /services/; the tier slug is stored in `ref_host`). Add `data-track="product_click"` (or another event from the list) to any link to count it. Stored as daily totals in `analytics_daily`: no cookie, IP, user agent or ID. Bots are dropped, and each IP hash is limited to 60 events a minute. Kill switch: `flags.collect`.
 
 **Google Analytics** loads only after a visitor clicks "Accept analytics" in the cookie notice (Consent Mode v2 defaults to denied). Expect GA numbers well below the first-party counts.
 

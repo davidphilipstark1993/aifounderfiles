@@ -6,15 +6,15 @@ description: "How to automate a weekly business report: the figures to include, 
 searchIntent: "automated business reporting small business"
 audience: "Owners who copy the same figures into a spreadsheet every week"
 useCase:
-  text: "AI Founder Files gets a report from its own systems every Monday: traffic, newsletter sign-ups, link clicks and old articles that need checking again. Nobody compiles it by hand."
+  text: "AI Founder Files gets a report from its own systems every Monday: traffic, newsletter sign-ups and link clicks. A second list shows articles that are due another check. Nobody compiles them by hand."
   label: Confirmed
 steps:
   - { name: "Write down the decisions", text: "List the decisions you make each week, then the one figure behind each. Ours include which article to update and which page to improve. A figure that changes no decision stays out.", check: "The owner picks the figures." }
   - { name: "Find the one true source", text: "For each figure, name the system that holds it: the payment provider for money, the email tool for subscribers, the web analytics for visits. Don’t mix two systems for one figure.", check: "Compare the figure with the system’s own screen before you trust it." }
-  - { name: "Collect it on a schedule", text: "A job runs early every Monday and reads each source. If a source can’t be reached, the report carries on without it.", check: "The report says when it ran and which period it covers." }
-  - { name: "Label what is missing", text: "When a figure isn’t there, the report says it isn’t available and why. It never prints a zero for something it couldn’t read.", check: "Look for “unavailable” before you look at the numbers." }
-  - { name: "Keep money types apart", text: "Money received, money expected and money hoped for sit in separate lines. Monthly income is never added to one-off sales.", check: "Tie the money lines back to bank or payment records every month." }
-  - { name: "End with a short to-do list", text: "The report finishes with things to act on, such as pages whose facts are due another check. That is the part we use most.", check: "A person decides what to do. The report only points." }
+  - { name: "Collect it on a schedule", text: "A job runs every Monday and reads each source. If a source can’t be reached, the report carries on without it.", check: "The report says when it ran and which period it covers." }
+  - { name: "Label what is missing", text: "When a figure isn’t there, the report should say so, and why. Ours is built to do that when a source can’t be read, so a gap doesn’t look like a zero.", check: "Look for “unavailable” before you look at the numbers." }
+  - { name: "Keep money types apart", text: "Put money received, money expected and money hoped for on separate lines. Never add monthly income to one-off sales.", check: "Tie the money lines back to bank or payment records every month." }
+  - { name: "End with a short to-do list", text: "Finish with things to act on. Ours comes as a second list: pages whose facts are due another check, and sources that no longer load.", check: "A person decides what to do. The report only points." }
 limits:
   - "A report is only as good as the systems it reads. If nobody records a lost sale, no report will show it."
   - "It can show that something changed, but not why. That still takes a person who knows the business."
@@ -28,7 +28,7 @@ faq:
 status: published
 publishDate: 2026-12-26
 lastVerified: 2026-12-26
-factCheck: { verdict: PASS, checkedBy: "Claude Code (AI), against this site’s own code and the linked sources", checkedDate: 2026-12-26 }
+factCheck: { verdict: PASS, checkedBy: "a separate AI fact-check pass (Claude Code) against this site’s code and the linked sources", checkedDate: 2026-12-26 }
 sources:
   - { title: "Google Search Console API: Search Analytics query", url: "https://developers.google.com/webmaster-tools/v1/searchanalytics/query", accessed: 2026-12-26, type: primary }
   - { title: "GitHub Docs: Events that trigger workflows (schedule)", url: "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows", accessed: 2026-12-26, type: primary }
@@ -43,7 +43,7 @@ Ours runs without anyone touching it, so we had to decide early what it should d
 
 This is the rule that matters most. If your report can’t reach the payment system and prints £0, you will make a decision based on a fault.
 
-Our own report has a real example. Search figures from Google need a permission that hasn’t been set up yet. So that section says there is no data and what is missing. It doesn’t show zero clicks.
+Our own report has a real example. Search figures from Google need a permission that hasn’t been set up yet. So that section says there is no data yet. It doesn’t show zero clicks.
 
 The same rule applies to figures that are incomplete by design. Google says its Search Console data feed [doesn’t guarantee every row, only the top ones](https://developers.google.com/webmaster-tools/v1/searchanalytics/query). Adding those rows up gives a total that is too low, and a good report says so.
 

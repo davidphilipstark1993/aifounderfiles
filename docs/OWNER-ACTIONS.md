@@ -38,6 +38,13 @@ Apply in order with `applyMigration` (or `executeSql`) on project `rmheearjtbclg
    - **Until applied:** the Ops API answers 401 to every token; admin sign-in works as before (800 ms delay, no lockout); the Overview tab says the snapshot is unavailable; admin actions are not audited.
    - **Check:** `select ops_snapshot();` returns JSON. Then create your first token (docs/OPERATIONS.md → Ops API) and `curl -s -H "Authorization: Bearer $AIFF_OPS_TOKEN" https://aifounderfiles.com/api/ops/metrics/` returns `"ok":true`.
 
+5. **`supabase/migrations/008_revenue_crm.sql`** (Revenue). Needs 004–007 first. Take a backup or a Supabase snapshot before you run it.
+   - **Why:** leads and contact history, the do-not-contact list, service agreements, Stripe subscriptions and MRR history, affiliate programme records, sponsor packages, the commercial dashboard and weekly summaries. It adds refunds and a service stream to the ledger, and new Ops API scopes.
+   - **What it changes for existing data:** nothing is deleted or rewritten. Subscribers, issues and adverts are not touched. The `service_billing` flag starts off.
+   - **Until applied:** enquiries still arrive by email and in Enquiries, but open no lead. The Sales tab, `/api/ops/records/` and `/api/ops/dashboard/` say the migration is missing. The commercial summary is skipped.
+   - **Check:** `select commercial_dashboard();` returns JSON with `mrr.active` = 0, and `select slug, approval_status from affiliate_programmes;` returns 4 rows.
+   - **Undo:** `supabase/migrations/down/008_revenue_crm.sql`. It refuses to run once there are live subscriptions or new-stream ledger entries.
+
 After applying, run `getAdvisors` (security) and confirm RLS is on for the new tables.
 
 ### Lead decisions (no code needed)
@@ -50,6 +57,24 @@ After applying, run `getAdvisors` (security) and confirm RLS is on for the new t
 - **Products:** every product ships as `status: draft`. Writing a product, its price and refund policy is an editorial and commercial decision (see `docs/CONTENT.md`).
 
 ## For David (owner)
+
+### To start charging for services (in this order)
+
+Nothing can be charged through the new system until all of these are done.
+
+- **A. Approve the service terms.** `src/data/service-terms.json` is a draft. Each `[OWNER: …]` note is a decision only you can make: the legal name and address, failed payments, notice, refunds, whether consumers can buy, data processing, and liability. Take advice on liability and data processing if you are unsure. Then set `status` to `approved` with your name and the date. The payment button stays hidden while any `[…]` is left.
+- **B. Stripe key.** Stripe > Developers > API keys > **Create restricted key**. Write: Checkout Sessions, Customer portal. Read: Subscriptions, Invoices, Payment Intents, Charges. Add it in Vercel (Production) as `STRIPE_SECRET_KEY`. Use a restricted key (`rk_live_…`), never the full secret key.
+- **C. Stripe webhook.** Stripe > Developers > Webhooks > Add endpoint `https://aifounderfiles.com/api/stripe-webhook/`, API version `2026-09-30.endive`, with these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `customer.subscription.created`, `.updated`, `.deleted`, `.paused`, `.resumed`, `invoice.paid`, `invoice.payment_failed`, `charge.refunded`, `charge.dispute.created`, `.funds_withdrawn`, `.funds_reinstated`, `radar.early_fraud_warning.created`. Add the signing secret in Vercel as `STRIPE_WEBHOOK_SECRET`, then redeploy.
+- **D. Stripe customer portal.** Stripe > Settings > Billing > Customer portal: allow cancelling, card updates and invoices. Match the cancellation setting to your terms.
+- **E. The two existing Payment Links** (Audit £249, Build £1,250) still work for anyone who has the address, and they show no scope or terms. Either switch them off in Stripe, or keep them for customers who have agreed a scope, and add metadata `service` = `ai-operations-audit` or `ai-workflow-build` so that payments are recorded.
+- **F. Turn it on:** `update flags set enabled = true, updated_at = now() where key = 'service_billing';`. Make the first sale with someone you know, and check it on /admin/ > Sales.
+
+### Decisions
+
+- **Does affiliate commission count as "paid us" for the 12-month coverage rule?** It affects n8n now, and Kit, beehiiv and Make later.
+- **Registration with the ICO:** the site now keeps business contact records. If AI Founder Files isn't registered, use the ICO's free fee self-assessment to check whether it has to be. The fee, if any, would be a new cost.
+
+### Other one-time actions
 
 1. **Supabase: keep the project restored.** Done 17 Dec 2026. Daily Ops now queries it twice a day, so it should not pause again. If an `ops-alert` issue titled "Supabase paused" appears, restore it the same day: the restore window for a paused free project is limited.
 2. **DMARC record (DNS, Namecheap).**
