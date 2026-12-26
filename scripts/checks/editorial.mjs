@@ -105,6 +105,14 @@ export function checkTypeRules(item, now = new Date()) {
     if (d.status === 'on-sale' && !d.deliveryFile) out.push(`${id}: on sale but no deliveryFile`);
     if (d.status === 'on-sale' && (d.price == null || !d.currency)) out.push(`${id}: on sale needs a numeric price and currency (shown in structured data)`);
   }
+  if (item.collection === 'solutions') {
+    if (!d.useCase?.text) out.push(`${id}: needs a real use case (useCase), or it stays a draft`);
+    if ((d.steps ?? []).length < 3) out.push(`${id}: needs at least 3 workflow steps`);
+    if ((d.limits ?? []).length < 2) out.push(`${id}: needs at least 2 limits (what it can't do, what a person must check)`);
+    if (!d.searchIntent) out.push(`${id}: needs a searchIntent`);
+    const n = [item.body, ...(d.steps ?? []).flatMap((s) => [s.text, s.check]), ...(d.limits ?? []), ...(d.faq ?? []).map((f) => f.a), d.useCase?.text].filter(Boolean).join(' ').split(/\s+/).length;
+    if (n < 500) out.push(`${id}: only ${n} words of substance (minimum 500): too thin to publish`);
+  }
   if (item.collection === 'ideas') {
     if ((d.evidence ?? []).length < 1) out.push(`${id}: needs at least one piece of evidence (a Founder File or a source)`);
     if ((d.steps ?? []).length < 3) out.push(`${id}: needs at least 3 steps`);
@@ -113,7 +121,7 @@ export function checkTypeRules(item, now = new Date()) {
   return out;
 }
 
-/** searchIntent must be unique across ideas and comparisons, so two pages never compete for one search. */
+/** searchIntent must be unique across ideas and comparisons, so two pages never compete for one search (solutions too). */
 export function duplicateIntents(items) {
   const seen = new Map();
   const out = [];

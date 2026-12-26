@@ -5,13 +5,14 @@ import { simplePageLd } from '../lib/schema';
 const description = 'How AI Founder Files collects, uses, shares and keeps personal data under UK GDPR, our lawful basis for it, and your rights.';
 ---
 <PageLayout
+  adSlot={false}
   title="Privacy Policy"
   description={description}
-  jsonLd={simplePageLd({ name: 'Privacy policy', path: '/privacy/', description, dateModified: '2026-12-17' })}
+  jsonLd={simplePageLd({ name: 'Privacy policy', path: '/privacy/', description, dateModified: '2026-12-26' })}
   label="Privacy"
   heading="Privacy policy"
 >
-  <p><strong>Last updated:</strong> 17 December 2026</p>
+  <p><strong>Last updated:</strong> 26 December 2026</p>
 
   <h2>Who we are</h2>
   <p>
@@ -22,6 +23,9 @@ const description = 'How AI Founder Files collects, uses, shares and keeps perso
   <ul>
     <li><strong>Newsletter subscribers:</strong> your email address, the date and time you subscribed, which form you used, and that you ticked the consent box. We record when emails are sent to you and when you unsubscribe or an address bounces. When you sign up we email you a link to confirm, and record when you confirmed and the emails you choose on the email preferences page (the weekly file, a blog digest, product and offer emails).</li>
     <li><strong>Messages sent through our contact form:</strong> your name, email address, company if you give one, your message and what it is about.</li>
+    <li><strong>Requests for our services:</strong> if you ask about a service or use the consultation form, we also keep your website, the software and repeated tasks you describe, your budget and timing if you give them, the page you wrote from, and a record of our contact with you.</li>
+    <li><strong>Service customers:</strong> the scope, price and terms you accepted, the name you typed and the time you accepted them, and whether your payment or subscription is up to date. Stripe handles your card details; we never see them.</li>
+    <li><strong>Business contacts:</strong> if we think a company may want our services, we may record its public business contact details and where we found them. If you ask us not to contact you, we keep your address on a do-not-contact list so that we don’t.</li>
     <li><strong>Purchases</strong> (only once we sell products): your email address, what you bought, the amount, and the payment provider’s reference for the order. Your card details go to the payment provider; we never see them.</li>
     <li><strong>Emails you send us:</strong> your email address and whatever you tell us.</li>
     <li><strong>Server logs:</strong> our hosting provider (Vercel) processes technical data such as IP address and browser type to deliver the site and keep it secure.</li>
@@ -35,7 +39,8 @@ const description = 'How AI Founder Files collects, uses, shares and keeps perso
   <ul>
     <li>To send you the weekly newsletter: <strong>your consent</strong> (UK GDPR Article 6(1)(a)). You can withdraw it at any time.</li>
     <li>To reply to your emails and contact-form messages and handle correction requests: <strong>legitimate interests</strong> (Article 6(1)(f)).</li>
-    <li>To deliver something you bought and keep the records tax law requires: <strong>contract</strong> (Article 6(1)(b)) and <strong>legal obligation</strong> (Article 6(1)(c)).</li>
+    <li>To answer a request for our services, prepare a scope and keep track of it, and to contact companies that may want our services: <strong>legitimate interests</strong> (Article 6(1)(f)), in running and growing the business. You can object at any time and we will stop.</li>
+    <li>To provide a service, deliver something you bought and keep the records tax law requires: <strong>contract</strong> (Article 6(1)(b)) and <strong>legal obligation</strong> (Article 6(1)(c)).</li>
     <li>To keep the site secure and running: <strong>legitimate interests</strong> (Article 6(1)(f)).</li>
     <li>Google Analytics: <strong>your consent</strong> (Article 6(1)(a)), given in the cookie notice. You can withdraw it at any time with “Cookie settings” at the foot of every page.</li>
     <li>Anonymous page counts and abuse protection: <strong>legitimate interests</strong> (Article 6(1)(f)), in understanding which articles are read and keeping our forms usable. These counts don’t identify anyone.</li>
@@ -51,12 +56,12 @@ const description = 'How AI Founder Files collects, uses, shares and keeps perso
 
   <h2>Who we share it with</h2>
   <p>
-    We use Supabase to store the subscriber list, contact-form messages and any orders, Twilio SendGrid to send the newsletter and other emails, a payment provider (Stripe or Lemon Squeezy) to take payment once we sell products, Vercel to host the site, Google Analytics to measure site usage, and GitHub to run the weekly send. They process data on our behalf under their own terms. We don’t sell your data. Some of these providers are based in, or process data in, the United States. Where that happens, the transfer is covered by an approved safeguard such as the UK–US data bridge or the UK’s standard contractual clauses.
+    We use Supabase to store the subscriber list, contact-form messages, service records and any orders, Twilio SendGrid to send the newsletter and other emails, a payment provider (Stripe or Lemon Squeezy) to take payment for services and products, Vercel to host the site, Google Analytics to measure site usage, and GitHub to run the weekly send. They process data on our behalf under their own terms. We don’t sell your data. Some of these providers are based in, or process data in, the United States. Where that happens, the transfer is covered by an approved safeguard such as the UK–US data bridge or the UK’s standard contractual clauses.
   </p>
 
   <h2>How long we keep it</h2>
   <p>
-    We keep your subscription details for as long as you are subscribed. If you unsubscribe, we keep only your email address and the date you unsubscribed, on a suppression list, so that we never email you again. If you would rather we erased that too, email us and we’ll delete it from our database and from our email provider. If you sign up but don’t confirm, the confirmation link expires after 7 days; we keep the unconfirmed address and the time of the request until you confirm or ask us to delete it. Emails and contact-form messages you send us are kept for as long as needed to deal with your request. Records of purchases are kept for as long as UK tax law requires.
+    We keep your subscription details for as long as you are subscribed. If you unsubscribe, we keep only your email address and the date you unsubscribed, on a suppression list, so that we never email you again. If you would rather we erased that too, email us and we’ll delete it from our database and from our email provider. If you sign up but don’t confirm, the confirmation link expires after 7 days; we keep the unconfirmed address and the time of the request until you confirm or ask us to delete it. Emails and contact-form messages you send us are kept for as long as needed to deal with your request. If you asked about a service and didn’t buy, you can ask us to delete the record at any time. Signed agreements and payment records are kept for as long as UK tax law requires. Records of purchases are kept for as long as UK tax law requires.
   </p>
 
   <h2>Your rights</h2>

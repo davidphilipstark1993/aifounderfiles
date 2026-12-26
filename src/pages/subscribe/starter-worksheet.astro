@@ -1,0 +1,38 @@
+---
+// The free starter resource, linked from the welcome email. Open to anyone with the link, but noindex:
+// it is a thank-you for subscribers, not a search page.
+import PageLayout from '../../layouts/PageLayout.astro';
+const jobs = Array.from({ length: 6 });
+---
+<PageLayout title="The one-page AI starter worksheet" description="A one-page worksheet to find the first job in your business worth handing to AI." label="For subscribers" heading="Find your first job for AI" lede="One page, about 20 minutes. Print it or copy it into a document." noindex adSlot={false}>
+  <h2>1. List the jobs that repeat</h2>
+  <p>Look back over last week. Write down each job you did more than once.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Worksheet table"><table>
+    <thead><tr><th scope="col">Job</th><th scope="col">Times a week</th><th scope="col">Minutes each</th><th scope="col">What goes wrong if it’s done badly?</th></tr></thead>
+    <tbody>{jobs.map(() => <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>)}</tbody>
+  </table></div>
+  <h2>2. Cross out the risky ones</h2>
+  <p>Cross out any job where a mistake would lose money, break the law or hurt somebody. Leave those for later.</p>
+  <h2>3. Pick one</h2>
+  <p>Of what’s left, choose the one that takes the most time. The <a href="/services/automation-calculator/">calculator</a> will do the sums.</p>
+  <h2>4. Write the instructions</h2>
+  <p>Fill in this sentence as if you were handing the job to a new starter:</p>
+  <blockquote><p>When ______ happens, take ______ from ______, do ______, and put the result in ______. Ask me before ______.</p></blockquote>
+  <p>If you can’t finish the sentence, the job isn’t ready to automate. Sort out the process first.</p>
+  <h2>5. Test it on ten real examples</h2>
+  <p>Run the AI version next to your own for ten cases, and count how many you would have sent without changes. You decide the pass mark before you start: ______ out of 10.</p>
+  <h2>6. Decide who checks it</h2>
+  <p>Name the person who will look at the results, and how often: ______.</p>
+  <h2>See how others did it</h2>
+  <ul>
+    <li><a href="/archive/">Founder Files</a>: founders who run their businesses with AI</li>
+    <li><a href="/tools/">Tools</a>: what they use, with sourced prices</li>
+    <li><a href="/solutions/">Workflow guides</a>: real examples, step by step</li>
+  </ul>
+</PageLayout>
+<style>
+  .scroll { overflow-x: auto; }
+  table { width: 100%; min-width: 34rem; border-collapse: collapse; }
+  th, td { padding: 0.6rem; border: 1px solid var(--graphite); text-align: left; font-size: 1rem; }
+  td { height: 2.75rem; }
+</style>

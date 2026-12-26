@@ -1,0 +1,49 @@
+---
+// The qualified enquiry form → /api/enquiry/ (which also opens a lead in the CRM).
+// The option values must match QUALIFICATION in lib/ops/enquiry.ts, so they are read from there.
+import { SITE } from '../lib/site';
+import { SERVICE_TIERS, tierPrice } from '../lib/services';
+import { QUALIFICATION } from '../../lib/ops/enquiry';
+---
+<section class="enquiry" aria-labelledby="consultation-title">
+  <h2 id="consultation-title">About your business</h2>
+  <noscript><p>This form needs JavaScript. You can email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> instead.</p></noscript>
+  <form class="enquiry__form" data-enquiry="consultation" hidden>
+    <input type="hidden" name="type" value="general" />
+    <input type="hidden" name="started" />
+    <label>Your name <input name="name" autocomplete="name" maxlength="100" required /></label>
+    <label>Email <input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+    <label>Business name (optional) <input name="company" autocomplete="organization" maxlength="150" /></label>
+    <label>Website (optional) <input name="site" inputmode="url" autocomplete="url" maxlength="200" placeholder="example.co.uk" /></label>
+    <label>What does the business do? <textarea name="message" rows="3" minlength="20" maxlength="1200" required></textarea></label>
+    <label>What software do you use now? (optional) <textarea name="software" rows="2" maxlength="600" placeholder="For example: Gmail, Xero, a booking app, spreadsheets"></textarea></label>
+    <label>Which jobs repeat every day or week? <textarea name="processes" rows="4" maxlength="1500" required></textarea></label>
+    <label>What would a good result look like? (optional) <textarea name="outcome" rows="2" maxlength="800"></textarea></label>
+    <label>Budget (optional)
+      <select name="budget"><option value="">Prefer not to say</option>{Object.entries(QUALIFICATION.budget).map(([v, t]) => <option value={v}>{t}</option>)}</select>
+    </label>
+    <label>When would you like to start? (optional)
+      <select name="timing"><option value="">Prefer not to say</option>{Object.entries(QUALIFICATION.timing).map(([v, t]) => <option value={v}>{t}</option>)}</select>
+    </label>
+    <label>Service (optional)
+      <select name="service"><option value="">Not sure yet</option>{SERVICE_TIERS.map((t) => <option value={t.slug}>{t.name} ({tierPrice(t)})</option>)}</select>
+    </label>
+    <div class="enquiry__hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <p class="label label--muted">Please don’t include passwords or your customers’ personal details. We use your answers to reply and to prepare a scope. See the <a href="/privacy/">privacy policy</a>.</p>
+    <button class="btn" type="submit">Send</button>
+    <p class="enquiry__msg" data-msg role="status"></p>
+  </form>
+</section>
+
+<script>
+  import '../lib/enquiry-form';
+</script>
+
+<style>
+  .enquiry__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; max-width: 38rem; }
+  .enquiry__form label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; font-weight: 600; }
+  .enquiry__form input, .enquiry__form select, .enquiry__form textarea { width: 100%; min-width: 0; font: inherit; font-weight: 400; min-height: 2.75rem; padding: 0.6rem 0.7rem; border: 1px solid var(--graphite); border-radius: var(--radius); background: var(--white); color: var(--ink); }
+  .enquiry__form .btn { justify-self: start; }
+  .enquiry__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .enquiry__msg:empty { display: none; }
+</style>

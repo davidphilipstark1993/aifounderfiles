@@ -10,6 +10,7 @@ export async function GET() {
   const posts = await getPublishedPosts();
   const tools = await getLive('tools');
   const comparisons = await getLive('comparisons');
+  const solutions = await getLive('solutions');
   const abs = (p: string) => new URL(p, SITE.url).href;
   const lines = [
     `# ${SITE.name}`,
@@ -23,7 +24,9 @@ export async function GET() {
     `- [Founders](${abs('/founders/')}): founders who use AI to start and run businesses`,
     `- [Companies](${abs('/companies/')}): the businesses behind each file`,
     `- [Blog](${abs('/blog/')}): shorter analysis`,
-    `- [Services](${abs('/services/')}): paid AI operations services for founders and small businesses: ${SERVICE_TIERS.map((t) => `${t.name} (${formatPrice(t.price)}, ${t.priceNote})`).join('; ')}`,
+    `- [Services](${abs('/services/')}): paid AI operations services for founders and small businesses: ${SERVICE_TIERS.map((t) => `${t.name} (${t.from ? 'from ' : ''}${formatPrice(t.price)}, ${t.priceNote})`).join('; ')}`,
+    `- [AI Operations Management](${abs('/services/ai-operations-management/')}): paid monthly service that monitors, fixes and reports on a small business’s automations`,
+    `- [Automation opportunity calculator](${abs('/services/automation-calculator/')}): free tool that ranks repeated work by time taken, with editable assumptions`,
     `- [Editorial policy](${abs('/editorial-policy/')}): independence, sourcing, evidence labels and corrections`,
     `- [About](${abs('/about/')})`,
     '',
@@ -38,6 +41,9 @@ export async function GET() {
       : []),
     ...(comparisons.length
       ? ['## Comparisons', `- [AI tool comparisons](${abs('/compare/')}): side-by-side comparisons, with every criterion sourced`, ...comparisons.map((c) => `- [${c.data.title}](${abs(entityUrl(c))}): ${c.data.description}`), '']
+      : []),
+    ...(solutions.length
+      ? ['## Workflow and industry guides', ...solutions.map((s) => `- [${s.data.title}](${abs(entityUrl(s))}): ${s.data.description}`), '']
       : []),
     '## Feeds',
     `- ${abs('/rss.xml')} (everything), ${abs('/files/rss.xml')} (Founder Files), ${abs('/blog/rss.xml')} (blog)`,

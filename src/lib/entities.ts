@@ -10,8 +10,9 @@ export type CompanyEntry = CollectionEntry<'companies'>;
 export type ToolEntry = CollectionEntry<'tools'>;
 export type IdeaEntry = CollectionEntry<'ideas'>;
 export type ComparisonEntry = CollectionEntry<'comparisons'>;
+export type SolutionEntry = CollectionEntry<'solutions'>;
 export type ProductEntry = CollectionEntry<'products'>;
-type EntityCollection = 'founders' | 'companies' | 'tools' | 'ideas' | 'comparisons' | 'products';
+type EntityCollection = 'founders' | 'companies' | 'tools' | 'ideas' | 'comparisons' | 'products' | 'solutions';
 
 const byName = (a: { data: { name?: string; title?: string } }, b: { data: { name?: string; title?: string } }) =>
   String(a.data.name ?? a.data.title).localeCompare(String(b.data.name ?? b.data.title), 'en-GB');
@@ -22,7 +23,7 @@ export async function getLive<C extends EntityCollection>(collection: C): Promis
   return all.sort(byName);
 }
 
-export const URL_PREFIX: Record<EntityCollection, string> = { founders: '/founders/', companies: '/companies/', tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', products: '/products/' };
+export const URL_PREFIX: Record<EntityCollection, string> = { founders: '/founders/', companies: '/companies/', tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', products: '/products/', solutions: '/solutions/' };
 export const entityUrl = (e: { collection: EntityCollection; id: string }) => `${URL_PREFIX[e.collection]}${e.id}/`;
 
 /** Anti-thin rule (src/lib/entity-index.mjs): the page is noindex and out of the sitemap until it passes. */
@@ -60,6 +61,12 @@ export async function entityPagesForFile(file: FileEntry): Promise<{ name: strin
   return idx.entities
     .filter((e) => (e.collection === 'founders' || e.collection === 'companies') && e.indexable && e.related.files.includes(file.id))
     .map((e) => ({ name: e.names[0], url: e.url, kind: e.collection === 'founders' ? ('founder' as const) : ('company' as const) }));
+}
+
+/** The first live solution guide that uses one of these tools, for the services panel on tool, comparison and idea pages. */
+export async function relatedSolution(toolIds: string[]): Promise<{ href: string; text: string } | undefined> {
+  const hit = (await getLive('solutions')).find((s) => s.data.tools.some((t) => toolIds.includes(t.id)));
+  return hit && { href: entityUrl(hit), text: `Guide: ${hit.data.title}` };
 }
 
 export const formatMoney = (price: number, currency: string) =>

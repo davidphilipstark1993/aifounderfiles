@@ -33,6 +33,16 @@ export const TABLES = {
   sponsorship_deals: 'id',
   ops_tokens: 'id',
   ops_audit_log: 'id',
+  leads: 'id',
+  lead_events: 'id',
+  contact_suppressions: 'id',
+  service_agreements: 'id',
+  subscriptions: 'id',
+  mrr_movements: 'id',
+  stripe_events: 'id',
+  affiliate_programmes: 'id',
+  sponsorship_packages: 'id',
+  commercial_summaries: 'week',
 };
 /** Not worth restoring: short-lived counters keyed by salted hashes. */
 export const SKIPPED = ['rate_limits', 'admin_login_failures'];

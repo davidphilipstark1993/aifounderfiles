@@ -37,6 +37,8 @@ jobs:
       - run: npm ci
       - name: Weekly performance report (issue labelled report)
         run: node scripts/reports/weekly.mjs
+      - name: Commercial summary (private, saved in Supabase; never printed or posted)
+        run: node scripts/reports/commercial.mjs
       - name: Freshness report (rolling issue)
         run: node scripts/checks/freshness.mjs
       - name: Orphan pages

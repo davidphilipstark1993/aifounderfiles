@@ -22,6 +22,7 @@ company:
   businessModel: "Subscriptions to an AI tool that builds apps from plain language"
 pillar: "how-they-built-it"
 tags: ["base44", "wix", "vibe-coding", "bootstrapped", "exit", "solo-founder"]
+toolsMentioned: [bolt-new]
 sources:
   - title: "Vibe coding fever: solo entrepreneur's Base44 acquired by Wix for $80 million, Calcalist Ctech (18 June 2025)"
     url: "https://www.calcalistech.com/ctechnews/article/s1iflnlelx"

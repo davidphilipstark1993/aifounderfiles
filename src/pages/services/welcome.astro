@@ -1,0 +1,13 @@
+---
+// Stripe sends customers here after payment. It confirms nothing by itself: the webhook records the payment.
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+<PageLayout title="Thank you" description="What happens after you pay for an AI Founder Files service." label="Services" heading="Thank you" lede="Stripe is confirming your payment and will email you a receipt." noindex adSlot={false}>
+  <h2>What happens next</h2>
+  <ol>
+    <li>We email you the intake questions.</li>
+    <li>You tell us what we need to know and set up any access in the scope. Please never send passwords by email.</li>
+    <li>The delivery time in your agreement starts once the intake is complete.</li>
+  </ol>
+  <p>Keep the private link to your agreement: for a monthly service it is also where you manage or cancel billing. Questions? <a href="/contact/">Contact us</a>.</p>
+</PageLayout>

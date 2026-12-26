@@ -45,7 +45,7 @@
       <div class="ops-grid">
         <label>Kind <select class="field" name="kind"><option value="revenue">Revenue</option><option value="cost">Cost</option></select></label>
         <label>Date <input class="field" type="date" name="date" required /></label>
-        <label data-rev>Stream <select class="field" name="stream"><option>affiliate</option><option>sponsorship</option><option>product</option><option>ads</option><option>other</option></select></label>
+        <label data-rev>Stream <select class="field" name="stream"><option>affiliate</option><option>sponsorship</option><option>product</option><option>ads</option><option>service</option><option>other</option></select></label>
         <label data-rev>Status <select class="field" name="status"><option>expected</option><option>confirmed</option><option>paid</option><option>refunded</option></select></label>
         <label data-cost hidden>Category <select class="field" name="category"><option>domain</option><option>hosting</option><option>email</option><option>tools</option><option>other</option></select></label>
         <label data-cost hidden>Vendor <input class="field" name="vendor" maxlength="120" /></label>
@@ -70,7 +70,7 @@
 
 <!-- ===== Affiliates ===== -->
 <section id="pane-affiliates" role="tabpanel" aria-labelledby="tab-affiliates" data-pane="affiliates" hidden>
-  <p class="label label--muted">Links live in <code>src/data/affiliates.json</code> (change them by pull request). Clicks are counted without cookies; conversions come from the networks' own reports.</p>
+  <p class="label label--muted">Links come from <code>src/data/affiliates.json</code>, unless the programme’s record (Sales tab, “Affiliate programmes”) sets an approved URL or closes it. Clicks are counted without cookies; conversions come from the networks' own reports.</p>
   <table class="ops-table" data-aff>
     <thead><tr><th scope="col">Link</th><th scope="col">Programme</th><th scope="col">Status</th><th scope="col">Clicks (30 days)</th></tr></thead>
     <tbody></tbody>

@@ -37,8 +37,8 @@ async function pool(jobs, n = 8) {
   }));
 }
 
-const PAGES_200 = ['/', '/archive/', '/founders/', '/companies/', '/blog/', '/about/', '/editorial-policy/', '/privacy/', '/terms/', '/contact/', '/sponsor/', '/services/', '/subscribe/', '/rss.xml', '/sitemap-index.xml', '/robots.txt', '/llms.txt', '/files/rss.xml', '/blog/rss.xml'];
-const HUBS = { tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', products: '/products/' };
+const PAGES_200 = ['/', '/archive/', '/founders/', '/companies/', '/blog/', '/about/', '/editorial-policy/', '/privacy/', '/terms/', '/contact/', '/sponsor/', '/services/', '/services/ai-operations-management/', '/services/consultation/', '/services/automation-calculator/', '/subscribe/', '/subscribe/starter-worksheet/', '/rss.xml', '/sitemap-index.xml', '/robots.txt', '/llms.txt', '/files/rss.xml', '/blog/rss.xml'];
+const HUBS = { tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', products: '/products/', solutions: '/solutions/' };
 
 export async function runLive() {
   const now = new Date();

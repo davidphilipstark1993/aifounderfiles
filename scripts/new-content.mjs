@@ -1,7 +1,7 @@
 // Scaffolds a new content file from its collection's template, as a draft.
 //   node scripts/new-content.mjs file my-founder-slug
 //   node scripts/new-content.mjs blog my-post-slug
-// Other types (tool, idea, comparison, product, founder, company) work once their template exists in
+// Other types (tool, idea, comparison, product, founder, company, solution) work once their template exists in
 // src/content/<collection>/_template-*.md. Refuses to overwrite an existing file.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,6 +15,7 @@ export const TYPES = {
   product: 'products',
   founder: 'founders',
   company: 'companies',
+  solution: 'solutions',
 };
 
 export function scaffold(type, slug, { root = '.', today = new Date() } = {}) {

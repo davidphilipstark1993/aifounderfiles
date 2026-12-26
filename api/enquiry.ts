@@ -31,10 +31,15 @@ export async function POST(request: Request): Promise<Response> {
   if (!(await withinRateLimit(supabase, ipHash(request, 'enquiry'), 5, 3600))) return fail('Too many messages from your connection. Please try again later or email us.', 429);
 
   const e = check.value;
-  const { error } = await supabase.from('enquiries').insert(e);
+  const { data: saved, error } = await supabase.from('enquiries').insert(e).select('id');
   if (error) {
     console.error('enquiry: could not save:', error.message);
     return fail('Something went wrong. Please email us instead.', 500);
+  }
+  // A request for help also opens (or updates) a lead. The enquiry is already safe if this fails.
+  if (check.lead) {
+    const { error: leadError } = await supabase.rpc('capture_lead', { p: { ...check.lead, enquiry_id: saved?.[0]?.id ?? null } });
+    if (leadError) console.error('enquiry: saved, but no lead was created:', leadError.message);
   }
   await notifyAdmin(
     check.service ? `New service enquiry: ${check.service}` : `New ${e.type} enquiry`,

@@ -29,11 +29,16 @@ The hub pages (`/tools/`, `/ideas/`, `/compare/`) and their footer links appear 
 
 **Auto-links.** In Founder Files, blog posts and guides, the first mention of a founder, company or tool with an *indexable* page becomes a link: at most 8 per article, never in headings, quotes, existing links or Sources. Nothing to do by hand. A page that drops out of the index loses its links at the next build.
 
+## Solutions (`src/content/solutions/`)
+
+Guides for one workflow or one industry, and our own case studies, at `/solutions/<slug>/`. `node scripts/new-content.mjs solution my-guide` makes a draft. To publish, CI needs: a real `useCase`, 3+ `steps`, 2+ `limits`, 2+ sources, a unique `searchIntent`, 500+ words and a PASS verdict. Nine drafts are briefs waiting for a real example: `evidenceNeeded` says what to find. Never publish one by filling the gaps with general advice.
+
 ## Services (`src/data/services.json`)
 
 Prices, copy, FAQ and checkout links for `/services/`, the home page section and the services link at the end of articles all come from this one file. No code change is needed to edit them.
 
-- **To start taking payment for a tier:** set its `checkoutUrl` to the full `https://` checkout address. The button changes from "Ask about this" to "Book this". Empty means the button opens the enquiry form with that tier selected. Before you do, check that the refund answer in `faq` matches what the checkout says.
+- **Buttons lead to the consultation form**, not to a payment page, because customers pay only after a written scope and accepted terms. `directCheckout: true` would send buttons straight to each `checkoutUrl` again: only the owner decides that.
+- **`management`** holds the copy of `/services/ai-operations-management/`.
 - **Enquiries:** the chosen tier is the first line of the message in /admin/ and in the notification email.
 - **Slugs:** clicks are counted by `slug`, so changing one starts a new count.
 
@@ -81,7 +86,7 @@ To force a deploy now: `gh workflow run daily-rebuild.yml`. To see what is publi
 
 ## Affiliate links
 
-- Only programmes listed in `src/data/affiliates.json` can be linked (empty today).
+- A programme can be linked once it is in `src/data/affiliates.json`. Its database record (GROK-HANDOVER, section 6) can change the URL or switch the link off without a deploy.
 - In content, use `<AffiliateLink slug="tool" placement="inline">text</AffiliateLink>` (MDX) or a Markdown link to `/go/tool/`. Both get `rel="sponsored nofollow"`.
 - The page shows the disclosure box at the top automatically, and CI fails if a page has a `/go/` link without it.
 - Affiliate relationships never decide coverage, order or verdicts (editorial policy, "Affiliate links").

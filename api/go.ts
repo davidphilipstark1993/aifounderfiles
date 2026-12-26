@@ -4,7 +4,7 @@
 import { adminClient } from '../lib/newsletter/supabase.js';
 import { looksLikeBot } from '../lib/ads/shared.js';
 import { SITE_URL } from '../lib/newsletter/env.js';
-import { PLACEMENT_RE, clickPage, resolveGo } from '../lib/affiliates/registry.js';
+import { PLACEMENT_RE, SLUG_RE, applyProgramme, clickPage, resolveGo } from '../lib/affiliates/registry.js';
 import { flagEnabled } from '../lib/ops/privacy.js';
 
 const headers = (location: string) => ({
@@ -20,12 +20,14 @@ export async function GET(request: Request): Promise<Response> {
   const placement = PLACEMENT_RE.test(q.get('p') ?? '') ? (q.get('p') as string) : '';
   let go = resolveGo(slug);
 
-  if (go.count) {
+  if (SLUG_RE.test(slug) && slug.length <= 80) {
     let supabase: ReturnType<typeof adminClient> | undefined;
     try {
       supabase = adminClient();
+      const { data } = await supabase.from('affiliate_programmes').select('approval_status, link_enabled, approved_url').eq('slug', slug).maybeSingle();
+      go = applyProgramme(slug, go, data);
       // Kill switch: with the affiliate_redirects flag off, every link behaves as paused.
-      if (!(await flagEnabled(supabase, 'affiliate_redirects'))) go = { location: go.affiliate?.fallbackPath ?? '/', count: false };
+      if (go.count && !(await flagEnabled(supabase, 'affiliate_redirects'))) go = { location: go.affiliate?.fallbackPath ?? '/', count: false };
     } catch {
       // Database unreachable: the registry alone decides (and the click isn't counted).
       supabase = undefined;

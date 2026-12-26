@@ -45,6 +45,12 @@ function watchImpression(card: HTMLElement, adId: string, slot: string) {
   document.addEventListener('visibilitychange', arm);
 }
 
+/** No advert for this slot: show the page's own built-in promotion, if it has one. */
+function fallback(slot: HTMLElement) {
+  const own = slot.querySelector<HTMLElement>('[data-ad-fallback]');
+  if (own) own.hidden = slot.hidden = false;
+}
+
 async function run() {
   const slots = [...document.querySelectorAll<HTMLElement>('[data-ad-slot]')];
   if (!slots.length) return;
@@ -52,10 +58,10 @@ async function run() {
   let data: Response;
   try {
     const res = await fetch(`/api/ads/?slots=${encodeURIComponent(keys.join(','))}`, { credentials: 'omit' });
-    if (!res.ok) return;
+    if (!res.ok) return slots.forEach(fallback);
     data = (await res.json()) as Response;
   } catch {
-    return;
+    return slots.forEach(fallback);
   }
 
   const shown = new Set<string>();
@@ -65,7 +71,10 @@ async function run() {
     if (!cfg) continue;
     const max = Math.min(Number(slot.dataset.adMax) || cfg.max, cfg.max);
     const ids = (data.slots[key] ?? []).filter((id) => !shown.has(id) && data.ads[id]).slice(0, max);
-    if (!ids.length) continue;
+    if (!ids.length) {
+      fallback(slot);
+      continue;
+    }
 
     const list = slot.querySelector<HTMLElement>('[data-ad-list]');
     if (!list) continue;

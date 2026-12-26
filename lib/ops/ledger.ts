@@ -23,7 +23,8 @@ export function checkRevenue(b: Record<string, unknown>): Checked<Record<string,
   const currency = text(b.currency, 3).toUpperCase() || 'GBP';
   const evidence = url(b.evidence_url);
   if (!DATE_RE.test(text(b.date, 10))) return { ok: false, error: 'date must be YYYY-MM-DD' };
-  if (!['affiliate', 'sponsorship', 'product', 'ads', 'other'].includes(stream)) return { ok: false, error: 'stream must be affiliate, sponsorship, product, ads or other' };
+  // 'subscription' is written only by the Stripe webhook, so a hand-typed entry can never pass as recurring revenue.
+  if (!['affiliate', 'sponsorship', 'product', 'ads', 'service', 'other'].includes(stream)) return { ok: false, error: 'stream must be affiliate, sponsorship, product, ads, service or other' };
   if (!['expected', 'confirmed', 'paid', 'refunded'].includes(status)) return { ok: false, error: 'status must be expected, confirmed, paid or refunded' };
   if (Number.isNaN(gross) || Number.isNaN(fees) || fees < 0) return { ok: false, error: 'gross and fees must be numbers (fees ≥ 0)' };
   if (!CUR_RE.test(currency)) return { ok: false, error: 'currency must be a 3-letter code' };

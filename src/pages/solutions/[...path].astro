@@ -1,0 +1,84 @@
+---
+// /solutions/ (hub) and /solutions/<slug>/. Nothing is built until a guide is published.
+import { render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import ServicesCta from '../../components/ServicesCta.astro';
+import NewsletterBand from '../../components/NewsletterBand.astro';
+import { getLive, liveRefs, entityUrl, type SolutionEntry } from '../../lib/entities';
+import { collectionLd, guideLd } from '../../lib/schema';
+import { formatDate } from '../../lib/files';
+
+type Props = { kind: 'hub'; all: SolutionEntry[] } | { kind: 'guide'; entry: SolutionEntry; all: SolutionEntry[] };
+
+export async function getStaticPaths() {
+  const all = await getLive('solutions');
+  if (all.length === 0) return [];
+  return [{ params: { path: undefined }, props: { kind: 'hub', all } }, ...all.map((entry) => ({ params: { path: entry.id }, props: { kind: 'guide', entry, all } }))];
+}
+
+const props = Astro.props as Props;
+const LABELS = { industry: 'Industry guide', workflow: 'Workflow guide', 'case-study': 'Case study' } as const;
+const GROUPS = [['workflow', 'Workflows'], ['industry', 'Industries'], ['case-study', 'Our own case studies']] as const;
+const hubDescription = 'Practical guides to automating one job at a time, each built on a real example, with the checks a person should keep and the limits.';
+let Content: Awaited<ReturnType<typeof render>>['Content'] | undefined;
+let tools: Awaited<ReturnType<typeof liveRefs<'tools'>>> = [];
+if (props.kind === 'guide') {
+  ({ Content } = await render(props.entry));
+  tools = await liveRefs(props.entry.data.tools);
+}
+---
+{props.kind === 'hub' && (
+  <PageLayout
+    title="AI Workflow Guides Built on Real Examples"
+    description={hubDescription}
+    label="Guides"
+    heading="AI workflows, one job at a time"
+    lede="Each guide starts from a workflow somebody runs. We publish one only when we have a real example to show."
+    prose={false}
+    jsonLd={collectionLd({ name: 'AI workflow guides', path: '/solutions/', description: hubDescription, items: props.all.map((s) => ({ name: s.data.title, path: entityUrl(s) })), trail: [{ name: 'Guides', path: '/solutions/' }] })}
+  >
+    {GROUPS.map(([kind, name]) => {
+      const list = props.all.filter((s) => s.data.kind === kind);
+      return list.length > 0 && (
+        <section aria-labelledby={`g-${kind}`}>
+          <div class="section-head"><h2 id={`g-${kind}`}>{name}</h2></div>
+          <ul class="index" role="list">
+            {list.map((s) => <li><a class="index__row" href={entityUrl(s)}><span class="index__main"><span class="index__title">{s.data.title}</span><span class="index__sub">{s.data.description}</span></span></a></li>)}
+          </ul>
+        </section>
+      );
+    })}
+    <ServicesCta slot="after" />
+  </PageLayout>
+)}
+
+{props.kind === 'guide' && Content && (() => {
+  const d = props.entry.data;
+  const others = props.all.filter((s) => s.id !== props.entry.id).slice(0, 3);
+  return (
+    <PageLayout
+      title={d.seoTitle ?? d.title}
+      description={d.description}
+      label={LABELS[d.kind]}
+      heading={d.title}
+      lede={`For: ${d.audience.charAt(0).toLowerCase()}${d.audience.slice(1)}.`}
+      jsonLd={guideLd({ path: entityUrl(props.entry), headline: d.title, description: d.description, published: d.publishDate, modified: d.updatedDate ?? d.lastVerified, section: { name: 'Guides', path: '/solutions/' }, faq: d.faq })}
+    >
+      {d.useCase && <blockquote><p><strong>The real example.</strong> {d.useCase.text} <span class="label label--muted">{d.useCase.label}</span></p></blockquote>}
+      <Content />
+      <h2>The workflow, step by step</h2>
+      <ol>{d.steps.map((s) => <li><strong>{s.name}.</strong> {s.text}{s.check && <><br /><em>The human check:</em> {s.check}</>}</li>)}</ol>
+      <h2>What it can’t do</h2>
+      <ul>{d.limits.map((l) => <li>{l}</li>)}</ul>
+      {tools.length > 0 && <><h2>Tools to look at</h2><p>{tools.map((t, i) => <>{i > 0 && ', '}<a href={entityUrl(t)}>{t.data.name}</a></>)}. We list them because they suit this job. We don’t use all of them ourselves.</p></>}
+      {d.faq.length > 0 && <><h2>Questions</h2>{d.faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</>}
+      <h2>Sources</h2>
+      <p class="label label--muted">Last checked {formatDate(d.lastVerified, 'long')}{d.factCheck && ` by ${d.factCheck.checkedBy}`}.</p>
+      <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
+      <p><a href="/solutions/">All workflow guides</a></p>
+      {others.length > 0 && <><h2>More guides</h2><ul>{others.map((s) => <li><a href={entityUrl(s)}>{s.data.title}</a></li>)}</ul></>}
+      <ServicesCta slot="after" related={{ href: '/services/ai-operations-management/', text: 'Already running automations? See monthly management' }} />
+      <NewsletterBand slot="after" id="solution-subscribe" source="solution" />
+    </PageLayout>
+  );
+})()}

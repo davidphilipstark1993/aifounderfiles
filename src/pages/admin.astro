@@ -2,6 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import AdsAdmin from '../components/AdsAdmin.astro';
 import OpsAdmin from '../components/OpsAdmin.astro';
+import SalesAdmin from '../components/SalesAdmin.astro';
 ---
 <PageLayout
   title="Admin"
@@ -34,6 +35,7 @@ import OpsAdmin from '../components/OpsAdmin.astro';
         <button class="tab" role="tab" id="tab-subs" aria-controls="pane-subs" aria-selected="false" data-tab="subs" type="button" tabindex="-1">Subscribers</button>
         <button class="tab" role="tab" id="tab-ads" aria-controls="pane-ads" aria-selected="false" data-tab="ads" type="button" tabindex="-1">Advertisements</button>
         <button class="tab" role="tab" id="tab-enquiries" aria-controls="pane-enquiries" aria-selected="false" data-tab="enquiries" type="button" tabindex="-1">Enquiries</button>
+        <button class="tab" role="tab" id="tab-sales" aria-controls="pane-sales" aria-selected="false" data-tab="sales" type="button" tabindex="-1">Sales</button>
         <button class="tab" role="tab" id="tab-revenue" aria-controls="pane-revenue" aria-selected="false" data-tab="revenue" type="button" tabindex="-1">Revenue</button>
         <button class="tab" role="tab" id="tab-affiliates" aria-controls="pane-affiliates" aria-selected="false" data-tab="affiliates" type="button" tabindex="-1">Affiliates</button>
         <button class="tab" role="tab" id="tab-content" aria-controls="pane-content" aria-selected="false" data-tab="content" type="button" tabindex="-1">Content</button>
@@ -110,6 +112,7 @@ import OpsAdmin from '../components/OpsAdmin.astro';
     <!-- ===== Advertisements ===== -->
     <AdsAdmin />
     <OpsAdmin />
+    <SalesAdmin />
   </div>
 </div>
 </PageLayout>

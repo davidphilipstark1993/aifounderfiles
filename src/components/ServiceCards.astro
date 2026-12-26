@@ -13,7 +13,7 @@ const { compact = false } = Astro.props;
       <li class:list={['tier', tier.recommended && 'tier--recommended']} id={compact ? undefined : tier.slug}>
         <p class:list={['label', 'tier__badge', tier.recommended ? 'label--signal' : 'label--muted']}>{tier.badge}</p>
         <h3 class="display tier__name">{compact ? <a href={`/services/#${tier.slug}`}>{tier.name}</a> : tier.name}</h3>
-        <p class="tier__price"><span class="display tier__amount">{formatPrice(tier.price)}</span> <span class="label label--muted">{tier.priceNote}</span></p>
+        <p class="tier__price"><span class="display tier__amount">{tier.from && <span class="tier__from">from </span>}{formatPrice(tier.price)}</span> <span class="label label--muted">{tier.priceNote}</span></p>
         <p class="tier__summary">{tier.summary}</p>
         {!compact && (
           <>
@@ -22,6 +22,7 @@ const { compact = false } = Astro.props;
               <ul>{tier.includes.map((x) => <li>{x}</li>)}</ul>
             </div>
             <p class="tier__delivery"><strong>Delivery:</strong> {tier.delivery}</p>
+            {tier.page && <p class="tier__more"><a href={tier.page}>What’s included, and what isn’t</a></p>}
             <a class="btn tier__btn" href={action.href} data-track="service_cta_click" data-track-slug={tier.slug}>{action.label}<span class="visually-hidden">: {tier.name}</span></a>
           </>
         )}
@@ -40,7 +41,7 @@ const { compact = false } = Astro.props;
   }
   @media (min-width: 900px) {
     .tiers {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   .tier {
@@ -74,6 +75,13 @@ const { compact = false } = Astro.props;
   }
   .tier__amount {
     font-size: clamp(2.25rem, 4vw, 3rem);
+  }
+  .tier__from {
+    font-size: 0.5em;
+  }
+  .tier__more {
+    margin-bottom: 1.25rem;
+    font-size: 1.0625rem;
   }
   .tier__summary {
     margin-top: 0.75rem;
