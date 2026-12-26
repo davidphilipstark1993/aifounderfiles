@@ -4,7 +4,7 @@ import { getEntry, render } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
 import NewsletterBand from '../../components/NewsletterBand.astro';
 import ServicesCta from '../../components/ServicesCta.astro';
-import { getLive, entityUrl, type ComparisonEntry } from '../../lib/entities';
+import { getLive, entityUrl, relatedSolution, type ComparisonEntry } from '../../lib/entities';
 import { collectionLd, guideLd } from '../../lib/schema';
 import { formatDate } from '../../lib/files';
 
@@ -18,9 +18,11 @@ export async function getStaticPaths() {
 
 const props = Astro.props as Props;
 let Content: Awaited<ReturnType<typeof render>>['Content'] | undefined;
+let guide: Awaited<ReturnType<typeof relatedSolution>>;
 let names = { a: '', b: '', aUrl: '', bUrl: '' };
 if (props.kind === 'comparison') {
   ({ Content } = await render(props.entry));
+  guide = await relatedSolution([props.entry.data.toolA.id, props.entry.data.toolB.id]);
   const a = await getEntry(props.entry.data.toolA);
   const b = await getEntry(props.entry.data.toolB);
   names = { a: a?.data.name ?? '', b: b?.data.name ?? '', aUrl: a ? entityUrl(a) : '', bUrl: b ? entityUrl(b) : '' };
@@ -81,7 +83,7 @@ if (props.kind === 'comparison') {
         <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
       </section>
       <p><a href="/compare/">All comparisons</a></p>
-      <ServicesCta slot="after" />
+      <ServicesCta slot="after" related={guide} />
       <NewsletterBand slot="after" id="comparison-subscribe" source={`compare:${props.entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
     </PageLayout>
   );

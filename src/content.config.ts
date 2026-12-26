@@ -245,4 +245,27 @@ const products = defineCollection({
   }),
 });
 
-export const collections = { files, blog, founders, companies, tools, ideas, comparisons, products };
+// Guides for one industry or one workflow, and case studies the publisher owns (docs/CONTENT.md, "Solutions").
+// CI refuses to publish one without a real use case, 3+ steps, 2+ limits, 2+ sources and its own search intent.
+const solutions = defineCollection({
+  loader: loaderFor('solutions'),
+  schema: z.object({
+    kind: z.enum(['industry', 'workflow', 'case-study']),
+    title: z.string(),
+    seoTitle: z.string().optional(),
+    description: z.string(),
+    searchIntent: z.string(),
+    audience: z.string(),
+    // The real example the page rests on: whose it is and how we know.
+    useCase: z.object({ text: z.string(), label: EVIDENCE }).optional(),
+    steps: z.array(z.object({ name: z.string(), text: z.string(), check: z.string().optional() })).default([]),
+    limits: z.array(z.string()).default([]),
+    tools: z.array(reference('tools')).default([]),
+    // For the writer: what must be found before this can be published. Never shown.
+    evidenceNeeded: z.array(z.string()).default([]),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    ...common,
+  }),
+});
+
+export const collections = { files, blog, founders, companies, tools, ideas, comparisons, products, solutions };

@@ -11,7 +11,7 @@ import matter from 'gray-matter';
 import { isLive } from './publishing.mjs';
 
 const ROOT = 'src/content';
-const PREFIX = { files: '/files/', blog: '/blog/', founders: '/founders/', companies: '/companies/', tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/' };
+const PREFIX = { files: '/files/', blog: '/blog/', founders: '/founders/', companies: '/companies/', tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', solutions: '/solutions/' };
 export const MIN_SUMMARY_WORDS = 150;
 export const MIN_ENTITY_SOURCES = 2;
 

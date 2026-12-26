@@ -1,0 +1,200 @@
+---
+// The Sales tab: commercial figures, then one editor for every commercial record. The same rules apply as in the
+// Ops API (lib/ops/records.ts checks every field; the database has the last word).
+---
+<section id="pane-sales" role="tabpanel" aria-labelledby="tab-sales" data-pane="sales" hidden>
+  <div class="tiles" data-sales-tiles></div>
+  <p class="label label--muted" data-sales-note></p>
+  <div class="toolbar">
+    <label for="sales-type" class="visually-hidden">Records</label>
+    <select class="field" id="sales-type" data-sales-type></select>
+    <button class="btn btn--small" type="button" data-sales-new>Add</button>
+  </div>
+  <p class="label label--muted" data-sales-hint></p>
+  <form class="ops-grid" data-sales-form hidden novalidate></form>
+  <ul class="list" role="list" data-sales-list></ul>
+  <p class="empty" data-sales-empty hidden>Nothing here yet.</p>
+</section>
+
+<script>
+  import { PLACEMENT_KEYS } from '../../lib/ads/shared';
+  type Field = [name: string, label: string, kind?: 'text' | 'long' | 'number' | 'date' | 'yes' | 'list' | readonly string[]];
+  interface View { label: string; hint: string; title: (r: any) => string; meta: (r: any) => string; fields: Field[]; fixed?: string[]; add?: false; edit?: false }
+  const $ = <T extends Element>(s: string) => document.querySelector(s) as T;
+  const gbp = (n: unknown) => (n == null ? '—' : new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(Number(n)));
+  const SERVICES = ['ai-operations-audit', 'ai-workflow-build', 'full-ai-operations-partnership', 'ai-operations-management'] as const;
+  const VIEWS: Record<string, View> = {
+    leads: {
+      label: 'Leads', hint: 'Before contacting anyone who didn’t write to us, set the lawful basis and how you know. The system refuses outreach without it.',
+      title: (r) => `${r.name}${r.company ? ` (${r.company})` : ''}`, meta: (r) => `${r.stage} · ${r.service_slug ?? 'no service yet'} · ${r.estimated_value ? `${gbp(r.estimated_value)} ${r.value_basis === 'monthly' ? 'a month' : 'one-off'}` : 'no value'} · follow up ${r.follow_up_on ?? 'not set'} · outreach: ${r.outreach}`,
+      fields: [['name', 'Name'], ['email', 'Email'], ['phone', 'Phone'], ['company', 'Company'], ['website', 'Website (https)'], ['business_type', 'Business type', ['unknown', 'limited_company', 'llp', 'public_body', 'sole_trader', 'partnership']], ['source', 'Lead source'], ['service_slug', 'Service', ['', ...SERVICES]], ['estimated_value', 'Estimated value (£)', 'number'], ['value_basis', 'Value is', ['one_off', 'monthly']], ['stage', 'Stage', ['prospect', 'enquiry', 'qualified', 'proposal', 'won', 'lost']], ['lost_reason', 'Lost reason'], ['consent_basis', 'Lawful basis for contact', ['none', 'inbound_enquiry', 'consent', 'existing_customer', 'corporate_b2b']], ['consent_evidence', 'Evidence for it'], ['follow_up_on', 'Follow up on', 'date'], ['onboarding_status', 'Onboarding', ['not_started', 'intake_sent', 'intake_complete', 'access_granted', 'live']], ['notes', 'Notes', 'long']],
+    },
+    'lead-events': {
+      label: 'Contact history', hint: 'Copy the lead’s id from its record.', title: (r) => r.summary, meta: (r) => `${String(r.at).slice(0, 10)} · ${r.direction} ${r.kind} · lead ${r.lead_id}`, edit: false,
+      fields: [['lead_id', 'Lead id'], ['kind', 'Kind', ['email', 'call', 'meeting', 'message', 'proposal', 'note']], ['direction', 'Direction', ['outbound', 'inbound', 'internal']], ['summary', 'Summary', 'long']],
+    },
+    agreements: {
+      label: 'Service agreements', hint: 'Write the scope, save, then “Make link”. You send the link yourself. The customer reads the terms and accepts before paying.',
+      title: (r) => `${r.service_slug}: ${gbp(r.amount)}${r.billing === 'monthly' ? ' a month' : ''}`, meta: (r) => `${r.status}${r.accepted_at ? ` · accepted ${String(r.accepted_at).slice(0, 10)}` : ''} · onboarding ${gbp(r.onboarding_fee)} · lead ${r.lead_id}`, fixed: ['lead_id'],
+      fields: [['lead_id', 'Lead id'], ['service_slug', 'Service', SERVICES], ['billing', 'Billing', ['one_off', 'monthly']], ['amount', 'Price (£)', 'number'], ['onboarding_fee', 'Onboarding, one-off (£)', 'number'], ['scope', 'Scope: what we will do', 'long'], ['excluded', 'Not included', 'long'], ['support_allowance', 'Support allowance (needed for monthly)', 'long']],
+    },
+    subscriptions: { label: 'Subscriptions', hint: 'Read-only: these come from Stripe.', title: (r) => `${gbp(r.monthly_amount)} a month`, meta: (r) => `${r.status}${r.cancel_at_period_end ? ' · cancelling' : ''}${r.livemode ? '' : ' · TEST'} · renews ${String(r.current_period_end ?? '—').slice(0, 10)}`, fields: [], add: false, edit: false },
+    suppressions: { label: 'Do not contact', hint: 'An address, or a whole domain as @example.com.', title: (r) => r.address, meta: (r) => r.reason, fixed: ['address'], fields: [['address', 'Address'], ['reason', 'Reason', ['opt_out', 'complaint', 'bounced', 'erasure', 'do_not_contact']], ['note', 'Note']] },
+    affiliates: {
+      label: 'Affiliate programmes', hint: 'A link goes live only with an approval, the approved URL and the date you checked it.', title: (r) => r.merchant, meta: (r) => `${r.approval_status}${r.link_enabled ? ' · link on' : ''} · checked ${r.last_verified_on ?? 'never'}`, fixed: ['slug'],
+      fields: [['slug', 'Slug (/go/slug/)'], ['merchant', 'Merchant'], ['programme', 'Programme'], ['network', 'Network'], ['approval_status', 'Approval', ['not_applied', 'applied', 'approved', 'rejected', 'closed']], ['approved_url', 'Approved URL (https)'], ['link_enabled', 'Link on', 'yes'], ['commission_terms', 'Commission terms', 'long'], ['terms_url', 'Terms page (https)'], ['placements', 'Where it is used', 'long'], ['last_verified_on', 'Last checked', 'date'], ['notes', 'Notes', 'long']],
+    },
+    packages: { label: 'Sponsor packages', hint: '“available” needs a price, deliverables and audience evidence. Shown on /sponsor/ unless hidden.', title: (r) => r.name, meta: (r) => `${r.availability} · ${gbp(r.price)}`, fixed: ['slug'], fields: [['slug', 'Slug'], ['name', 'Name'], ['description', 'Description', 'long'], ['deliverables', 'Deliverables', 'long'], ['price', 'Price (£)', 'number'], ['availability', 'Availability', ['hidden', 'enquire', 'available', 'sold_out']], ['audience_evidence', 'Audience evidence', 'long'], ['sort', 'Order', 'number']] },
+    deals: { label: 'Sponsor deals', hint: 'A won deal adds an expected entry to the ledger; “paid” confirms it. Add the company to sponsors.json too.', title: (r) => r.company ?? '(no name)', meta: (r) => `${r.stage} · ${gbp(r.value)}`, fields: [['company', 'Company'], ['package_slug', 'Package slug'], ['stage', 'Stage', ['lead', 'proposal', 'won', 'lost', 'delivered', 'invoiced', 'paid']], ['value', 'Value', 'number'], ['currency', 'Currency', ['GBP', 'USD', 'EUR']], ['start_date', 'Start', 'date'], ['end_date', 'End', 'date'], ['deliverables', 'Deliverables', 'long'], ['invoice_ref', 'Invoice reference']] },
+    ads: { label: 'Advert switches', hint: 'Create adverts in the Advertisements tab. Here you can switch, schedule and place them.', title: (r) => r.title ?? r.name ?? r.id, meta: (r) => `${r.ad_type} · ${r.is_active ? 'on' : 'off'} · ${(r.placements ?? []).join(', ')}`, add: false, fields: [['is_active', 'On', 'yes'], ['priority', 'Priority (0 to 100)', 'number'], ['placements', `Places, separated by commas (${PLACEMENT_KEYS.join(', ')})`, 'list']] },
+    summaries: { label: 'Weekly summaries', hint: 'Saved every Monday.', title: (r) => r.week, meta: (r) => r.markdown, fields: [], add: false, edit: false },
+  };
+
+  const typeSel = $<HTMLSelectElement>('[data-sales-type]');
+  for (const [k, v] of Object.entries(VIEWS)) typeSel.append(new Option(v.label, k));
+  const form = $<HTMLFormElement>('[data-sales-form]');
+  const list = $<HTMLUListElement>('[data-sales-list]');
+  const say = (text: string, kind: 'error' | 'success') => {
+    const m = $<HTMLElement>('[data-msg]');
+    m.textContent = text;
+    m.dataset.kind = kind;
+  };
+  async function api(url: string, method = 'GET', body?: unknown) {
+    const res = await fetch(url, { method, credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined });
+    if (res.status === 401) location.reload();
+    return (await res.json().catch(() => ({ ok: false, error: 'No answer from the server.' }))) as Record<string, any>;
+  }
+  const make = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+
+  async function tiles() {
+    const r = await api('/api/admin/dashboard/');
+    const box = $<HTMLElement>('[data-sales-tiles]');
+    if (!r.ok) return void ($<HTMLElement>('[data-sales-note]').textContent = r.error ?? 'Figures unavailable.');
+    const d = r.dashboard;
+    const tile = (label: string, value: string, sub: string) => {
+      const t = make('div', 'tile');
+      t.append(make('span', 'label label--muted', label), make('span', 'tile__value', value), make('span', 'tile__sub', sub));
+      return t;
+    };
+    const p = d.pipeline_forecast_not_revenue;
+    box.replaceChildren(
+      tile('Active MRR', gbp(d.mrr.active), `target ${gbp(d.target.mrr)} by ${d.target.deadline}`),
+      tile('New / lost MRR', `${gbp(d.mrr.new_30d)} / ${gbp(d.mrr.lost_30d)}`, '30 days'),
+      tile('One-off services', gbp(d.confirmed_revenue.service?.all_time ?? 0), 'confirmed, all time'),
+      tile('Pending', gbp(d.pending_not_counted.expected_ledger), 'expected, not counted'),
+      tile('Pipeline', `${gbp(p.open_monthly)} a month`, `and ${gbp(p.open_one_off)} one-off: forecast only`),
+      tile('Follow-ups due', String(d.leads.follow_ups_due), `${d.leads.qualified_30d} qualified in 30 days`),
+    );
+    $<HTMLElement>('[data-sales-note]').textContent = `Stripe: ${r.billing.stripe} · service terms: ${r.billing.terms} · service billing switch: ${r.billing.flag ? 'on' : 'off'}`;
+  }
+
+  function openForm(record?: Record<string, any>) {
+    const view = VIEWS[typeSel.value];
+    form.replaceChildren();
+    for (const [name, label, kind = 'text'] of view.fields) {
+      if (record && view.fixed?.includes(name)) continue;
+      const wrap = make('label', kind === 'long' || kind === 'list' ? 'ops-wide' : '');
+      wrap.append(label);
+      let input: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+      if (typeof kind !== 'string' || kind === 'yes') {
+        input = make('select', 'field');
+        for (const o of typeof kind === 'string' ? ['false', 'true'] : kind) input.append(new Option(kind === 'yes' ? (o === 'true' ? 'yes' : 'no') : o || 'not set', o));
+      } else if (kind === 'long') input = Object.assign(make('textarea', 'field'), { rows: 4 });
+      else input = Object.assign(make('input', 'field'), kind === 'number' ? { type: 'number', step: '0.01' } : { type: kind === 'date' ? 'date' : 'text' });
+      input.name = name;
+      const v = record?.[name];
+      if (v != null) input.value = String(v);
+      wrap.append(input);
+      form.append(wrap);
+    }
+    const bar = make('div', 'ops-wide item__actions');
+    const save = Object.assign(make('button', 'btn', 'Save'), { type: 'submit' });
+    const cancel = Object.assign(make('button', 'btn btn--ghost', 'Cancel'), { type: 'button', onclick: () => (form.hidden = true) });
+    bar.append(save, cancel);
+    form.append(bar);
+    form.dataset.id = record?.id ?? '';
+    form.hidden = false;
+    form.scrollIntoView({ block: 'nearest' });
+    const start: Record<string, any> = record ?? {};
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const body: Record<string, unknown> = {};
+      for (const [name, , kind = 'text'] of view.fields) {
+        const input = form.elements.namedItem(name) as HTMLInputElement | null;
+        if (!input) continue;
+        const raw = input.value.trim();
+        const value = kind === 'number' ? (raw === '' ? null : Number(raw)) : kind === 'yes' ? raw === 'true' : kind === 'list' ? raw.split(',').map((x) => x.trim()).filter(Boolean) : raw === '' ? null : raw;
+        // Send only what was filled in or changed, so untouched fields keep their value.
+        if (record ? JSON.stringify(value) !== JSON.stringify(start[name] ?? null) : value !== null) body[name] = value;
+      }
+      if (!Object.keys(body).length) return say('Nothing has changed.', 'error');
+      save.disabled = true;
+      const r = await api(`/api/admin/records/?type=${typeSel.value}`, record ? 'PATCH' : 'POST', record ? { id: record.id, ...body } : body);
+      save.disabled = false;
+      if (!r.ok) return say(r.error ?? 'Could not save.', 'error');
+      say('Saved.', 'success');
+      form.hidden = true;
+      await records();
+    };
+  }
+
+  async function records() {
+    const type = typeSel.value;
+    const view = VIEWS[type];
+    form.hidden = true;
+    $<HTMLElement>('[data-sales-hint]').textContent = view.hint;
+    $<HTMLButtonElement>('[data-sales-new]').hidden = view.add === false;
+    const r = await api(`/api/admin/records/?type=${type}&limit=100`);
+    if (type !== typeSel.value) return; // another type was chosen while this one loaded
+    list.replaceChildren();
+    if (!r.ok) return say(r.error ?? 'Could not load.', 'error');
+    $<HTMLElement>('[data-sales-empty]').hidden = r.records.length > 0;
+    for (const rec of r.records) {
+      const li = make('li', 'item');
+      li.append(make('h3', '', view.title(rec)), make('p', 'enq-message', view.meta(rec)));
+      const bar = make('div', 'item__actions');
+      const button = (label: string, onclick: () => unknown) => bar.append(Object.assign(make('button', 'btn btn--small', label), { type: 'button', onclick }));
+      if (view.edit !== false) button('Edit', () => openForm(rec));
+      if (type === 'leads') {
+        button('Add agreement', () => {
+          typeSel.value = 'agreements';
+          records().then(() => {
+            openForm();
+            (form.elements.namedItem('lead_id') as HTMLInputElement).value = rec.id;
+          });
+        });
+        li.append(make('p', 'label label--muted', `id ${rec.id}`));
+      }
+      if (type === 'agreements' && ['draft', 'sent'].includes(rec.status)) {
+        button(rec.status === 'draft' ? 'Make link' : 'Show link again', async () => {
+          const a = await api('/api/admin/records/?action=send-agreement', 'POST', { id: rec.id });
+          if (!a.ok) return say(a.error ?? 'Could not make the link.', 'error');
+          const field = Object.assign(make('input', 'field'), { readOnly: true, value: a.url, ariaLabel: 'Private agreement link' });
+          li.append(field);
+          field.select();
+          say('Copy the link and send it to the customer yourself. Nothing was emailed.', 'success');
+        });
+        button('Withdraw', async () => {
+          const a = await api('/api/admin/records/?type=agreements', 'PATCH', { id: rec.id, status: 'withdrawn' });
+          say(a.ok ? 'Withdrawn.' : (a.error ?? 'Could not withdraw.'), a.ok ? 'success' : 'error');
+          if (a.ok) await records();
+        });
+      }
+      li.append(bar);
+      list.append(li);
+    }
+  }
+  typeSel.addEventListener('change', records);
+  $('[data-sales-new]').addEventListener('click', () => openForm());
+  let loaded = false;
+  document.addEventListener('admin:tab', (e) => {
+    if ((e as CustomEvent<string>).detail !== 'sales' || loaded) return;
+    loaded = true;
+    Promise.all([tiles(), records()]).catch(() => say('Something went wrong loading this tab.', 'error'));
+  });
+  document.addEventListener('admin:signout', () => {
+    loaded = false;
+    list.replaceChildren();
+    form.hidden = true;
+  });
+</script>

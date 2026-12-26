@@ -1,12 +1,13 @@
 {
   "currency": "GBP",
+  "directCheckout": false,
   "page": {
     "seoTitle": "AI Operations Services for Founders",
-    "metaDescription": "AI operations services for solo founders and small businesses: a written audit, a workflow build or a three-month partnership, each with a set price.",
+    "metaDescription": "AI operations services for solo founders and small businesses: an audit, a workflow build, a three-month partnership or monthly management, each with a set price.",
     "label": "Services",
     "heading": "Put AI to work in your business",
-    "lede": "For solo founders and small businesses that want to know where AI is worth using, and want it working. Choose a written plan, a set of working workflows, or a full operating setup.",
-    "tiersHeading": "Three ways to work with us"
+    "lede": "For solo founders and small businesses that want to know where AI is worth using, and want it working. Choose a written plan, a set of working workflows, a full operating setup, or monthly care for what you already run.",
+    "tiersHeading": "Four ways to work with us"
   },
   "home": {
     "heading": "AI operations services",
@@ -36,7 +37,8 @@
         "One follow-up call of up to 45 minutes."
       ],
       "delivery": "Within 7 days of the intake being complete.",
-      "checkoutUrl": "https://buy.stripe.com/cNidR2cGTcnG8v9bTz6sw00"
+      "checkoutUrl": "https://buy.stripe.com/cNidR2cGTcnG8v9bTz6sw00",
+      "billing": "one_off"
     },
     {
       "slug": "ai-workflow-build",
@@ -54,7 +56,8 @@
         "A handover guide so you can run them yourself."
       ],
       "delivery": "Within 14 days of the intake being complete.",
-      "checkoutUrl": "https://buy.stripe.com/4gM28k8qDgDW9zde1H6sw01"
+      "checkoutUrl": "https://buy.stripe.com/4gM28k8qDgDW9zde1H6sw01",
+      "billing": "one_off"
     },
     {
       "slug": "full-ai-operations-partnership",
@@ -73,26 +76,58 @@
         "Priority support during that period."
       ],
       "delivery": "A three-month engagement.",
-      "checkoutUrl": ""
+      "checkoutUrl": "",
+      "billing": "one_off"
+    },
+    {
+      "slug": "ai-operations-management",
+      "name": "AI Operations Management",
+      "shortName": "Management",
+      "price": 300,
+      "from": true,
+      "priceNote": "a month",
+      "billing": "monthly",
+      "badge": "Monthly",
+      "recommended": false,
+      "summary": "For a business that already runs AI workflows or automations and wants someone to watch, fix and improve them.",
+      "includesFrom": "",
+      "includes": [
+        "Monitoring of the workflows named in your scope.",
+        "Troubleshooting when one of them fails.",
+        "A written performance report every month.",
+        "Minor improvements, within a support allowance agreed before you start."
+      ],
+      "delivery": "Monthly rolling subscription. Any onboarding work is quoted separately.",
+      "checkoutUrl": "",
+      "page": "/services/ai-operations-management/"
     }
   ],
   "steps": [
-    { "title": "Choose a service", "text": "Pick the one that fits and tell us about your business. Not sure which? Ask, and say what you want to fix." },
-    { "title": "Complete the intake", "text": "You tell us which tools you use and how your week runs. The delivery time starts once we have everything we asked for." },
-    { "title": "Get the work", "text": "You get the written plan, the working workflows or the full setup, depending on the service you chose." }
+    {
+      "title": "Tell us what you run",
+      "text": "Fill in the short consultation form: your software, the work that repeats and what you want to change. It’s free, and it doesn’t commit you to anything."
+    },
+    {
+      "title": "Agree the scope",
+      "text": "We write down what we’ll do, what it costs and the terms. You pay only after you have read and accepted them."
+    },
+    {
+      "title": "Get the work",
+      "text": "You complete the intake, then get the written plan, the working workflows, the full setup or the monthly service you chose."
+    }
   ],
   "faq": [
     {
       "q": "What is in scope?",
-      "a": "The items listed under each service. The Audit is a review and a written plan, and we don’t build anything as part of it. The Build covers up to three workflows, and the Partnership covers up to eight. If you need something that isn’t listed, ask before you book."
+      "a": "The items listed under each service. The Audit is a review and a written plan, and we don’t build anything as part of it. The Build covers up to three workflows, and the Partnership covers up to eight. Management covers the workflows named in your agreement. If you need something that isn’t listed, ask before you book."
     },
     {
       "q": "How long does it take?",
-      "a": "The Audit is delivered within 7 days of the intake being complete, and the Build within 14 days. The Partnership runs for three months. The intake is complete when we have the information we asked you for."
+      "a": "The Audit is delivered within 7 days of the intake being complete, and the Build within 14 days. The Partnership runs for three months, and Management runs month to month. The intake is complete when we have the information we asked you for."
     },
     {
       "q": "What do you need from me?",
-      "a": "A list of the tools you use, a description of your weekly workflows, and someone who can answer questions and make decisions. For the Build and the Partnership we also need access to the accounts the workflows run on."
+      "a": "A list of the tools you use, a description of your weekly workflows, and someone who can answer questions and make decisions. For the Build, the Partnership and Management we also need access to the accounts the workflows run on."
     },
     {
       "q": "Can I get a refund?",
@@ -107,12 +142,98 @@
       "a": "No. Coverage is never paid for. A company that has paid us in the last 12 months, including for a service, is not eligible for editorial coverage."
     },
     {
-      "q": "Can you keep supporting us after the Audit or Build?",
-      "a": "Yes, if you want to. After an Audit or Build, you can move onto an optional ongoing AI Operations Retainer from £300/month, covering monitoring, workflow tweaks and new small automations. We confirm the scope in writing before it starts, and there is no long-term lock-in."
+      "q": "Can you keep supporting us after an Audit or Build?",
+      "a": "Yes, if you want to. AI Operations Management starts from £300 a month and covers monitoring, troubleshooting, a monthly report and minor improvements. It is optional. We confirm the scope in writing before it starts, and there is no long-term lock-in."
     },
     {
       "q": "Do you charge VAT?",
       "a": "No. We are not VAT-registered, so the price shown is the total you pay."
     }
-  ]
+  ],
+  "management": {
+    "seoTitle": "AI Operations Management: Monthly Support from £300",
+    "metaDescription": "Monthly AI operations management for small businesses: we monitor your automations, fix failures, report every month and make minor improvements. From £300 a month.",
+    "heading": "AI operations management for small businesses",
+    "lede": "Automations break quietly: a login expires, an app changes, a form gains a field. We watch the workflows you rely on, fix them when they fail and tell you each month how they are doing.",
+    "who": [
+      "You already run automations or AI workflows, whether we built them or not.",
+      "Nobody in the business has time to check that they still work.",
+      "You want one place to ask when something looks wrong."
+    ],
+    "notFor": "If you have nothing running yet, start with the Audit or the Build. There would be nothing for us to manage.",
+    "includes": [
+      {
+        "name": "Monitoring",
+        "text": "We list the workflows that matter, agree what “working” means for each, and watch them for failures."
+      },
+      {
+        "name": "Troubleshooting",
+        "text": "When a workflow in your scope fails, we find out why and fix it, or tell you what the fix needs if it depends on someone else’s software."
+      },
+      {
+        "name": "Monthly report",
+        "text": "A written summary each month: what ran, what failed, what we changed and what we suggest next."
+      },
+      {
+        "name": "Minor improvements",
+        "text": "Small changes to existing workflows, such as a new field, a clearer message or a changed rule."
+      },
+      {
+        "name": "A defined support allowance",
+        "text": "Your agreement says how much support the monthly price covers, how to ask for it and when we are available. You see it before you pay."
+      }
+    ],
+    "excludes": [
+      "New workflows and larger rebuilds. We quote for these separately, before any work starts.",
+      "Your software subscriptions and usage charges, which you pay directly.",
+      "Workflows and accounts that aren’t named in your scope.",
+      "Round-the-clock cover, unless your agreement says so.",
+      "Any promise of a set saving or result."
+    ],
+    "onboarding": "Before the monthly service starts we need to understand and document what you run. If that needs real work, such as repairing broken workflows, sorting out access or writing documentation, we quote a separate one-off onboarding price. You agree it in writing first, and it appears as its own line when you pay.",
+    "steps": [
+      {
+        "title": "Tell us what you run",
+        "text": "Use the consultation form. Name the tools and the workflows you depend on."
+      },
+      {
+        "title": "Agree the scope",
+        "text": "We write down the workflows, the support allowance, the price and any onboarding cost."
+      },
+      {
+        "title": "Read, accept, pay",
+        "text": "You get a private page with the scope and the service terms. The subscription starts only after you accept both and pay by card."
+      },
+      {
+        "title": "We take over the watching",
+        "text": "We complete onboarding, start monitoring and send your first monthly report."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How much does it cost?",
+        "a": "From £300 a month. The exact price depends on how many workflows you have and how much support you need, and you see it in writing before you pay. We are not VAT-registered, so no VAT is added."
+      },
+      {
+        "q": "Is there a minimum contract?",
+        "a": "No long-term lock-in. It is a monthly rolling subscription. The terms you accept before paying say how cancelling works."
+      },
+      {
+        "q": "How do I cancel?",
+        "a": "Your agreement page has a billing button that opens Stripe’s secure portal, where you can manage your card and invoices and cancel. You can also email us."
+      },
+      {
+        "q": "Do you only manage workflows you built?",
+        "a": "No. We can take on automations you or someone else built, once we have reviewed them. If they need repair first, we quote for that as onboarding."
+      },
+      {
+        "q": "Which tools do you work with?",
+        "a": "Tell us what you use in the consultation form. We will say plainly if it is something we can’t support."
+      },
+      {
+        "q": "Will this save me money?",
+        "a": "We can’t promise that. The monthly report shows what ran and what we fixed, so you can judge whether it is worth the price."
+      }
+    ]
+  }
 }

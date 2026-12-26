@@ -1,0 +1,69 @@
+---
+// The monthly service. All copy and the price come from src/data/services.json ("management" and its tier).
+import PageLayout from '../../layouts/PageLayout.astro';
+import { SERVICES, SERVICE_TIERS, formatPrice } from '../../lib/services';
+import { servicePageLd } from '../../lib/schema';
+const m = SERVICES.management;
+const tier = SERVICE_TIERS.find((t) => t.slug === 'ai-operations-management')!;
+const path = '/services/ai-operations-management/';
+const ask = `/services/consultation/?service=${tier.slug}`;
+---
+<PageLayout
+  title={m.seoTitle}
+  description={m.metaDescription}
+  label="Paid service · Monthly"
+  heading={m.heading}
+  lede={m.lede}
+  adSlot={false}
+  jsonLd={servicePageLd({ name: tier.name, heading: tier.name, path, description: m.metaDescription, currency: SERVICES.currency, price: tier.price, monthly: true, faq: m.faq })}
+>
+  <div class="offer not-prose">
+    <p class="display offer__price">From {formatPrice(tier.price)} a month</p>
+    <p>Monthly rolling subscription. No long-term lock-in. No VAT to add.</p>
+    <a class="btn" href={ask} data-track="service_cta_click" data-track-slug={tier.slug}>Book a free consultation</a>
+  </div>
+
+  <h2>Who it is for</h2>
+  <ul>{m.who.map((x) => <li>{x}</li>)}</ul>
+  <p>{m.notFor} See <a href="/services/">all services</a>.</p>
+
+  <h2>What’s included</h2>
+  {m.includes.map((x) => <><h3>{x.name}</h3><p>{x.text}</p></>)}
+
+  <h2>What isn’t included</h2>
+  <ul>{m.excludes.map((x) => <li>{x}</li>)}</ul>
+
+  <h2>Onboarding</h2>
+  <p>{m.onboarding}</p>
+
+  <h2>How it starts</h2>
+  <ol>{m.steps.map((s) => <li><strong>{s.title}.</strong> {s.text}</li>)}</ol>
+
+  <h2>What this looks like in practice</h2>
+  <p>We run this site on scheduled automations, and we watch them the same way. Two examples, with the checks and the limits: <a href="/solutions/newsletter-content-workflows/">newsletter and content workflows</a> and <a href="/solutions/business-reporting/">business reporting</a>.</p>
+
+  <h2>Questions</h2>
+  {m.faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
+
+  <p>Buying a service never buys coverage: see the <a href="/editorial-policy/">editorial policy</a>.</p>
+  <p><a class="btn" href={ask} data-track="service_cta_click" data-track-slug={tier.slug}>Tell us what you run</a></p>
+</PageLayout>
+
+<style>
+  .offer {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    margin-bottom: 2.5rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--manila);
+    border-radius: var(--radius);
+  }
+  .offer__price {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .offer p {
+    margin: 0;
+  }
+</style>

@@ -3,7 +3,8 @@
 import { render } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
 import ServicesCta from '../../components/ServicesCta.astro';
-import { getLive, liveRefs, entityUrl, type IdeaEntry } from '../../lib/entities';
+import NewsletterBand from '../../components/NewsletterBand.astro';
+import { getLive, liveRefs, relatedSolution, entityUrl, type IdeaEntry } from '../../lib/entities';
 import { collectionLd, guideLd } from '../../lib/schema';
 import { fileUrl, formatDate, getPublishedFiles } from '../../lib/files';
 
@@ -20,7 +21,9 @@ const files = await getPublishedFiles();
 const skill = { beginner: 'Beginner', intermediate: 'Some experience', advanced: 'Advanced' } as const;
 let Content: Awaited<ReturnType<typeof render>>['Content'] | undefined;
 let tools: Awaited<ReturnType<typeof liveRefs<'tools'>>> = [];
+let guide: Awaited<ReturnType<typeof relatedSolution>>;
 if (props.kind === 'idea') {
+  guide = await relatedSolution(props.entry.data.tools.map((t) => t.id));
   ({ Content } = await render(props.entry));
   tools = await liveRefs(props.entry.data.tools);
 }
@@ -95,7 +98,8 @@ if (props.kind === 'idea') {
         <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
       </section>
       <p><a href="/ideas/">All ideas</a></p>
-      <ServicesCta slot="after" />
+      <ServicesCta slot="after" related={guide} />
+      <NewsletterBand slot="after" id="idea-subscribe" source={`idea:${props.entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
     </PageLayout>
   );
 })()}

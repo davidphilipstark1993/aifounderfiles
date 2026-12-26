@@ -31,6 +31,7 @@ const description = 'Sponsor AI Founder Files: labelled newsletter and site spon
     <li><strong>Site-wide sponsor:</strong> a labelled sponsor placement across the site for an agreed period.</li>
     <li><strong>Sponsored post:</strong> a post you pay for, labelled “Sponsored” at the top, kept apart from Founder Files.</li>
   </ul>
+  <div data-packages hidden><h3>Packages</h3><ul></ul></div>
   <p>Ask us for prices and dates.</p>
 
   <h2>The rules every sponsor agrees to</h2>
@@ -50,6 +51,24 @@ const description = 'Sponsor AI Founder Files: labelled newsletter and site spon
 </PageLayout>
 
 <script>
+  // Packages the operator has made public. A price shows only once the package is available.
+  type Package = { name: string; description: string; deliverables?: string | null; price?: number; currency?: string; availability: 'enquire' | 'available' | 'sold_out' };
+  const box = document.querySelector<HTMLElement>('[data-packages]')!;
+  fetch('/api/sponsor-packages/')
+    .then((r) => r.json())
+    .then((d: { packages?: Package[] }) => {
+      if (!d.packages?.length) return;
+      for (const p of d.packages) {
+        const li = document.createElement('li');
+        const name = Object.assign(document.createElement('strong'), { textContent: `${p.name}: ` });
+        const price = p.price == null ? 'Ask us for the price.' : new Intl.NumberFormat('en-GB', { style: 'currency', currency: p.currency ?? 'GBP' }).format(p.price);
+        li.append(name, [p.description, p.deliverables, p.availability === 'sold_out' ? 'Sold out.' : price].filter(Boolean).join(' '));
+        box.querySelector('ul')!.append(li);
+      }
+      box.hidden = false;
+    })
+    .catch(() => {});
+
   type Metric = { value: number; asOf: string } | { early: true; asOf: string } | { unavailable: true };
   const early = 'Early-stage publication: ask us for current figures.';
   const render = (m: Metric | undefined) =>

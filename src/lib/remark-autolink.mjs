@@ -22,7 +22,7 @@ export function targetsFrom(index) {
 export function pageUrlFor(filePath = '') {
   const m = String(filePath).match(/src\/content\/(\w+)\/([^/]+)\.mdx?$/);
   if (!m) return undefined;
-  const prefix = { files: '/files/', blog: '/blog/', tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', founders: '/founders/', companies: '/companies/' }[m[1]];
+  const prefix = { files: '/files/', blog: '/blog/', tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', founders: '/founders/', companies: '/companies/', solutions: '/solutions/' }[m[1]];
   return prefix ? `${prefix}${m[2]}/` : undefined;
 }
 

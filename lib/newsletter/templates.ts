@@ -93,6 +93,13 @@ const button = (href: string, label: string) => `
   </td>
 </tr></table>`;
 
+const STARTER_URL = `${SITE_URL}/subscribe/starter-worksheet/`;
+const WELCOME_LINKS: [string, string][] = [
+  ['/archive/', 'Every Founder File so far'],
+  ['/tools/', 'The tools founders use, with sourced prices'],
+  ['/services/', 'Our paid services, if you want help with your own business'],
+];
+
 /** Welcome email sent when someone subscribes. */
 export function renderWelcome(opts: { unsubscribeAvailable: boolean; downloads?: { title: string; url: string }[] }): Message {
   const downloads = opts.downloads ?? [];
@@ -102,14 +109,19 @@ export function renderWelcome(opts: { unsubscribeAvailable: boolean; downloads?:
 <p style="margin:0 0 16px;font-family:${SERIF};font-size:17px;line-height:1.55;color:${C.ink};">Thanks for subscribing. Every week we open one file: the founder, the product, the funding and the business model behind a new AI company, told in full.</p>
 <p style="margin:0 0 24px;font-family:${SERIF};font-size:17px;line-height:1.55;color:${C.ink};">Each file arrives in your inbox on Sunday as a PDF you can read, save or share.</p>
 ${downloads.map((d) => `<p style="margin:0 0 12px;font-family:${SERIF};font-size:17px;line-height:1.55;color:${C.ink};">Your download: <a href="${d.url}" style="color:${C.signal};">${esc(d.title)}</a> (link valid for 7 days)</p>`).join('')}
-${button(SITE_URL + '/about/', 'About AI Founder Files')}`;
+<p style="margin:0 0 16px;font-family:${SERIF};font-size:17px;line-height:1.55;color:${C.ink};">While you wait, here is a one-page worksheet to find the first job in your business worth handing to AI.</p>
+${button(STARTER_URL, 'Open the free worksheet')}
+<p style="margin:0 0 8px;font-family:${SERIF};font-size:17px;line-height:1.55;color:${C.ink};">Also on the site:</p>
+<ul style="margin:0 0 24px;padding-left:20px;font-family:${SERIF};font-size:17px;line-height:1.6;color:${C.ink};">
+${WELCOME_LINKS.map(([path, label]) => `<li><a href="${SITE_URL}${path}" style="color:${C.signal};">${esc(label)}</a></li>`).join('\n')}
+</ul>`;
   const text = `You're on the list.
 
 ${SITE_TAGLINE}
 
 Thanks for subscribing. Every week we open one file: the founder, the product, the funding and the business model behind a new AI company, told in full.
 
-Each file arrives in your inbox on Sunday as a PDF you can read, save or share.\n${downloads.map((d) => `\nYour download: ${d.title} (link valid for 7 days): ${d.url}`).join('')}\n\nAbout AI Founder Files: ${SITE_URL}/about/
+Each file arrives in your inbox on Sunday as a PDF you can read, save or share.\n${downloads.map((d) => `\nYour download: ${d.title} (link valid for 7 days): ${d.url}`).join('')}\n\nWhile you wait, here is a one-page worksheet to find the first job in your business worth handing to AI: ${STARTER_URL}\n\nAlso on the site:\n${WELCOME_LINKS.map(([path, label]) => `- ${label}: ${SITE_URL}${path}`).join('\n')}
 
 --
 You're receiving this because you subscribed at aifounderfiles.com.${opts.unsubscribeAvailable ? `\nEmail preferences: ${PREFS_TAG}\nUnsubscribe: ${UNSUBSCRIBE_TAG}` : ''}

@@ -1,0 +1,126 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import NewsletterBand from '../../components/NewsletterBand.astro';
+import { DEFAULTS } from '../../lib/calculator';
+import { simplePageLd } from '../../lib/schema';
+const description = 'Free calculator: add your repeated tasks and see which take the most time, with a low and high estimate you control. Nothing you type leaves your browser.';
+const tasks: [string, number, number][] = [
+  ['Answering customer enquiries', 20, 6],
+  ['Chasing quotes and invoices', 8, 8],
+  ['Booking and reminding', 15, 4],
+  ['Reports and copying data', 3, 40],
+  ['Newsletters and social posts', 3, 45],
+];
+const assumptions: [string, string, number, string][] = [
+  ['hourlyValue', 'What an hour is worth to you (£)', DEFAULTS.hourlyValue, '1'],
+  ['lowPct', 'Low estimate: share that could be automated (%)', DEFAULTS.lowPct, '1'],
+  ['highPct', 'High estimate: share that could be automated (%)', DEFAULTS.highPct, '1'],
+  ['toolCost', 'Software cost a month (£)', DEFAULTS.toolCost, '1'],
+  ['upkeepHours', 'Hours a month checking it', DEFAULTS.upkeepHours, '0.5'],
+];
+---
+<PageLayout
+  title="AI Automation Opportunity Calculator (Free)"
+  description={description}
+  label="Free tool"
+  heading="Which work should you automate first?"
+  lede="Put in the jobs that repeat. The calculator ranks them by the time they take and shows a low and a high estimate. It is a guide, not a promise."
+  adSlot={false}
+  jsonLd={simplePageLd({ name: 'Automation opportunity calculator', path: '/services/automation-calculator/', description, section: { name: 'Services', path: '/services/' } })}
+>
+  <noscript><p>The calculator needs JavaScript. By hand: times a week × minutes each × 4.33 ÷ 60 = hours a month. Start with the biggest.</p></noscript>
+  <form class="calc" data-calc hidden>
+    <fieldset>
+      <legend>Your repeated jobs</legend>
+      <p>These are example figures. Replace them with yours; use 0 for a job you don’t do.</p>
+      {tasks.map(([name, times, mins], i) => (
+        <div class="calc__row" data-task>
+          <label>Job <input name={`n${i}`} value={name} maxlength="60" /></label>
+          <label>Times a week <input name={`t${i}`} type="number" min="0" max="10000" value={times} inputmode="numeric" /></label>
+          <label>Minutes each <input name={`m${i}`} type="number" min="0" max="600" value={mins} inputmode="numeric" /></label>
+        </div>
+      ))}
+    </fieldset>
+    <fieldset>
+      <legend>Assumptions</legend>
+      <p>These are our starting assumptions, not research findings. Change any of them.</p>
+      <div class="calc__grid">
+        {assumptions.map(([key, label, value, step]) => <label>{label} <input name={key} type="number" min="0" step={step} value={value} inputmode="decimal" /></label>)}
+      </div>
+    </fieldset>
+  </form>
+  <section class="result" data-result aria-labelledby="result-title" hidden>
+    <h2 id="result-title">Your estimate</h2>
+    <div aria-live="polite" data-out></div>
+    <p class="label label--muted">An estimate from your figures and the assumptions above. Real results depend on the job, the software and how often it needs a person. We don’t guarantee any saving.</p>
+  </section>
+
+  <h2>How it works</h2>
+  <p>Hours a month are times a week × minutes each × 52 weeks ÷ 12 months. The low and high estimates take your two percentages of that time, less the hours you spend checking the automation. The value is those hours at your hourly figure, less the software cost. Nothing you type is sent to us or stored.</p>
+  <h2>What it can’t tell you</h2>
+  <ul>
+    <li>Whether a job is safe to automate. Anything that sends money, gives advice or handles a complaint still needs a person.</li>
+    <li>What it costs to set up. That depends on your software, and we quote for it.</li>
+    <li>Whether the freed time turns into money. It does only if you use it for something that pays.</li>
+  </ul>
+  <h2>Next</h2>
+  <p>Want a second opinion? <a href="/services/consultation/?from=calculator" data-track="service_cta_click" data-track-slug="calculator">Send us the jobs at the top of your list</a> and we’ll tell you which are worth automating. Prefer to build it yourself? See <a href="/compare/make-vs-n8n/">Make vs n8n</a> and the <a href="/tools/">tools founders use</a>.</p>
+  <NewsletterBand slot="after" id="calculator-subscribe" source="calculator" heading="See how founders do it" text="Every week, one founder who uses AI to run their business: the tools, the workflow and the numbers, with sources." />
+</PageLayout>
+
+<script>
+  import { calculate, type Assumptions } from '../../lib/calculator';
+  const form = document.querySelector<HTMLFormElement>('[data-calc]')!;
+  const box = document.querySelector<HTMLElement>('[data-result]')!;
+  const out = box.querySelector<HTMLElement>('[data-out]')!;
+  const num = (k: string) => Number((form.elements.namedItem(k) as HTMLInputElement).value);
+  const hours = (n: number) => `${n.toLocaleString('en-GB', { maximumFractionDigits: n < 10 ? 1 : 0 })} hours`;
+  const pounds = (n: number) => n.toLocaleString('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+  const el = (tag: string, text: string) => Object.assign(document.createElement(tag), { textContent: text });
+
+  const update = () => {
+    const rows = form.querySelectorAll('[data-task]').length;
+    const tasks = Array.from({ length: rows }, (_, i) => ({ name: (form.elements.namedItem(`n${i}`) as HTMLInputElement).value || 'Unnamed job', timesPerWeek: num(`t${i}`), minutesEach: num(`m${i}`) }));
+    const a = Object.fromEntries(['hourlyValue', 'lowPct', 'highPct', 'toolCost', 'upkeepHours'].map((k) => [k, num(k)])) as unknown as Assumptions;
+    const r = calculate(tasks, a);
+    if (!r.ranked.length) return out.replaceChildren(el('p', 'Add how often a job happens and how long it takes.'));
+    const list = document.createElement('ol');
+    for (const t of r.ranked) list.append(el('li', `${t.name}: ${hours(t.hoursPerMonth)} a month (${Math.round(t.share * 100)}%)`));
+    const verdict =
+      r.net[1] <= 0
+        ? 'On these figures automation costs more than it frees, even at the high estimate. It may not be worth doing.'
+        : `At your hourly figure, less software, that is worth between ${pounds(r.net[0])} and ${pounds(r.net[1])} a month.${r.net[0] < 0 ? ' The low end is a loss, so test it on one job first.' : ''}`;
+    out.replaceChildren(
+      el('p', `These jobs take ${hours(r.hoursPerMonth)} a month. Automation might free between ${hours(r.freed[0])} and ${hours(r.freed[1])} of that, after checking time.`),
+      el('p', verdict),
+      el('h3', 'Look at these first'),
+      list,
+    );
+  };
+  form.hidden = box.hidden = false;
+  let counted = false;
+  form.addEventListener('input', () => {
+    update();
+    if (!counted) (counted = true), (window as unknown as { aiffTrack?: (e: string) => void }).aiffTrack?.('calculator_used');
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  update();
+</script>
+
+<style>
+  .calc { display: grid; gap: 1.5rem; }
+  fieldset { margin: 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--white); min-width: 0; }
+  legend { padding-inline: 0.4rem; font-weight: 700; }
+  .calc label { display: grid; gap: 0.25rem; font-size: 1rem; line-height: 1.35; align-content: end; }
+  .calc input { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0.4rem 0.6rem; font: inherit; border: 1px solid var(--graphite); border-radius: var(--radius-sm); background: var(--white); color: var(--ink); }
+  .calc__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 0.9rem; padding-block: 0.9rem; border-top: 1px solid var(--rule); }
+  .calc__row label:first-child { grid-column: 1 / -1; }
+  .calc__grid { display: grid; gap: 0.9rem; }
+  .result { margin-block: 1.75rem 2.5rem; padding: 1.25rem 1.5rem; background: var(--manila); border-radius: var(--radius); }
+  .result h2 { margin-top: 0; }
+  @media (min-width: 640px) {
+    .calc__row { grid-template-columns: 2.2fr 1fr 1fr; }
+    .calc__row label:first-child { grid-column: auto; }
+    .calc__grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>

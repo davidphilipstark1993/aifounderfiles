@@ -7,7 +7,7 @@ import NewsletterBand from '../../components/NewsletterBand.astro';
 import ServicesCta from '../../components/ServicesCta.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
-import { getLive, liveCategories, liveRefs, entityUrl, formatMoney, type ToolEntry } from '../../lib/entities';
+import { getLive, liveCategories, liveRefs, relatedSolution, entityUrl, formatMoney, type ToolEntry } from '../../lib/entities';
 import { collectionLd, toolLd } from '../../lib/schema';
 import { TOOL_CATEGORIES } from '../../data/tool-categories';
 import { fileUrl, formatDate, getPublishedFiles } from '../../lib/files';
@@ -36,6 +36,7 @@ const files = await getPublishedFiles();
 const toolId = props.kind === 'tool' ? props.entry.id : '';
 const comparisons = toolId ? (await getLive('comparisons')).filter((c) => c.data.toolA.id === toolId || c.data.toolB.id === toolId) : [];
 const ideas = toolId ? (await getLive('ideas')).filter((i) => i.data.tools.some((t) => t.id === toolId)) : [];
+const guide = toolId ? await relatedSolution([toolId]) : undefined;
 const alternatives = props.kind === 'tool' ? await liveRefs(props.entry.data.alternatives) : [];
 // The tool's Markdown body, shown after "Good and bad". Nothing is rendered when the body is empty.
 const Content = props.kind === 'tool' && props.entry.body?.trim() ? (await render(props.entry)).Content : undefined;
@@ -151,7 +152,7 @@ const Content = props.kind === 'tool' && props.entry.body?.trim() ? (await rende
         <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
       </section>
       <p><a href="/tools/">All tools</a></p>
-      <ServicesCta slot="after" />
+      <ServicesCta slot="after" related={guide} />
       <NewsletterBand slot="after" id="tool-subscribe" source={`tool:${props.entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
     </PageLayout>
   );

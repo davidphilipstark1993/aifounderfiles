@@ -42,6 +42,8 @@ jobs:
         run: node scripts/checks/orphans.mjs
       - name: Editorial policy
         run: node scripts/checks/editorial.mjs
+      - name: Duplicate and thin content
+        run: node scripts/checks/duplicates.mjs
       - name: Affiliate disclosure
         run: node scripts/checks/affiliate-disclosure.mjs
       - name: Affiliate registry

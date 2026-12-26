@@ -25,7 +25,7 @@ export function breadcrumbLd(trail: { name: string; path: string }[]): Ld {
 }
 
 /** WebPage (or a subtype such as ContactPage) plus its breadcrumb. */
-export function simplePageLd(opts: { name: string; path: string; description: string; type?: 'WebPage' | 'ContactPage' | 'AboutPage'; dateModified?: string }): Ld[] {
+export function simplePageLd(opts: { name: string; path: string; description: string; type?: 'WebPage' | 'ContactPage' | 'AboutPage'; dateModified?: string; section?: { name: string; path: string } }): Ld[] {
   return [
     {
       '@context': 'https://schema.org',
@@ -38,7 +38,7 @@ export function simplePageLd(opts: { name: string; path: string; description: st
       publisher: publisherLd(),
       ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
     },
-    breadcrumbLd([{ name: opts.name, path: opts.path }]),
+    breadcrumbLd([...(opts.section ? [opts.section] : []), { name: opts.name, path: opts.path }]),
   ];
 }
 
@@ -288,7 +288,7 @@ export function toolLd(o: { path: string; name: string; description: string; web
 }
 
 /** /services/: the page, one Service per tier with its price, and the questions shown on the page. No ratings or reviews. */
-export function servicesLd(o: { name: string; path: string; description: string; currency: string; tiers: { slug: string; name: string; summary: string; price: number }[]; faq: { q: string; a: string }[] }): Ld[] {
+export function servicesLd(o: { name: string; path: string; description: string; currency: string; tiers: { slug: string; name: string; summary: string; price: number; billing?: string; page?: string }[]; faq: { q: string; a: string }[] }): Ld[] {
   return [
     ...simplePageLd({ name: o.name, path: o.path, description: o.description }),
     ...o.tiers.map((t) => ({
@@ -298,8 +298,33 @@ export function servicesLd(o: { name: string; path: string; description: string;
       name: t.name,
       description: t.summary,
       provider: publisherLd(),
-      offers: { '@type': 'Offer', price: t.price, priceCurrency: o.currency, url: `${abs(o.path)}#${t.slug}` },
+      offers: serviceOfferLd(t.price, o.currency, t.page ? abs(t.page) : `${abs(o.path)}#${t.slug}`, t.billing === 'monthly'),
     })),
+    faqLd(o.faq),
+  ];
+}
+
+/** A monthly service has a starting price per month, not a single price. */
+const serviceOfferLd = (price: number, currency: string, url: string, monthly: boolean): Ld =>
+  monthly
+    ? { '@type': 'Offer', url, priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: price, priceCurrency: currency, unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } } }
+    : { '@type': 'Offer', price, priceCurrency: currency, url };
+
+/** One service's own page under /services/. */
+export function servicePageLd(o: { name: string; heading: string; path: string; description: string; currency: string; price: number; monthly: boolean; faq: { q: string; a: string }[] }): Ld[] {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${abs(o.path)}#service`,
+      name: o.name,
+      description: o.description,
+      url: abs(o.path),
+      areaServed: 'GB',
+      provider: publisherLd(),
+      offers: serviceOfferLd(o.price, o.currency, abs(o.path), o.monthly),
+    },
+    breadcrumbLd([{ name: 'Services', path: '/services/' }, { name: o.heading, path: o.path }]),
     faqLd(o.faq),
   ];
 }
