@@ -48,7 +48,7 @@ export function placementForPillar(pillar: string): string {
 
 export type AdType = 'house' | 'partner' | 'sponsored';
 export const AD_TYPES: readonly { key: AdType; label: string; label_public: string; hint: string }[] = [
-  { key: 'house', label: 'My own site', label_public: 'Also from us', hint: 'AI Founder Files’ sister sites, such as Listen True Crime.' },
+  { key: 'house', label: 'My own site', label_public: 'Also from us', hint: 'Our newsletter, services, tools or guides. Adverts for sister sites (soft play, true crime) show only on the “You’re on the list” page.' },
   { key: 'partner', label: 'Recommended resource', label_public: 'Recommended', hint: 'A tool, newsletter or company you recommend, unpaid.' },
   { key: 'sponsored', label: 'Paid sponsor', label_public: 'Sponsored', hint: 'Anyone paying for the slot. Labelled “Sponsored” and tagged rel=sponsored.' },
 ] as const;
@@ -96,6 +96,23 @@ export function adStatus(ad: Pick<AdRow, 'is_active' | 'archived_at' | 'starts_a
   if (ad.ends_at && new Date(ad.ends_at) <= now) return 'expired';
   if (ad.starts_at && new Date(ad.starts_at) > now) return 'scheduled';
   return 'live';
+}
+
+/** Slots where a sister site may still be promoted: only the "You're on the list" page, after someone has signed up. */
+export const CROSS_PROMO_SLOTS: readonly string[] = ['subscribed'];
+
+/**
+ * Our other sites (soft play, true crime) have nothing to do with what people read here, so a house advert that
+ * leaves aifounderfiles.com is kept off every editorial, service and commercial page. House adverts for our own
+ * newsletter, services, guides and tools run anywhere; so do partners and sponsors, which are chosen for relevance.
+ */
+export function relevantHere(ad: Pick<AdRow, 'ad_type' | 'destination_url'>, slot: string): boolean {
+  if (ad.ad_type !== 'house' || CROSS_PROMO_SLOTS.includes(slot)) return true;
+  try {
+    return /(^|\.)aifounderfiles\.com$/.test(new URL(ad.destination_url).hostname);
+  } catch {
+    return false;
+  }
 }
 
 export const isServable = (ad: AdRow, now = new Date()) => adStatus(ad, now) === 'live';

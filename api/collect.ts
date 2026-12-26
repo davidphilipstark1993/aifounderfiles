@@ -7,7 +7,7 @@ import { looksLikeBot } from '../lib/ads/shared.js';
 import { serviceBySlug } from '../lib/services/catalog.js';
 import { flagEnabled, ipHash, withinRateLimit } from '../lib/ops/privacy.js';
 
-export const EVENTS = ['pageview', 'subscribe_view', 'subscribe_submit', 'subscribe_confirmed', 'affiliate_click', 'outbound_click', 'sponsor_enquiry', 'product_click', 'service_cta_click'] as const;
+export const EVENTS = ['pageview', 'subscribe_view', 'subscribe_submit', 'subscribe_confirmed', 'affiliate_click', 'outbound_click', 'sponsor_enquiry', 'product_click', 'service_cta_click', 'consultation_submit', 'calculator_used'] as const;
 const MAX_BYTES = 1024;
 const PER_MINUTE = 60;
 const none = (status = 204) => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });

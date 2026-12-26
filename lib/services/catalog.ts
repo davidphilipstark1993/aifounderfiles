@@ -5,6 +5,8 @@ import path from 'node:path';
 export interface CatalogService {
   slug: string;
   name: string;
+  price?: number;
+  billing?: 'monthly' | 'one_off';
 }
 
 let cached: CatalogService[] | undefined;

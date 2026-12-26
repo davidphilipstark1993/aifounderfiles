@@ -6,7 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { adminClient } from '../newsletter/supabase.js';
 import { withinRateLimit } from './privacy.js';
 
-export const SCOPES = ['read:metrics', 'read:enquiries', 'write:enquiries', 'write:revenue', 'write:conversions', 'run:newsletter-test', 'run:deploy'] as const;
+export const SCOPES = ['read:metrics', 'read:enquiries', 'write:enquiries', 'write:revenue', 'write:conversions', 'run:newsletter-test', 'run:deploy', 'read:crm', 'write:crm', 'read:billing', 'write:billing', 'write:affiliates', 'write:sponsorship', 'write:ads'] as const;
 export type Scope = (typeof SCOPES)[number];
 
 export const HEADERS = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
