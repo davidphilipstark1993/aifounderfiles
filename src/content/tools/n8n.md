@@ -26,6 +26,7 @@ cons:
   - { text: "No free hosted cloud tier; Starter Cloud starts at €20/month billed annually.", basis: documented, source: "https://n8n.io/pricing/" }
   - { text: "Self-hosting requires managing your own server, database, environment variables, and upgrades.", basis: documented, source: "https://docs.n8n.io/hosting/" }
   - { text: "Smaller pre-built integration catalogue (2,000+ integrations) than Make's 3,500+ apps, though custom HTTP and code nodes cover gaps.", basis: documented, source: "https://n8n.io/integrations/" }
+affiliate: { slug: n8n, programme: "n8n Cloud Affiliate Program", disclosed: true }
 alternatives: [make]
 usedBy: []
 faq:

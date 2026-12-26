@@ -107,6 +107,8 @@ Take a 12-step AI enquiry-triage workflow that runs 1,000 times a month:
 - **Make:** if each of the 12 modules runs once per scenario run, that is 12 × 1,000 = **12,000 credits**, above the 10,000 credits included with Core ($12/month), according to the per-credit rule on [Make's pricing page](https://www.make.com/en/pricing). Routers, filters, and iterators can change the real count.
 - **n8n:** each full run is one execution, so the same workload is **1,000 executions**, inside Starter's 2,500 executions a month on [n8n's pricing page](https://n8n.io/pricing/).
 
+[Visit n8n Cloud](/go/n8n/?p=comparison) (affiliate link).
+
 For a short 4-step workflow running 500 times, Make uses about 2,000 credits, which fits Core easily and is not far above Make Free's 1,000 credits at lower volume. In short, Make stays attractive for short workflows and a £0 start, while n8n's advantage grows with the number of steps per run. More worked examples are in our guide to the [best no-code AI automation tools for solopreneurs](/blog/best-no-code-ai-automation-tools-solopreneurs-2026/).
 
 ## Next steps by goal

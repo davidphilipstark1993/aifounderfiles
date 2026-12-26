@@ -1,11 +1,12 @@
 ---
-// The monthly service. All copy and the price come from src/data/services.json ("management" and its tier).
+// The monthly retainer (the page address predates its name). All copy and the price come from src/data/services.json ("management" and its tier).
 import PageLayout from '../../layouts/PageLayout.astro';
-import { SERVICES, SERVICE_TIERS, formatPrice } from '../../lib/services';
+import { SERVICES, SERVICE_TIERS, formatPrice, serviceAction } from '../../lib/services';
 import { servicePageLd } from '../../lib/schema';
 const m = SERVICES.management;
-const tier = SERVICE_TIERS.find((t) => t.slug === 'ai-operations-management')!;
+const tier = SERVICE_TIERS.find((t) => t.slug === 'ai-operations-retainer')!;
 const path = '/services/ai-operations-management/';
+const action = serviceAction(tier);
 const ask = `/services/consultation/?service=${tier.slug}`;
 ---
 <PageLayout
@@ -15,12 +16,13 @@ const ask = `/services/consultation/?service=${tier.slug}`;
   heading={m.heading}
   lede={m.lede}
   adSlot={false}
-  jsonLd={servicePageLd({ name: tier.name, heading: tier.name, path, description: m.metaDescription, currency: SERVICES.currency, price: tier.price, monthly: true, faq: m.faq })}
+  jsonLd={servicePageLd({ name: tier.name, heading: tier.name, path, description: m.metaDescription, currency: SERVICES.currency, price: tier.price, monthly: true, from: tier.from, faq: m.faq })}
 >
   <div class="offer not-prose">
-    <p class="display offer__price">From {formatPrice(tier.price)} a month</p>
+    <p class="display offer__price">{tier.from && 'From '}{formatPrice(tier.price)} per month</p>
     <p>Monthly rolling subscription. No long-term lock-in. No VAT to add.</p>
-    <a class="btn" href={ask} data-track="service_cta_click" data-track-slug={tier.slug}>Book a free consultation</a>
+    <a class="btn" href={action.href} data-track="service_cta_click" data-track-slug={tier.slug}>{action.label}</a>
+    <p>Not sure yet? <a href={ask}>Ask us first</a>. It’s free.</p>
   </div>
 
   <h2>Who it is for</h2>
@@ -32,9 +34,6 @@ const ask = `/services/consultation/?service=${tier.slug}`;
 
   <h2>What isn’t included</h2>
   <ul>{m.excludes.map((x) => <li>{x}</li>)}</ul>
-
-  <h2>Onboarding</h2>
-  <p>{m.onboarding}</p>
 
   <h2>How it starts</h2>
   <ol>{m.steps.map((s) => <li><strong>{s.title}.</strong> {s.text}</li>)}</ol>

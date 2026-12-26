@@ -138,14 +138,16 @@ test('enquiries: a known service tier heads the message; unknown ones are ignore
   assert.ok(unknown.ok && unknown.service === undefined && unknown.value.message === base.message);
 });
 
-test('services: four GBP tiers, one recommended; buttons lead to scoping unless direct checkout is on', () => {
+test('services: four GBP tiers, one recommended; only the retainer button goes straight to checkout', () => {
   assert.equal(SERVICES.currency, 'GBP');
   assert.deepEqual(SERVICE_TIERS.map((t) => formatPrice(t.price)), ['£249', '£1,250', '£5,000', '£300']);
   assert.deepEqual(SERVICE_TIERS.filter((t) => t.recommended).map((t) => t.slug), ['ai-workflow-build']);
   for (const t of SERVICE_TIERS) assert.doesNotThrow(() => serviceAction(t));
   assert.deepEqual(serviceAction({ slug: 'x', checkoutUrl: '' }), { href: '/services/consultation/?service=x', label: 'Ask about this' });
-  assert.equal(SERVICES.directCheckout, false); // customers pay after scope and terms, never straight from the page
-  assert.equal(tierPrice(SERVICE_TIERS[3]), 'from £300/month');
+  assert.equal(SERVICES.directCheckout, false); // the other tiers are paid after scope and terms
+  assert.deepEqual(SERVICE_TIERS.map((t) => serviceAction(t).label), ['Ask about this', 'Ask about this', 'Ask about this', 'Book this']);
+  assert.equal(serviceAction(SERVICE_TIERS[3]).href, 'https://buy.stripe.com/4gM7sEgX92N63aP9Lr6sw02');
+  assert.equal(tierPrice(SERVICE_TIERS[3]), '£300/month');
   assert.deepEqual(serviceAction({ slug: 'x', checkoutUrl: 'https://pay.example/x' }, true), { href: 'https://pay.example/x', label: 'Book this' });
   assert.throws(() => serviceAction({ slug: 'x', checkoutUrl: 'http://pay.example/x' }));
 });

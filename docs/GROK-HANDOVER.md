@@ -64,7 +64,7 @@ The database refuses an outbound entry unless the lead has a lawful basis. This 
 
 ## 4. From proposal to payment
 
-Nobody pays before they have a written scope and have accepted the terms. The system enforces this.
+Nobody pays before they have a written scope and have accepted the terms. The system enforces this. The one exception, by the owner's decision, is the AI Operations Retainer: its button on the site opens a Stripe Payment Link. Confirm the scope in writing before starting work.
 
 1. Create an `agreements` record: `lead_id`, `service_slug`, `billing` (`monthly` or `one_off`), `amount`, `scope`, `excluded`, and `support_allowance` for monthly work. Put separate set-up work in `onboarding_fee`. A price under the published one is refused.
 2. **Ask the owner to approve the scope** before the first few go out, and always for the Partnership or anything unusual.

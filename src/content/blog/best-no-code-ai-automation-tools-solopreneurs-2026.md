@@ -81,6 +81,8 @@ According to [n8n's pricing page](https://n8n.io/pricing/), all plans include un
 
 If you are comfortable running a server, n8n's [Community Edition](https://docs.n8n.io/hosting/) can be self-hosted via Docker. The software is free; you pay for your own hosting.
 
+[Visit n8n Cloud](/go/n8n/?p=blog) (affiliate link).
+
 ### Make in detail
 
 According to [Make's pricing page](https://www.make.com/en/pricing), "each module action in your scenario, like adding a Google Sheet row or fetching Gmail account data, counts as one credit". The Free plan includes 1,000 credits/month, 3,500+ apps, and a 15-minute minimum interval between scheduled runs (and up to 2 active scenarios). Core ($12/month) adds unlimited active scenarios, scheduling down to the minute, and Make API access. Pro ($21/month) adds priority execution, custom variables, and full-text log search. Make AI Agents, the Maia builder, and the Make MCP Server are listed on all plans. The Make Code App, which runs custom JavaScript or Python, is not on Free and costs 2 credits per second of code execution on paid plans.

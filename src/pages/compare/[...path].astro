@@ -1,6 +1,8 @@
 ---
 // /compare/ (hub) and /compare/<slug>/. Nothing is built until a comparison is published.
 import { getEntry, render } from 'astro:content';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import { needsAffiliateDisclosure } from '../../lib/affiliate-disclosure';
 import PageLayout from '../../layouts/PageLayout.astro';
 import NewsletterBand from '../../components/NewsletterBand.astro';
 import ServicesCta from '../../components/ServicesCta.astro';
@@ -59,6 +61,7 @@ if (props.kind === 'comparison') {
       lede={d.description}
       jsonLd={guideLd({ path, headline: d.title, description: d.description, published: d.publishDate, modified: d.updatedDate ?? d.lastVerified, section: { name: 'Compare', path: '/compare/' }, faq: d.faq })}
     >
+      {needsAffiliateDisclosure(props.entry.body) && <AffiliateDisclosure />}
       {d.criteria.length > 0 && (
         <table>
           <thead><tr><th scope="col">Criterion</th><th scope="col"><a href={names.aUrl}>{names.a}</a></th><th scope="col"><a href={names.bUrl}>{names.b}</a></th></tr></thead>

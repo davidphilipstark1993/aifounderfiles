@@ -142,8 +142,8 @@ export async function handleStripeEvent(event: StripeObject, d: Deps): Promise<s
       const oneOff = (o.lines?.data ?? []).filter((l: StripeObject) => !l.subscription && !l.parent?.subscription_item_details?.subscription).reduce((s: number, l: StripeObject) => s + Number(l.amount ?? 0), 0);
       const setup = Math.min(oneOff, Number(o.amount_paid));
       const base = { p_currency: String(o.currency).toUpperCase(), p_date: day(event.created), p_livemode: live };
-      const added = await d.rpc('record_stripe_revenue', { ...base, p_stream: 'subscription', p_ref: o.id, p_description: 'AI Operations Management: monthly payment', p_amount: major(Number(o.amount_paid) - setup) });
-      if (setup > 0) await d.rpc('record_stripe_revenue', { ...base, p_stream: 'service', p_ref: `${o.id}:onboarding`, p_description: 'AI Operations Management: onboarding fee', p_amount: major(setup) });
+      const added = await d.rpc('record_stripe_revenue', { ...base, p_stream: 'subscription', p_ref: o.id, p_description: 'AI Operations Retainer: monthly payment', p_amount: major(Number(o.amount_paid) - setup) });
+      if (setup > 0) await d.rpc('record_stripe_revenue', { ...base, p_stream: 'service', p_ref: `${o.id}:onboarding`, p_description: 'AI Operations Retainer: onboarding fee', p_amount: major(setup) });
       if (added) await d.notify('Subscription payment received', `${major(o.amount_paid).toFixed(2)} ${base.p_currency} for subscription ${sub}.`);
       return 'payment recorded';
     }

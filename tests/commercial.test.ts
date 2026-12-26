@@ -42,7 +42,7 @@ test('records: every table, view and field exists in the migrated database', { t
 });
 
 test('records: agreements can’t undercut the published price; database refusals are explained', async () => {
-  const [status, body] = await saveRecord({} as never, 'agreements', { lead_id: '6f1c2b3a-1111-4222-8333-944455556666', service_slug: 'ai-operations-management', billing: 'monthly', amount: 100, scope: 'x'.repeat(50) }, true);
+  const [status, body] = await saveRecord({} as never, 'agreements', { lead_id: '6f1c2b3a-1111-4222-8333-944455556666', service_slug: 'ai-operations-retainer', billing: 'monthly', amount: 100, scope: 'x'.repeat(50) }, true);
   assert.equal(status, 422);
   assert.match(String(body.error), /starts at £300/);
   assert.match(String(dbError({ code: '23514', message: 'violates check constraint "programmes_enabled_needs_approval"' })[1].error), /approved_url/);
@@ -65,9 +65,9 @@ test('records and webhook endpoints refuse anonymous callers', async () => {
 test('consultation form: answers reach the message and the lead; plain messages create no lead', () => {
   const now = 1_000_000_000_000;
   const base = { name: 'Jo', email: 'jo@example.test', started: now - 10_000, page: '/services/consultation/', from: 'calculator' };
-  const c = checkEnquiry({ ...base, message: 'We fix boilers in two towns.', processes: 'Chasing quotes', budget: 'monthly', timing: 'nonsense', site: 'example.co.uk', service: 'ai-operations-management' }, now) as any;
+  const c = checkEnquiry({ ...base, message: 'We fix boilers in two towns.', processes: 'Chasing quotes', budget: 'monthly', timing: 'nonsense', site: 'example.co.uk', service: 'ai-operations-retainer' }, now) as any;
   assert.ok(c.ok);
-  assert.match(c.value.message, /Service: AI Operations Management[\s\S]*Repetitive processes: Chasing quotes[\s\S]*Budget: A monthly budget/);
+  assert.match(c.value.message, /Service: AI Operations Retainer[\s\S]*Repetitive processes: Chasing quotes[\s\S]*Budget: A monthly budget/);
   assert.equal(c.lead.source, 'website:/services/consultation/?from=calculator');
   assert.deepEqual(c.lead.qualification, { processes: 'Chasing quotes', budget: 'monthly' });
   assert.equal((checkEnquiry({ ...base, message: 'There is a typo in file 4, second line.' }, now) as any).lead, undefined);

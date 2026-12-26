@@ -25,7 +25,7 @@ export async function GET() {
     `- [Companies](${abs('/companies/')}): the businesses behind each file`,
     `- [Blog](${abs('/blog/')}): shorter analysis`,
     `- [Services](${abs('/services/')}): paid AI operations services for founders and small businesses: ${SERVICE_TIERS.map((t) => `${t.name} (${t.from ? 'from ' : ''}${formatPrice(t.price)}, ${t.priceNote})`).join('; ')}`,
-    `- [AI Operations Management](${abs('/services/ai-operations-management/')}): paid monthly service that monitors, fixes and reports on a small business’s automations`,
+    `- [AI Operations Retainer](${abs('/services/ai-operations-management/')}): paid monthly service that monitors, fixes and improves a small business’s AI workflows after an Audit or Build`,
     `- [Automation opportunity calculator](${abs('/services/automation-calculator/')}): free tool that ranks repeated work by time taken, with editable assumptions`,
     `- [Editorial policy](${abs('/editorial-policy/')}): independence, sourcing, evidence labels and corrections`,
     `- [About](${abs('/about/')})`,

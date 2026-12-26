@@ -37,8 +37,8 @@ Guides for one workflow or one industry, and our own case studies, at `/solution
 
 Prices, copy, FAQ and checkout links for `/services/`, the home page section and the services link at the end of articles all come from this one file. No code change is needed to edit them.
 
-- **Buttons lead to the consultation form**, not to a payment page, because customers pay only after a written scope and accepted terms. `directCheckout: true` would send buttons straight to each `checkoutUrl` again: only the owner decides that.
-- **`management`** holds the copy of `/services/ai-operations-management/`.
+- **Buttons lead to the consultation form**, not to a payment page, because customers pay only after a written scope and accepted terms. `directCheckout: true` would send buttons straight to each `checkoutUrl` again: only the owner decides that. A tier can set its own `directCheckout: true`: by the owner's decision (26 December 2026) the Retainer does, so its button opens Stripe.
+- **`management`** holds the copy of the Retainer's page, `/services/ai-operations-management/` (the address predates the name).
 - **Enquiries:** the chosen tier is the first line of the message in /admin/ and in the notification email.
 - **Slugs:** clicks are counted by `slug`, so changing one starts a new count.
 

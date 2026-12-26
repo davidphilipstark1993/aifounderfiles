@@ -182,7 +182,7 @@ test('CRM: lawful basis, suppression, lost reasons, merging enquiries and erasur
   await assert.rejects(out(corp.id), /opted out/);
   assert.match((await h.one(`select outreach from v_leads where id = $1`, [corp.id])).outreach, /suppressed/);
 
-  const p = { name: 'Jo', email: 'Jo@Example.test', source: 'website:/services/consultation/', service_slug: 'ai-operations-management', qualification: { budget: 'monthly' } };
+  const p = { name: 'Jo', email: 'Jo@Example.test', source: 'website:/services/consultation/', service_slug: 'ai-operations-retainer', qualification: { budget: 'monthly' } };
   const a = await h.rpc('capture_lead', { p });
   assert.equal(await h.rpc('capture_lead', { p: { ...p, qualification: { outcome: 'x' } } }), a); // same person, same open lead
   assert.deepEqual((await h.one(`select qualification from leads where id = $1`, [a])).qualification, { budget: 'monthly', outcome: 'x' });
@@ -223,7 +223,7 @@ test('terms gate: drafts and unfinished terms can’t be accepted or charged', (
 const AG: Agreement = { id: '6f1c2b3a-1111-4222-8333-944455556666', service_slug: 's', billing: 'monthly', amount: 300, onboarding_fee: 150.1, currency: 'GBP', scope: '<b>Scope</b>', excluded: null, support_allowance: 'A', status: 'sent', expires_at: '2027-02-01T00:00:00Z', accepted_at: null, checkout_session_id: null, lead_name: 'Jo "x"', lead_email: 'jo@example.test', lead_company: null, customer_ref: null, subscription_status: null };
 
 test('checkout: exact amounts in pence, monthly recurring plus a one-off fee, nothing hard-coded', () => {
-  const p = checkoutParams(AG, 'AI Operations Management') as any;
+  const p = checkoutParams(AG, 'AI Operations Retainer') as any;
   assert.equal(p.mode, 'subscription');
   assert.deepEqual(p.line_items.map((l: any) => [l.price_data.unit_amount, l.price_data.recurring?.interval]), [[30000, 'month'], [15010, undefined]]);
   assert.equal(p.subscription_data.metadata.aiff_agreement, AG.id);
