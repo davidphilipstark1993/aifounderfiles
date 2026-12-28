@@ -2,7 +2,7 @@
 title: "Danny Postma tried four ideas in six months. One of them stuck"
 headline: "How Danny Postma built HeadshotPro on image AI"
 standfirst: "A Dutch founder who says he hates marketing checks what people are searching for before he builds anything. That habit led him to AI headshots, a business that now says it has taken more than $10 million. He stopped sharing his revenue in 2023, and in 2026 said a Google update and new rivals had cut its forecasts, so we have pieced together what can be known."
-seoTitle: "How Danny Postma Built HeadshotPro on Image AI"
+seoTitle: "Danny Postma's HeadshotPro: A Reported $10M+ From Image AI"
 metaDescription: "Danny Postma checks what people search for before he builds. Four tries on new image AI led to HeadshotPro, which says it has taken over $10 million."
 aiUseCase: "Picks ideas from search data; built four products on new image AI in six months, and HeadshotPro stuck."
 fileNumber: 10
