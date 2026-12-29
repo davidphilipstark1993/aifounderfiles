@@ -6,7 +6,9 @@ export const SITE = {
   description:
     'Weekly case studies of founders who use AI to start and run their businesses: the tools, the workflow, the numbers and what you can copy.',
   /** Home page search title (used as is, without the brand suffix). */
-  homeTitle: 'How Founders Use AI to Start a Business | AI Founder Files',
+  homeTitle: 'AI Founder Case Studies: How They Use AI to Start a Business',
+  /** Home page meta description. */
+  homeDescription: 'Free case studies of founders who use AI to start and run a business. One file every Sunday, with sourced numbers, the tools they use and what to copy.',
   // Set these up as real mailboxes before launch (see README).
   contactEmail: 'info@aifounderfiles.com',
   correctionsEmail: 'info@aifounderfiles.com',
@@ -58,10 +60,10 @@ export const HUB_MIN_FILES = 3;
 
 /**
  * The file shown to visitors as "this is what you get" (home page and /subscribe/).
- * `slug` is the article's filename in src/content/files; the PDF is the same issue as emailed to subscribers.
+ * `slug` is the article's filename in src/content/files; the PDF is built from that article with scripts/issue-pdf (rebuild it if the article changes).
  */
 export const SAMPLE_ISSUE = {
-  slug: 'maarten-road-exemptions',
-  pdf: '/sample/founder-file-004-maarten-road-exemptions.pdf',
+  slug: 'pieter-levels',
+  pdf: '/sample/founder-file-008-pieter-levels.pdf',
   pdfPages: 8,
 } as const;

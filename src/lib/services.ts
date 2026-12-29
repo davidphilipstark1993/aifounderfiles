@@ -22,6 +22,8 @@ export interface ServiceTier {
   from?: boolean;
   /** The service's own page, if it has one. */
   page?: string;
+  /** The service has its own booking form here, instead of the consultation form. */
+  bookUrl?: string;
 }
 
 export const SERVICES = data;
@@ -35,8 +37,9 @@ export const tierPrice = (t: Pick<ServiceTier, 'price' | 'from' | 'billing'>) =>
 /**
  * Where a tier's button goes: the consultation form, unless services.json sets directCheckout for the site or that tier. Otherwise customers pay only
  * after a written scope and accepted terms, so checkout links are normally sent from an agreement, not a button. A checkout link must be https, so a typo fails the build instead of going live. */
-export function serviceAction(tier: Pick<ServiceTier, 'slug' | 'checkoutUrl' | 'directCheckout'>, directCheckout: boolean = tier.directCheckout ?? data.directCheckout): { href: string; label: string } {
+export function serviceAction(tier: Pick<ServiceTier, 'slug' | 'checkoutUrl' | 'directCheckout' | 'bookUrl'>, directCheckout: boolean = tier.directCheckout ?? data.directCheckout): { href: string; label: string } {
   const url = tier.checkoutUrl?.trim();
   if (url && (!URL.canParse(url) || new URL(url).protocol !== 'https:')) throw new Error(`services.json: checkoutUrl for ${tier.slug} must be a full https:// address`);
-  return url && directCheckout ? { href: url, label: 'Book this' } : { href: `/services/consultation/?service=${tier.slug}`, label: 'Ask about this' };
+  if (url && directCheckout) return { href: url, label: 'Book this' };
+  return tier.bookUrl ? { href: tier.bookUrl, label: 'Book my teardown' } : { href: `/services/consultation/?service=${tier.slug}`, label: 'Ask about this' };
 }

@@ -22,7 +22,7 @@
   interface View { label: string; hint: string; title: (r: any) => string; meta: (r: any) => string; fields: Field[]; fixed?: string[]; add?: false; edit?: false }
   const $ = <T extends Element>(s: string) => document.querySelector(s) as T;
   const gbp = (n: unknown) => (n == null ? '—' : new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(Number(n)));
-  const SERVICES = ['ai-operations-audit', 'ai-workflow-build', 'full-ai-operations-partnership', 'ai-operations-retainer'] as const;
+  const SERVICES = ['ai-marketing-teardown', 'ai-operations-audit', 'ai-workflow-build', 'full-ai-operations-partnership', 'ai-operations-retainer'] as const;
   const VIEWS: Record<string, View> = {
     leads: {
       label: 'Leads', hint: 'Before contacting anyone who didn’t write to us, set the lawful basis and how you know. The system refuses outreach without it.',

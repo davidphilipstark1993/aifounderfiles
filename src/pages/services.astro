@@ -2,6 +2,7 @@
 // Paid services. Everything on this page (prices, copy, FAQ, checkout links) comes from src/data/services.json.
 import PageLayout from '../layouts/PageLayout.astro';
 import NewsletterBand from '../components/NewsletterBand.astro';
+import WhoIsBehind from '../components/WhoIsBehind.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import { SERVICES, SERVICE_TIERS } from '../lib/services';
 import { servicesLd } from '../lib/schema';
@@ -37,6 +38,11 @@ const { page, steps, faq, currency } = SERVICES;
         </li>
       ))}
     </ol>
+  </section>
+
+  <section class="block" aria-labelledby="who-title">
+    <div class="section-head"><h2 id="who-title">Who’s behind this</h2></div>
+    <div class="prose"><WhoIsBehind /></div>
   </section>
 
   <section class="block" aria-labelledby="faq-title">

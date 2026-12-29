@@ -7,7 +7,7 @@
     "label": "Services",
     "heading": "Put AI to work in your business",
     "lede": "For solo founders and small businesses that want to know where AI is worth using, and want it working. Choose a written plan, a set of working workflows, a full operating setup, or ongoing monthly support after an Audit or Build.",
-    "tiersHeading": "Four ways to work with us"
+    "tiersHeading": "Five ways to work with us"
   },
   "home": {
     "heading": "AI operations services",
@@ -20,6 +20,28 @@
     "button": "See our services"
   },
   "tiers": [
+    {
+      "slug": "ai-marketing-teardown",
+      "name": "AI Marketing Teardown",
+      "shortName": "Teardown",
+      "price": 99,
+      "priceNote": "one-off",
+      "badge": "Start here",
+      "recommended": false,
+      "summary": "For a business that wants to know where AI search names it, what competitors push, and the five fixes to do first.",
+      "includesFrom": "",
+      "includes": [
+        "An AI-search score across 10 buyer prompts in your market.",
+        "A look at your top five rivals and the gap none of them own.",
+        "A check on where your next 50 prospects are.",
+        "Five fixes, ranked by impact against effort, with costs."
+      ],
+      "delivery": "Within 3 working days.",
+      "checkoutUrl": "",
+      "billing": "one_off",
+      "page": "/teardown/",
+      "bookUrl": "/teardown/#book"
+    },
     {
       "slug": "ai-operations-audit",
       "name": "AI Operations Audit",
@@ -150,6 +172,43 @@
       "a": "No. We are not VAT-registered, so the price shown is the total you pay."
     }
   ],
+  "teardown": {
+    "seoTitle": "AI Marketing Teardown — £99",
+    "metaDescription": "A written teardown of your marketing for £99: where AI search names you, what competitors push, your lead gaps and the five fixes to do first.",
+    "heading": "Your marketing, torn down by an AI operator. £99.",
+    "lede": "Send us your website. Within 3 working days you get a written teardown: where AI search names you (and where it doesn’t), what your competitors are pushing that you’re not, your lead list gaps, and the 5 fixes we’d do first, in order, with costs.",
+    "credit": "Credited in full against an AI Operations Audit (£249) or Workflow Build (£1,250) if you go ahead within 30 days.",
+    "proof": [
+      "We run this exact system across seven live businesses: a true crime directory AI cites in 5/5 buyer searches, a Hull renovation firm named in 6/10, directories, a cleaning company, a handmade shop. Same tools, same weekly scoreboard.",
+      "Your teardown uses the same three checks: AI-search visibility, competitor angles, lead enrichment."
+    ],
+    "includes": [
+      { "name": "AI-search score", "text": "10 buyer prompts in your market, who gets named, and where you rank." },
+      { "name": "Competitor spy", "text": "Your top 5 rivals, the angles they push, and the gap none of them own." },
+      { "name": "Lead check", "text": "Where your next 50 prospects are, and whether you can legally email them (UK PECR)." },
+      { "name": "Five fixes", "text": "Ranked by impact vs effort, with honest costs, including “do nothing” where that’s right." },
+      { "name": "A 20-minute call", "text": "To walk through it. Optional." }
+    ],
+    "limits": [
+      "No guaranteed rankings, leads or revenue.",
+      "Research is public sources only.",
+      "If AI isn’t worth it for your business, the teardown will say so. That’s part of what you’re paying for."
+    ],
+    "faq": [
+      {
+        "q": "How long does it take?",
+        "a": "You get the written teardown within 3 working days."
+      },
+      {
+        "q": "Does the £99 count towards anything else?",
+        "a": "Yes. It is credited in full against an AI Operations Audit (£249) or an AI Workflow Build (£1,250) if you go ahead within 30 days."
+      },
+      {
+        "q": "Do you guarantee results?",
+        "a": "No. We don’t guarantee rankings, leads or revenue. You are paying for the research and an honest, ranked list of fixes."
+      }
+    ]
+  },
   "management": {
     "seoTitle": "AI Operations Retainer: Monthly Support at £300",
     "metaDescription": "A monthly AI operations retainer for small businesses: we monitor and fix your workflows and add one small automation a month. £300 per month.",

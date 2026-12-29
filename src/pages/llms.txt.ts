@@ -4,6 +4,7 @@ import { blogUrl, getPublishedPosts } from '../lib/blog';
 import { SITE } from '../lib/site';
 import { entityUrl, getLive } from '../lib/entities';
 import { SERVICE_TIERS, formatPrice } from '../lib/services';
+import { OTHER_SITES } from '../lib/other-sites';
 
 export async function GET() {
   const files = await getPublishedFiles();
@@ -25,6 +26,7 @@ export async function GET() {
     `- [Companies](${abs('/companies/')}): the businesses behind each file`,
     `- [Blog](${abs('/blog/')}): shorter analysis`,
     `- [Services](${abs('/services/')}): paid AI operations services for founders and small businesses: ${SERVICE_TIERS.map((t) => `${t.name} (${t.from ? 'from ' : ''}${formatPrice(t.price)}, ${t.priceNote})`).join('; ')}`,
+    `- [AI Marketing Teardown](${abs('/teardown/')}): paid one-off written review of a business’s AI-search visibility, competitors and lead gaps, with five ranked fixes`,
     `- [AI Operations Retainer](${abs('/services/ai-operations-management/')}): paid monthly service that monitors, fixes and improves a small business’s AI workflows after an Audit or Build`,
     `- [Automation opportunity calculator](${abs('/services/automation-calculator/')}): free tool that ranks repeated work by time taken, with editable assumptions`,
     `- [Editorial policy](${abs('/editorial-policy/')}): independence, sourcing, evidence labels and corrections`,
@@ -47,6 +49,9 @@ export async function GET() {
       : []),
     '## Feeds',
     `- ${abs('/rss.xml')} (everything), ${abs('/files/rss.xml')} (Founder Files), ${abs('/blog/rss.xml')} (blog)`,
+    '',
+    '## Related sites',
+    ...OTHER_SITES.map((s) => `- [${s.name}](${s.url}): run by the same publisher`),
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

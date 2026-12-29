@@ -16,12 +16,12 @@ export interface EnquiryInput {
   message: string;
 }
 
-/** The consultation form's extra answers (all optional; only known values are kept). */
+/** The consultation and teardown forms' extra answers (all optional; only known values are kept). */
 export const QUALIFICATION = {
   budget: { 'under-300': 'Under £300', '300-1250': '£300 to £1,250', '1250-5000': '£1,250 to £5,000', 'over-5000': 'Over £5,000', 'monthly': 'A monthly budget', 'unsure': 'Not sure yet' },
   timing: { now: 'As soon as possible', quarter: 'In the next three months', later: 'Later', exploring: 'Just exploring' },
 } as const;
-const QUAL_TEXT: [string, string, number][] = [['software', 'Current software', 1000], ['processes', 'Repetitive processes', 2000], ['outcome', 'Desired outcome', 1000]];
+const QUAL_TEXT: [string, string, number][] = [['market', 'Market', 200], ['software', 'Current software', 1000], ['processes', 'Repetitive processes', 2000], ['outcome', 'Desired outcome', 1000]];
 
 export function qualificationOf(raw: Record<string, unknown>): { data: Record<string, string>; lines: string[] } {
   const data: Record<string, string> = {};

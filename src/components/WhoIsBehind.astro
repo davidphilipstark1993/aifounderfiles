@@ -1,0 +1,15 @@
+---
+// "Who's behind this" on /about/ and /services/. The person's details stay out of the public page until the
+// owner confirms them: fill in PERSON below and they appear. `npm run dev` shows the marker as a reminder.
+import { OTHER_SITES } from '../lib/other-sites';
+interface Person {
+  name: string;
+  bio: string;
+}
+// [DAVEO TO CONFIRM: name/photo/one-line bio]
+const PERSON: Person | null = null as Person | null;
+const NUMBERS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const count = NUMBERS[OTHER_SITES.length] ?? OTHER_SITES.length;
+---
+{PERSON ? <p><strong>{PERSON.name}.</strong> {PERSON.bio}</p> : import.meta.env.DEV && <p><mark>[DAVEO TO CONFIRM: name/photo/one-line bio] (shown in dev only)</mark></p>}
+<p>AI Founder Files is published by the operator of {count} other live sites, including a true crime directory, a soft play directory and a Hull renovation company — the same AI workflows we sell are the ones running them.</p>

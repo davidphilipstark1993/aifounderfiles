@@ -1,5 +1,6 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import WhoIsBehind from '../components/WhoIsBehind.astro';
 import { SITE } from '../lib/site';
 const jsonLd = [
   {
@@ -54,6 +55,9 @@ const jsonLd = [
   <p>
     Our <a href="/editorial-policy/">editorial policy</a> sets out the rules: coverage is never paid for, sponsored content is always labelled, and how we fact-check and correct our work.
   </p>
+
+  <h2>Who’s behind this</h2>
+  <WhoIsBehind />
 
   <h2>Other sites from our publisher</h2>
   <p>AI Founder Files is published alongside these independent sites:</p>
