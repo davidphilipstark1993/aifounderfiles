@@ -71,6 +71,13 @@ test('consultation form: answers reach the message and the lead; plain messages 
   assert.equal(c.lead.source, 'website:/services/consultation/?from=calculator');
   assert.deepEqual(c.lead.qualification, { processes: 'Chasing quotes', budget: 'monthly' });
   assert.equal((checkEnquiry({ ...base, message: 'There is a typo in file 4, second line.' }, now) as any).lead, undefined);
+  // The teardown form has no message box: the website and market are the message.
+  const t = checkEnquiry({ ...base, page: '/teardown/', from: '', site: 'a.co', market: 'Kitchens', service: 'ai-marketing-teardown' }, now) as any;
+  assert.ok(t.ok);
+  assert.equal(t.value.message, 'Service: AI Marketing Teardown\n\nWebsite: https://a.co/\nMarket: Kitchens');
+  assert.equal(t.lead.website, 'https://a.co/');
+  assert.equal(t.lead.source, 'website:/teardown/');
+  assert.deepEqual(t.lead.qualification, { market: 'Kitchens' });
   assert.equal(enquirySource({ page: 'https://evil.test/', from: '<x>' }), 'website:/contact/');
 });
 

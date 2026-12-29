@@ -75,6 +75,7 @@ if (servicesDate) lastmod.set(`${SITE_URL}/services/`, servicesDate);
 
 for (const [file, d] of gitDates(['consultation', 'automation-calculator'].map((p) => `src/pages/services/${p}.astro`))) lastmod.set(`${SITE_URL}/${file.slice('src/pages/'.length, -'.astro'.length)}/`, d);
 if (servicesDate) lastmod.set(`${SITE_URL}/services/ai-operations-management/`, servicesDate);
+if (servicesDate) lastmod.set(`${SITE_URL}/teardown/`, servicesDate);
 
 // Founders, Companies and Archive are empty (and noindex) until an article is published, so keep them out of the sitemap.
 const hasPublishedFiles = fs

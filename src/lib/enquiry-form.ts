@@ -1,4 +1,4 @@
-// Shared behaviour of the contact, sponsorship and consultation forms (posts to /api/enquiry/).
+// Shared behaviour of the contact, sponsorship, consultation and teardown forms (posts to /api/enquiry/).
 const params = new URLSearchParams(location.search);
 const count = (event: string) => (window as unknown as { aiffTrack?: (e: string) => void }).aiffTrack?.(event);
 

@@ -1,0 +1,66 @@
+---
+// The entry offer. All copy and the price come from src/data/services.json ("teardown" and its tier).
+// There is no checkout for it: the form goes to /api/enquiry/, like the other services.
+import PageLayout from '../layouts/PageLayout.astro';
+import TeardownForm from '../components/TeardownForm.astro';
+import { SERVICES, SERVICE_TIERS, formatPrice } from '../lib/services';
+import { servicePageLd } from '../lib/schema';
+const t = SERVICES.teardown;
+const tier = SERVICE_TIERS.find((x) => x.slug === 'ai-marketing-teardown')!;
+---
+<PageLayout
+  title={t.seoTitle}
+  description={t.metaDescription}
+  label="Paid service · One-off"
+  heading={t.heading}
+  lede={t.lede}
+  adSlot={false}
+  jsonLd={servicePageLd({ name: tier.name, heading: tier.name, path: '/teardown/', description: t.metaDescription, currency: SERVICES.currency, price: tier.price, monthly: false, faq: t.faq })}
+>
+  <div class="offer not-prose">
+    <p class="display offer__price">{formatPrice(tier.price)} one-off</p>
+    <p>{t.credit}</p>
+    <a class="btn" href="#book" data-track="service_cta_click" data-track-slug={tier.slug}>Book my teardown</a>
+  </div>
+
+  <h2>We run this on our own businesses</h2>
+  {t.proof.map((x) => <p>{x}</p>)}
+
+  <h2>What you get</h2>
+  <ol>{t.includes.map((x) => <li><strong>{x.name}.</strong> {x.text}</li>)}</ol>
+
+  <h2>Honest limits</h2>
+  <ul>{t.limits.map((x) => <li>{x}</li>)}</ul>
+
+  <TeardownForm service={tier.slug} />
+
+  <h2>Questions</h2>
+  {t.faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
+
+  <p>Need more than a teardown? See <a href="/services/">all services</a>. Buying a service never buys coverage: see the <a href="/editorial-policy/">editorial policy</a>.</p>
+</PageLayout>
+
+<style>
+  .offer {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    margin-bottom: 2.5rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--manila);
+    border-radius: var(--radius);
+  }
+  .offer__price {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .offer p {
+    margin: 0;
+  }
+  /* .prose colours links like the button's background. */
+  .offer .btn,
+  .offer .btn:hover {
+    color: var(--white);
+    text-decoration: none;
+  }
+</style>
