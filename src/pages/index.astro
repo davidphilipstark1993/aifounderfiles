@@ -8,6 +8,7 @@ import SubscribeForm from '../components/SubscribeForm.astro';
 import Arrow from '../components/Arrow.astro';
 import AdSlot from '../components/AdSlot.astro';
 import ServiceCards from '../components/ServiceCards.astro';
+import StartStrip from '../components/StartStrip.astro';
 import ServicesCta from '../components/ServicesCta.astro';
 import { SERVICES } from '../lib/services';
 import { factFields, fileNumberLabel, fileUrl, getPublishedFiles, getTeaserFiles, isUpcoming } from '../lib/files';
@@ -75,7 +76,7 @@ const jsonLd = [
 <BaseLayout
   fullTitle
   title={SITE.homeTitle}
-  description={SITE.description}
+  description={SITE.homeDescription}
   jsonLd={jsonLd}
   adSlot={false}
 >
@@ -165,6 +166,8 @@ const jsonLd = [
   </section>
 
   <div id="sample" class="section--rule"><SampleIssue id="home-sample" /></div>
+
+  <StartStrip />
 
   <section class="section section--rule" aria-labelledby="services-title">
     <div class="wrap">

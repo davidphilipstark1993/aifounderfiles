@@ -1,0 +1,49 @@
+---
+// Home page strip above the offers: the three sections for readers who want to do something with a file.
+const links = [
+  { href: '/ideas/', title: 'Ideas', text: 'AI business ideas, with start-up costs and risks.' },
+  { href: '/solutions/', title: 'Workflow guides', text: 'How to automate a real job, step by step.' },
+  { href: '/services/', title: 'Services', text: 'Have us plan it or build it with you.' },
+];
+---
+<nav class="start section--rule" aria-labelledby="start-title">
+  <div class="wrap">
+    <h2 id="start-title" class="label label--signal">Put a file to work</h2>
+    <ul role="list">
+      {links.map((l) => <li><a class="display" href={l.href}>{l.title}</a><p>{l.text}</p></li>)}
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .start {
+    padding-block: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  ul {
+    display: grid;
+    gap: 1.25rem 2.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+  p {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--slate);
+  }
+  @media (min-width: 800px) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+// Three links from a Founder File to something the reader can act on (src/lib/copy-this.ts).
+import { copyThisLinks } from '../lib/copy-this';
+interface Props {
+  fileId: string;
+}
+const links = await copyThisLinks(Astro.props.fileId);
+---
+<section class="copy-this on-manila" aria-labelledby="copy-this-title">
+  <h2 id="copy-this-title" class="label label--signal">Copy this</h2>
+  <ul role="list">
+    {links.map((l) => <li><span class="label label--muted">{l.label}</span><a href={l.href}>{l.text}</a></li>)}
+  </ul>
+</section>
+
+<style>
+  .copy-this {
+    max-width: var(--measure);
+    margin: 2.5rem auto 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--manila);
+    border-radius: var(--radius);
+  }
+  ul {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    gap: 0.15rem;
+  }
+  a {
+    color: var(--ink);
+    font-size: 1.0625rem;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+</style>

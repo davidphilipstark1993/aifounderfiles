@@ -2,8 +2,8 @@
 title: "Five days in March: how Tony Dinh built TypingMind"
 headline: "How Tony Dinh built TypingMind on other people's AI in five days"
 standfirst: "A developer whose last two AI products earned about $100 between them built a better chat window in five days, charged for it once instead of monthly, and now says it brings in well over a million dollars a year. Here is what he did, why it worked, and what you can copy."
-seoTitle: "How Tony Dinh Built a Business on Other People's AI"
-metaDescription: "Five days after OpenAI opened ChatGPT to developers, Tony Dinh had TypingMind on sale. How he built, priced and grew a business on other firms' AI."
+seoTitle: "How Tony Dinh Built TypingMind on AI — Revenue, Pricing"
+metaDescription: "Tony Dinh says TypingMind made $210K+ in December 2025, his best month. How he built it in five days and priced it: a sourced case study."
 aiUseCase: "Sells TypingMind, a chat window for other companies' AI models, and builds side projects with Claude Code and Cursor."
 fileNumber: 5
 publishDate: 2026-11-15
