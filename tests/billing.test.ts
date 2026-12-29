@@ -17,20 +17,21 @@ const TERMS: ServiceTerms = { version: 'test-1', status: 'approved', approvedBy:
 
 /** A pretend Stripe: whatever is in `state` is what the API returns. */
 function fakeStripe() {
-  const state = { subs: {} as Record<string, any>, sessions: {} as Record<string, string>, invoices: {} as Record<string, string> };
+  const state = { subs: {} as Record<string, any>, sessions: {} as Record<string, string>, subSessions: {} as Record<string, any>, invoices: {} as Record<string, string> };
   const notes: string[] = [];
   const orders: any[] = [];
   const d: Deps = {
     rpc: (f, a) => h.rpc(f, a),
     stripe: async (_m, path, params: any) => {
       if (path.startsWith('subscriptions/')) return state.subs[path.slice(14)] ?? Promise.reject(new Error('no such subscription'));
+      if (path === 'checkout/sessions' && params.subscription) return { data: state.subSessions[params.subscription] ? [state.subSessions[params.subscription]] : [] };
       if (path === 'checkout/sessions') return { data: state.sessions[params.payment_intent] ? [{ id: state.sessions[params.payment_intent] }] : [] };
       if (path === 'invoice_payments') return { data: state.invoices[params.payment.payment_intent] ? [{ invoice: state.invoices[params.payment.payment_intent] }] : [] };
       throw new Error(`unexpected ${path}`);
     },
     notify: async (s) => void notes.push(s),
     fulfil: async (o) => (orders.push(o), 'delivered'),
-    serviceName: (s) => (s === 'ai-operations-audit' ? 'AI Operations Audit' : null),
+    serviceName: (s) => (({ 'ai-operations-audit': 'AI Operations Audit', 'ai-operations-retainer': 'AI Operations Retainer' }) as Record<string, string>)[String(s)] ?? null,
   };
   return { state, notes, orders, d };
 }
@@ -157,6 +158,49 @@ test('one-off services: agreements and tagged payment links are recorded once, o
   await handleStripeEvent(ev('checkout.session.completed', { id: 'cs_l', mode: 'payment', payment_status: 'paid', amount_total: 24900, currency: 'gbp', metadata: { service: 'ai-operations-audit' } }), d);
   const r = await dash();
   assert.equal(r.confirmed_revenue.service.all_time - was, 1499);
+});
+
+test('retainer bought through the Payment Link: recorded and emailed once, whichever event comes first', async () => {
+  const { state, notes, d } = fakeStripe();
+  const was = await dash();
+  const revenue = (r: any) => r.confirmed_revenue.subscription?.all_time ?? 0;
+  const session = (sid: string) => ({ id: `cs_${sid}`, mode: 'subscription', payment_status: 'paid', subscription: sid, metadata: { service: 'ai-operations-retainer' } });
+  const invoice = (sid: string, n = 1) => ({ id: `in_${sid}_${n}`, currency: 'gbp', amount_paid: 30000, parent: { subscription_details: { subscription: sid } } });
+  const joined = () => notes.filter((n) => n === 'New subscriber: AI Operations Retainer').length;
+
+  state.subs.sub_l1 = sub('sub_l1', '', { metadata: {}, status: 'incomplete' });
+  state.subSessions.sub_l1 = session('sub_l1');
+  assert.equal(await handleStripeEvent(ev('customer.subscription.created', { id: 'sub_l1' }), d), 'subscription incomplete');
+  assert.equal(joined(), 0); // not paid yet
+  state.subs.sub_l1 = sub('sub_l1', '', { metadata: {} });
+  assert.equal(await handleStripeEvent(ev('invoice.paid', invoice('sub_l1')), d), 'payment recorded');
+  assert.equal(await handleStripeEvent(ev('checkout.session.completed', session('sub_l1')), d), 'subscription recorded');
+  await handleStripeEvent(ev('invoice.paid', invoice('sub_l1')), d); // replayed
+  await handleStripeEvent(ev('invoice.paid', invoice('sub_l1', 2)), d); // renewal
+  assert.equal(joined(), 1);
+  assert.equal(notes.filter((n) => n === 'Subscription payment received').length, 2);
+  let r = await dash();
+  assert.deepEqual([r.mrr.active - was.mrr.active, revenue(r) - revenue(was)], [300, 600]);
+  assert.deepEqual(await h.one(`select agreement_id, service_slug from subscriptions where provider_ref = 'sub_l1'`), { agreement_id: null, service_slug: 'ai-operations-retainer' });
+
+  // Tagged by hand on the subscription itself, for a sale made before the link was tagged.
+  state.subs.sub_l2 = sub('sub_l2', '', { metadata: { service: 'ai-operations-retainer' } });
+  assert.equal(await handleStripeEvent(ev('customer.subscription.updated', { id: 'sub_l2' }), d), 'subscription active');
+  assert.equal(joined(), 2);
+
+  // Another business's tag, and a missing migration: the first is ignored, the second fails so that Stripe retries.
+  state.subs.sub_l3 = sub('sub_l3', '', { metadata: { service: 'somebody-else' } });
+  assert.match(await handleStripeEvent(ev('checkout.session.completed', { ...session('sub_l3'), metadata: {} }), d), /ignored/);
+  state.subs.sub_l4 = sub('sub_l4', '', { metadata: { service: 'ai-operations-retainer' } });
+  await assert.rejects(handleStripeEvent(ev('customer.subscription.created', { id: 'sub_l4' }), { ...d, rpc: async () => ({ known: false }) }), /migration 009/);
+
+  for (const sid of ['sub_l1', 'sub_l2']) {
+    state.subs[sid] = { ...state.subs[sid], status: 'canceled', ended_at: NOW };
+    await handleStripeEvent(ev('customer.subscription.deleted', { id: sid }), d);
+  }
+  r = await dash();
+  assert.equal(r.mrr.active, was.mrr.active);
+  assert.equal(notes.filter((n) => n === 'A subscription has ended').length, 2);
 });
 
 test('each Stripe event is claimed once; a failure can be retried', async () => {

@@ -89,7 +89,7 @@ This stays off until the owner has approved the service terms and connected Stri
 | Pending | expected ledger entries and commission reported by a network. Not revenue |
 | Pipeline | open leads × estimated value. A forecast, not revenue |
 
-- Stripe payments through an agreement record themselves. The two older Payment Links (Audit and Build) do so only once the owner adds metadata to them.
+- Stripe payments through an agreement record themselves. The two older Payment Links (Audit and Build) do so only once the owner adds metadata to them. So does the Retainer's link: each new subscriber then sends an email, and counts in MRR.
 - Enter everything else by hand with evidence (`POST /api/ops/revenue/`). `subscription` can't be typed in by hand, so MRR always comes from Stripe.
 - Every month, compare the confirmed figures with Stripe and the bank.
 - The weekly summary is saved every Monday at about 06:00 UTC. A figure we can't read says "unavailable". Never replace that with a guess.

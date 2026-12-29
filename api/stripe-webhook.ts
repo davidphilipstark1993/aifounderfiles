@@ -1,6 +1,6 @@
 // POST /api/stripe-webhook/: subscriptions, one-off services, product orders, refunds and disputes.
 // The signature is checked on the raw body before anything else. Each event id is handled once (stripe_events).
-// Needs STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET and migration 008; without them it answers 503 and Stripe retries.
+// Needs STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET and migration 008 (009 for Payment Link subscriptions); without them it answers an error and Stripe retries.
 // Turning the service_billing flag off stops NEW checkouts only: events for existing customers are always processed.
 import { adminClient } from '../lib/newsletter/supabase.js';
 import { env } from '../lib/newsletter/env.js';
