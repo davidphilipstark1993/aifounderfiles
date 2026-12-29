@@ -3,7 +3,7 @@
 // event, so events arriving out of order still end in the right state.
 //
 // The Stripe account may be shared with David's other businesses. An event is ours only if it leads to one of our
-// agreements, products or ledger entries; anything else is acknowledged and ignored.
+// agreements, services (metadata service=<slug>), products or ledger entries; anything else is acknowledged and ignored.
 import type { StripeCall, StripeObject } from './stripe.js';
 import { parseStripe, type PaidOrder } from '../products/webhooks.js';
 
@@ -70,7 +70,32 @@ export function subscriptionRow(sub: StripeObject): Record<string, unknown> {
   };
 }
 
-const syncSubscription = async (d: Deps, id: string) => (await d.rpc('upsert_subscription', { p: subscriptionRow(await d.stripe('GET', `subscriptions/${id}`)) })) as { known: boolean; status?: string; previous?: string | null };
+type Synced = { known: boolean; status?: string; previous?: string | null; service?: string | null };
+
+/**
+ * Saves a subscription's current state if it is ours: through an agreement, or because it was bought through a Payment
+ * Link tagged with metadata service=<slug>. Stripe copies a link's metadata to the checkout session, not to the
+ * subscription, so the session is looked up when needed. A tag on the subscription itself works too.
+ */
+async function syncSubscription(d: Deps, id: string): Promise<Synced> {
+  const sub = await d.stripe('GET', `subscriptions/${id}`);
+  const row = subscriptionRow(sub);
+  let r = (await d.rpc('upsert_subscription', { p: row })) as Synced;
+  if (!r.known && !row.agreement_id) {
+    const ours = (slug: unknown) => (d.serviceName(slug) ? (slug as string) : null);
+    const slug = ours(sub.metadata?.service) ?? ours((await d.stripe('GET', 'checkout/sessions', { subscription: id, limit: 1 })).data?.[0]?.metadata?.service);
+    if (slug) {
+      r = (await d.rpc('upsert_subscription', { p: { ...row, service_slug: slug } })) as Synced;
+      // Fail, so that Stripe retries, rather than lose a paying customer.
+      if (!r.known) throw new Error('payment-link subscription not saved: is migration 009 applied?');
+    }
+  }
+  const started = r.status === 'active' || r.status === 'trialing';
+  if (r.service && started && (!r.previous || r.previous === 'incomplete')) {
+    await d.notify(`New subscriber: ${d.serviceName(r.service) ?? r.service}`, `${Number(row.monthly_amount).toFixed(2)} ${row.currency} a month${row.livemode ? '' : ' (TEST MODE)'}, bought through the Payment Link.\nSubscription: ${id}\nThe buyer’s details are in Stripe.\nNext: add them as a lead at stage “won” and confirm the scope in writing before starting work.`);
+  }
+  return r;
+}
 
 const invoiceSubscription = (inv: StripeObject) => idOf(inv.parent?.subscription_details?.subscription ?? inv.subscription);
 
@@ -101,6 +126,10 @@ export async function handleStripeEvent(event: StripeObject, d: Deps): Promise<s
         const added = await d.rpc('record_stripe_revenue', { p_stream: 'service', p_ref: o.id, p_description: d.serviceName(o.metadata?.service) ?? 'Service', p_amount: major(o.amount_total), p_currency: String(o.currency).toUpperCase(), p_date: day(event.created), p_livemode: live });
         if (added) await d.notify('Payment received for a service', `A service agreement was paid: ${major(o.amount_total).toFixed(2)} ${String(o.currency).toUpperCase()}.\nAgreement: ${agreement}\nNext: send the intake (see docs/GROK-HANDOVER.md, Onboarding).`);
         return 'one-off service recorded';
+      }
+      if (o.mode === 'subscription') {
+        const sub = idOf(o.subscription);
+        return sub && (await syncSubscription(d, sub)).known ? 'subscription recorded' : 'ignored: not ours';
       }
       // A Payment Link for one of our services, tagged in Stripe with metadata service=<slug>.
       const name = o.mode === 'payment' ? d.serviceName(o.metadata?.service) : null;
