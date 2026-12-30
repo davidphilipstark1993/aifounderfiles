@@ -1,0 +1,42 @@
+---
+// The free AI time audit form → /api/enquiry/ (which also opens a lead in the CRM). `form` tells the server which rules apply.
+// The countries are read from lib/ops/enquiry.ts, which refuses anything else.
+import { SITE } from '../lib/site';
+import { AUDIT_COUNTRIES } from '../../lib/ops/enquiry';
+---
+<section class="enquiry" aria-labelledby="time-audit-title">
+  <h2 id="time-audit-title">Tell us about your admin</h2>
+  <noscript><p>This form needs JavaScript. You can email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> instead.</p></noscript>
+  <form class="enquiry__form" data-enquiry="time-audit" data-success="Thanks. We’ll email you the three jobs we’d automate first within 48 hours." hidden>
+    <input type="hidden" name="type" value="general" />
+    <input type="hidden" name="form" value="time-audit" />
+    <input type="hidden" name="started" />
+    <label>Your name <input type="text" name="name" autocomplete="name" maxlength="100" required /></label>
+    <label>Business name <input type="text" name="company" autocomplete="organization" maxlength="150" required /></label>
+    <label>Website (optional) <input type="text" name="site" inputmode="url" autocomplete="url" maxlength="200" pattern="\S+\.\S+" title="A web address, such as example.co.uk" placeholder="example.co.uk" /></label>
+    <label>Country
+      <select name="market" autocomplete="country-name" required><option value="">Choose a country</option>{AUDIT_COUNTRIES.map((c) => <option value={c}>{c}</option>)}</select>
+    </label>
+    <label>What admin eats most of your time? <textarea name="processes" rows="4" maxlength="2000" required></textarea></label>
+    <label>What tools do you use? (optional) <textarea name="software" rows="2" maxlength="1000" placeholder="For example: Gmail, Xero, a booking app, spreadsheets"></textarea></label>
+    <label>Email <input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+    <div class="enquiry__hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <p class="label label--muted">Please don’t include passwords or your customers’ personal details. We use your answers to reply and to suggest what to automate. See the <a href="/privacy/">privacy policy</a>.</p>
+    <button class="btn" type="submit">Send my free audit request</button>
+    <p class="enquiry__msg" data-msg role="status"></p>
+  </form>
+</section>
+
+<script>
+  import '../lib/enquiry-form';
+</script>
+
+<style>
+  .enquiry h2 { margin-bottom: 1rem; }
+  .enquiry__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; max-width: 38rem; }
+  .enquiry__form label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; font-weight: 600; }
+  .enquiry__form input, .enquiry__form select, .enquiry__form textarea { width: 100%; min-width: 0; font: inherit; font-weight: 400; min-height: 2.75rem; padding: 0.6rem 0.7rem; border: 1px solid var(--graphite); border-radius: var(--radius); background: var(--white); color: var(--ink); }
+  .enquiry__form .btn { justify-self: start; }
+  .enquiry__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .enquiry__msg:empty { display: none; }
+</style>

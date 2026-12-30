@@ -3,7 +3,7 @@ import { fileUrl, getPublishedFiles } from '../lib/files';
 import { blogUrl, getPublishedPosts } from '../lib/blog';
 import { SITE } from '../lib/site';
 import { entityUrl, getLive } from '../lib/entities';
-import { SERVICE_TIERS, formatPrice } from '../lib/services';
+import { SERVICES, SERVICE_TIERS, formatPrice } from '../lib/services';
 import { OTHER_SITES } from '../lib/other-sites';
 
 export async function GET() {
@@ -26,6 +26,8 @@ export async function GET() {
     `- [Companies](${abs('/companies/')}): the businesses behind each file`,
     `- [Blog](${abs('/blog/')}): shorter analysis`,
     `- [Services](${abs('/services/')}): paid AI operations services for founders and small businesses: ${SERVICE_TIERS.map((t) => `${t.name} (${t.from ? 'from ' : ''}${formatPrice(t.price)}, ${t.priceNote})`).join('; ')}`,
+    `- [Free AI time audit](${abs('/services/ai-time-audit/')}): tell us what admin takes your time and get an emailed list of the three jobs to automate first`,
+    `- [AI for letting agents](${abs('/ai-for-letting-agents/')}) and [AI for trades](${abs('/ai-for-trades/')}): the Founding Client offer for those businesses. ${SERVICES.foundingClient.price}`,
     `- [AI Marketing Teardown](${abs('/teardown/')}): paid one-off written review of a business’s AI-search visibility, competitors and lead gaps, with five ranked fixes`,
     `- [Proof](${abs('/proof/')}): dated figures from businesses owned by the same owner as this site, including the £0s`,
     `- [AI Operations Retainer](${abs('/services/ai-operations-management/')}): paid monthly service that monitors, fixes and improves a small business’s AI workflows after an Audit or Build`,

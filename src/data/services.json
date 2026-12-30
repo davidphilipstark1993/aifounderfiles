@@ -2,12 +2,35 @@
   "currency": "GBP",
   "directCheckout": false,
   "page": {
-    "seoTitle": "AI Operations Services for Founders",
-    "metaDescription": "AI operations services for solo founders and small businesses: an audit, a workflow build, a partnership or ongoing monthly support, all priced.",
+    "seoTitle": "AI Admin Automation for Small Businesses",
+    "metaDescription": "We build an AI workflow for your most annoying admin job and run it for you: free setup, then £300 a month. One-off audits and builds are priced too.",
     "label": "Services",
-    "heading": "Put AI to work in your business",
-    "lede": "For solo founders and small businesses that want to know where AI is worth using, and want it working. Choose a written plan, a set of working workflows, a full operating setup, or ongoing monthly support after an Audit or Build.",
-    "tiersHeading": "Five ways to work with us"
+    "heading": "Hand your admin to AI, and have us run it",
+    "lede": "For small businesses losing hours to the same admin every week. Start with a free AI time audit: we email you the three jobs we’d automate first. If you want one of them built and run for you, become a Founding Client. If you’d rather buy a one-off plan or build, those are here too.",
+    "tiersHeading": "Other ways to work with us"
+  },
+  "foundingClient": {
+    "_comment": "spotsTaken is updated by hand when a client takes a spot. The site shows spotsTotal minus spotsTaken and nothing else.",
+    "spotsTotal": 5,
+    "spotsTaken": 0,
+    "label": "Founding Client · 5 spots only",
+    "heading": "Get your most annoying admin job handled by AI, with setup free.",
+    "lede": "We find the single most annoying admin job in your business, such as quote requests, tenant enquiries or booking follow-ups, build an AI workflow that handles it, and run it for you.",
+    "price": "Free setup (normally £1,250), then £300 a month. 3-month minimum, then rolling monthly.",
+    "vat": "We are not VAT-registered, so there is no VAT to add.",
+    "includes": [
+      "We find the one admin job that takes most of your time",
+      "We build an AI workflow (n8n or Make) that handles it",
+      "We run it for you: monitoring, fixes and upkeep"
+    ],
+    "guarantee": "If it isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow.",
+    "bonuses": [
+      "Free AI Operations Audit (normally £249)",
+      "One new workflow added every month",
+      "A feature as a case study in the AI Founder Files newsletter, only if you want it and agree in writing"
+    ],
+    "scarcity": "5 Founding Client spots. We build and run each workflow ourselves, so we only take on a few at a time.",
+    "button": "Get my free AI time audit"
   },
   "home": {
     "heading": "AI operations services",
@@ -126,38 +149,54 @@
   ],
   "steps": [
     {
-      "title": "Tell us what you run",
-      "text": "Fill in the short consultation form: your software, the work that repeats and what you want to change. It’s free, and it doesn’t commit you to anything."
+      "title": "Get your free AI time audit",
+      "text": "Fill in a short form about the admin that eats your time. Within 48 hours we email you the three jobs we’d automate first. No call, and you keep the list either way."
     },
     {
       "title": "Agree the scope",
-      "text": "We write down what we’ll do, what it costs and the terms. For the Audit, Build and Partnership, you pay only after you have read and accepted them. You can book the Retainer online, and it starts once the scope is confirmed in writing."
+      "text": "If you want to go ahead, we write down which job we’ll automate, what it costs and the terms. Founding Clients pay only after agreeing them. The same goes for the Audit, Build and Partnership. The Retainer can be booked online, and starts once the scope is confirmed in writing."
     },
     {
-      "title": "Get the work",
-      "text": "You complete the intake, then get the written plan, the working workflows, the full setup or the monthly service you chose."
+      "title": "We build it and run it",
+      "text": "For Founding Clients, we build the workflow, then monitor it, fix it and keep it up to date. If you chose another service, you complete the intake, then get the plan, workflows, setup or monthly support you picked."
     }
   ],
   "faq": [
     {
+      "q": "How does the Founding Client guarantee work?",
+      "a": "If the workflow isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow. Before we start, we agree with you in writing how long the job takes now and how we’ll measure the time saved."
+    },
+    {
+      "q": "Is there a minimum term?",
+      "a": "For Founding Clients, yes: three months at £300 a month, then it rolls monthly. Setup is free. The separate AI Operations Retainer has no minimum."
+    },
+    {
+      "q": "Do I have to get on a call?",
+      "a": "No. You fill in the form and we reply by email. We can agree the scope by email too."
+    },
+    {
+      "q": "Is the case study bonus editorial coverage?",
+      "a": "No. It is optional, and we only run it if you want it and agree in writing. It would be labelled as a paying client’s story and kept separate from our Founder Files."
+    },
+    {
       "q": "What is in scope?",
-      "a": "The items listed under each service. The Audit is a review and a written plan, and we don’t build anything as part of it. The Build covers up to three workflows, and the Partnership covers up to eight. The Retainer covers the workflows we built or reviewed, plus one new small automation each month. If you need something that isn’t listed, ask before you book."
+      "a": "For Founding Clients, one admin job to start with, agreed in writing, plus one new workflow each month. For everything else, the items listed under each service. The Audit is a review and a written plan, and we don’t build anything as part of it. The Build covers up to three workflows, and the Partnership covers up to eight. The Retainer covers the workflows we built or reviewed, plus one new small automation each month. If you need something that isn’t listed, ask before you book."
     },
     {
       "q": "How long does it take?",
-      "a": "The Audit is delivered within 7 days of the intake being complete, and the Build within 14 days. The Partnership runs for three months, and the Retainer runs month to month. The intake is complete when we have the information we asked you for."
+      "a": "The free AI time audit reaches you within 48 hours. For Founding Clients, we agree the build date in writing with the scope. The Audit is delivered within 7 days of the intake being complete, and the Build within 14 days. The Partnership runs for three months, and the Retainer runs month to month. The intake is complete when we have the information we asked you for."
     },
     {
       "q": "What do you need from me?",
-      "a": "A list of the tools you use, a description of your weekly workflows, and someone who can answer questions and make decisions. For the Build, the Partnership and the Retainer we also need access to the accounts the workflows run on."
+      "a": "A list of the tools you use, a description of your weekly workflows, and someone who can answer questions and make decisions. For the Founding Client offer, the Build, the Partnership and the Retainer we also need access to the accounts the workflows run on."
     },
     {
       "q": "Can I get a refund?",
-      "a": "For the Audit, the Build and the Partnership, we confirm the refund terms in writing, together with the scope, before you pay anything. The Retainer can be booked online, so if you want its terms in writing first, contact us before you book. Your statutory rights are not affected."
+      "a": "Founding Clients are covered by the 30-day guarantee above. For the Audit, the Build and the Partnership, we confirm the refund terms in writing, together with the scope, before you pay anything. The Retainer can be booked online, so if you want its terms in writing first, contact us before you book. Your statutory rights are not affected."
     },
     {
       "q": "Are the tools included in the price?",
-      "a": "No. You pay for your own third-party tool and software subscriptions directly. Our fee covers only the audit, build, partnership or retainer work."
+      "a": "No. You pay for your own third-party tool and software subscriptions directly. Our fee covers only our own work."
     },
     {
       "q": "Does buying a service get my business covered?",

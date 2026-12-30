@@ -42,7 +42,7 @@ export async function POST(request: Request): Promise<Response> {
     if (leadError) console.error('enquiry: saved, but no lead was created:', leadError.message);
   }
   await notifyAdmin(
-    check.service ? `New service enquiry: ${check.service}` : `New ${e.type} enquiry`,
+    check.subject ?? (check.service ? `New service enquiry: ${check.service}` : `New ${e.type} enquiry`),
     `Type: ${e.type}\nName: ${e.name}\nEmail: ${e.email}\nCompany: ${e.company ?? '-'}\n\n${e.message}\n\nReply by email. Status is tracked in the enquiries table (/admin/).`,
   );
   return done();

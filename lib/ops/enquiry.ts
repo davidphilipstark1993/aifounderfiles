@@ -37,6 +37,9 @@ export function qualificationOf(raw: Record<string, unknown>): { data: Record<st
   return { data, lines };
 }
 
+/** The free AI time audit form's countries. The answer is kept as the lead's `market`. */
+export const AUDIT_COUNTRIES = ['United Kingdom', 'Ireland', 'United States', 'Australia', 'Other'] as const;
+
 /** Where the enquiry came from: a site path, plus an optional campaign tag. Nothing else is kept. */
 export function enquirySource(raw: Record<string, unknown>): string {
   const page = typeof raw.page === 'string' && /^\/[a-z0-9\-/]{0,150}$/.test(raw.page) ? raw.page : '/contact/';
@@ -55,7 +58,7 @@ export function websiteOf(v: unknown): string | null {
   }
 }
 
-export type EnquiryCheck = { ok: true; value: EnquiryInput; service?: string; lead?: Record<string, unknown> } | { ok: false; spam: true } | { ok: false; spam: false; error: string };
+export type EnquiryCheck = { ok: true; value: EnquiryInput; service?: string; subject?: string; lead?: Record<string, unknown> } | { ok: false; spam: true } | { ok: false; spam: false; error: string };
 
 export function checkEnquiry(raw: Record<string, unknown>, now = Date.now()): EnquiryCheck {
   const str = (k: string) => (typeof raw[k] === 'string' ? (raw[k] as string).trim() : '');
@@ -74,6 +77,7 @@ export function checkEnquiry(raw: Record<string, unknown>, now = Date.now()): En
   if (!name || name.length > 100) return { ok: false, spam: false, error: 'Please give your name (up to 100 characters).' };
   if (!EMAIL_RE.test(email) || email.length > 254) return { ok: false, spam: false, error: 'Please give a valid email address so we can reply.' };
   if (company.length > 150) return { ok: false, spam: false, error: 'Company name is too long.' };
+  if (str('form') === 'time-audit') return checkTimeAudit({ name, email, company, siteUrl, qual: qual.data, source: enquirySource(raw) });
   if (message.length < 20 || message.length > 5000) return { ok: false, spam: false, error: 'Please write a message of 20 to 5,000 characters.' };
   // A chosen service goes at the top of the stored message, so it shows in /admin/, the Ops API and the email
   // without a new database column. Unknown slugs are ignored.
@@ -81,4 +85,29 @@ export function checkEnquiry(raw: Record<string, unknown>, now = Date.now()): En
   const wantsHelp = service || qual.lines.length > 0;
   const lead = wantsHelp ? { name, email, company, website: siteUrl, source: enquirySource(raw), service_slug: service?.slug ?? '', qualification: qual.data } : undefined;
   return { ok: true, value: { type, name, email, company: company || null, message: service ? `Service: ${service.name}\n\n${message}` : message }, ...(service ? { service: service.name } : {}), ...(lead ? { lead } : {}) };
+}
+
+/** The free AI time audit: its own required answers, and labels that read well in the admin email. Always a lead. */
+function checkTimeAudit(a: { name: string; email: string; company: string; siteUrl: string | null; qual: Record<string, string>; source: string }): EnquiryCheck {
+  const no = (error: string): EnquiryCheck => ({ ok: false, spam: false, error });
+  const { market, processes, software } = a.qual;
+  if (!a.company) return no('Please give your business name.');
+  if (!(AUDIT_COUNTRIES as readonly string[]).includes(market)) return no('Please choose your country.');
+  if (!processes) return no('Please tell us what admin eats most of your time.');
+  const message = [
+    'AI time audit request',
+    '',
+    `Country: ${market}`,
+    `Website: ${a.siteUrl ?? '-'}`,
+    `What admin eats most of your time: ${processes}`,
+    `Tools used: ${software ?? '-'}`,
+    `Came from: ${a.source.replace('website:', '')}`,
+  ].join('\n');
+  const qualification = { market, processes, ...(software ? { software } : {}) };
+  return {
+    ok: true,
+    subject: 'New AI time audit request',
+    value: { type: 'general', name: a.name, email: a.email, company: a.company, message },
+    lead: { name: a.name, email: a.email, company: a.company, website: a.siteUrl, source: a.source, service_slug: '', qualification },
+  };
 }

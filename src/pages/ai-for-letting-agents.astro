@@ -1,0 +1,47 @@
+---
+// Landing page for the Founding Client offer. The jobs below are examples of what could be automated, never results.
+import PageLayout from '../layouts/PageLayout.astro';
+import FoundingOffer from '../components/FoundingOffer.astro';
+import { auditUrl } from '../lib/founding-client';
+import { servicePageLd } from '../lib/schema';
+import { SERVICES, SERVICE_TIERS } from '../lib/services';
+const path = '/ai-for-letting-agents/';
+const description = 'AI for letting agents: have tenant enquiries, repair reports or viewing bookings handled by a workflow we build and run. Free setup, then £300 a month.';
+const monthly = SERVICE_TIERS.find((t) => t.slug === 'ai-operations-retainer')!.price;
+const faq = [
+  { q: 'Would it reply to tenants without us seeing it?', a: 'Only if you want it to. You decide which messages can go out by themselves and which wait for someone in the office to approve. Anything about safety, money or a dispute should go to a person.' },
+  { q: 'Does it replace our property management software?', a: 'No. The aim is to work around the software and inbox you already use. Tell us what you use in the audit form, and we’ll say if it can’t be connected.' },
+  { q: 'Can it decide who gets a tenancy?', a: 'No. It can chase missing documents and tell you when an application is complete. Choosing a tenant stays with you.' },
+];
+---
+<PageLayout
+  title="AI for Letting Agents: Admin Handled for You"
+  description={description}
+  label="For letting and estate agents"
+  heading="AI for letting agents: one admin job off your desk"
+  lede="For letting agents, estate agents and property managers whose day disappears into tenant messages, repair reports and viewing diaries. We automate one of those jobs and run it for you."
+  adSlot={false}
+  jsonLd={servicePageLd({ name: 'AI admin workflows for letting agents', heading: 'AI for letting agents', path, description, currency: SERVICES.currency, price: monthly, monthly: true, faq })}
+>
+  <h2>Where the time goes in a lettings office</h2>
+  <p>These are examples of admin that could be automated. They aren’t results, and yours may be different.</p>
+  <ul>
+    <li><strong>Tenant and landlord enquiries.</strong> The same questions arrive by email and web form all day. A workflow could sort them by property, draft an answer from your own notes and pass on anything unusual.</li>
+    <li><strong>Repair reports.</strong> “The boiler’s broken” isn’t enough to send anyone out. It could ask for the address, photos and access times, flag anything urgent to a person, and prepare the job for your contractor.</li>
+    <li><strong>Viewing bookings.</strong> It could offer the slots you’ve set, confirm the one chosen, remind the applicant and note who cancelled.</li>
+    <li><strong>Application chasing.</strong> It could check which references and documents are still missing, ask for them politely, and tell you when a file is ready to review.</li>
+  </ul>
+
+  <FoundingOffer id="offer" from="letting-agents" heading="One lettings job, built and run for you" />
+
+  <h2>How the free AI time audit works</h2>
+  <ol>
+    <li>You <a href={auditUrl('letting-agents')}>fill in a short form</a>: your agency, the tools you use and the admin that swallows the most hours.</li>
+    <li>Within 48 hours we email you the three jobs we’d automate first in your office.</li>
+    <li>You keep that list whether or not you work with us. There’s no call to sit through.</li>
+  </ol>
+
+  <h2>Questions from agents</h2>
+  {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
+  <p>More on scope, refunds and tools is on the <a href="/services/">services page</a>. Look after repairs rather than tenancies? See <a href="/ai-for-trades/">AI for trades</a>.</p>
+</PageLayout>

@@ -1,0 +1,96 @@
+---
+// The Founding Client offer panel: /services/ (full copy) and the trade landing pages (their own heading, no lede).
+// Its button goes to the free audit form, never to Stripe: the £300/month link is sent after the audit and an agreed scope.
+import { FOUNDING, auditUrl, spotsStatus } from '../lib/founding-client';
+interface Props {
+  id: string;
+  /** Recorded as the lead's source. */
+  from?: string;
+  /** Replaces the standard heading and drops the lede. */
+  heading?: string;
+}
+const { id, from, heading } = Astro.props;
+const spots = spotsStatus();
+---
+<section class="founding" id={id} aria-labelledby={`${id}-title`}>
+  <p class="label founding__label">{FOUNDING.label}</p>
+  <h2 id={`${id}-title`} class="display founding__title">{heading ?? FOUNDING.heading}</h2>
+  {!heading && <p class="founding__lede">{FOUNDING.lede}</p>}
+  <p class="founding__price"><strong>{FOUNDING.price}</strong> {FOUNDING.vat}</p>
+  <div class="founding__cols">
+    <div>
+      <h3 class="label">What’s included</h3>
+      <ul>{FOUNDING.includes.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <div>
+      <h3 class="label">Bonuses</h3>
+      <ul>{FOUNDING.bonuses.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </div>
+  <p class="founding__guarantee"><strong>Our guarantee.</strong> {FOUNDING.guarantee}</p>
+  <p>{FOUNDING.scarcity} <strong>{spots.text}.</strong></p>
+  <a class="btn founding__btn" href={auditUrl(from)}>{spots.button}</a>
+</section>
+
+<style>
+  .founding {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+    padding: clamp(1.25rem, 3.5vw, 2.5rem);
+    background: var(--manila);
+    border-radius: var(--radius);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    scroll-margin-top: 1rem;
+  }
+  .founding p,
+  .founding h2,
+  .founding h3,
+  .founding ul {
+    margin: 0;
+  }
+  .founding p {
+    max-width: 62ch;
+  }
+  .founding__label {
+    font-weight: 700;
+  }
+  .founding .founding__title {
+    max-width: 22ch;
+    font-size: clamp(1.875rem, 4.6vw, 3rem);
+  }
+  .founding .founding__lede {
+    font-size: 1.25rem;
+  }
+  .founding__cols {
+    display: grid;
+    gap: 1.25rem 2.5rem;
+    width: 100%;
+  }
+  .founding ul {
+    margin-top: 0.5rem;
+    padding-left: 1.2em;
+  }
+  .founding li + li {
+    margin-top: 0.4rem;
+  }
+  .founding li::marker {
+    color: var(--signal);
+  }
+  .founding .founding__guarantee {
+    padding-left: 1rem;
+    border-left: 3px solid var(--signal);
+  }
+  /* .prose colours links like the button's background. */
+  .founding .founding__btn,
+  .founding .founding__btn:hover {
+    color: var(--white);
+    text-decoration: none;
+  }
+  @media (min-width: 800px) {
+    .founding__cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

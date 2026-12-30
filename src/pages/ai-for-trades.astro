@@ -1,0 +1,47 @@
+---
+// Landing page for the Founding Client offer. The jobs below are examples of what could be automated, never results.
+import PageLayout from '../layouts/PageLayout.astro';
+import FoundingOffer from '../components/FoundingOffer.astro';
+import { auditUrl } from '../lib/founding-client';
+import { servicePageLd } from '../lib/schema';
+import { SERVICES, SERVICE_TIERS } from '../lib/services';
+const path = '/ai-for-trades/';
+const description = 'AI for plumbers, electricians, roofers and heating engineers: quote requests, job photos and follow-ups handled for you. Free setup, then £300 a month.';
+const monthly = SERVICE_TIERS.find((t) => t.slug === 'ai-operations-retainer')!.price;
+const faq = [
+  { q: 'Will it price jobs for me?', a: 'No. It can gather what you need to price a job and put it in one place. The figure on the quote is yours.' },
+  { q: 'I run everything from my phone. Is that a problem?', a: 'It shouldn’t be. Say so in the form, and list what you use, even if it’s just texts, email and a paper diary. If a job can’t sensibly be automated with that, we’ll tell you.' },
+  { q: 'What about emergency call-outs?', a: 'Those should reach you directly. A workflow can spot words such as “leak” or “no heating” and alert you, but we wouldn’t have it handle an emergency by itself.' },
+];
+---
+<PageLayout
+  title="AI for Trades: Quotes and Follow-Ups Handled"
+  description={description}
+  label="For trades and property maintenance"
+  heading="AI for trades: the paperwork done while you’re on the tools"
+  lede="For plumbers, electricians, roofers, heating engineers and maintenance firms who do the real work all day, then the quotes and messages all evening. Pick the worst bit. We’ll automate it and keep it running."
+  adSlot={false}
+  jsonLd={servicePageLd({ name: 'AI admin workflows for trades', heading: 'AI for trades', path, description, currency: SERVICES.currency, price: monthly, monthly: true, faq })}
+>
+  <h2>Evening admin a workflow could take on</h2>
+  <p>Treat this as a list of ideas. We’re not claiming results from any of them, and your own worst job might not be here.</p>
+  <ul>
+    <li><strong>Quote requests.</strong> Someone messages while you’re up a ladder. They could get a reply straight away saying you’ve got it and what you need to know, instead of silence until eight at night.</li>
+    <li><strong>Job details and photos.</strong> Postcode, make of boiler, a picture of the consumer unit, where to park. It could collect the lot before you visit, so fewer trips are wasted.</li>
+    <li><strong>Booking.</strong> Customers could choose from the days you’ve left open, then get a reminder the day before.</li>
+    <li><strong>Follow-ups.</strong> Quotes go out and nobody chases them. It could send a friendly nudge after a few days, and stop as soon as the customer answers.</li>
+  </ul>
+
+  <FoundingOffer id="offer" from="trades" heading="Your worst admin job, off your hands" />
+
+  <h2>Start with the free AI time audit</h2>
+  <ol>
+    <li>Tell us your trade, your tools and what keeps you at the kitchen table. <a href={auditUrl('trades')}>The form</a> is short.</li>
+    <li>We write back inside 48 hours with three jobs worth automating, in the order we’d tackle them.</li>
+    <li>Use the list yourself, hand it to someone else or ask us to build one. Nobody will ring you.</li>
+  </ol>
+
+  <h2>Straight answers</h2>
+  {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
+  <p>Prices for one-off work are on the <a href="/services/">services page</a>. If you manage rentals as well, read <a href="/ai-for-letting-agents/">AI for letting agents</a>.</p>
+</PageLayout>

@@ -3,6 +3,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import NewsletterBand from '../components/NewsletterBand.astro';
 import WhoIsBehind from '../components/WhoIsBehind.astro';
+import FoundingOffer from '../components/FoundingOffer.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import { SERVICES, SERVICE_TIERS } from '../lib/services';
 import { servicesLd } from '../lib/schema';
@@ -17,7 +18,10 @@ const { page, steps, faq, currency } = SERVICES;
   prose={false}
   jsonLd={servicesLd({ name: page.seoTitle, path: '/services/', description: page.metaDescription, currency, tiers: SERVICE_TIERS, faq })}
 >
-  <section aria-labelledby="tiers-title">
+  <FoundingOffer id="founding-client" from="services" />
+  <p class="for-you">See what this could look like for <a href="/ai-for-letting-agents/">letting agents</a> or for <a href="/ai-for-trades/">trades and property maintenance firms</a>, or go straight to the <a href="/services/ai-time-audit/">free AI time audit</a>.</p>
+
+  <section class="block" aria-labelledby="tiers-title">
     <div class="section-head"><h2 id="tiers-title">{page.tiersHeading}</h2></div>
     <ServiceCards />
   </section>
@@ -57,6 +61,16 @@ const { page, steps, faq, currency } = SERVICES;
 </PageLayout>
 
 <style>
+  .for-you {
+    margin-top: 1.25rem;
+    font-size: 1.0625rem;
+  }
+  .for-you a {
+    color: var(--ink);
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
   .block {
     margin-top: clamp(3rem, 7vw, 4.5rem);
   }

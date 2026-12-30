@@ -1,4 +1,4 @@
-// Shared behaviour of the contact, sponsorship, consultation and teardown forms (posts to /api/enquiry/).
+// Shared behaviour of the contact, sponsorship, consultation, teardown and AI time audit forms (posts to /api/enquiry/).
 const params = new URLSearchParams(location.search);
 const count = (event: string) => (window as unknown as { aiffTrack?: (e: string) => void }).aiffTrack?.(event);
 
@@ -22,7 +22,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-enquiry
       const res = await fetch('/api/enquiry/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && data.ok) {
-        msg.textContent = 'Thanks: we’ve got your message and will reply by email.';
+        msg.textContent = form.dataset.success ?? 'Thanks: we’ve got your message and will reply by email.';
         if (form.dataset.enquiry === 'consultation') count('consultation_submit');
         form.reset();
         field('started')!.value = String(Date.now());
