@@ -27,7 +27,7 @@ test('time audit: each required answer is checked, and short answers are fine', 
 
 test('time audit: the endpoint stores the answers, opens a lead with the country and emails the admins', async () => {
   const h = await migratedDb();
-  const { mails, restore } = stubEnquiryServices(h);
+  const { mails, sendgrid, restore } = stubEnquiryServices(h);
   try {
     const post = (body: unknown) => POST(new Request('https://x.test/api/enquiry/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }));
     assert.equal((await post(audit({ market: '' }))).status, 400);
@@ -42,6 +42,18 @@ test('time audit: the endpoint stores the answers, opens a lead with the country
     assert.equal(mails.length, 1);
     assert.match(mails[0].subject, /New AI time audit request$/);
     for (const x of ['Sam Lets', 'Country: Ireland', 'Viewings', 'Gmail']) assert.ok(mails[0].text.includes(x), x);
+
+    assert.deepEqual(mails[0].to, ['admin@example.test', 'info@aifounderfiles.com']);
+    const notes = async () => (await h.db.query<{ summary: string }>(`select summary from lead_events where kind = 'note' order by at`)).rows.map((r) => r.summary);
+    assert.match((await notes())[0], /accepted by SendGrid for 2 address/);
+
+    // info@ still gets it when ADMIN_EMAILS is empty, and a refusal is recorded without losing the enquiry.
+    process.env.ADMIN_EMAILS = '';
+    sendgrid.status = 401;
+    assert.equal((await post(audit())).status, 200);
+    assert.deepEqual(mails.pop()!.to, ['info@aifounderfiles.com']);
+    assert.match((await notes())[1], /not sent: SendGrid mail\/send error 401/);
+    sendgrid.status = 202;
 
     // A plain contact message is still stored, with no lead and its own subject.
     await post({ type: 'general', name: 'Al', email: 'al@example.test', message: 'There is a typo in file 4, second line.', started: Date.now() - 10_000, page: '/contact/' });

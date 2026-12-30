@@ -11,7 +11,7 @@ export interface Deps {
   /** supabase.rpc, unwrapped: throws on error so Stripe retries. */
   rpc: (fn: string, args: Record<string, unknown>) => Promise<any>;
   stripe: StripeCall;
-  notify: (subject: string, body: string) => Promise<void>;
+  notify: (subject: string, body: string) => Promise<unknown>;
   fulfil: (order: PaidOrder, livemode: boolean) => Promise<string>;
   /** Name of a service we sell, for a Payment Link tagged with metadata service=<slug>. */
   serviceName: (slug: unknown) => string | null;
