@@ -1,0 +1,117 @@
+---
+// Case studies of the owner's own businesses. Not reviews: no ratings, testimonials or review schema here.
+// Figures are dated and come from the owner. Change a figure and its date together.
+import PageLayout from '../layouts/PageLayout.astro';
+import { simplePageLd } from '../lib/schema';
+const description = 'The AI marketing system we sell, running live across seven businesses we own — real numbers, updated monthly, including the £0s.';
+const businesses = [
+  {
+    name: 'Listen True Crime',
+    domain: 'listentruecrime.com',
+    lines: [
+      'True crime podcast directory, ~572 listings, 204 newsletter subscribers, 42% open rate.',
+      ['AI-search visibility:', 'named in 5/5 buyer prompts (29 Dec 2026 baseline), Georgia + short guides ranked 1st.'],
+      ['System in use:', 'daily social across Instagram/Facebook/X/LinkedIn, Instagram podcast discovery/outreach, 90-prospect sponsor pipeline in shared lead table.'],
+      ['Honest status:', 'sponsor revenue £0 at 28 Dec 2026. Target £1,000 MRR by 31 Mar 2027.'],
+    ],
+  },
+  {
+    name: 'East Yorkshire Renovation',
+    domain: 'eastyorkshirerenovation.com',
+    lines: [
+      'Hull renovation/damp/garage conversion firm. Lead system live Dec 2026: photo estimate form, admin tracking, automated follow-ups (dry-run).',
+      ['Pipeline:', '14 enquiries tracked, 5 sent quotes totalling £199,800 (29 Dec 2026).'],
+      ['AI-search visibility:', 'named in 6/10 buyer prompts, 1st for damp survey Hull / kitchen fitters Beverley / conservatory transformation Hull.'],
+      ['Honest status:', 'qualified enquiry value £0 on 28–30 Dec vs £7,000/week target by 31 Mar 2027.'],
+    ],
+  },
+  {
+    name: 'Soft Play Near Me',
+    domain: 'softplaynearme.co.uk',
+    lines: [
+      'UK soft play directory, ~1,701 listings, 203 towns, 192,849 search impressions/28 days (26 Dec 2026).',
+      'Hire lead-forwarding live 29 Dec 2026; 9 active hire companies at 30 Dec.',
+      ['AI-search visibility:', '1/5 buyer prompts (Manchester 1st).'],
+      ['Honest status:', '£0 MRR, 0 paying venues. Target £1,000 MRR by 31 Mar 2027.'],
+    ],
+  },
+  {
+    name: 'Hull Trades',
+    domain: 'hulltrades.co.uk',
+    lines: [
+      'Hull trades directory, 212 listings, founding Premium £29/month locked for first 25.',
+      ['AI-search visibility:', '0/5 buyer prompts at baseline — the gap the system is built to close.'],
+      ['Honest status:', '£0 MRR, 0 paying. Stretch target £3,000 MRR.'],
+    ],
+  },
+  {
+    name: 'Cleaners Hull',
+    domain: 'cleanershull.co.uk',
+    lines: [
+      'Hull cleaning company, prices from £20, 39-prospect pipeline in shared lead table, Google profile live.',
+      ['AI-search visibility:', '0/5 baseline.'],
+      ['Honest status:', 'enquiries uncounted until mailbox connected; revenue £0 known. Target 30 qualified enquiries/month by Mar 2027.'],
+    ],
+  },
+];
+---
+<PageLayout
+  title="Proof: we run it on our own businesses first"
+  description={description}
+  label="Proof"
+  heading="We don't sell theory. We run it on our own businesses."
+  lede="AI Founder Files is run by the same owner as the businesses below. Everything in our £99 teardown and £249 audit — lead enrichment, AI-search tracking, competitor spy, weekly scoreboard — runs on these sites first. Numbers are real, dated, and updated monthly. Where revenue is £0, we say £0."
+  adSlot={false}
+  jsonLd={simplePageLd({ name: 'Proof', path: '/proof/', description })}
+>
+  {businesses.map((b) => (
+    <>
+      <h2>{b.name} — <a href={`https://${b.domain}`}>{b.domain}</a></h2>
+      {b.lines.map((l) => (typeof l === 'string' ? <p>{l}</p> : <p><strong>{l[0]}</strong> {l[1]}</p>))}
+    </>
+  ))}
+
+  <aside class="offer not-prose" aria-labelledby="proof-cta">
+    <h2 id="proof-cta" class="display offer__title">Want this scoreboard for your business?</h2>
+    <p>£99 AI Marketing Teardown — AI-search score, competitor spy, lead check, 5 ranked fixes, credited against audit/build within 30 days.</p>
+    <a class="btn" href="/teardown/" data-track="service_cta_click" data-track-slug="ai-marketing-teardown">AI Marketing Teardown</a>
+    <p><a href="/services/">See all services</a></p>
+  </aside>
+
+  <p class="disclosure-note">All businesses above are owned by the same owner as AI Founder Files. Figures dated as shown; no customer reviews are presented on this page.</p>
+</PageLayout>
+
+<style>
+  /* Long domain names must wrap on phones. */
+  h2 a {
+    overflow-wrap: anywhere;
+  }
+  .offer {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    margin-block: 3rem 2rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--manila);
+    border-radius: var(--radius);
+  }
+  .offer__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .offer p {
+    margin: 0;
+  }
+  /* .prose colours links like the button's background. */
+  .offer .btn,
+  .offer .btn:hover {
+    color: var(--white);
+    text-decoration: none;
+  }
+  .disclosure-note {
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 1.0625rem;
+    color: var(--slate);
+  }
+</style>

@@ -16,6 +16,7 @@ const navItems: { label: string; href: string }[] = [
   ...SITE.nav.filter((item) => hasFiles || !needsFiles.includes(item.href)),
   ...hubs.filter((h) => h.live),
   { label: 'Services', href: '/services/' },
+  { label: 'Proof', href: '/proof/' },
 ];
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href);
@@ -82,7 +83,7 @@ const isCurrent = (href: string) => !href.includes('#') && path.startsWith(href)
     display: inline-flex;
     align-items: center;
     min-height: var(--tap);
-    padding: 0 0.7rem;
+    padding: 0 0.4rem;
     color: var(--ink);
     text-decoration: none;
     border-bottom: 2px solid transparent;
