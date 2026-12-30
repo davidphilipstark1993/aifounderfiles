@@ -1,9 +1,10 @@
-// POST /api/enquiry/ (JSON or form) → stored in `enquiries` and emailed to ADMIN_EMAILS.
+// POST /api/enquiry/ (JSON or form) → stored in `enquiries` and emailed to info@ and ADMIN_EMAILS.
+// Whether SendGrid accepted that email is written on the lead's timeline, so a failure shows in /admin/.
 // Off switch: the enquiry_form flag. Spam: honeypot, minimum time, size caps, 5 per hashed IP per hour.
 // Bots get the same success answer as people, and nothing is stored or sent for them.
 import { adminClient } from '../lib/newsletter/supabase.js';
 import { SITE_URL } from '../lib/newsletter/env.js';
-import { notifyAdmin } from '../lib/newsletter/sendgrid.js';
+import { notifyAdmin, SITE_INBOX } from '../lib/newsletter/sendgrid.js';
 import { checkEnquiry, MAX_BODY_BYTES } from '../lib/ops/enquiry.js';
 import { flagEnabled, ipHash, withinRateLimit } from '../lib/ops/privacy.js';
 
@@ -37,13 +38,20 @@ export async function POST(request: Request): Promise<Response> {
     return fail('Something went wrong. Please email us instead.', 500);
   }
   // A request for help also opens (or updates) a lead. The enquiry is already safe if this fails.
+  let leadId: string | null = null;
   if (check.lead) {
-    const { error: leadError } = await supabase.rpc('capture_lead', { p: { ...check.lead, enquiry_id: saved?.[0]?.id ?? null } });
+    const { data, error: leadError } = await supabase.rpc('capture_lead', { p: { ...check.lead, enquiry_id: saved?.[0]?.id ?? null } });
     if (leadError) console.error('enquiry: saved, but no lead was created:', leadError.message);
+    else leadId = data as string | null;
   }
-  await notifyAdmin(
+  const mail = await notifyAdmin(
     check.subject ?? (check.service ? `New service enquiry: ${check.service}` : `New ${e.type} enquiry`),
     `Type: ${e.type}\nName: ${e.name}\nEmail: ${e.email}\nCompany: ${e.company ?? '-'}\n\n${e.message}\n\nReply by email. Status is tracked in the enquiries table (/admin/).`,
+    [SITE_INBOX],
   );
+  if (leadId) {
+    const { error: noteError } = await supabase.from('lead_events').insert({ lead_id: leadId, kind: 'note', summary: `Admin email ${mail.detail}`, created_by: 'website' });
+    if (noteError) console.error('enquiry: could not record the email result:', noteError.message);
+  }
   return done();
 }

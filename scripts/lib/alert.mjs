@@ -60,6 +60,9 @@ async function email(subject, body) {
       content: [{ type: 'text/plain', value: body }],
     }),
   });
+  // Say so when SendGrid refuses it: a dropped alert email is otherwise invisible.
+  if (!res.ok) console.log(`::warning::SendGrid refused the alert email (${res.status}): ${redact(await res.text()).slice(0, 300)}`);
+  else console.log(`SendGrid accepted the alert email (message id ${res.headers?.get?.('x-message-id') ?? 'not given'}).`);
   return res.ok;
 }
 

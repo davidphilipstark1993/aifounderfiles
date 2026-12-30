@@ -125,16 +125,24 @@ export async function sendInBatches(
   return { sent, lastMessageId };
 }
 
-/** Plain-text alert to the site owner(s). Never throws: a failed alert must not mask the real result. */
-export async function notifyAdmin(subject: string, body: string): Promise<void> {
-  const to = env('ADMIN_EMAILS').split(',').map((s) => s.trim()).filter(Boolean);
+/** The site's own inbox. Enquiries always go here, whatever ADMIN_EMAILS says. */
+export const SITE_INBOX = 'info@aifounderfiles.com';
+
+/**
+ * Plain-text alert to ADMIN_EMAILS, plus any address in `also`. Never throws: a failed alert must not mask the real result.
+ * Says what happened, with no email addresses in it. "Accepted" means SendGrid took it, not that it reached the inbox.
+ */
+export async function notifyAdmin(subject: string, body: string, also: string[] = []): Promise<{ ok: boolean; detail: string }> {
+  const to = [...new Set([...env('ADMIN_EMAILS').split(','), ...also].map((s) => s.trim().toLowerCase()).filter(Boolean))];
   if (!to.length || !env('SENDGRID_API_KEY')) {
-    console.log(`[notifyAdmin skipped] ${subject}\n${body}`);
-    return;
+    console.error(`[notifyAdmin skipped] ${subject}`);
+    return { ok: false, detail: `not sent: ${to.length ? 'SENDGRID_API_KEY' : 'ADMIN_EMAILS'} is not set` };
   }
   try {
-    await sendBatch(to, { subject: `[AI Founder Files] ${subject}`, html: `<pre style="font:14px/1.5 monospace">${body.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>`, text: body }, { unsubscribe: 'none' });
+    const id = await sendBatch(to, { subject: `[AI Founder Files] ${subject}`, html: `<pre style="font:14px/1.5 monospace">${body.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>`, text: body }, { unsubscribe: 'none' });
+    return { ok: true, detail: `accepted by SendGrid for ${to.length} address(es), message id ${id || 'not given'}` };
   } catch (err) {
     console.error('notifyAdmin failed:', err);
+    return { ok: false, detail: `not sent: ${String((err as Error)?.message ?? err).replace(/\S+@\S+/g, '[address]').slice(0, 500)}` };
   }
 }
