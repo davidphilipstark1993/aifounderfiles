@@ -34,7 +34,7 @@
       fields: [['lead_id', 'Lead id'], ['kind', 'Kind', ['email', 'call', 'meeting', 'message', 'proposal', 'note']], ['direction', 'Direction', ['outbound', 'inbound', 'internal']], ['summary', 'Summary', 'long']],
     },
     agreements: {
-      label: 'Service agreements', hint: 'Write the scope, save, then “Make link”. You send the link yourself. The customer reads the terms and accepts before paying.',
+      label: 'Service agreements', hint: 'Write the scope, save, then “Make link”. You send the link yourself. The customer reads the terms and accepts before paying. Founding Client: use ai-operations-retainer, monthly, £300, onboarding fee 0 (not a £0 Build), and write the free setup, 3-month minimum and guarantee into the scope.',
       title: (r) => `${r.service_slug}: ${gbp(r.amount)}${r.billing === 'monthly' ? ' a month' : ''}`, meta: (r) => `${r.status}${r.accepted_at ? ` · accepted ${String(r.accepted_at).slice(0, 10)}` : ''} · onboarding ${gbp(r.onboarding_fee)} · lead ${r.lead_id}`, fixed: ['lead_id'],
       fields: [['lead_id', 'Lead id'], ['service_slug', 'Service', SERVICES], ['billing', 'Billing', ['one_off', 'monthly']], ['amount', 'Price (£)', 'number'], ['onboarding_fee', 'Onboarding, one-off (£)', 'number'], ['scope', 'Scope: what we will do', 'long'], ['excluded', 'Not included', 'long'], ['support_allowance', 'Support allowance (needed for monthly)', 'long']],
     },
