@@ -49,6 +49,17 @@ test('records: agreements can’t undercut the published price; database refusal
   assert.equal(dbError({ code: 'PGRST205', message: '' })[0], 503);
 });
 
+test('records: a Founding Client is one £300 retainer agreement with no setup fee', async () => {
+  const { one } = await migratedDb();
+  const lead = await one(`insert into leads (name, email, source) values ('Test', 'founding@example.test', 'test') returning id`);
+  const body = { lead_id: lead.id, service_slug: 'ai-operations-retainer', billing: 'monthly', amount: 300, onboarding_fee: 0, scope: 'Free setup of one workflow, then monitoring and fixes. Three-month minimum.', support_allowance: 'One workflow' };
+  // Stands in for Supabase: writes the row that saveRecord passes on, so the database's own rules apply too.
+  const supabase = { from: () => ({ insert: (v: Record<string, unknown>) => ({ select: async () => ({ error: null, data: [await one(`insert into service_agreements (${Object.keys(v).join(', ')}) values (${Object.keys(v).map((_, i) => `$${i + 1}`).join(', ')}) returning *`, Object.values(v))] }) }) }) };
+  const [status, saved] = await saveRecord(supabase as never, 'agreements', body, true);
+  assert.equal(status, 201, JSON.stringify(saved));
+  assert.deepEqual([Number((saved.record as any).amount), Number((saved.record as any).onboarding_fee)], [300, 0]);
+});
+
 test('records and webhook endpoints refuse anonymous callers', async () => {
   const url = 'https://x.test/api/ops/records/?type=leads';
   assert.equal((await GET(new Request(url))).status, 401);
