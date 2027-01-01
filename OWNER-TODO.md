@@ -33,7 +33,7 @@ Recommendation: show three.
 | Service | Recommendation | Why |
 |---|---|---|
 | Founding Client, £300 a month | **Keep, and lead with it** | It's how you get the first client result |
-| AI Time Audit, £249 | **Keep** | A small, clear first step |
+| AI Operations Audit, £249 | **Keep** | A small, clear first step |
 | Workflow build, from £1,250 | **Keep** | The natural next step after the audit |
 | Retainer | **Offer only after a build** | It makes little sense to a new visitor |
 | Teardown, £99 | **Take down for now** | It overlaps with the audit |

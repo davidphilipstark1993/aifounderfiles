@@ -24,7 +24,7 @@ const { Content } = await render(entry);
   adSlot={false}
   jsonLd={simplePageLd({ name: data.title, path: Astro.url.pathname, description: data.description })}
 >
-  <div class="client-story">
+  <div class="client-story prose">
     <ClientStoryLabel client={data.client} />
     <Content />
   </div>
