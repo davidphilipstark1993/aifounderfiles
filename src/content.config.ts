@@ -7,6 +7,8 @@ import { TOOL_CATEGORY_SLUGS } from './data/tool-categories';
 // Editorial-policy fields shared by every collection (master prompt §19). All optional, so existing content still builds;
 // scripts/checks/editorial.mjs decides what public content must have.
 const source = z.object({
+  // Short id for numbered citations, e.g. [^starter-story] in the text (src/lib/citations.mjs).
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).optional(),
   title: z.string(),
   url: z.url(),
   accessed: z.coerce.date().optional(),
@@ -75,6 +77,15 @@ const files = defineCollection({
       earlyRead: z.boolean().optional(),
       // Tools the file talks about, listed under "Tools in this file". Only live tools are shown.
       toolsMentioned: z.array(reference('tools')).default([]),
+      // "At a glance" box near the top. Leave out anything the sources don't say. Citation markers work here.
+      atAGlance: z
+        .object({ built: z.string(), cost: z.string().optional(), tools: z.string().optional(), firstCustomer: z.string().optional(), copy: z.string() })
+        .strict()
+        .optional(),
+      // "What you can copy": free steps a reader can do alone. Never mention our services here. **Bold** and citation markers work.
+      // Set ONLY when we interviewed the founder ourselves and hold their written consent (INTERVIEW-KIT.md). Shows a label.
+      spokeToFounder: z.object({ date: z.coerce.date(), how: z.string() }).strict().optional(),
+      copySteps: z.array(z.string()).min(3).max(7).optional(),
       ...editorial,
     }),
 });
@@ -100,6 +111,24 @@ const blog = defineCollection({
 });
 
 // ---------- Entity and directory collections (master prompt §7–§10) ----------
+// Client stories are about businesses that pay us. They are NOT editorial: separate collection, address, label and
+// colours, and .strict() stops anyone giving one a file number or founder fields. See /editorial-policy/#client-stories.
+const clientStories = defineCollection({
+  loader: glob({ pattern: ['**/*.{md,mdx}', '!**/_*'], base: './src/content/client-stories' }),
+  schema: z
+    .object({
+      title: z.string(),
+      description: z.string(),
+      client: z.string(),
+      service: z.string(),
+      /** The date the client agreed in writing to this text being published. */
+      consentDate: z.coerce.date(),
+      publishDate: z.coerce.date(),
+      draft: z.boolean().default(true),
+    })
+    .strict(),
+});
+
 const loaderFor = (dir: string) => glob({ pattern: ['**/*.{md,mdx}', '!**/_*'], base: `./src/content/${dir}` });
 const EVIDENCE = z.enum(['Confirmed', 'Company-reported', 'Independently reported', 'Estimate', 'Our view']);
 const pubStatus = z.enum(['draft', 'scheduled', 'published', 'retired']).default('draft');
@@ -268,4 +297,4 @@ const solutions = defineCollection({
   }),
 });
 
-export const collections = { files, blog, founders, companies, tools, ideas, comparisons, products, solutions };
+export const collections = { clientStories, files, blog, founders, companies, tools, ideas, comparisons, products, solutions };

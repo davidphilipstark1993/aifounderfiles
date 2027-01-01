@@ -2,6 +2,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { fileNumberLabel, fileUrl, getPublishedFiles, notAfterNow } from './files';
 import { blogUrl, getPublishedPosts } from './blog';
+import { bylineName } from './author';
 import { SITE } from './site';
 
 const escapeXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -16,7 +17,7 @@ export async function feed(context: APIContext, opts: { files: boolean; posts: b
       description: f.data.standfirst,
       pubDate: notAfterNow(f.data.publishDate),
       link: fileUrl(f),
-      customData: `<dc:creator>${escapeXml(f.data.author)}</dc:creator>`,
+      customData: `<dc:creator>${escapeXml(bylineName(f.data.author))}</dc:creator>`,
       categories: f.data.tags,
     })),
     ...posts.map((p) => ({
@@ -24,7 +25,7 @@ export async function feed(context: APIContext, opts: { files: boolean; posts: b
       description: p.data.description,
       pubDate: notAfterNow(p.data.publishDate),
       link: blogUrl(p),
-      customData: `<dc:creator>${escapeXml(p.data.author)}</dc:creator>`,
+      customData: `<dc:creator>${escapeXml(bylineName(p.data.author))}</dc:creator>`,
       categories: p.data.tags,
     })),
   ].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());

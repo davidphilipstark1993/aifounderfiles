@@ -23,9 +23,9 @@ const tier = SERVICE_TIERS.find((x) => x.slug === 'ai-marketing-teardown')!;
     <a class="btn" href="#book" data-track="service_cta_click" data-track-slug={tier.slug}>Book my teardown</a>
   </div>
 
-  <h2>We run this on our own businesses</h2>
+  <h2>Our own businesses</h2>
   {t.proof.map((x) => <p>{x}</p>)}
-  <p><a href="/proof/">See it running on our own businesses</a></p>
+  <p><a href="/proof/">See the figures and where they come from</a></p>
 
   <h2>What you get</h2>
   <ol>{t.includes.map((x) => <li><strong>{x.name}.</strong> {x.text}</li>)}</ol>

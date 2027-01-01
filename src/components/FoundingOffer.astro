@@ -1,7 +1,7 @@
 ---
 // The Founding Client offer panel: /services/ (full copy) and the trade landing pages (their own heading, no lede).
 // Its button goes to the free audit form, never to Stripe: the £300/month link is sent after the audit and an agreed scope.
-import { FOUNDING, auditUrl, spotsStatus } from '../lib/founding-client';
+import { FOUNDING, auditUrl, spotsLine, spotsStatus } from '../lib/founding-client';
 interface Props {
   id: string;
   /** Recorded as the lead's source. */
@@ -11,6 +11,7 @@ interface Props {
 }
 const { id, from, heading } = Astro.props;
 const spots = spotsStatus();
+const left = spotsLine();
 ---
 <section class="founding" id={id} aria-labelledby={`${id}-title`}>
   <p class="label founding__label">{FOUNDING.label}</p>
@@ -28,7 +29,7 @@ const spots = spotsStatus();
     </div>
   </div>
   <p class="founding__guarantee"><strong>Our guarantee.</strong> {FOUNDING.guarantee}</p>
-  <p>{FOUNDING.scarcity} <strong>{spots.text}.</strong></p>
+  <p>{FOUNDING.scarcity} {left && <strong>{left}.</strong>}</p>
   <a class="btn founding__btn" href={auditUrl(from)}>{spots.button}</a>
 </section>
 

@@ -1,0 +1,54 @@
+---
+// "At a glance" box near the top of a file (frontmatter `atAGlance`). Lines the sources don't cover are left out.
+import { citedHtml, citer } from '../lib/citations.mjs';
+interface Props {
+  glance: { built: string; cost?: string; tools?: string; firstCustomer?: string; copy: string };
+  sources: { title: string; url: string; id?: string }[];
+}
+const { glance, sources } = Astro.props;
+const cite = citer(sources, 'glance');
+const rows = [
+  ['What they built', glance.built],
+  ['What it cost', glance.cost],
+  ['Tools used', glance.tools],
+  ['Time to first customer', glance.firstCustomer],
+  ['What you can copy', glance.copy],
+]
+  .filter((r): r is [string, string] => Boolean(r[1]))
+  .map(([label, text]) => ({ label, html: citedHtml(text, cite) }));
+---
+<section class="glance" aria-labelledby="glance-title">
+  <h2 id="glance-title" class="label label--signal">At a glance</h2>
+  <dl>
+    {rows.map((r) => <div><dt>{r.label}</dt><dd set:html={r.html} /></div>)}
+  </dl>
+</section>
+
+<style>
+  .glance {
+    max-width: var(--measure);
+    margin: 0 auto 2.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--manila);
+    border-radius: var(--radius);
+    color: var(--ink);
+  }
+  dl {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0.75rem 0 0;
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0;
+  }
+  @media (min-width: 640px) {
+    dl > div {
+      display: grid;
+      grid-template-columns: 10.5rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+</style>

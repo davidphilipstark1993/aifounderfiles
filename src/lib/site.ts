@@ -65,5 +65,5 @@ export const HUB_MIN_FILES = 3;
 export const SAMPLE_ISSUE = {
   slug: 'pieter-levels',
   pdf: '/sample/founder-file-008-pieter-levels.pdf',
-  pdfPages: 8,
+  pdfPages: 9,
 } as const;

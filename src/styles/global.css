@@ -548,3 +548,42 @@ a {
 .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
 .btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
 .btn--ghost:hover { border-color: var(--ink); }
+
+/* Numbered citations and evidence labels (src/lib/citations.mjs). */
+.cite {
+  margin-left: 0.1em;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68em;
+  line-height: 0;
+  white-space: nowrap;
+  scroll-margin-top: 6rem;
+}
+.cite a,
+.prose .cite a {
+  padding: 0.5em 0.3em;
+  color: var(--signal);
+  font-weight: 700;
+  text-decoration: none;
+}
+.cite a:hover {
+  text-decoration: underline;
+}
+.cite:target {
+  background: var(--manila);
+  outline: 2px solid var(--signal);
+}
+.cite-label {
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  color: var(--slate);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66em;
+  font-weight: 400;
+  white-space: nowrap;
+  vertical-align: 0.12em;
+}
+.cite-label--unconfirmed {
+  border-style: dashed;
+  border-color: var(--signal);
+}

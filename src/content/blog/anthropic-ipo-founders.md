@@ -19,6 +19,8 @@ sources:
 draft: false
 ---
 
+**Update, 1 January 2027:** we wrote this before the listing. Anthropic sold its shares at $83 each, above the $70 to $78 range below, and they [began trading on Nasdaq on 19 November 2026](https://www.techrepublic.com/article/news-anthropic-ipo-nasdaq-trading-debut/), closing the day at [$97.17](https://thenextweb.com/news/anthropic-shares-close-17-above-their-ipo-price-on-first-day-of-trading). The text below is unchanged.
+
 Each of Anthropic's seven co-founders plans to sell 3,378,378 Class A shares in the company's IPO, about $250 million each at the $74 midpoint of the $70 to $78 price range. That is roughly 1.4% of the shares each of them holds, by our calculation from the filing's ownership table. A single Class F share, held by a Founder LLC whose members are the seven co-founders, carries a fixed 50.1% of the votes on matters put to stockholders generally. The filing says that, on completion of the offering, the co-founders will collectively hold approximately 61.3% of voting power including that share, or approximately 11.2% excluding it, based on beneficial ownership as of 30 September 2026.
 
 The figures come from Anthropic's second amended S-1, filed with the SEC on 10 November. The price is not final. Anthropic has applied to list on the Nasdaq Global Select Market under the ticker "ANT". CNBC, as reported by TechCrunch, expects trading to start around 19 November 2026.

@@ -1,5 +1,6 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import { AUTHOR } from '../lib/author';
 import { SITE } from '../lib/site';
 const jsonLd = [
   {
@@ -34,7 +35,7 @@ const jsonLd = [
 >
   <h2>Coverage is never paid for</h2>
   <p>
-    No company, founder, investor or agency can pay to be featured in a Founder File, to influence what a file says, or to see it before publication beyond the fact-check described below. Choosing who to cover is an editorial decision, made by us.
+    No company, founder, investor or agency can pay to be featured in a Founder File, to influence what a file says, or to approve it before publication. Choosing who to cover is an editorial decision, made by us.
   </p>
 
   <h2>Sponsored content is always labelled</h2>
@@ -52,16 +53,37 @@ const jsonLd = [
     A company that has paid us in the last 12 months is not eligible for editorial coverage. That includes sponsorship, advertising and any other commercial arrangement. We apply this rule before a file is commissioned, not after.
   </p>
 
+  <h2 id="client-stories">Client stories</h2>
+  <p>
+    We sell AI services, and a client may agree to let us write about the work. That’s a Client story, not coverage. It carries a “Client story” label at the top, says the business pays us, looks different, and has its own address. It never gets a file number, never uses the file format and never appears among our Founder Files. In the newsletter it sits in its own section under the same label.
+  </p>
+
   <h2>How we fact-check</h2>
   <ul>
     <li>We rely on primary sources first: company filings, announcements, product documentation, and on-the-record interviews.</li>
-    <li>Every figure and factual claim in a file is traced to a source, and the sources are listed at the end of the file.</li>
-    <li>Where a figure can’t be verified, we say it is undisclosed or unverified. We don’t estimate it and present the estimate as fact.</li>
-    <li>Before publication we check facts about the company and founder with them. They don’t get to approve or change our conclusions.</li>
+    <li>Every figure in a file has a number next to it that links to its source. If we can’t match a figure to a source, we mark it “unconfirmed”.</li>
+    <li>We don’t guess at a missing figure and present it as fact.</li>
+    <li>Most files are desk research. We read what the founder has published and what others have reported, and we haven’t spoken to the founder. If we have, the file says so at the top.</li>
   </ul>
 
+  <h2 id="ai">How we use AI</h2>
+  <p>
+    We use AI tools, including Claude, to help research and draft our files and posts. AI can get things wrong, so a figure it finds doesn’t count until it’s matched to a source we can point you to. Automated checks also look for missing sources and broken links within the site.
+  </p>
+  {AUTHOR?.humanChecks && <p>{AUTHOR.humanChecks}</p>}
+  <p>
+    Anthropic makes Claude. We have written about Anthropic and its founders, and about companies that compete with it.
+  </p>
+
   <h2 id="evidence">How we label evidence</h2>
-  <p>Not every claim in a file carries the same weight, so we say which kind it is:</p>
+  <p>In a Founder File, the most important figures carry one of these labels:</p>
+  <ul>
+    <li><strong>Founder’s claim:</strong> the founder or their company said it. We haven’t been able to check it ourselves, even if a news site repeated it.</li>
+    <li><strong>Independently reported:</strong> a news outlet or researcher established it with their own sources.</li>
+    <li><strong>Checked by us:</strong> we opened an original record, such as a company filing, an official price page or a public counter, and it showed the figure.</li>
+    <li><strong>Unconfirmed:</strong> we couldn’t match it to a source. Treat it with care.</li>
+  </ul>
+  <p>Elsewhere on the site, and when we describe evidence in a sentence, we use these terms:</p>
   <ul>
     <li><strong>Confirmed:</strong> shown by a primary source such as a filing, an official announcement or product documentation.</li>
     <li><strong>Company-reported:</strong> a figure or claim the company or founder has made and we couldn’t check independently. We attribute it to them.</li>

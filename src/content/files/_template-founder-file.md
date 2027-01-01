@@ -36,10 +36,26 @@ tags: ["[tag-one]", "[tag-two]"]
 # heroImage:
 #   src: ../../assets/[company]-hero.jpg
 #   alt: "[Describe the image for people who can't see it]"
+# "At a glance" box. Delete any line the sources don't cover (built and copy are required).
+atAGlance:
+  built: "[What they built, in one sentence]"
+  cost: "[What it cost, with a marker: $500[^announcement]]"
+  tools: "[Tools they used]"
+  firstCustomer: "[Time to first customer]"
+  copy: "[The one thing a beginner can copy]"
+# "What you can copy": 3 to 7 free steps. Never mention a paid service here.
+copySteps:
+  - "**[Do this.]** [One or two sentences.]"
+  - "**[Do this.]** [One or two sentences.]"
+  - "**[Do this.]** [One or two sentences.]"
+# Sources: each needs an id. Cite one in the text as [^id], or with a label: [^id:claim], [^id:reported], [^id:checked].
+# No source for a figure? Write [^unconfirmed] and list it in OWNER-TODO.md. See docs/CONTENT.md.
 sources:
-  - title: "[Source title, e.g. Company announcement]"
+  - id: announcement
+    title: "[Source title, e.g. Company announcement]"
     url: "https://example.com/source-1"
-  - title: "[Source title, e.g. Founder interview]"
+  - id: interview
+    title: "[Source title, e.g. Founder interview]"
     url: "https://example.com/source-2"
 draft: true
 ---

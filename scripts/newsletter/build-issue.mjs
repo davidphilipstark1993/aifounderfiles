@@ -7,6 +7,7 @@
 //    scheduled or published; otherwise DRAFT plus an ops-alert so the Lead reviews it on /admin/.
 // The email note is assembled only from the site's own content (standfirst, "The short version", the newest
 // blog posts, one live tool): no invented copy. Sunday's send workflow still link-checks before emailing.
+import { stripCitations } from '../../src/lib/citations.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -71,7 +72,7 @@ export function approvalFor(data) {
   return { approve: true, reason: 'fact-check PASS' };
 }
 
-const plain = (s) => s.replace(/\*\*|__|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
+const plain = (s) => stripCitations(s).replace(/\*\*|__|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
 
 /** Bullet lines of the "## The short version" section, as plain text. */
 export function shortVersion(body) {

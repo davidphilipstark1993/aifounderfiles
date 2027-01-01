@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { checkEnquiry } from '../lib/ops/enquiry.ts';
 import { POST } from '../api/enquiry.ts';
-import { FOUNDING, auditUrl, spotsStatus } from '../src/lib/founding-client.ts';
+import { FOUNDING, auditUrl, spotsLine, spotsStatus } from '../src/lib/founding-client.ts';
 import { SERVICE_TIERS, formatPrice } from '../src/lib/services.ts';
 import { migratedDb } from './helpers/pg.ts';
 import { stubEnquiryServices } from './helpers/local-enquiry.ts';
@@ -70,6 +70,9 @@ test('Founding Client offer: spots come from the config, prices match the tiers,
   assert.deepEqual(spotsStatus(5, 5), { remaining: 0, text: 'All 5 Founding Client spots are taken', button: 'Join the waiting list' });
   assert.throws(() => spotsStatus(5, 6));
   assert.throws(() => spotsStatus(5, -1));
+  // The count carries the date it was checked, and disappears when it is out of date.
+  assert.equal(spotsLine('2027-01-01', new Date('2027-01-20'), 5, 2), '3 of 5 Founding Client spots left, as of 1 January 2027');
+  assert.equal(spotsLine('2027-01-01', new Date('2027-03-01'), 5, 2), null);
   const price = (slug: string) => formatPrice(SERVICE_TIERS.find((t) => t.slug === slug)!.price);
   assert.ok(FOUNDING.price.includes(`normally ${price('ai-workflow-build')}`) && FOUNDING.price.includes(`${price('ai-operations-retainer')} a month`));
   assert.ok(FOUNDING.bonuses[0].includes(price('ai-operations-audit')));

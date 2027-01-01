@@ -1,5 +1,5 @@
-// The publisher's other sites, shown in the site footer and in /llms.txt.
-// Ordinary followed links: the footer heading says they are ours. AI Founder Files itself is left out.
+// Other sites with the same owner, listed in /llms.txt (the About page has its own list).
+// AI Founder Files itself is left out. They are not in the site footer: that read as a link network.
 export const OTHER_SITES = [
   { name: 'Listen True Crime', url: 'https://listentruecrime.com' },
   { name: 'Soft Play Near Me', url: 'https://softplaynearme.co.uk' },

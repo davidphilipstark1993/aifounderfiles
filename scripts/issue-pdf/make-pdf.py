@@ -41,7 +41,28 @@ GRAPH = HexColor("#5B6573"); RULE = HexColor("#E2DDD2"); MUTED = HexColor("#AEB6
 
 raw = open(SRC, encoding="utf-8").read()
 _, fm, body = raw.split("---\n", 2)
+# Citation markers (src/lib/citations.mjs) print as raised numbers that match the numbered source list.
+MARK = re.compile(r"\[\^([a-z0-9][a-z0-9-]*)(?::([a-z]+))?\]")
+LABEL = {"claim": "founder’s claim", "reported": "independently reported", "checked": "checked by us"}
+
+
+def cites(t, raised=True):
+    ids = [x.get("id") for x in yaml.safe_load(fm)["sources"]]
+
+    def one(m):
+        if m.group(1) == "unconfirmed":
+            return " (unconfirmed)"
+        label = " (%s)" % LABEL[m.group(2)] if m.group(2) else ""
+        return label + ("<super>%d</super>" % (ids.index(m.group(1)) + 1) if raised else "")
+    return MARK.sub(one, t)
+
+
 meta = yaml.safe_load(fm)
+# The free steps live in the frontmatter: print them just before the sign-off.
+if meta.get("copySteps"):
+    steps = "## What you can copy\n\n" + "\n".join("%d. %s" % (i, x) for i, x in enumerate(meta["copySteps"], 1))
+    head, sep, tail = body.rpartition("\n---\n")
+    body = (head + "\n\n" + steps + "\n\n---\n" + tail) if sep else body + "\n\n" + steps
 NUM = "%03d" % meta["fileNumber"]
 pd = meta["publishDate"]
 DATE = (pd.strftime("%-d %B %Y") if hasattr(pd, "strftime") else str(pd)).upper()
@@ -60,6 +81,7 @@ def inline(t):
     t = smart(t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<i>\1</i>", t)
+    t = cites(t)
     return re.sub(r"(info@aifounderfiles\.com)", r'<font color="#C7431D">\1</font>', t)
 
 
@@ -218,11 +240,11 @@ if closing_start is not None:  # keep the sign-off and disclosure together on on
     S[closing_start:] = [KeepTogether(S[closing_start:])]
 
 S += [Spacer(1, 6), Paragraph("SOURCES", st["h2"])]
-for s in meta["sources"]:
+for n, s in enumerate(meta["sources"], 1):
     # Print the full URL (not just the domain) so readers of the PDF can follow every source.
     url = s["url"].replace("&", "&amp;")
     S.append(Paragraph('%s <font color="#33506F"><link href="%s">%s</link></font>' % (inline(s["title"]) + ".", url, url),
-                       st["src"], bulletText="•"))
+                       st["src"], bulletText="%d." % n))
 
 doc.build(S)
 print("built", OUT)

@@ -1,87 +1,125 @@
 ---
-// Case studies of the owner's own businesses. Not reviews: no ratings, testimonials or review schema here.
-// Figures are dated and come from the owner. Change a figure and its date together.
+// The owner's own businesses. Not client results, and not reviews: no ratings, testimonials or review schema here.
+// Every figure needs all four parts: value, what it means, date and source. No source, no figure.
+// Anything waiting for evidence is listed in OWNER-TODO.md. Change a figure and its date together.
 import PageLayout from '../layouts/PageLayout.astro';
 import { simplePageLd } from '../lib/schema';
-const description = 'The AI marketing system we sell, running live across seven businesses we own — real numbers, updated monthly, including the £0s.';
-const businesses = [
+const description = 'The small businesses behind AI Founder Files, with dated figures and where each one comes from. These are our own businesses, not client results.';
+interface Figure {
+  value: string;
+  means: string;
+  date: string;
+  source: { text: string; url?: string };
+}
+interface Business {
+  name: string;
+  domain: string;
+  what: string;
+  runs?: string;
+  figures: Figure[];
+}
+const OWN = { text: 'Our own records, not independently checked' };
+const businesses: Business[] = [
   {
     name: 'Listen True Crime',
-    domain: 'listentruecrime.com',
-    lines: [
-      'True crime podcast directory, ~572 listings, 204 newsletter subscribers, 42% open rate.',
-      ['AI-search visibility:', 'named in 5/5 buyer prompts (29 Dec 2026 baseline), Georgia + short guides ranked 1st.'],
-      ['System in use:', 'daily social across Instagram/Facebook/X/LinkedIn, Instagram podcast discovery/outreach, 90-prospect sponsor pipeline in shared lead table.'],
-      ['Honest status:', 'sponsor revenue £0 at 28 Dec 2026. Target £1,000 MRR by 31 Mar 2027.'],
+    domain: 'www.listentruecrime.com',
+    what: 'A directory of true crime podcasts.',
+    figures: [
+      { value: '600+ podcasts listed', means: 'The number shown on its home page.', date: '1 January 2027', source: { text: 'Its home page', url: 'https://www.listentruecrime.com/' } },
+      { value: '£0 from sponsors', means: 'No sponsor has paid yet.', date: '28 December 2026', source: OWN },
     ],
   },
   {
     name: 'East Yorkshire Renovation',
-    domain: 'eastyorkshirerenovation.com',
-    lines: [
-      'Hull renovation/damp/garage conversion firm. Lead system live Dec 2026: photo estimate form, admin tracking, automated follow-ups (dry-run).',
-      ['Pipeline:', '14 enquiries tracked, 5 sent quotes totalling £199,800 (29 Dec 2026).'],
-      ['AI-search visibility:', 'named in 6/10 buyer prompts, 1st for damp survey Hull / kitchen fitters Beverley / conservatory transformation Hull.'],
-      ['Honest status:', 'qualified enquiry value £0 on 28–30 Dec vs £7,000/week target by 31 Mar 2027.'],
+    domain: 'www.eastyorkshirerenovation.com',
+    what: 'A renovation and damp-proofing firm near Hull.',
+    runs: 'Its website takes photos from a customer and a person replies with an estimate. Automated follow-up messages are still being tested and aren’t sent to customers.',
+    figures: [
+      { value: '14 enquiries', means: 'People who asked for work. Not all will become jobs.', date: '29 December 2026', source: OWN },
+      { value: '5 quotes sent, not won: £199,800', means: 'The total of the prices quoted. None of it is income.', date: '29 December 2026', source: OWN },
     ],
   },
   {
     name: 'Soft Play Near Me',
-    domain: 'softplaynearme.co.uk',
-    lines: [
-      'UK soft play directory, ~1,701 listings, 203 towns, 192,849 search impressions/28 days (26 Dec 2026).',
-      'Hire lead-forwarding live 29 Dec 2026; 9 active hire companies at 30 Dec.',
-      ['AI-search visibility:', '1/5 buyer prompts (Manchester 1st).'],
-      ['Honest status:', '£0 MRR, 0 paying venues. Target £1,000 MRR by 31 Mar 2027.'],
+    domain: 'www.softplaynearme.co.uk',
+    what: 'A UK directory of soft play centres.',
+    figures: [
+      { value: 'About 1,701 listings', means: 'Centres in the directory, across 203 towns.', date: '26 December 2026', source: OWN },
+      { value: '192,849 search impressions in 28 days', means: 'How often a page appeared in search results. Not visits.', date: '26 December 2026', source: OWN },
     ],
   },
   {
     name: 'Hull Trades',
-    domain: 'hulltrades.co.uk',
-    lines: [
-      'Hull trades directory, 212 listings, founding Premium £29/month locked for first 25.',
-      ['AI-search visibility:', '0/5 buyer prompts at baseline — the gap the system is built to close.'],
-      ['Honest status:', '£0 MRR, 0 paying. Stretch target £3,000 MRR.'],
+    domain: 'www.hulltrades.co.uk',
+    what: 'A directory of tradespeople in Hull and East Yorkshire.',
+    figures: [
+      { value: '188 listings', means: 'Businesses in the directory, counted live by the site. Being listed is free.', date: '1 January 2027', source: { text: 'Its own proof page', url: 'https://www.hulltrades.co.uk/proof' } },
+      { value: '0 paying members', means: 'Nobody has bought the £29-a-month Premium listing yet.', date: '30 December 2026', source: { text: 'Its own proof page', url: 'https://www.hulltrades.co.uk/proof' } },
     ],
   },
   {
     name: 'Cleaners Hull',
     domain: 'cleanershull.co.uk',
-    lines: [
-      'Hull cleaning company, prices from £20, 39-prospect pipeline in shared lead table, Google profile live.',
-      ['AI-search visibility:', '0/5 baseline.'],
-      ['Honest status:', 'enquiries uncounted until mailbox connected; revenue £0 known. Target 30 qualified enquiries/month by Mar 2027.'],
-    ],
+    what: 'A cleaning company in Hull.',
+    figures: [],
   },
 ];
 ---
 <PageLayout
-  title="Proof: we run it on our own businesses first"
+  title="Proof: what we run on our own businesses"
   description={description}
   label="Proof"
-  heading="We don't sell theory. We run it on our own businesses."
-  lede="AI Founder Files is run by the same owner as the businesses below. Everything in our £99 teardown and £249 audit — lead enrichment, AI-search tracking, competitor spy, weekly scoreboard — runs on these sites first. Numbers are real, dated, and updated monthly. Where revenue is £0, we say £0."
+  heading="What we run on our own businesses"
+  lede="These are our own businesses, not client results. The person who owns AI Founder Files owns them too. We have no client results to show yet."
   adSlot={false}
   jsonLd={simplePageLd({ name: 'Proof', path: '/proof/', description })}
 >
+  <p>Each figure below has a date, a source and a plain explanation. Nothing here is a promise about yours.</p>
+
   {businesses.map((b) => (
     <>
-      <h2>{b.name} — <a href={`https://${b.domain}`}>{b.domain}</a></h2>
-      {b.lines.map((l) => (typeof l === 'string' ? <p>{l}</p> : <p><strong>{l[0]}</strong> {l[1]}</p>))}
+      <h2>{b.name}</h2>
+      <p>{b.what} <a href={`https://${b.domain}/`}>{b.domain.replace(/^www\./, '')}</a></p>
+      {b.runs && <p><strong>What runs today:</strong> {b.runs}</p>}
+      {b.figures.length > 0 ? (
+        <dl class="figures not-prose">
+          {b.figures.map((f) => (
+            <div>
+              <dt>{f.value}</dt>
+              <dd>{f.means}</dd>
+              <dd class="label label--muted">{f.date} · {f.source.url ? <a href={f.source.url}>{f.source.text}</a> : f.source.text}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p>We have no dated figures to show for this one yet.</p>
+      )}
     </>
   ))}
 
   <aside class="offer not-prose" aria-labelledby="proof-cta">
-    <h2 id="proof-cta" class="display offer__title">Want this scoreboard for your business?</h2>
-    <p>£99 AI Marketing Teardown — AI-search score, competitor spy, lead check, 5 ranked fixes, credited against audit/build within 30 days.</p>
-    <a class="btn" href="/teardown/" data-track="service_cta_click" data-track-slug="ai-marketing-teardown">AI Marketing Teardown</a>
-    <p><a href="/services/">See all services</a></p>
+    <h2 id="proof-cta" class="display offer__title">Want help with your own business?</h2>
+    <p>See what we offer, what it costs and the terms.</p>
+    <a class="btn" href="/services/">See all services</a>
   </aside>
-
-  <p class="disclosure-note">All businesses above are owned by the same owner as AI Founder Files. Figures dated as shown; no customer reviews are presented on this page.</p>
 </PageLayout>
 
 <style>
+  .figures {
+    display: grid;
+    gap: 1rem;
+    margin: 1rem 0 0;
+  }
+  .figures > div {
+    padding-left: 1rem;
+    border-left: 3px solid var(--rule);
+  }
+  .figures dt {
+    font-weight: 700;
+  }
+  .figures dd {
+    margin: 0.15rem 0 0;
+  }
   /* Long domain names must wrap on phones. */
   h2 a {
     overflow-wrap: anywhere;

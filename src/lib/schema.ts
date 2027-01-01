@@ -1,6 +1,8 @@
 // Typed JSON-LD builders. Phase 1 starts with WebPage and BreadcrumbList for simple pages; the inline
 // builders in the page files move here in Phase 4 without changing their output.
 import { SITE } from './site';
+import { stripCitations } from './citations.mjs';
+import { authorLd } from './author';
 import { notAfterNow, type FileEntry } from './files';
 import type { BlogEntry } from './blog';
 
@@ -92,7 +94,7 @@ export function founderFileLd(o: { entry: FileEntry; canonical: string; path: st
   };
 
   // The byline is the publication itself unless a named person wrote it.
-  const authorLd = d.author === SITE.name ? { '@type': 'Organization', '@id': orgId, name: SITE.name, url: SITE.url } : { '@type': 'Person', name: d.author };
+  const author = authorLd(d.author);
 
   const breadcrumbLd = {
     '@context': 'https://schema.org',
@@ -114,14 +116,14 @@ export function founderFileLd(o: { entry: FileEntry; canonical: string; path: st
     image: [{ '@type': 'ImageObject', url: new URL(ogPath, SITE.url).href, width: 1200, height: 630 }],
     datePublished: notAfterNow(d.publishDate).toISOString(),
     dateModified: notAfterNow(d.updatedDate ?? d.publishDate).toISOString(),
-    author: authorLd,
+    author,
     publisher: publisherLd,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
     isPartOf: { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: SITE.url },
     about: [...people.map((p) => ({ '@id': p['@id'] })), ...(companyLd ? [{ '@id': companyId }] : [])],
     keywords: d.tags.join(', '),
     articleSection: pillar.name,
-    wordCount: (entry.body ?? '').split(/\s+/).filter(Boolean).length,
+    wordCount: stripCitations(entry.body).split(/\s+/).filter(Boolean).length,
     inLanguage: 'en-GB',
     isAccessibleForFree: true,
     citation: d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
@@ -139,10 +141,7 @@ export function founderFileLd(o: { entry: FileEntry; canonical: string; path: st
 export function blogPostLd(o: { entry: BlogEntry; canonical: string; path: string; ogImage: string }): Ld[] {
   const { canonical, path, ogImage } = o;
   const d = o.entry.data;
-  const authorLd =
-    d.author === SITE.name
-      ? { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: SITE.url }
-      : { '@type': 'Person', name: d.author };
+  const author = authorLd(d.author);
 
   const breadcrumbLd = {
     '@context': 'https://schema.org',
@@ -162,7 +161,7 @@ export function blogPostLd(o: { entry: BlogEntry; canonical: string; path: strin
     image: [new URL(ogImage, SITE.url).href],
     datePublished: notAfterNow(d.publishDate).toISOString(),
     dateModified: notAfterNow(d.updatedDate ?? d.publishDate).toISOString(),
-    author: authorLd,
+    author,
     publisher: {
       '@type': 'Organization',
       '@id': `${SITE.url}/#organization`,
