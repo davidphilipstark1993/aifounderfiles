@@ -2,7 +2,7 @@
 // Enquiry form → /api/enquiry/. Needs JavaScript (it records when the form was opened, a spam check);
 // without it, people are pointed at the email address instead.
 import { SITE } from '../lib/site';
-import { SERVICE_TIERS, tierPrice } from '../lib/services';
+import { ENQUIRY_TIERS, tierPrice } from '../lib/services';
 interface Props {
   type?: 'sponsorship' | 'correction' | 'submission' | 'general';
   heading?: string;
@@ -28,7 +28,7 @@ const { type = 'general', heading = 'Send us a message', id = 'enquiry', service
       <label>Service (optional)
         <select name="service">
           <option value="">Not about a service</option>
-          {SERVICE_TIERS.map((t) => <option value={t.slug}>{t.name} ({tierPrice(t)})</option>)}
+          {ENQUIRY_TIERS.map((t) => <option value={t.slug}>{t.name} ({tierPrice(t)}{t.offer === 'after-build' && ', after a Build'})</option>)}
         </select>
       </label>
     )}

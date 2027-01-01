@@ -2,7 +2,7 @@
 // The qualified enquiry form → /api/enquiry/ (which also opens a lead in the CRM).
 // The option values must match QUALIFICATION in lib/ops/enquiry.ts, so they are read from there.
 import { SITE } from '../lib/site';
-import { SERVICE_TIERS, tierPrice } from '../lib/services';
+import { ENQUIRY_TIERS, tierPrice } from '../lib/services';
 import { QUALIFICATION } from '../../lib/ops/enquiry';
 ---
 <section class="enquiry" aria-labelledby="consultation-title">
@@ -26,7 +26,7 @@ import { QUALIFICATION } from '../../lib/ops/enquiry';
       <select name="timing"><option value="">Prefer not to say</option>{Object.entries(QUALIFICATION.timing).map(([v, t]) => <option value={v}>{t}</option>)}</select>
     </label>
     <label>Service (optional)
-      <select name="service"><option value="">Not sure yet</option>{SERVICE_TIERS.map((t) => <option value={t.slug}>{t.name} ({tierPrice(t)})</option>)}</select>
+      <select name="service"><option value="">Not sure yet</option>{ENQUIRY_TIERS.map((t) => <option value={t.slug}>{t.name} ({tierPrice(t)}{t.offer === 'after-build' && ', after a Build'})</option>)}</select>
     </label>
     <div class="enquiry__hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
     <p class="label label--muted">Please don’t include passwords or your customers’ personal details. We use your answers to reply and to prepare a scope. See the <a href="/privacy/">privacy policy</a>.</p>

@@ -21,9 +21,9 @@ const path = Astro.url.pathname;
 const PROMO_SLOTS = ['sitewide', 'home-between', 'newsletter', 'subscribed'];
 const PROMOS = {
   calculator: { href: '/services/automation-calculator/', title: 'Which work should you automate first?', text: 'Free calculator. Nothing you type leaves your browser.', cta: 'Try the calculator' },
-  management: { href: '/services/ai-operations-management/', title: 'Someone to watch your automations', text: 'Our paid monthly service: monitoring, fixes and one new small automation a month.', cta: 'See what’s included' },
+  timeAudit: { href: '/services/ai-time-audit/', title: 'Which three jobs would we automate first?', text: 'Free AI time audit, sent by email within 48 hours.', cta: 'Get the audit' },
 };
-const promo = !PROMO_SLOTS.includes(placement) ? undefined : path.startsWith('/tools/') || path.startsWith('/compare/') || path.startsWith('/solutions/') ? PROMOS.management : PROMOS.calculator;
+const promo = !PROMO_SLOTS.includes(placement) ? undefined : path.startsWith('/tools/') || path.startsWith('/compare/') || path.startsWith('/solutions/') ? PROMOS.timeAudit : PROMOS.calculator;
 if (!slotConfig(placement)) throw new Error(`Unknown ad placement: ${placement}`);
 ---
 <section

@@ -26,20 +26,11 @@ Fill in `src/data/author.json`. The byline, author box, About page, Services pag
 - [ ] That file says monthly services have "no long-term lock-in", but the Founding Client offer has a three-month minimum. Decide which is right
 - [ ] Each month, check `spotsTaken` in `src/data/services.json` and change `spotsCheckedOn`. The spots line disappears if the date is more than 45 days old
 
-## 4. Which services to keep (your decision; nothing has been removed)
+## 4. Services (decided 1 January 2027)
 
-Recommendation: show three.
+On sale: Founding Client, Audit and Build. The Retainer is offered only after a Build. The Teardown and the Partnership are withdrawn.
 
-| Service | Recommendation | Why |
-|---|---|---|
-| Founding Client, £300 a month | **Keep, and lead with it** | It's how you get the first client result |
-| AI Operations Audit, £249 | **Keep** | A small, clear first step |
-| Workflow build, from £1,250 | **Keep** | The natural next step after the audit |
-| Retainer | **Offer only after a build** | It makes little sense to a new visitor |
-| Teardown, £99 | **Take down for now** | It overlaps with the audit |
-| Partnership, £5,000 | **Take down until there's a client result** | The highest price with the least proof |
-
-- [ ] Say which to keep. Removed pages would get a 301 redirect to `/services/`
+- [ ] In Stripe, turn off the Retainer's public payment link (the £300 monthly one). The site no longer links to it, but anyone who has the address can still pay. Skip this if you want to send it to Build customers yourself
 
 ## 5. Blog, Tools and Comparisons
 
