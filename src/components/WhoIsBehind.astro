@@ -5,4 +5,6 @@ import AuthorBox from './AuthorBox.astro';
 import { AUTHOR } from '../lib/author';
 ---
 {AUTHOR ? <AuthorBox full /> : import.meta.env.DEV && <p><mark>Fill in src/data/author.json to name the person here (shown in dev only)</mark></p>}
-<p>The person who owns AI Founder Files also owns several small businesses, listed on our <a href="/proof/">proof page</a>.</p>
+{AUTHOR
+  ? <p>Our <a href="/proof/">proof page</a> has dated figures for some of these businesses.</p>
+  : <p>The person who owns AI Founder Files also owns several small businesses, listed on our <a href="/proof/">proof page</a>.</p>}

@@ -5,6 +5,7 @@ import NewsletterBand from '../components/NewsletterBand.astro';
 import WhoIsBehind from '../components/WhoIsBehind.astro';
 import FoundingOffer from '../components/FoundingOffer.astro';
 import ServiceCards from '../components/ServiceCards.astro';
+import { AUTHOR } from '../lib/author';
 import { SERVICES, OFFERED_TIERS } from '../lib/services';
 import { servicesLd } from '../lib/schema';
 const { page, steps, faq, currency } = SERVICES;
@@ -47,7 +48,7 @@ const { page, steps, faq, currency } = SERVICES;
 
   <section class="block" aria-labelledby="who-title">
     <div class="section-head"><h2 id="who-title">Who’s behind this</h2></div>
-    <div class="prose"><WhoIsBehind /><p>The same person runs the AI Founder Files publication. We keep the two apart: see our <a href="/editorial-policy/">editorial policy</a>.</p></div>
+    <div class="prose"><WhoIsBehind /><p>{AUTHOR ? `${AUTHOR.name} runs these services and` : 'The same person runs'} the AI Founder Files publication. We keep the two apart: see our <a href="/editorial-policy/">editorial policy</a>.</p></div>
   </section>
 
   <section class="block" aria-labelledby="faq-title">
