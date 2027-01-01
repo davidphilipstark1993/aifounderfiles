@@ -47,6 +47,7 @@ Recommendation: show three.
 
 ## 6. Before the next files go live
 
+- [ ] **Upload the new PDF** for Sabrina Ramonov (`issues/file-012-sabrina-ramonov-blotato.pdf`) on the admin page. The one uploaded before 1 January has the old figures
 - [ ] **3 January, Sabrina Ramonov:** open the Inc. article. A search extract says "the million" is money from her personal brand, not Blotato
 - [ ] **10 January, Yasser Elsaid:** check whether Chatbase is now based in New York. One February 2026 article says so; the file says Toronto
 - [ ] **17 January, Ben Tossell:** open the LinkedIn article behind the 80% figure, which is the file's "number to remember"
