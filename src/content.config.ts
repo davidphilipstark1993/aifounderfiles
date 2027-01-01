@@ -7,6 +7,8 @@ import { TOOL_CATEGORY_SLUGS } from './data/tool-categories';
 // Editorial-policy fields shared by every collection (master prompt §19). All optional, so existing content still builds;
 // scripts/checks/editorial.mjs decides what public content must have.
 const source = z.object({
+  // Short id for numbered citations, e.g. [^starter-story] in the text (src/lib/citations.mjs).
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/).optional(),
   title: z.string(),
   url: z.url(),
   accessed: z.coerce.date().optional(),

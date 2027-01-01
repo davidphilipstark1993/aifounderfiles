@@ -10,6 +10,7 @@ import { isLive } from './src/lib/publishing.mjs';
 import { entityIndex, thinEntityUrls, thinCategoryUrls } from './src/lib/entity-index.mjs';
 import { CATEGORY_MIN_TOOLS } from './src/data/tool-categories.ts';
 import { affiliateLinkPlugin, autolinkPlugin, targetsFrom } from './src/lib/remark-autolink.mjs';
+import { citationPlugin } from './src/lib/citations.mjs';
 import { gitDates } from './scripts/lib/git-dates.mjs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -109,9 +110,9 @@ const isThinHub = (page) => {
 
 // Astro caches each entry's rendered Markdown keyed on that entry alone (node_modules/.astro/data-store.json,
 // which Vercel's build cache keeps). Auto-links depend on OTHER entries, so when the set of link targets
-// changes, drop the cache and re-render everything rather than serve stale or broken links.
+// or the citation code changes, drop the cache and re-render everything rather than serve stale or broken links.
 {
-  const hash = createHash('sha256').update(JSON.stringify(targetsFrom(entityIndex()))).digest('hex');
+  const hash = createHash('sha256').update(JSON.stringify(targetsFrom(entityIndex())) + fs.readFileSync('src/lib/citations.mjs', 'utf8')).digest('hex');
   const marker = 'node_modules/.astro/aiff-autolink-targets.hash';
   const previous = fs.existsSync(marker) ? fs.readFileSync(marker, 'utf8') : '';
   if (previous !== hash) {
@@ -130,9 +131,10 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   markdown: {
-    // Astro's default processor (Sätteri) with two additions: link the first mention of a founder, company or
+    // Astro's default processor (Sätteri) with three additions: numbered citations
+    // (src/lib/citations.mjs), link the first mention of a founder, company or
     // tool that has an indexable page, and mark /go/ links as sponsored (src/lib/remark-autolink.mjs).
-    processor: satteri({ mdastPlugins: [autolinkPlugin, affiliateLinkPlugin] }),
+    processor: satteri({ mdastPlugins: [citationPlugin, autolinkPlugin, affiliateLinkPlugin] }),
   },
   // Vite inlines assets under 4 KB as data: URIs, which our CSP's font-src 'self' blocks (small JetBrains Mono
   // subsets were caught by this). Fonts are always served as files; everything else keeps the default.

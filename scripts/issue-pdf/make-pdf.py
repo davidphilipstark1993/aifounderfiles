@@ -41,6 +41,8 @@ GRAPH = HexColor("#5B6573"); RULE = HexColor("#E2DDD2"); MUTED = HexColor("#AEB6
 
 raw = open(SRC, encoding="utf-8").read()
 _, fm, body = raw.split("---\n", 2)
+# Citation markers are for the website (src/lib/citations.mjs). "Unconfirmed" stays, in brackets.
+body = re.sub(r"\[\^([a-z0-9][a-z0-9-]*)(?::[a-z]+)?\]", lambda m: " (unconfirmed)" if m.group(1) == "unconfirmed" else "", body)
 meta = yaml.safe_load(fm)
 NUM = "%03d" % meta["fileNumber"]
 pd = meta["publishDate"]

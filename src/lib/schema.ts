@@ -1,6 +1,7 @@
 // Typed JSON-LD builders. Phase 1 starts with WebPage and BreadcrumbList for simple pages; the inline
 // builders in the page files move here in Phase 4 without changing their output.
 import { SITE } from './site';
+import { stripCitations } from './citations.mjs';
 import { authorLd } from './author';
 import { notAfterNow, type FileEntry } from './files';
 import type { BlogEntry } from './blog';
@@ -122,7 +123,7 @@ export function founderFileLd(o: { entry: FileEntry; canonical: string; path: st
     about: [...people.map((p) => ({ '@id': p['@id'] })), ...(companyLd ? [{ '@id': companyId }] : [])],
     keywords: d.tags.join(', '),
     articleSection: pillar.name,
-    wordCount: (entry.body ?? '').split(/\s+/).filter(Boolean).length,
+    wordCount: stripCitations(entry.body).split(/\s+/).filter(Boolean).length,
     inLanguage: 'en-GB',
     isAccessibleForFree: true,
     citation: d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),

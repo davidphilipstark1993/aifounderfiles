@@ -1,0 +1,81 @@
+---
+// The numbered Sources list. Each entry can be linked to (#source-3) and links back to every place it is cited.
+import { backlinks } from '../lib/citations.mjs';
+interface Props {
+  sources: { title: string; url: string; id?: string }[];
+  body?: string;
+  glance?: string;
+}
+const { sources, body = '', glance = '' } = Astro.props;
+const back = backlinks(sources, glance, body);
+const cited = back.some((b) => b.length > 0);
+const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+---
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title" class="label">Sources</h2>
+  {cited && <p class="sources__note">The numbers in the text link here. The arrows take you back. <a href="/editorial-policy/#evidence">What the labels mean</a>.</p>}
+  <ol>
+    {sources.map((s, i) => (
+      <li id={`source-${i + 1}`}>
+        <a href={s.url} rel="noopener noreferrer" target="_blank">{s.title}<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <span class="sources__host label label--muted">
+          {hostOf(s.url)}
+          {back[i].length > 0 && <span class="sources__back">{back[i].map((id, k) => <a href={`#${id}`} aria-label={`Back to citation ${k + 1} of source ${i + 1}`}>↑{k + 1}</a>)}</span>}
+        </span>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .sources {
+    margin-inline: auto;
+    max-width: var(--measure);
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--ink);
+  }
+  .sources__note {
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+  }
+  ol {
+    margin: 1rem 0 0;
+    padding-left: 1.6em;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  li {
+    padding-block: 0.4rem;
+    padding-left: 0.4rem;
+    scroll-margin-top: 6rem;
+  }
+  li:target {
+    background: var(--manila);
+  }
+  li::marker {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--graphite);
+  }
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  a:hover {
+    color: var(--signal);
+  }
+  .sources__host {
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 0.15rem;
+  }
+  .sources__back a {
+    display: inline-block;
+    padding: 0.35rem 0.4rem;
+    text-decoration-thickness: 1px;
+  }
+</style>

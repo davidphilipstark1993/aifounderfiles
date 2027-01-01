@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { stripCitations } from './citations.mjs';
 import { PILLARS } from './site';
 import { isLive, isTeaser } from './publishing.mjs';
 
@@ -39,7 +40,7 @@ export function shortVersion(entry: FileEntry): { who?: string; what?: string } 
   if (start === -1) return {};
   const end = lines.findIndex((l, i) => i > start && /^##\s/.test(l));
   const bullets = lines.slice(start + 1, end === -1 ? undefined : end);
-  const plain = (s: string) => s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '').trim();
+  const plain = (s: string) => stripCitations(s).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '').trim();
   const pick = (label: string) => {
     const line = bullets.find((l) => l.startsWith(`- **${label}:**`));
     return line ? plain(line.replace(`- **${label}:**`, '')) : undefined;
@@ -52,7 +53,7 @@ export const fileNumberLabel = (n: number) => `#${String(n).padStart(3, '0')}`;
 export const fileUrl = (entry: FileEntry) => `/files/${entry.id}/`;
 
 export function readingTime(body = ''): number {
-  const words = body
+  const words = stripCitations(body)
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .split(/\s+/)
