@@ -13,6 +13,7 @@ import ServicesCta from '../components/ServicesCta.astro';
 import { SERVICES } from '../lib/services';
 import { factFields, fileNumberLabel, fileUrl, getPublishedFiles, getTeaserFiles, isUpcoming } from '../lib/files';
 import { SITE } from '../lib/site';
+import { START_HERE, inReadingOrder } from '../lib/reading-order';
 import { currentIssue } from '../data/current-issue';
 
 const files = await getPublishedFiles();
@@ -27,7 +28,9 @@ const comingUp = [...files.filter((f) => isUpcoming(f) && f.id !== latest?.id).m
 );
 const previous = issued.filter((f) => f.id !== latest?.id).slice(0, 6);
 
-const archiveSoFar = [...files].filter((f) => !f.data.draft).sort((a, b) => a.data.fileNumber - b.data.fileNumber);
+// Founders a beginner can learn from come first (src/lib/reading-order.ts).
+const ordered = inReadingOrder(issued.filter((f) => !f.data.draft));
+const startHere = ordered.filter((f) => START_HERE[f.id]).slice(0, 3);
 
 const published = latest?.data.publishDate ?? currentIssue.publishDate;
 const issueNumber = latest?.data.fileNumber ?? currentIssue.fileNumber;
@@ -105,13 +108,13 @@ const jsonLd = [
       <div class="intro__proof on-ink">
         <ul role="list">
           <li><strong>Weekly.</strong> One email, every Sunday.</li>
-          <li><strong>Sourced.</strong> Every figure is traced to a source, listed at the end.</li>
+          <li><strong>Sourced.</strong> Every figure links to its source, or is marked unconfirmed.</li>
           <li><strong>Independent.</strong> Coverage is never paid for. <a href="/editorial-policy/">Our policy</a></li>
         </ul>
-        {archiveSoFar.length > 0 && (
+        {ordered.length > 0 && (
           <p class="intro__recent label label--muted">
-            Files so far:
-            {archiveSoFar.map((f, i) => (
+            Files, in the order we’d read them:
+            {ordered.map((f, i) => (
               <>
                 {i > 0 ? ' · ' : ' '}<a href={fileUrl(f)}>{f.data.founder.name}</a>
               </>
@@ -121,6 +124,23 @@ const jsonLd = [
       </div>
     </div>
   </section>
+
+  {startHere.length > 0 && (
+    <section class="section" aria-labelledby="start-here-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="start-here-title">Start here</h2>
+          <a class="link-arrow" href="/archive/"><span>All files</span><Arrow /></a>
+        </div>
+        <p class="coming-note">New to this? Read these first. Each is about a small business that one person built or rebuilt with AI.</p>
+        <ul class="grid" role="list">
+          {startHere.map((entry) => (
+            <li><p class="start-why">{START_HERE[entry.id]}</p><FileCard entry={entry} /></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <section class="how section" aria-labelledby="how-title">
     <div class="wrap">
@@ -177,7 +197,7 @@ const jsonLd = [
       </div>
       <p class="coming-note">{SERVICES.home.text}</p>
       <ServiceCards compact />
-      <p class="proof-link"><a class="link-arrow" href="/proof/"><span>See it running on our own businesses</span><Arrow /></a></p>
+      <p class="proof-link"><a class="link-arrow" href="/proof/"><span>See our own businesses, with dated figures</span><Arrow /></a></p>
     </div>
   </section>
 
@@ -228,6 +248,10 @@ const jsonLd = [
 </BaseLayout>
 
 <style>
+  .start-why {
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+  }
   .proof-link {
     margin-top: 1.5rem;
   }
