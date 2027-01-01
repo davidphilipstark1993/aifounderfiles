@@ -7,6 +7,7 @@ metaDescription: "Maarten puts his one-person firm at about €300,000 a year (S
 aiUseCase: "A non-developer who rebuilt the software that runs his one-person business with Claude Code."
 fileNumber: 4
 publishDate: 2026-10-25
+updatedDate: 2027-01-01
 author: "AI Founder Files"
 founder:
   name: "Maarten (surname withheld)"
@@ -97,7 +98,7 @@ He knew the set-up was wrong and had a growing backlog. He tried a no-code tool,
 
 Then came Claude Code, Anthropic's coding assistant. He installed it on a Thursday. By the end of that day, it had built the things he had been stuck on for months. Within a week, everything on his backlog board was working code.
 
-A quick note on dates, because this is where the story needs care. The case study says Claude Code "arrived at the start of 2026". It didn't: Claude Code launched as a research preview in February 2025 and became generally available in May 2025. Our best guess is that this is when Maarten came to it, not when it was released. The case study also says the system went live in January, but a week of building plus six weeks of data migration doesn't fit comfortably into January if he started at the beginning of the year, and a shorter summary elsewhere gave a different go-live date. We can't reconcile these from here. What's solid is the sequence: one Thursday, a week of building, about six weeks of migration and testing, then customers.
+A quick note on dates, because this is where the story needs care. The case study says Claude Code "came out at the start of 2026". It didn't: Claude Code launched as a research preview in February 2025 and became generally available in May 2025. Our best guess is that this is when Maarten came to it, not when it was released. The case study also says the system went live in January, but a week of building plus six weeks of data migration doesn't fit comfortably into January if he started at the beginning of the year, and a shorter summary elsewhere gave a different go-live date. We can't reconcile these from here. What's solid is the sequence: one Thursday, a week of building, about six weeks of migration and testing, then customers.
 
 And it was not easy. This is a full custom application with logins, payments, per-role permissions, two government data connections and a supplier integration, and it holds other people's personal data. Maarten is explicit that this was hard. It wasn't a weekend project.
 
@@ -200,5 +201,7 @@ He was a man at a kitchen table with a laminator. What changed isn't that he sto
 ---
 
 That's File #004. Thank you for reading it. If it made you think of someone, forward it along, and if there's a founder you'd like to see opened next, tell us at info@aifounderfiles.com. File #005 lands next Sunday.
+
+*Corrected on 1 January 2027: this file quoted the case study as saying Claude Code "arrived" at the start of 2026. Its words are "came out at the start of 2026".*
 
 *Where this came from: the account here is based on an interview published by Create With as Case Study 01, with figures supplied by the founder. The company name and surname are withheld at his request, and we haven't invented them. A note on disclosure: Anthropic makes Claude and Claude Code, and Claude helped research and draft this file. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*

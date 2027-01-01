@@ -7,6 +7,7 @@ metaDescription: "A first-year lawyer tested GPT-3 on 100 Reddit legal questions
 aiUseCase: "A litigator who tested GPT-3 on 100 real legal questions, then built Harvey, AI for law firms, on OpenAI's models."
 fileNumber: 3
 publishDate: 2026-10-18
+updatedDate: 2027-01-01
 author: "AI Founder Files"
 founder:
   name: "Winston Weinberg"
@@ -46,7 +47,7 @@ sources:
     url: "https://sequoiacap.com/podcast/harvey-ceo-winston-weinberg-why-you-should-reinvent-yourself-every-4-months"
   - title: "Harvey was founded knowing the models would become its competitor, EO Magazine"
     url: "https://www.eomag.io/article/harvey-winston-gabe"
-  - title: "AI billionaires still living with roommates in San Francisco, AOL / New York Times"
+  - title: "AI billionaires still living with roommates in San Francisco, AOL / New York Post"
     url: "https://www.aol.com/news/ai-billionaires-still-living-roommates-174109552.html"
   - title: "Harvey Tenet research preview, Harvey (August 2026)"
     url: "https://www.harvey.ai/blog/post-training-update-harvey-tenet"
@@ -82,7 +83,7 @@ In [File #001](/files/sam-altman/) we met Sam Altman, the most powerful person i
 - **Who:** Winston Weinberg, CEO, and Gabe Pereyra, president, co-founders of Harvey.
 - **What:** Harvey sells AI to lawyers: research, drafting, due diligence and "agents" that carry out multi-step legal work. Its customers are law firms and the legal teams inside big companies.
 - **Why it matters:** it is the clearest example of a company built on top of someone else's model, by the person who understood the work. It also shows how fast a whole profession can reprice itself once it gets nervous about being late.
-- **The number to remember:** 86. That is how many of 100 answers three lawyers said they'd send to a client, without editing, in the test that started it all. (More on how much weight that number can bear below.)
+- **The number to remember:** 86. That is how many of 100 answers at least two of three lawyers said they'd send to a client, without editing, in the test that started it all. (More on how much weight that number can bear below.)
 
 ## The founders
 
@@ -94,7 +95,7 @@ Pereyra came from the other side of the table. He studied computer science at US
 
 The pairing is the whole point. Pereyra could tell when a model was bluffing. Weinberg could tell when a lawyer wouldn't send the result. Neither of them could do the other's job, and that turned out to be the strength.
 
-They are still roommates. When the New York Times profiled them, with the company valued at $8 billion, Weinberg was 30 and Pereyra 34, and the two were still sharing the same apartment, along with a third roommate. Asked about being billionaires, Weinberg said, "it's on paper". It's the right word. Nothing here has been sold.
+They are still roommates. When the New York Post wrote about them, with the company valued at $8 billion, Weinberg was 30 and Pereyra 34, and the two were still sharing an apartment, along with a third roommate. Asked about being billionaires, Weinberg told the New York Times, "it's on paper". It's the right word. The company hasn't been sold.
 
 ## The problem
 
@@ -104,13 +105,13 @@ That is also exactly why law firms had not embraced earlier AI tools. They have 
 
 ## The GPT-3 test and the product
 
-The idea started with a test. Pereyra showed Weinberg GPT-3 at the end of 2021. They didn't write a pitch deck. They wrote a careful prompt around California landlord-tenant law, took 100 real questions from Reddit's r/legaladvice forum, and had the model answer them. Then they hid who had written the answers and asked three landlord-tenant lawyers to review them. According to Weinberg, for 86 of the 100 questions the lawyers said the answer was good enough to send to a client without changes.
+The idea started with a test. Pereyra showed Weinberg GPT-3 at the end of 2021. They didn't write a pitch deck. They wrote a careful prompt around California landlord-tenant law, took 100 real questions from Reddit's r/legaladvice forum, and had the model answer them. Then they showed the answers to three landlord-tenant lawyers, without mentioning AI, and asked whether they would change anything. According to Weinberg, for 86 of the 100 questions at least two of the three said they would send the answer to a client without changes.
 
 It's worth being clear about what that does and doesn't prove. The test was small, and the scoring has never been published. It is not evidence that a model is 86 percent accurate at law. It is evidence that practising lawyers, looking blind, might treat the output as usable. That is a different and more commercial fact, and it was enough.
 
-They emailed the results to Sam Altman and to Jason Kwon, then OpenAI's general counsel. On the morning of 4 July 2022 they pitched OpenAI's leadership, and the backing followed. In November, Harvey came out of hiding with a $5 million seed round led by the OpenAI Startup Fund. They had no customers yet. The first institutional money came from the lab whose model they were building on.
+They emailed the results to Sam Altman and to Jason Kwon, then OpenAI's general counsel. On the morning of 4 July 2022 they pitched OpenAI's leadership, and the backing followed. In November, Harvey came out of hiding with a $5 million seed round led by the OpenAI Startup Fund. It was still in beta, with a handful of staff. The first institutional money came from the lab whose model they were building on.
 
-**The name** is a small piece of strategy. It is a human name, so a lawyer can think of the tool as a colleague. It nods to Harvey Specter, the lawyer in the TV drama *Suits* who made a generation want the job. This year Harvey even signed a brand deal with Gabriel Macht, the actor who played him, and launched an Instagram account under the handle @askharvey. For a buyer as cautious as a law firm, a friendly brand is part of the product.
+**The name** is a small piece of strategy. It is a human name, so a lawyer can think of the tool as a colleague. It nods to Harvey Specter, the lawyer in the TV drama *Suits* who made a generation want the job. In February 2026 Harvey even signed a brand deal with Gabriel Macht, the actor who played him, and launched an Instagram account under the handle @askharvey. For a buyer as cautious as a law firm, a friendly brand is part of the product.
 
 **The believer with letterhead.** Harvey needed one big firm to take a risk. Allen & Overy, now A&O Shearman, had been testing Harvey since November 2022. In February 2023 it announced a rollout to its lawyers across 43 offices, after about 3,500 of them had put around 40,000 questions to it during the trial. By the time Sequoia led a $21 million Series A that April, more than 15,000 law firms were reportedly on a waiting list.
 
@@ -136,7 +137,7 @@ The round history is a chart of how fast a market can reprice when its buyers ge
 - **March 2026:** $200 million at $11 billion, co-led by GIC and Sequoia.
 - **9 September 2026:** $550 million at $15.5 billion, co-led by Lightspeed and Diffusion, with Sapphire Ventures and Whale Rock joining Sequoia, Kleiner Perkins, Andreessen Horowitz, Coatue, GIC and others. Some outlets, citing Bloomberg, put the valuation at $15.6 billion.
 
-Put differently, the valuation grew about 41 percent in six months, and Harvey has now raised more than $1.5 billion in total. On the same day it announced the round, Harvey bought Guardrails AI, a San Francisco company that builds safety controls for AI agents. It was Harvey's fourth acquisition this year.
+Put differently, the valuation grew about 41 percent in six months, and Harvey has now raised more than $1.5 billion in total. By our sum, the rounds listed above come to about $1.72 billion, so the two fit together. On the same day it announced the round, Harvey bought Guardrails AI, a San Francisco company that builds safety controls for AI agents. It was Harvey's fourth acquisition of 2026.
 
 ## The business model
 
@@ -145,15 +146,15 @@ Harvey sells mostly through per-seat contracts with law firms, in-house legal te
 Here is what has been confirmed or widely reported:
 
 - Annual recurring revenue passed $100 million in August 2025, about three years after founding, and ended the year at around $190 million.
-- This September it was reported to be above $400 million. That figure is widely repeated but wasn't in Harvey's funding announcement, so treat it as the company's number, not a verified one.
-- Harvey says 80 percent of the Am Law 100, the biggest US law firms, now use it, along with five Fortune 10 companies. Customer counts have also grown, from about 1,300 in March to a reported 3,000 or more by September. For context, an independent report in April 2025 had Harvey in 28 percent of the Am Law 100. Growth like that is very fast, and it comes from the company itself.
+- In September 2026 it was reported to be above $400 million. We haven't found Harvey confirming that figure, and it wasn't in its funding announcement. Treat it as reported, not confirmed.
+- Harvey says 80 percent of the Am Law 100, the biggest US law firms, now use it, along with five Fortune 10 companies. Customer counts have also grown, from about 1,300 in March to a reported 3,000 or more by September. For context, Contrary Research put Harvey in 28 percent of the Am Law 100 in 2024. Growth like that is very fast, and the latest figure comes from the company itself.
 - The mix is shifting. At the start of 2025 about 96 percent of the business was law firms and 4 percent corporate legal teams. By late 2025 corporate teams were about a third.
 
 At $400 million of revenue, $15.5 billion is roughly 39 times sales. That is a growth multiple, not an earnings multiple. Investors pay it when they believe the workflow could become the system of record for professional services, not just law. Harvey is already talking about tax and finance.
 
 ## What could go wrong
 
-**The model still makes things up.** Stanford's RegLab tested the leading AI legal research tools in 2024-era versions and found they gave wrong or misleading answers between about 17 and 34 percent of the time, better than a general chatbot but nowhere near safe to trust blindly. Courts have kept pace: a public database of cases involving AI-fabricated citations passed 2,000 by September. Harvey's answer is sourcing, the Lexis partnership and a lawyer who still signs off. That helps, but the risk never fully goes away, and a single bad case in a famous firm would sting.
+**The model still makes things up.** Stanford's RegLab tested the leading AI legal research tools in 2024-era versions and found they gave wrong or misleading answers between about 17 and 33 percent of the time, better than a general chatbot but nowhere near safe to trust blindly. Courts have kept pace: a public database of cases involving AI-fabricated citations or content had reached 2,202 by 19 October 2026. Harvey's answer is sourcing, the Lexis partnership and a lawyer who still signs off. That helps, but the risk never fully goes away, and a single bad case in a famous firm would sting.
 
 **Everyone wants this market.** Legora, a Stockholm company, raised $550 million at a $5.5 billion valuation in March. Thomson Reuters has CoCounsel built into Westlaw, and Clio has bought the legal-research company vLex. Even Harvey's own partner, LexisNexis, is also a rival. And there is the question Weinberg raised himself: what happens if the labs ship a good enough legal agent?
 
@@ -176,5 +177,7 @@ He was a junior associate. The company he built is now inside most of the firms 
 ---
 
 That's File #003. Thank you for reading it. If it made you think of someone, forward it along, and if there's a founder you'd like to see opened next, tell us at info@aifounderfiles.com. File #004 lands next Sunday.
+
+*Corrected on 1 January 2027: the 86 answers were approved by at least two of the three lawyers, not all three. Harvey was in beta with early users in November 2022, and we had said it had no customers. The 28 percent Am Law 100 figure is for 2024, not April 2025, and the founders’ ages come from the New York Post, not the New York Times.*
 
 *Facts in this file are drawn from the sources below. Where a figure is reported rather than confirmed by the company, we say so. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*

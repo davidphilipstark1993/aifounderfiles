@@ -7,6 +7,7 @@ metaDescription: "ChatGPT, Claude and Grok wrote the code; Midjourney and Runway
 aiUseCase: "Built the site with ChatGPT, Claude and Grok, made the ads with Midjourney and Runway, and answers customers with a chatbot."
 fileNumber: 6
 publishDate: 2026-11-22
+updatedDate: 2027-01-01
 author: "AI Founder Files"
 founder:
   name: "Matthew Gallagher"
@@ -62,7 +63,7 @@ factCheck:
 
 Hello again, and welcome to File #006. Thank you for staying with us.
 
-Picture a man in Los Angeles whose mobile phone would not stop ringing. He runs a company that took in $401 million last year. The callers are his customers. They asked his website's chatbot for a human being, and the chatbot, having no other human to offer, put them through to the founder's own phone. This happened more than a thousand times.
+Picture a man in Los Angeles whose mobile phone would not stop ringing. He runs a company that took in $401 million in 2025. The callers are his customers. They asked his website's chatbot for a human being, and the chatbot, having no other human to offer, put them through to the founder's own phone. This happened more than a thousand times, he recalled.
 
 That detail comes from the New York Times, which on 2 April 2026 published a profile of Matthew Gallagher headlined "How A.I. Helped One Man (and His Brother) Build a $1.8 Billion Company". Within a week it was being argued over widely.
 
@@ -113,7 +114,7 @@ Medvi opened for business in September 2024. He told the Times it took about two
 
 He's clear about what this is and isn't. "It's not an AI company," he said, "but I did it with AI."
 
-The people were few. Elliot, 36, joined in April 2025, and his job is to intercept the messages that need a person. There are two contract engineers. A law firm, an accounting firm and outside agencies that buy advertising make up the rest. The Times itself points out that this isn't really a one-person company. But few companies of that size run on so few people.
+The people were few. Elliot joined in April 2025, and his job is to intercept the messages that need a person. There are two contract engineers. A law firm, an accounting firm and outside agencies that buy advertising make up the rest. The Times itself points out that this isn't really a one-person company. But few companies of that size run on so few people.
 
 The growth was fast from the first week. Medvi reportedly signed up 300 customers in its first month and had about 1,300 by its second.
 
@@ -129,7 +130,7 @@ The growth was fast from the first week. Medvi reportedly signed up 300 customer
 | Total profit since launch, as of spring 2026 | $70 million to $80 million | The New York Times |
 | Men's health line, launched February 2026 | 50,000 customers in its first month | Gallagher |
 
-A word about that headline. "$1.8 billion company" sounds like a valuation. It isn't one. Medvi has never raised outside money, so nobody has ever put a price on it. The $1.8 billion was Gallagher's forecast of this year's sales, made in the spring. We haven't seen any update on whether it's holding.
+A word about that headline. "$1.8 billion company" sounds like a valuation. It isn't one. Medvi has never raised outside money, so nobody has ever put a price on it. The $1.8 billion was Gallagher's forecast of 2026 sales, made in the spring of that year. It also doesn't match the daily figure he gave. By our sum, $3 million a day is about $1.1 billion a year, so $1.8 billion would need sales to keep growing well past that. We haven't seen any update on whether the forecast is holding.
 
 The investor Kobie Fuller of Upfront Ventures, who has advised Gallagher, put it this way to the Times: "This is an extreme example, but I don't think it's going to be the last by any stretch."
 
@@ -141,7 +142,7 @@ The original profile is often described as a puff piece, but the article include
 - Some of the ads were described as "AI slop".
 - A strip of media logos on the site suggested Medvi had been featured in Bloomberg and the Times. It had only bought advertising there.
 - The chatbot sometimes made up drug prices. Gallagher honoured them. It also told customers Medvi sold hair-loss drugs, which it didn't.
-- And there's the phone, which rang through to him more than a thousand times.
+- And there's the phone, which rang through to him more than a thousand times, by his account.
 
 Under one photograph, he is quoted saying: "At this point, I kind of want to hire people because I'm lonely."
 
@@ -209,19 +210,21 @@ There are two stories in this file, and it matters to keep them apart.
 
 **The forecast.** The 2025 figures were reviewed by a newspaper. The 2026 figures are the founder's own projection, made before the criticism landed.
 
-**The human cost.** Gallagher has said he's lonely, and his phone has rung a thousand times. However profitable it is, two people running a company with 250,000 customers is a strain.
+**The human cost.** Gallagher has said he's lonely, and by his account his phone rang more than a thousand times. However profitable it is, two people running a company with 250,000 customers is a strain.
 
 ## What to watch
 
 1. **The regulators.** Any action from the FDA, the FTC or a state attorney general, and any change to the compounding rules.
-2. **The forecast.** Whether anyone confirms what Medvi's sales turned out to be this year, and whether the men's health line overtook weight loss as Gallagher predicted.
+2. **The forecast.** Whether anyone confirms what Medvi's sales turned out to be in 2026, and whether the men's health line overtook weight loss as Gallagher predicted.
 3. **The affiliates.** Whether Medvi now polices its advertising, or brings it in-house.
 4. **The hiring.** Whether a company this size can stay at two employees, and whether it should.
 
-A boy who taught himself to code on a laptop from his uncle grew up to launch, in two months, a business that the Times says made $65 million of profit in its first full year. He did it with real ingenuity. He also did it with fake faces in the advertising. Anyone who gives you only one of those facts has left out half of what happened.
+A boy who taught himself to code on a laptop from his uncle grew up to launch, in two months, a business that the Times says made $65 million of profit in its first full year. He did it with real ingenuity. He also did it with faces swapped into the weight-loss photos on early versions of his site, which he acknowledged to the Times. Anyone who gives you only one of those facts has left out half of what happened.
 
 ---
 
 That's File #006. Thank you for reading it. If it made you think of someone, forward it along, and if there's a founder you'd like to see opened next, tell us at info@aifounderfiles.com. File #007 lands next Sunday.
+
+*Corrected on 1 January 2027: we repeated the forecast of $1.8 billion and “over $3 million a day” without saying that they don’t match unless sales keep growing, and now we do. The closing paragraph said there were fake faces in the advertising. What Gallagher acknowledged to the Times was swapped faces in photos on early versions of the site, and it now says that.*
 
 *Where this came from: the New York Times profile, which we read in GV Wire's reprint of the version published before the Times added its 9 April editor's note, plus Forbes and the follow-up reporting listed below. Figures for 2025 were reviewed by the Times; 2026 figures are the founder's projections. Allegations are reported as allegations, with the company's response where we could find it. We have read the FDA warning letter on fda.gov. We haven't asked Medvi to comment. Nothing here is medical advice. A note on disclosure: Anthropic makes Claude, one of the tools Gallagher says he used, and Claude helped research and draft this file. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*

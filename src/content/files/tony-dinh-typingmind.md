@@ -3,10 +3,11 @@ title: "Five days in March: how Tony Dinh built TypingMind"
 headline: "How Tony Dinh built TypingMind on other people's AI in five days"
 standfirst: "A developer whose last two AI products earned about $100 between them built a better chat window in five days, charged for it once instead of monthly, and now says it brings in well over a million dollars a year. Here is what he did, why it worked, and what you can copy."
 seoTitle: "How Tony Dinh Built TypingMind on AI — Revenue, Pricing"
-metaDescription: "Tony Dinh says TypingMind made $210K+ in December 2025, his best month. How he built it in five days and priced it: a sourced case study."
+metaDescription: "Tony Dinh says TypingMind made $210K+ in December 2025, the highest month we found. How he built it in five days and priced it: a sourced case study."
 aiUseCase: "Sells TypingMind, a chat window for other companies' AI models, and builds side projects with Claude Code and Cursor."
 fileNumber: 5
 publishDate: 2026-11-15
+updatedDate: 2027-01-01
 author: "AI Founder Files"
 founder:
   name: "Tony Dinh"
@@ -199,9 +200,9 @@ Every figure here is Tony's own, from his newsletter or his posts. Nothing has b
 | November 2024 | $1 million in the previous 12 months. One-off licences were then about half of monthly revenue | Newsletter |
 | March 2025 (posted April) | $148,000 in the month, an all-time high at the time | X |
 | October 2025 | About $130,000 to $160,000 a month, more than half from teams. "More than $1M a year" | Newsletter |
-| December 2025 | $210,000 or more, his best month, and 8,000 new customers in 2025 | X (1 Jan 2026) |
+| December 2025 | $210,000 or more in the month, the highest in this table. The same post gives 8,000+ new customers. We could not confirm whether that number covers the month or the whole year | X (1 Jan 2026) |
 
-Two things are missing. The first is profit. He gives revenue and doesn't say what he keeps. Software with no usage costs usually has healthy margins, and he describes himself as financially independent, but that's our reasoning and he hasn't published a figure. The second is anything more recent: the latest TypingMind revenue figure we could find from him is for December 2025.
+Two things are missing. The first is profit. He gives revenue and doesn't say what he keeps. Software with no usage costs usually has healthy margins, and he describes himself as financially independent, but that's our reasoning and he hasn't published a figure. The second is anything more recent: the latest month of TypingMind revenue we could find him reporting is December 2025. A Starter Story page quotes his X profile showing $137,000 a month, with no month attached.
 
 ## How he lives
 
@@ -264,5 +265,7 @@ It took a domain name, one weekend, and a decision to charge once. He had alread
 ---
 
 That's File #005. Thank you for reading it. If it made you think of someone, forward it along, and if there's a founder you'd like to see opened next, tell us at info@aifounderfiles.com. File #006 lands next Sunday.
+
+*Corrected on 1 January 2027: this file gave 8,000 new customers as a total for 2025. The source gives 8,000+ alongside December 2025’s revenue, and we could not confirm which period it covers, so the table now says so.*
 
 *Where this came from: Tony Dinh's own newsletter and posts, with figures as he reports them, plus interviews, profiles and Product Hunt's own pages, listed below. We haven't verified the figures independently and we haven't spoken to him. A note on disclosure: Anthropic makes Claude and Claude Code. Tony says he builds with Claude Code, Anthropic's models are among those TypingMind connects to, and Claude helped research and draft this file. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*

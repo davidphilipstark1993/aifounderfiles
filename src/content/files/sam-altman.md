@@ -1,13 +1,14 @@
 ---
 title: "Sam Altman and the company he doesn't own"
 headline: "Sam Altman, OpenAI and the AI tools founders build on"
-standfirst: "He runs the company behind ChatGPT on a salary of roughly $65,000 to $76,000, and holds no direct stake in a business last valued at $852 billion. This is how Sam Altman got there, and what could still go wrong."
+standfirst: "He runs the company behind ChatGPT on a salary of roughly $65,000 to $76,000, and holds no direct stake in a business valued at $852 billion in March 2026. This is how Sam Altman got there, and what could still go wrong."
 seoTitle: "Sam Altman and OpenAI: Who Runs the Tools You Build On"
 metaDescription: "OpenAI makes ChatGPT, the AI many founders now build their business with. How it makes money, and why Sam Altman owns no direct stake in it."
 coverage: "behind-the-tools"
 aiUseCase: "Runs OpenAI, the maker of ChatGPT and of the AI models many founders build on."
 fileNumber: 1
 publishDate: 2026-10-04
+updatedDate: 2027-01-01
 author: "AI Founder Files"
 founder:
   name: "Sam Altman"
@@ -72,7 +73,7 @@ Hello, and welcome to the very first Founder File. We're so glad you're here at 
 
 At about noon on Friday 17 November 2023, Sam Altman was asked to join a video call. On the other end was most of the board of the company he ran. Ilya Sutskever, OpenAI's chief scientist and one of its co-founders, told him he was being fired. The board's stated reason was that he had not been "consistently candid" with them.
 
-Within the hour, the most visible founder in technology had lost the job of his life. Within five days he had it back, the board that fired him was gone, and almost the whole company had signed a letter saying they would follow him out of the door if that's what it took.
+Within the hour, the most visible founder in technology had lost the job of his life. Within five days he had it back, most of the board that fired him was gone, and almost the whole company had signed a letter saying they would follow him out of the door if that's what it took.
 
 Hold on to that week, because it explains more about Sam Altman than any résumé could. And here is the odd part, the reason he is File #001: the man at the centre of OpenAI, the company behind ChatGPT, has no direct stake in it. His salary is reported at somewhere between $65,000 and $76,000 a year, depending on the source. His fortune, which Forbes put at about $3.3 billion this spring, was built almost entirely elsewhere. And still, when a board tried to remove him, it found that it couldn't.
 
@@ -115,7 +116,7 @@ His public argument has stayed consistent even when the tactics haven't: powerfu
 
 ## Five days in November
 
-Back to that week in 2023. The board that fired Altman was four people: Sutskever, Adam D'Angelo, Helen Toner and Tasha McCauley. Greg Brockman was removed as chair and promptly quit. Mira Murati, the chief technology officer, became interim CEO. Then the company pushed back. Around 700 of OpenAI's roughly 770 employees signed a letter threatening to leave. Microsoft's Satya Nadella announced that Altman would join Microsoft. Sutskever publicly said he regretted taking part.
+Back to that week in 2023. The board that fired Altman was four people: Sutskever, Adam D'Angelo, Helen Toner and Tasha McCauley. Greg Brockman was removed as chair and promptly quit. Mira Murati, the chief technology officer, became interim CEO. Then the company pushed back. More than 700 of OpenAI's roughly 770 employees signed a letter threatening to leave. Microsoft's Satya Nadella announced that Altman would join Microsoft. Sutskever publicly said he regretted taking part.
 
 By the following week Altman was back, with a new board chaired by Bret Taylor. On paper, power at OpenAI sat with a nonprofit board. In practice it sat with the person that the researchers, the product teams and the money would follow. Governance lost to gravity.
 
@@ -139,7 +140,7 @@ OpenAI earns money in four ways: paid ChatGPT subscriptions for individuals, sub
 
 The ads are the story of 2026. They began testing in the US in February, appear at the bottom of ChatGPT's answers, are clearly labelled, and are not shown to under-18s. OpenAI says they don't influence the answers. By late August the ad business had reached a $1 billion annualised run rate in about 200 days.
 
-The overall numbers are huge and so are the costs. OpenAI made $13.1 billion in revenue in 2025 and burned about $8 billion. Its annualised revenue is now reported to be nearing $70 billion. It forecasts more than $280 billion of revenue in 2030, split roughly evenly between consumers and businesses. But it also expects to spend around $600 billion on computing by 2030, down from the $1.4 trillion Altman talked about last November, and the Financial Times reports its own projections show a cumulative cash burn of about $278 billion between 2026 and 2030.
+The overall numbers are huge and so are the costs. OpenAI made $13.1 billion in revenue in 2025 and burned about $8 billion. In late September its annualised revenue was reported to be nearing $70 billion, but CNBC has since reported that OpenAI told investors it was about $50 billion at the end of that month. It forecasts more than $280 billion of revenue in 2030, split roughly evenly between consumers and businesses. But in February it also told investors to expect spending of around $600 billion on computing by 2030, down from the $1.4 trillion Altman talked about last November, and the Financial Times reports its own projections show a cumulative cash burn of about $278 billion between 2026 and 2030.
 
 That is the business model in one sentence: spend almost unimaginable sums now, on the bet that revenue arrives faster than the bills.
 
@@ -162,7 +163,7 @@ Which brings up the obvious awkward question. In March this year Altman stepped 
 ## What to watch
 
 1. **The next round.** Does the $30 billion-plus raise at around $1.4 trillion close, and on what terms? It is reportedly meant to be the last before an IPO. Altman has said "not 2026"; 2027 is the widely reported target, though nothing is confirmed.
-2. **Revenue against burn.** Does the run rate near $70 billion keep climbing, and do advertising and business customers grow fast enough to bend the loss curve before the $278 billion projection comes true?
+2. **Revenue against burn.** Does the annualised revenue keep climbing, and do advertising and business customers grow fast enough to bend the loss curve before the $278 billion projection comes true?
 3. **The evaluators.** Altman has promised independent access "soon". Details, who gets in, and what they can actually see will show whether the September slowdown is a policy or just a mood.
 4. **The conflicts.** Watch the Helion power deal, and every other tie between OpenAI and the companies Altman owns a piece of. How he handles those will tell you a lot about the governance he built.
 5. **Musk's appeal.** It probably won't change OpenAI's trajectory in the next year, but it keeps the founding bargain in the news.
@@ -170,5 +171,7 @@ Which brings up the obvious awkward question. In March this year Altman stepped 
 ---
 
 That's File #001. Thank you for reading it. If it made you think of someone, forward it along, and if there's a founder you'd like to see opened next, tell us at info@aifounderfiles.com. File #002 lands next Sunday.
+
+*Corrected on 1 January 2027: this file gave OpenAI's annualised revenue as nearing $70 billion; it now adds the later report that OpenAI told investors it was about $50 billion at the end of September 2026. It also said the board that fired Altman was gone within five days; one of its four members, Adam D'Angelo, stayed on.*
 
 *Facts in this file are drawn from the sources below. Where a figure is reported rather than confirmed by the company, we say so. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*

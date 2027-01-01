@@ -172,18 +172,20 @@ She does the beginning and the end. The AI does the repetitive middle. She hasn'
 | 250+ pieces of content a week | Her About page and interviews | Company-reported |
 | Followers and reach | Her About page claims 4M+ followers and 33M+ monthly organic views (earlier 2026 posts cited 3M+ followers) | Company-reported; we could not independently audit it |
 | A new Facebook page reached 46 million views in three months | Her, via MarTech Series (May 2026) | Company-reported |
-| "$1M" (August 2026), then "millions in ARR" (October 2026), from Blotato alone | Her sabrina.dev newsletter; Behind the Brand podcast | Company-reported; unaudited |
-| $0 outside funding and ad budget | Her About page | Company-reported |
+| "$1M" (August 2026), then "millions in ARR" from Blotato alone (October 2026) | The title of a post in her sabrina.dev newsletter; Behind the Brand podcast | Company-reported; unaudited. The August post doesn't say what the $1M measures |
+| $0 outside funding and ad budget | Her About page | Company-reported. The ad budget part conflicts with her own September 2025 post; see below |
 | No staff until 2026; first hire "a couple months" before October 2026 | Behind the Brand podcast transcript (October 2026) | Company-reported |
 | 10,000+ business owners on the platform; 667,000+ posts published last month | Blotato's home page | Company-reported (marketing) |
 
-One claim needs unpacking, because you'll see it quoted. A tutorial of hers on sabrina.dev is headlined "This ONE thing made me $120,000 ARR". A September 2026 report in MarTech Edge (via EIN Presswire, summarising her appearance on HubSpot's Marketing Against the Grain podcast) explains the maths behind it: she said one reel with roughly 200,000 views added about $10,000 in monthly recurring revenue, and twelve times $10,000 is $120,000. In the same report she contrasted it with another reel that passed 4 million views but mainly brought audience growth rather than sales.
+One claim needs unpacking, because you'll see it quoted. A tutorial of hers on sabrina.dev is headlined "This ONE thing made me $120,000 ARR". A September 2026 report in MarTech Edge (via EIN Presswire, summarising her appearance on HubSpot's Marketing Against the Grain podcast) appears to show the maths behind it: she said one reel with roughly 200,000 views added about $10,000 in monthly recurring revenue, and twelve times $10,000 is $120,000. In the same report she contrasted it with another reel that passed 4 million views but mainly brought audience growth rather than sales.
 
 That makes the arithmetic clearer, and it remains her own attribution of her own sales. It is also the headline of a tutorial that teaches you to use her product.
 
+The "$0 ad budget" claim needs care too. In a sabrina.dev post of 27 September 2025 she listed five paid marketing efforts for that year: $25,000 on newsletter promotions, $40,000 on paid influencers, $8,000 on a community making clips, $32,000 on a TikTok agency and a $5,000 contest. That comes to $110,000 by our sum. She called the results "VERY NEGATIVE ROI". So her following may have grown without adverts, but by her own account Blotato has paid for marketing. We found no explanation of the gap.
+
 ## An honest look at the money
 
-Her own figures are headlines, not accounts. In August 2026 she titled a sabrina.dev post "How I Built a $1M Solo AI Business... Then Rebuilt It". On the Behind the Brand podcast in October 2026 she said she had "scaled to millions in ARR without anybody" from Blotato alone, with no courses or info products. In the August post she also wrote honestly that growth was steady and linear rather than explosive, and that it still felt like a lot of "pushing" to keep revenue rising. Nothing has been audited.
+Her own figures are headlines, not accounts. In August 2026 she titled a sabrina.dev post "How I Built a $1M Solo AI Business... Then Rebuilt It". The post itself never says whether that means yearly revenue, total sales or something else. On the Behind the Brand podcast in October 2026 she said she had "scaled to millions in ARR without anybody" from Blotato alone, with no courses or info products. In the August post she also wrote honestly that growth was steady and linear rather than explosive, and that it still felt like a lot of "pushing" to keep revenue rising. Nothing has been audited.
 
 That doesn't mean the business isn't real. The product plainly exists, has an active API and MCP server, and draws independent reviews. But "$1M" in August and "millions" in October leaves a wide range, and until she publishes verifiable figures, treat them as company-reported.
 

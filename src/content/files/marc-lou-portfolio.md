@@ -7,6 +7,7 @@ metaDescription: "Marc Lou has shipped about 35 small products and says about fi
 aiUseCase: "Calls Cursor's AI agent his co-founder and says AI writes 90% of his code while he prompts and reviews."
 fileNumber: 7
 publishDate: 2026-11-29
+updatedDate: 2027-01-01
 author: "AI Founder Files"
 founder:
   name: "Marc Lou (Marc Louvion)"
@@ -53,6 +54,20 @@ sources:
     url: "https://www.indiehackers.com/post/marc-lou-issues-an-apology-for-shipfast-bugs-yOAhRHuVG7pUApsywGDW"
   - title: "Ship or Die review, Preuve AI (secondary)"
     url: "https://preuve.ai/blog/ship-or-die-review"
+  - title: "My solopreneur story: $0 to $65,000/month in 2 years, Marc Lou's newsletter (23 December 2023)"
+    url: "https://marclou.com/p/my-solopreneur-story-0-to-65k-month-in-2-years"
+  - title: "Marc Lou on X (31 July 2024): I made $66,700 in July 2024"
+    url: "https://marclou.com/tweets/i-made-66-700-in-july-2024-and-business-was-down-24"
+  - title: "Marc Lou on X (31 May 2026): I made $87,507 in May 2026"
+    url: "https://marclou.com/tweets/i-made-87-507-in-may-2026"
+  - title: "Marc Lou on X (30 June 2026): I made $83,701 in June 2026"
+    url: "https://marclou.com/tweets/i-made-83-701-in-june-2026-from-my-small-bets"
+  - title: "Marc Lou on X (31 July 2026): I made $98,417 in July 2026, quoting his July 2025 post"
+    url: "https://marclou.com/tweets/i-made-98-417-in-july-2026-with-85-margins"
+  - title: "Marc Lou on X (September 2026): I made $217,071 in September 2026"
+    url: "https://marclou.com/tweets/i-made-217-071-in-september-2026"
+  - title: "Marc Lou on X (31 October 2026): I made $107,142 in October 2026, corrected to $105,147"
+    url: "https://marclou.com/tweets/i-made-107-142-in-october-2026"
 draft: false
 status: published
 lastVerified: 2026-11-11
@@ -64,7 +79,7 @@ factCheck:
 
 Hello again, and welcome to File #007. Thank you for reading.
 
-In the thirty days to 11 November 2026, a piece of software called ShipFast made $1,146, according to its creator's own website. That is a perfectly nice amount of money for a side project. It's a strange amount for ShipFast, which by his figures has taken in more than a million dollars, made its creator famous, and was earning over $20,000 a month as recently as last December.
+In the thirty days to 11 November 2026, a piece of software called ShipFast made $1,146, according to its creator's own website. That is a perfectly nice amount of money for a side project. It's a strange amount for ShipFast, which by his figures has taken in more than a million dollars, made its creator famous, and was earning over $20,000 a month as recently as December 2025.
 
 Its creator doesn't seem worried. By the time it faded, he had already built the products that replaced it.
 
@@ -79,13 +94,13 @@ His name is Marc Lou. He is French, he works alone, and he has launched roughly 
 
 ## The founder
 
-By his own telling, Marc spent years getting nowhere: his earlier projects never earned more than a few thousand dollars a month. His first SaaS peaked at around $3,000 to $4,000 before COVID wiped it out. His public count of how many startups he has built moves around: about 35 in an April 2026 interview, 38 on his site in late October 2026, and 43 on the site when we checked it in November.
+By his own telling, Marc spent years getting nowhere: his earlier projects never earned more than a few thousand dollars a month. His first SaaS peaked at around $3,000 to $4,000 before COVID wiped it out. His public count of how many startups he has built moves around: about 35 in an April 2026 interview, 36 in a September 2026 newsletter, and 43 on his site when we checked it in November.
 
-In 2021 he took a job. He has written that he was working for the American internet personality Tai Lopez (Remarkable Magazine calls the role marketing; Streakr, quoting him, calls it product manager). In October 2021 he and his wife went back to Bali, where they had lived since 2018. In November he was fired. Remarkable Magazine says he had about $20,000 and no backup plan. He went back to building things.
+In 2021 he took a job. He has written that he was working for the American internet personality Tai Lopez (Remarkable Magazine calls the role marketing; his December 2023 newsletter calls it product manager, and his September 2026 one says he applied as a software engineer). In October 2021 he and his wife went back to Bali, where they had lived since 2018. In November he was fired. He had $20,000 in the bank, he wrote later. He went back to building things.
 
 This time he did two things differently. He kept the products small, so each one took days or weeks to build. And he posted everything he did on X as he did it: the launches, the numbers, the flops.
 
-Remarkable Magazine describes seventeen products in two years. Most went nowhere. Some flopped inside a week. But the audience grew with each one, and people seemed to enjoy watching the flops as much as the wins.
+By his own count he launched seventeen products in two years, up to December 2023. Most went nowhere. Some flopped inside a week. But the audience grew with each one, and people seemed to enjoy watching the flops as much as the wins.
 
 ## The product that paid for everything
 
@@ -95,14 +110,14 @@ So he packaged it. ShipFast went on sale on 1 September 2023. It is a "boilerpla
 
 Here is why it worked:
 
-- **He was the customer.** He'd felt the pain sixteen times. He knew exactly what to include.
+- **He was the customer.** He'd felt the pain himself on every product he started. He knew exactly what to include.
 - **His audience was the customer too.** By then tens of thousands of people followed him, and most of them were developers who wanted to ship things quickly.
 - **The timing was good.** The tools ShipFast is built on were becoming the default choice for small web projects just as it launched.
 - **It was sold once.** Launch prices were $49 and $69, with no subscription.
 
 Streakr, quoting Marc, puts the launch month at about $40,000, and dates the launch to 1 September 2023. An April 2024 Starter Story article was headlined "$528K in 4 months". Marc's own later account puts ShipFast at almost $200,000 by the end of 2023, which covers roughly its first four months. The two can't both be right. Starter Story now marks its figures as "estimated from public sources", and it dates the launch to 23 August 2023 rather than 1 September, so we treat its figure with caution. Streakr notes that it still turns up in search results. Streakr also says Product Hunt named him Maker of the Year. When we checked ShipFast's page on 11 November 2026 it was advertising $100 off for the first 8,460 customers, with 8,447 makers listed, and prices of $199 and $249 (or $299 bundled with CodeFast), against launch prices of $49 and $69. Streakr notes that the number of discounted places left has sat in the low double digits for three years.
 
-For a while it was most of his income. By August 2024 his X profile was advertising "$62K/m".
+For a while it was most of his income. In July 2024 it brought in $61,700 of the $66,700 he reported for the month.
 
 ## The curve
 
@@ -117,23 +132,25 @@ Marc publishes his revenue, so we can watch the curve happen. These are monthly 
 | June 2026 | $3,338 | $9,788 | $21,487 | $28,603 |
 | July 2026 | $4,832 | $6,682 | $27,158 | $42,373 |
 
+Three notes on that table. His own monthly posts use rounded figures, and they run a little higher for TrustMRR: $30,000 in June and $44,000 in July. The same June post rounds ShipFast down to $3,000. And DataFast's $16,187 is what it took in December 2025; the $15,800 you'll see below is the recurring monthly figure he gave in early January.
+
 Read the first column downwards and ShipFast falls by more than 80 percent in six months. Read the last two columns downwards and you can see why he isn't panicking.
 
-Remarkable Magazine, using his public monthly breakdowns, notes that ShipFast went from roughly 40 percent of his income in mid-2025 (his July 2025 post put it at $18,200 of $48,921, a little under 40 percent) to about 3.5 percent by June 2026, when he posted a total of $83,701 for the month and $3,000 of it from ShipFast.
+Remarkable Magazine, using his public monthly breakdowns, notes that ShipFast went from roughly 40 percent of his income in mid-2025 (his July 2025 post put it at $18,200 of $48,921, a little under 40 percent) to about 3.5 percent by June 2026, when he posted a total of $83,701 for the month and about $3,000 of it from ShipFast (the dashboard figure in the table is $3,338).
 
 ## The move to subscriptions
 
 The first two columns of that table are products you buy once. The second two are products people pay for every month, and they are deliberate.
 
-**DataFast** came out of his own irritation. Ordinary website analytics tell you how many people visited. They don't tell you which of those visitors paid. DataFast connects the two, so a founder can see that, say, a YouTube video brought in $900 and a Reddit post brought in nothing. It took about four months to reach its first $1,000 a month, which for someone with his audience is slow. He kept going. By the end of 2025 he put it at $15,800 a month and growing 14 percent monthly, with close to 1,000 paying customers.
+**DataFast** came out of his own irritation. Ordinary website analytics tell you how many people visited. They don't tell you which of those visitors paid. DataFast connects the two, so a founder can see that, say, a YouTube video brought in $900 and a Reddit post brought in nothing. It took about four months to reach its first $1,000 a month, which for someone with his audience is slow. He kept going. In his newsletter of 4 January 2026 he put it at $15,800 a month in recurring revenue and growing 14 percent monthly, with close to 1,000 paying customers.
 
 Its marketing is built in. "Users do the marketing by sharing screenshots of their analytics," he wrote.
 
 **TrustMRR** came from a different irritation: people posting fake revenue screenshots. Marc built a site where a founder connects their payment account and the site displays their real revenue, checked hourly against the payment provider. In January 2026 he wrote that he built the first version in 24 hours. In September he put it at six hours, and said he had used Cursor to build it.
 
-It wasn't an instant success in the usual sense. He has written that he tried ten different versions of the idea and that nine failed. The one that worked was a marketplace. If you can prove a small startup's revenue, you can sell it. The marketplace opened in December 2025, and he says a dozen startups changed hands in the first two weeks. On 9 November 2026 he posted that TrustMRR had handled 215 acquisitions that year, including its first $1 million sale, completed in October. Those figures are his own. By July 2026 TrustMRR was his biggest earner, according to the table above.
+It wasn't an instant success in the usual sense. He has written that he tried ten different versions of the idea and that nine failed. The one that worked was a marketplace. If you can prove a small startup's revenue, you can sell it. The marketplace opened on 30 November 2025, by his later account (his January recap says December), and he says a dozen startups changed hands in the first two weeks. On 9 November 2026 he posted that TrustMRR had handled 215 acquisitions that year, including its first $1 million sale, completed in October. Those figures are his own. By July 2026 TrustMRR was his biggest earner, according to the table above.
 
-A third new line appeared in 2026. **Ship or Die** is a paid community he runs with another founder, Jack Friks. Members pay a one-time fee and commit to launching a startup every 30 days, or they're out. Remarkable Magazine, quoting his June 2026 revenue post, lists it at $15,000 that month.
+A third new line appeared in 2026. **Ship or Die** is a paid community he runs with another founder, Jack Friks. Members pay a one-time fee and commit to launching a startup every 30 days, or they're out. His June 2026 revenue post lists it at $15,000 that month. In May he said the two founders split it equally and that he reports only his own share.
 
 ## How he builds with AI now
 
@@ -151,7 +168,7 @@ What he said next is the useful part for the rest of us. When building gets this
 
 Marc's hit rate is the thing we'd most like you to remember, because he is unusually open about it and most people aren't.
 
-In that same April interview he said he had built 35 startups, that 30 of them "are nothing", and that "the hit rate is about 5". Given his arithmetic, we read that as five products, not five percent. His review of 2025 names names. He launched three new products that year. BioAge failed. ClipMarc failed. The third was still under wraps. That's the same year he made over a million dollars.
+In that same April interview he said he had built 35 startups, that 30 of them "are nothing", and that "the hit rate is about 5". Given his arithmetic, we read that as five products, not five percent. His review of 2025 names names. He lists three other startups from that year, besides TrustMRR. BioAge failed. ClipMarc failed. The third was still under wraps. That's the same year he made over a million dollars.
 
 His comment on it was dry: "A good reminder that having an audience doesn't guarantee a successful startup!"
 
@@ -168,7 +185,7 @@ Marc publishes more than almost anyone, and we've relied on that. There are stil
 - **Two of his own sources disagree.** When Streakr compared them in August 2026, his personal page put ShipFast's lifetime revenue at about $1.09 million and TrustMRR showed about $1.27 million, a gap of roughly $180,000 he had not explained. Those pages have moved since, so treat the gap as a warning about the record, not a current figure.
 - **Headline and recurring are different things.** In the same August 2026 check, Streakr found his page leading with about $108,000 a month while the dashboard showed about $43,800 of true recurring revenue. The rest is one-time sales, which have to be won again every month. When anyone quotes you a monthly figure, ask which kind it is.
 
-His reported monthly totals through 2026, across an April interview, a June post and his site in late October, have typically been in the high tens of thousands of dollars: about $77,000, $83,701 and $91,100 in those three snapshots.
+His reported monthly totals through 2026 have mostly been in the high tens of thousands of dollars: about $77,000 in an April interview, $83,701 in June and $98,417 in July. Two months were higher. September was $217,071, but $112,000 of that came from what he called an experiment, and he said it inflated the month. October was $105,147, after he corrected his own sum.
 
 ## The week it went wrong
 
@@ -182,8 +199,8 @@ When you have no users you can get away with shipping fast and fixing later. Onc
 
 ## What made it possible: lessons for new founders
 
-- **An audience built over years.** Every launch starts with thousands of developers watching. He says his newsletter passed 51,000 readers in January 2026.
-- **Low costs.** He has no employees, and he restarted from Bali, on about $20,000 by Remarkable's account.
+- **An audience built over years.** Every launch starts with thousands of developers watching. His site put his newsletter at about 50,300 readers on 1 January 2027.
+- **Low costs.** He has no employees, and he restarted from Bali, on about $20,000 by his account.
 - **A tolerance for public failure** that most people simply don't have.
 - **Cheap building.** AI writes most of his code (90 percent, he said in March 2025), so the cost of an experiment keeps falling.
 
@@ -225,5 +242,7 @@ After he was fired he spent two years building small things that mostly went now
 ---
 
 That's File #007. Thank you for reading it. If it made you think of someone, forward it along, and if there's a founder you'd like to see opened next, tell us at info@aifounderfiles.com. File #008 lands next Sunday.
+
+*Corrected on 1 January 2027: this file said his monthly totals through 2026 stayed in the high tens of thousands, which left out $217,071 in September and $105,147 in October. It also said he had built sixteen products before ShipFast in one place and seventeen in another; we now give only his own count of seventeen by December 2023.*
 
 *Where this came from: Marc Lou's own newsletter, posts, website and dashboards, a Starter Story interview, and press and compilations we label as secondary. We haven't verified any revenue figure independently and we haven't spoken to him. Live figures from his website, ShipFast's page and his posts were checked on 11 November 2026. A note on disclosure: Anthropic makes Claude, and Claude helped research and draft this file. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*

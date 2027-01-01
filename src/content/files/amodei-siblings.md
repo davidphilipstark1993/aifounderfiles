@@ -8,6 +8,7 @@ coverage: "behind-the-tools"
 aiUseCase: "Run Anthropic, the maker of Claude, the AI model and assistant used by businesses, developers and coders."
 fileNumber: 2
 publishDate: 2026-10-11
+updatedDate: 2027-01-01
 author: "AI Founder Files"
 founder:
   name: "Dario and Daniela Amodei"
@@ -92,7 +93,7 @@ Dario was born in San Francisco in 1983 and Daniela four years later, in 1987. T
 
 They went to the same school, Lowell High, and then took opposite doors.
 
-Dario was the numbers child. He made the US Physics Olympiad team in 2000, started at Caltech, moved to Stanford and finished with a physics degree in 2006. At Caltech he wrote a piece for the student paper urging scientifically minded students to pay attention to world politics, with the Iraq War in mind. And that same year his father died of hepatitis C. Dario was 23. He moved his graduate work at Princeton from theoretical physics towards biology, to study how neural circuits behave as a group. He finished his doctorate in 2011, won a Hertz Fellowship along the way, and went on to a postdoc at Stanford's medical school.
+Dario was the numbers child. He made the US Physics Olympiad team in 2000, started at Caltech, moved to Stanford and finished with a physics degree in 2006. At Caltech he wrote a piece for the student paper urging scientifically minded students to pay attention to world politics, with the Iraq War in mind. In 2006, the year he graduated from Stanford, his father died of hepatitis C. Dario was 23. He moved his graduate work at Princeton from theoretical physics towards biology, to study how neural circuits behave as a group. He finished his doctorate in 2011, won a Hertz Fellowship along the way, and went on to a postdoc at Stanford's medical school.
 
 Then, from the end of 2014, he worked at Baidu, where he saw a simple, slightly alarming pattern: give a model more data and more computing power and it got better, on a curve you could plot. He moved briefly to Google and in 2016 to OpenAI, where he became vice president of research. The GPT-2 and GPT-3 models, and the scaling-law research that taught the whole industry to spend, carry his fingerprints.
 
@@ -108,11 +109,11 @@ That is one side, reported through one author, and Altman and his colleagues wou
 
 In early 2021 they founded Anthropic with five other former OpenAI colleagues: Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish and Chris Olah. (Some accounts count an eighth, Ben Mann.) The name means "of or relating to human beings", which is a clue to the mission. The problem they wanted to solve was how to build very powerful AI with the safeguards built in from day one, not bolted on after launch.
 
-A few years later came a twist. In November 2023, after OpenAI's board fired Altman, the board reportedly approached Dario about taking over the company and about a merger. He said no to both. Five days later Altman was back. Anthropic stayed independent, which is the only reason this file exists.
+A few years later came a twist. In November 2023, after OpenAI's board fired Altman, the board reportedly approached Dario about taking over the company and about a merger. He said no to both. Five days after the firing, Altman was back. Anthropic stayed independent, which is the only reason this file exists.
 
 ## The product
 
-Anthropic's technical signature is something called Constitutional AI, published in 2022. Instead of relying only on thousands of people rating the model's answers, Anthropic writes down a set of principles, a constitution, and trains the model to critique and revise its own answers against it. Claude, the result, reached the public in March 2023, about a year after ChatGPT started the race, and found a different audience: coders, companies, and people who wanted something more measured.
+Anthropic's technical signature is something called Constitutional AI, published in 2022. Instead of relying only on thousands of people rating the model's answers, Anthropic writes down a set of principles, a constitution, and trains the model to critique and revise its own answers against it. Claude, the result, reached the public in March 2023, under four months after ChatGPT started the race on 30 November 2022, and found a different audience: coders, companies, and people who wanted something more measured.
 
 Anthropic also published a Responsible Scaling Policy, a written promise to add safeguards or pause as its models cross certain capability thresholds. Critics call it a press release with version numbers. Customers tend to treat it as the reason their procurement team can sign. Since then Claude has grown from a chat window into a family of products, including Claude Code, a coding assistant that has become one of its best-known products.
 
@@ -140,7 +141,7 @@ It is a very different shape from [File #001](/files/sam-altman/). Altman owns n
 
 Anthropic made its name by selling to businesses first. Most of its revenue comes from companies and developers paying to use Claude through its API, with consumer and team subscriptions a smaller part. Amazon and Google are both investors and suppliers of computing power.
 
-The prospectus shows how fast that has grown. Revenue in 2025 was about $4.6 billion, roughly twelve times the year before. In the second quarter of 2026 alone it was $11.5 billion, and the run rate passed an annualised $65 billion by July. For the second quarter in a row the company reported an adjusted operating profit, which is rare in this industry. Even so, it lost more than $8 billion at the operating level in 2025, and it reported a net loss of about $42 billion, most of that reportedly a non-cash accounting charge.
+The prospectus shows how fast that has grown. Revenue in 2025 was about $4.6 billion, roughly twelve times the year before. In the second quarter of 2026 alone it was $11.5 billion, and the run rate passed an annualised $65 billion by July. The company was also reported to be on track for a second straight quarter of adjusted operating profit, which is rare in this industry. Even so, it lost more than $8 billion at the operating level in 2025, and it reported a net loss of about $42 billion, most of that reportedly a non-cash accounting charge.
 
 Two numbers in the filing deserve a second read. About a quarter of 2025 revenue came from just two customers. And the company has committed to around $518 billion of cloud, computing and infrastructure spending over the next decade, a very large long-term obligation.
 
@@ -174,10 +175,12 @@ It is the cleanest test of the brand: a safety lab that took defence money and t
 2. **The Pentagon appeal.** Does Anthropic ask the full DC court to reconsider, and does the California injunction hold?
 3. **The evaluators.** Dario committed Anthropic to give outside evaluators permanent, employee-level access to its systems. Whether they are truly independent, and what they are allowed to publish, will show if "pacing the frontier" is a policy.
 4. **Revenue against commitments.** Does the run rate keep climbing fast enough, and can the profit hold, against $518 billion of obligations?
-5. **The rivalry.** Anthropic has just passed OpenAI on paper, and OpenAI is raising at $1.4 trillion. Every other lab is now negotiating with both.
+5. **The rivalry.** Anthropic has just passed OpenAI on paper, and OpenAI was reported in late September to be seeking money at about $1.4 trillion. Every other lab is now negotiating with both.
 
 ---
 
 That's File #002. Thank you for reading it. If it made you think of someone, forward it along, and if there's a founder you'd like to see opened next, tell us at info@aifounderfiles.com. File #003 lands next Sunday.
+
+*Corrected on 1 January 2027: this file said Claude reached the public about a year after ChatGPT; it was under four months (30 November 2022 to March 2023). It also said Anthropic had reported a second quarter in a row of adjusted operating profit, when the reports said it was on track for one, and it was unclear about the year Dario's father died, which was 2006.*
 
 *A note on disclosure: Anthropic makes Claude, the AI assistant that helped research and draft this file. We checked each claim against independent sources and list them below. Where a figure is reported rather than confirmed by the company, we say so. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*

@@ -7,6 +7,7 @@ metaDescription: "Hassan El Mghari's site lists 12M visitors for roomGPT (Dec 20
 aiUseCase: "Builds a small, free app the week a new AI capability arrives, from off-the-shelf models and tools."
 fileNumber: 11
 publishDate: 2026-12-27
+updatedDate: 2027-01-01
 author: "AI Founder Files"
 founder:
   name: "Hassan El Mghari"
@@ -85,7 +86,7 @@ Most of the founders in this series built a business. Hassan built a reputation,
 - **Who:** Hassan El Mghari, a developer in New York who builds small AI apps in public. Online he goes by Nutlope.
 - **What:** a run of free, open-source apps. roomGPT redesigns a room from a photo. restorePhotos repairs old, damaged pictures. LlamaCoder builds a small working app from a one-line request. BlinkShot draws images as fast as you can type.
 - **Why it matters:** it's the clearest example of a simple method, building one small demo the week a new AI capability arrives, and of what that method earns you when you aren't trying to start a company.
-- **The number to remember:** 12 million. That's the number of visitors his site lists for roomGPT alone. A visitor isn't a customer, though, and we'll come back to that.
+- **The number to remember:** 12 million. That's the number of visitors his site lists for roomGPT alone. roomGPT's own home page gives a different number: over 4 million users. A visitor opened the page and a user did something on it, so the two count different things, but neither site explains the gap. Neither is a count of paying customers, and we'll come back to that.
 
 ## The founder
 
@@ -123,11 +124,11 @@ He has described how he works in enough talks that the steps are easy to set out
 | BlinkShot | Generates images in real time | 1.5 million visitors, 1,000 stars |
 | Self.so | Turns a LinkedIn profile into a personal website | 80,000 visitors, 2,000 stars |
 | AI Commits | Writes notes describing code changes | 8,000 stars |
-| Hallmark | Design rules for AI coding tools | Not yet on his site; about 53,000 GitHub stars (November 2026) and 60,000 installs, by his count (October 2026) |
+| Hallmark | Design rules for AI coding tools | Not yet on his site; 74,200 GitHub stars (1 January 2027) and 60,000 installs, by his count (October 2026) |
 
-You'll see other totals quoted: 2.5 million users, more than three million. In May 2026 he said his apps had reached "5M+ combined users". They aren't necessarily contradictions. They come from different years and count different things.
+You'll see other totals quoted: 2.5 million users in one short biography, 3 million on a slide in his 2025 talk. In May 2026 he said his apps had reached "5M+ combined users". They aren't necessarily contradictions. They come from different years and count different things.
 
-It helps to be clear about three words here. A **visitor** opened the page. A **user** did something on it. A **customer** paid. Hassan's big numbers are visitors. They tell you about reach and nothing about money.
+It helps to be clear about three words here. A **visitor** opened the page. A **user** did something on it. A **customer** paid. The big numbers on Hassan's own site are visitors. The 4 million on roomGPT's home page is given as users. Both tell you about reach and nothing about money.
 
 ## The money
 
@@ -156,7 +157,7 @@ He's still working the same way.
 
 LlamaCoder, from 2024, was a deliberately open version of a feature that the big AI labs had just introduced: type a request and get a small working app. He built it on an open Llama model running on Together.
 
-In July 2026 he released AI Browser Games, in which open and closed AI models each build a small game from the same instructions. His finding was that open models were "faster, cheaper" and produced games similar to the closed ones, which is Together's pitch in one sentence. In October he released Bygga, which takes the instruction booklet for flat-pack furniture and turns it into a 3D walkthrough that reads each step aloud. And in May 2026 he released Hallmark, an open-source set of design rules that developers give to their AI coding tools so that what comes out looks less generic. It passed 1,000 installations in its first day and 20,000 by mid-July, by his count. In October he released a rebuilt version, saying the first had reached 30,000 GitHub stars and 60,000 installations. By November the project had more than 50,000 stars, about five times roomGPT's.
+In July 2026 he released AI Browser Games, in which open and closed AI models each build a small game from the same instructions. His finding was that open models were "faster, cheaper" and produced games similar to the closed ones, which is Together's pitch in one sentence. In October he released Bygga, which takes the instruction booklet for flat-pack furniture and turns it into a 3D walkthrough that reads each step aloud. And in May 2026 he released Hallmark, an open-source set of design rules that developers give to their AI coding tools so that what comes out looks less generic. It passed 1,000 installations in its first day and 20,000 by mid-July, by his count. In October he released a rebuilt version, saying the first had reached 30,000 GitHub stars and 60,000 installations. On 1 January 2027, GitHub showed 74,200 stars for Hallmark and 10,700 for roomGPT, so Hallmark has about seven times as many.
 
 Hallmark is a shift worth noticing, and on the developer measure it is already his biggest project. His earlier apps were for the public. This one is for other builders who use AI to write their software. He has gone from making demos to making tools for people who make demos.
 
@@ -199,7 +200,7 @@ He's open about his tools and chooses them for speed. In a 2025 interview he lis
 
 1. **Hallmark.** It already has more developer attention than anything else he has built. Whether that turns into lasting use, and what Together gets from it.
 2. **The next capability.** Something new arrives every few months. Which one does he pick up?
-3. **roomGPT.** It's still online and still selling credits; its home page claims more than 4 million users. Whether it still makes money, nobody outside knows.
+3. **roomGPT.** It's still online and still selling credits; its home page claims over 4 million users, a different count from the 12 million visitors on his own site. Whether it still makes money, nobody outside knows.
 4. **Whether he ever starts a company.** He has had every opportunity and hasn't.
 
 He needed a laptop and a free weekend, and he'd noticed something a few days before most people did. He could probably have built a company on roomGPT. He chose to build a reputation, and it has carried him a long way.
@@ -208,4 +209,6 @@ He needed a laptop and a free weekend, and he'd noticed something a few days bef
 
 That's File #011. Thank you for reading it. If it made you think of someone, forward it along, and if there's a founder you'd like to see opened next, tell us at info@aifounderfiles.com. File #012 lands next Sunday.
 
-*Where this came from: Hassan El Mghari's own site, talks and posts, Starter Story (the revenue figure is its estimate) and press and profile coverage. We haven't spoken to him or verified any figure. Anthropic makes Claude and Claude Code. Hassan's Hallmark works in Claude Code, and his benchmarks compare open models with Anthropic's. Claude helped research and draft this file. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*
+*Corrected on 1 January 2027: this file said Hallmark had about five times roomGPT's GitHub stars, using counts from different sources and dates. Both counts now come from GitHub on the same day, and it is about seven times. We also now say, where the 12 million visitors first appear, that roomGPT's home page claims over 4 million users.*
+
+*Where this came from: Hassan El Mghari's own site, talks and posts, Starter Story (the revenue figure is its estimate) and press and profile coverage. We haven't spoken to him, and the only figures we checked ourselves are the GitHub star counts dated 1 January 2027. Anthropic makes Claude and Claude Code. Hassan's Hallmark works in Claude Code, and his benchmarks compare open models with Anthropic's. Claude helped research and draft this file. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*

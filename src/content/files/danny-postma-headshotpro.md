@@ -7,6 +7,7 @@ metaDescription: "Danny Postma's HeadshotPro says it has taken over $10M (compan
 aiUseCase: "Picks ideas from search data; built four products on new image AI in six months, and HeadshotPro stuck."
 fileNumber: 10
 publishDate: 2026-12-20
+updatedDate: 2027-01-01
 author: "AI Founder Files"
 founder:
   name: "Danny Postma"
@@ -168,7 +169,7 @@ In August 2023 he still called himself a solopreneur, with his wife helping for 
 
 By early 2024 he had a "small team", starting with contractors and part-timers. He told Unite.AI that fear of hiring and managing people had kept him automating alone for too long, and that he should have built a team sooner. That's the same man who sold Headlime to avoid managing anyone.
 
-Danny describes HeadshotPro as a Singapore-based company. It has never published a headcount. But the website now offers single sign-on, data-processing agreements and SOC 2 Type II security compliance for teams of 1,000 or more, and it names HubSpot's sales team as a customer. That's not what a one-person business usually offers.
+Danny describes HeadshotPro as a Singapore-based company. It has never published a headcount. But the website now offers single sign-on, data-processing agreements and a SOC 2 Type II security report, has a separate plan for companies of 1,000 or more, and names HubSpot's sales team as a customer. That's not what a one-person business usually offers.
 
 The team gave him something Headlime never did. In June 2025 he posted that he had just spent two weeks in Canada without touching work, and the company kept running.
 
@@ -195,18 +196,20 @@ A review by BetterPic, which sells a rival product and says so, rated HeadshotPr
 | What | Claim | Who says so |
 |---|---|---|
 | Revenue since launch | More than $10 million | The company's About page |
-| Customers | More than 250,000 | The company's home page |
-| Headshots generated | More than 17 million | The company |
+| Customers | More than 250,000 (see the note below) | The company's home page |
+| Headshots generated | 17 million | The company |
 | Satisfaction | 96.7 percent satisfied and 3.3 percent refunded, across 217,879 purchases from 2023 to 2026 | The company |
-| Price | $29 for 30 headshots, up to $59 for 70. Team volume discounts of up to 50 percent (the home page says 60) | The company |
+| Price | $29 for 30 headshots, up to $59 for 70. Team volume discounts of up to 50 percent (one line on the home page says 60) | The company |
 | Monthly revenue | About $300,000, as of December 2024 | Starter Story's estimate, from public sources; not confirmed |
 | Affiliate programme | More than $50,000 a month, over 15 percent of revenue | Rewardful, the vendor |
+
+The customer and purchase counts don't match, and the company doesn't say why. Its home page says "250,000+ customers" and, lower down, more than 250,000 orders since 2023. The same page bases its satisfaction rate on 217,879 purchases between 2023 and 2026, and the About page says "200,000+ shoots completed". Customers, orders, purchases and shoots may be counted differently, but the site doesn't explain the difference.
 
 Since Danny won't tell us, we did some arithmetic. This is ours and he hasn't confirmed any of it.
 
 If $50,000 is 15 percent of monthly revenue, the total would be about $330,000 a month. That is close to Starter Story's $300,000 estimate. And 217,879 purchases at between $29 and $59 each comes to somewhere between $6 million and $13 million, which is in the range of the $10 million the company claims. It's a loose range: team purchases are priced differently.
 
-These figures are consistent with each other, but they all come from the company, a vendor or an estimate built on public posts, and they predate the fall in revenue forecasts Danny described in July 2026. His only recent word on revenue is that it is "stable at still a beautiful number".
+These revenue figures are roughly consistent with each other, but they all come from the company, a vendor or an estimate built on public posts, and they predate the fall in revenue forecasts Danny described in July 2026. His only recent word on revenue is that it is "stable at still a beautiful number".
 
 ## What made it possible: lessons for new founders
 
@@ -233,7 +236,7 @@ These figures are consistent with each other, but they all come from the company
 
 **Google, twice over.** Danny says a Google search update and Google's own Gemini have already cut HeadshotPro's forecasts, and that roughly half its revenue now goes back to Google in AI, cloud and advertising costs.
 
-**Faces are sensitive.** Customers upload photos of themselves. The company says it doesn't train on them and deletes them within 30 days. Those are its own claims, and the rules on facial data are tightening in many places.
+**Faces are sensitive.** Customers upload photos of themselves. The company says it doesn't train on them and deletes them 30 days after the headshots are made. Those are its own claims, and the rules on facial data are tightening in many places.
 
 **The founder's energy.** By his own account he has burned out again and his attention has moved to a new product. A business that is "done" still needs someone to notice when it stops working.
 
@@ -251,5 +254,7 @@ He never wanted to manage people. He built a team anyway, found it was what made
 ---
 
 That's File #010. Thank you for reading it. If it made you think of someone, forward it along, and if there's a founder you'd like to see opened next, tell us at info@aifounderfiles.com. File #011 lands next Sunday.
+
+*Corrected on 1 January 2027: this file listed "more than 250,000 customers" beside 217,879 purchases without comment. It now says that the company's own pages give both figures and don't explain the difference. It also said "more than 17 million" headshots, where the company says 17 million.*
 
 *Where this came from: Danny Postma's podcast and press interviews, his posts on X, the company's own site, a vendor case study, a competitor's review and third-party estimates, each labelled as such. We haven't spoken to him or verified any revenue figure. Anthropic makes Claude. Danny's recent posts show him building with it, and Claude helped research and draft this file. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*

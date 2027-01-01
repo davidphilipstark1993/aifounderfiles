@@ -80,14 +80,14 @@ OpenAI did add file uploads. Most of the 2023 PDF wrappers died or stalled. Yass
 
 By May 2026, Chatbase had crossed $10 million in annual recurring revenue without raising a dollar of venture capital, according to both Elsaid and a Supabase customer case study published that month. By the end of 2026, the product looked nothing like a PDF toy: it was an omnichannel AI customer-support platform handling chat, email, WhatsApp and phone calls for thousands of paying businesses.
 
-The interesting part of Chatbase is not the viral tweet. Plenty of AI demos went viral in 2023. The interesting part is what Elsaid did in the 36 months afterwards to escape the wrapper trap while staying 100% bootstrapped. (All figures are in US dollars.)
+The interesting part of Chatbase is not the viral tweet. Plenty of AI demos went viral in 2023. The interesting part is what Elsaid did in the years afterwards to escape the wrapper trap while staying 100% bootstrapped. (All figures are in US dollars.)
 
 ## The short version
 
 - **Who:** Yasser Elsaid, solo founder and CEO of Chatbase, originally from Egypt and educated at York University in Toronto.
 - **What:** Chatbase, a platform for building, testing and deploying customer-facing AI support and sales agents across web chat, email, WhatsApp, Slack and voice.
 - **Why it matters:** it is one of the clearest proof points that a solo founder can start with a simple AI wrapper, fund the company purely from Stripe revenue, and move upmarket into enterprise software without venture capital.
-- **The number to remember:** $10 million ARR, crossed in May 2026 with zero outside funding (company-reported and cited in Supabase's customer case study and TechBeat Canada).
+- **The number to remember:** $10 million ARR, passed by May 2026 with zero outside funding (company-reported and cited in Supabase's customer case study and TechBeat Canada).
 
 ## The founder
 
@@ -120,7 +120,9 @@ The growth curve that followed is unusually well documented across public interv
 - **April 2026:** $9 million ARR, reported on the Solo Founders Podcast.
 - **May 2026:** Crossed $10 million ARR and launched Chatbase Voice for inbound phone calls, confirmed in TechBeat Canada's November 2026 interview and congratulated publicly by Supabase alongside its customer case study.
 
-One detail worth noting for readers checking the numbers: team size and customer counts differ slightly across 2026 sources. Supabase's May 2026 case study describes an 18-person company (11 engineers) with "more than 8,000 paying customers"; the Solo Founders Podcast in April 2026 referred to a 30-person team in Toronto; and TechBeat Canada in November 2026 reported "10,000+ business customers in more than 80 countries", naming IHG, Miele and National Grid among them. Those gaps are normal for a fast-hiring private company where "paying customers" and total "business customers" are counted differently, and none of the figures are independently audited.
+The sources don't agree on when it passed $10 million. Stripe's customer story about Chatbase says March 2026. That is two months before the May date above, and earlier than the April interview that gave $9 million. We found no explanation, so "by May 2026" is the safe version.
+
+One detail worth noting for readers checking the numbers: team size and customer counts differ slightly across 2026 sources. Supabase's May 2026 case study describes an 18-person company (11 engineers) with "more than 8,000 paying customers"; the Solo Founders Podcast in April 2026 referred to a 30-person team in Toronto; and TechBeat Canada in November 2026 reported "10,000+ business customers in more than 80 countries", naming IHG, Miele and National Grid among them. None of these sources explains the gaps. "Paying customers" and "business customers" may not be the same count, and none of the figures are independently audited.
 
 ## The product: escaping the wrapper trap
 
@@ -128,7 +130,7 @@ Had Chatbase stayed "ChatGPT for your PDFs", it would have been flattened when O
 
 By late 2026, Chatbase's website (upgraded from chatbase.co to chatbase.com) describes a four-stage agent lifecycle — Build, Test, Deploy and Optimize — across web chat, email, Slack, WhatsApp and phone. Instead of only answering questions, agents can run Actions and Procedures (such as looking up an order in Stripe or booking via Cal.com), connect to external tools via Model Context Protocol (MCP) servers, and sit inside a shared Helpdesk inbox with ticketing, routing and CSAT surveys.
 
-In December 2026 Elsaid also launched Human-in-the-Loop for Chatbase Customer Agents: rather than dumping an entire conversation onto a human queue, the agent pauses and pings a team member on Slack when it lacks an answer or needs approval for an action like a refund. On the compliance side, Chatbase's security page lists SOC 2 Type II certification, GDPR compliance and HIPAA-eligible Enterprise workspaces with a signed Business Associate Agreement — the unglamorous checklist enterprise buyers demand before signing a contract.
+In December 2026 Elsaid also launched Human-in-the-Loop for Chatbase Customer Agents: rather than dumping an entire conversation onto a human queue, the agent pauses and pings a team member on Slack when it lacks an answer or needs approval for an action like a refund. On the compliance side, Chatbase's security page lists SOC 2 Type II compliance, GDPR compliance and HIPAA-eligible Enterprise workspaces with a signed Business Associate Agreement — the unglamorous checklist enterprise buyers demand before signing a contract.
 
 Under the hood, Supabase's May 2026 case study highlights an architectural choice that kept the team small: consolidating onto a single Postgres-backed platform (Supabase) rather than splitting infrastructure across dozens of separate services. "Instead of splitting things out as we go, we try to consolidate things more as we do," Elsaid told Supabase.
 
@@ -144,7 +146,7 @@ Chatbase has raised $0 in venture capital (company-reported). On the Solo Founde
 
 ## The business model
 
-Chatbase sells tiered SaaS subscriptions priced by message credits and channel features, with no per-seat fees on its team plans. On its pricing page (checked 24 December 2026):
+Chatbase sells tiered SaaS subscriptions priced by message credits and channel features, with no per-seat fees on its team plans. On its pricing page (checked 1 January 2027):
 
 - **Hobby:** $40/month billed monthly ($32/month billed yearly) — 700 message credits/month, two members, Actions & Procedures, MCP and API access.
 - **Basic:** $150/month ($120/month yearly) — 4,000 message credits/month, unlimited members, Helpdesk inbox, Voice, Telephony and outbound WhatsApp/phone.
@@ -192,7 +194,7 @@ Our view on what you can steal from Chatbase's playbook:
 
 1. **Enterprise traction in 2027.** Whether Chatbase's Voice, Human-in-the-Loop and HIPAA/SOC 2 stack wins more mid-market and enterprise logos away from Intercom and Zendesk.
 2. **Team scaling in Toronto.** How Elsaid transitions from solo-founder instincts to managing a larger engineering and sales organisation.
-3. **Progress toward $100M ARR.** Whether a 100% bootstrapped AI application company can break through the $20M–$50M enterprise ceiling without raising growth capital.
+3. **Progress toward $100M ARR.** Whether a 100% bootstrapped AI application company can keep growing in the enterprise market without raising growth capital.
 
 Yasser Elsaid started with 16 followers, a missed internship return offer, and a tool everyone dismissed as a weekend wrapper. Three years later he owns a profitable $10M+ ARR software company outright. The wrapper didn't win — the relentless three-year march into real customer-support infrastructure did.
 

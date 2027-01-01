@@ -7,6 +7,7 @@ metaDescription: "Maor Shlomo built Base44 alone, with AI writing much of the co
 aiUseCase: "Built Base44 on his own with AI writing much of the code, then sold it to Wix within months."
 fileNumber: 9
 publishDate: 2026-12-13
+updatedDate: 2027-01-01
 author: "AI Founder Files"
 founder:
   name: "Maor Shlomo"
@@ -77,7 +78,7 @@ factCheck:
 
 Hello again, and welcome to File #009. Thank you for reading.
 
-On 7 October 2023, Maor Shlomo was called up for reserve duty in the Israeli military. He was 29 or 30, and by any normal measure already a success: he had co-founded a data company in his early twenties and run it as chief executive while it raised about $125 million and grew past a hundred employees.
+On 7 October 2023, Maor Shlomo was called up for reserve duty in the Israeli military. He was 29 or 30, and by any normal measure already a success: he had co-founded a data company in his early twenties and run it as chief executive while it raised about $125 million and grew past a hundred employees. (Calcalist gave the $125 million in June 2025. Its August interview says $50 million across several rounds, and doesn't explain the gap.)
 
 Shlomo's own account of Base44 starts after his service. On a two-month trip to Thailand and the Philippines with his partner, Yuval, a tattoo artist, he tried to build her a website and a system for managing clients in WordPress. "I was the CEO of a tech company, and yet it was so difficult," he told Calcalist. "That didn't make sense to me." (Remarkable Magazine tells a different story, of a nonprofit his reserve unit helped that was quoted a fortune for simple tools. We couldn't find that in anything Shlomo has said.)
 
@@ -98,7 +99,7 @@ Shlomo isn't a newcomer who got lucky. He co-founded Explorium in 2017. Calcalis
 
 So he knew exactly what a venture-backed company feels like: the fundraising, the board, the hundred-person payroll. Base44 was a deliberate turn away from all of it.
 
-He stepped down as Explorium's chief executive in late 2024, after a year of reserve duty in the intelligence unit 8200, though he stayed on its board. Calcalist describes Base44 as a side project that began on the trip he took after his service. Yuval, now his wife, later told the same paper that her tattoo business was "simply the trigger", and that he had been thinking for years about how not knowing how to code stops people building software. He has said publicly that he has severe ADHD. And he built Base44 with no co-founder, no investor and, at the start, no employees.
+He stepped down as Explorium's chief executive in late 2024, after a year of reserve duty in the intelligence unit 8200, though he stayed on its board. Calcalist describes Base44 as a side project that began on the trip he took after his service. Yuval, now his wife, later told the same paper that her tattoo business was "simply the trigger", and that he had been thinking for years about how not knowing how to code stops people building software. He has said publicly that he had very severe ADHD as a child. And he built Base44 with no co-founder, no investor and, at the start, no employees.
 
 He turned down offers from Israeli venture funds. "Almost every fund operating here approached me, but I wanted to continue bootstrapping," he told Calcalist. He was the only shareholder.
 
@@ -108,7 +109,7 @@ You type what you want, such as "an app where my five staff can log their hours 
 
 That's the whole pitch, and it's aimed at people like Yuval: small business owners who need a simple tool and can't afford a developer. Plans ran from about $20 to $200 a month.
 
-He wasn't alone in the idea. Lovable, Bolt and Replit were all doing versions of the same thing, with tens or hundreds of millions of dollars behind them. Shlomo had no investors.
+He wasn't alone in the idea. Lovable, Bolt and Replit were all doing versions of the same thing, with outside money behind them. Shlomo has talked about competing with companies that had raised $100 million. He had no investors.
 
 ## Three weeks
 
@@ -209,7 +210,7 @@ So the founder's side project is now, in effect, the main thing Wix is betting o
 
 **Rivals.** Lovable, Replit, Bolt and others are well funded and moving fast, and the big AI labs can build the same thing. With Base Code, Base44 is now competing with them directly.
 
-**Dependence on one buyer's patience.** Wix is spending hundreds of millions on Base44 while its older business slows. Shareholders have flinched twice: the shares fell more than 15 percent at the open on the November 2025 results and about 31 percent on the May 2026 results, and Wix cut about a fifth of its staff.
+**Dependence on one buyer's patience.** Wix is spending hundreds of millions on Base44 while its older business slows. Shareholders have flinched twice: the shares fell more than 15 percent at the open on the November 2025 results and about 27 percent after the May 2026 results, and Wix cut about a fifth of its staff.
 
 **The founder.** He's now an employee, with large payments tied to results. What he says publicly is shaped by that. The earn-out runs on results to the end of 2028, and nobody outside Wix knows what keeps him there after that.
 
@@ -228,5 +229,7 @@ He tried to build his partner a website and found it absurdly hard, and he built
 ---
 
 That's File #009. Thank you for reading it. If it made you think of someone, forward it along, and if there's a founder you'd like to see opened next, tell us at info@aifounderfiles.com. File #010 lands next Sunday.
+
+*Corrected on 1 January 2027: we said Wix’s shares fell about 31 percent on its May 2026 results. Calcalist reported 27 percent. We also now say that Calcalist has given two different totals for what Explorium raised, and that Shlomo described his ADHD as something he had as a child.*
 
 *Where this came from: Wix's announcement, results and annual report, which sets out how the deal was split, Calcalist Ctech, Globes, Shlomo's own posts on X, Remarkable Magazine and the notes for Lenny's Podcast. User, revenue and staff figures conflict between sources, and we say so. We haven't spoken to Maor Shlomo. Anthropic makes Claude and Claude Code. Claude is among the tools listed in the notes for Shlomo's podcast episode, and Base44 now competes with Claude Code. Claude helped research and draft this file. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*
