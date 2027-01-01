@@ -105,7 +105,7 @@ const jsonLd = blogPostLd({ entry, canonical, path: Astro.url.pathname, ogImage 
 
   <AdSlot placement="sitewide" tone="rule" />
 
-  <ServicesCta />
+  <ServicesCta related={null} />
 
   <NewsletterBand id="blog-subscribe" source={`blog:${entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
 

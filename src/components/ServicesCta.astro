@@ -3,8 +3,8 @@
 // It sits beside the newsletter form and never replaces it.
 import { SERVICES, SERVICE_TIERS, formatPrice } from '../lib/services';
 interface Props {
-  /** A page about the same workflow, shown as a second link. */
-  related?: { href: string; text: string };
+  /** A page about the same workflow, shown as a second link. Articles pass null: one services link only. */
+  related?: { href: string; text: string } | null;
 }
 const { related = { href: '/services/automation-calculator/', text: 'Free: work out which tasks to automate first' } } = Astro.props;
 const { cta } = SERVICES;
@@ -16,7 +16,7 @@ const tier = SERVICE_TIERS.find((t) => t.slug === cta.tier) ?? SERVICE_TIERS[0];
       <p class="label label--signal">Paid service · {tier.name} · {formatPrice(tier.price)}</p>
       <h2 id="services-cta-title" class="display services-cta__title">{cta.heading}</h2>
       <p class="services-cta__text">{cta.text}</p>
-      <p class="services-cta__text"><a href={related.href}>{related.text}</a></p>
+      {related && <p class="services-cta__text"><a href={related.href}>{related.text}</a></p>}
     </div>
     <a class="btn" href="/services/">{cta.button}</a>
   </div>
