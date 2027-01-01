@@ -1,0 +1,9 @@
+{
+  "_comment": "The person behind the site. Only the owner fills this in. While name or bio is empty, pages show no person at all: bylines stay as the publication, and there is no author box or Person data. photo is a path under public/, e.g. /author.jpg.",
+  "name": "",
+  "role": "",
+  "bio": "",
+  "photo": "",
+  "links": [],
+  "humanChecks": ""
+}

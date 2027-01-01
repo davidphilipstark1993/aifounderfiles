@@ -11,6 +11,8 @@ import AdSlot from '../../components/AdSlot.astro';
 import { formatDate, isoDate, notAfterNow, readingTime } from '../../lib/files';
 import { blogUrl, getPublishedPosts, resolveRelatedFiles, type BlogEntry } from '../../lib/blog';
 import { SITE } from '../../lib/site';
+import AuthorBox from '../../components/AuthorBox.astro';
+import { AUTHOR, AUTHOR_PATH, bylineName } from '../../lib/author';
 import { blogPostLd } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -48,7 +50,7 @@ const jsonLd = blogPostLd({ entry, canonical, path: Astro.url.pathname, ogImage 
   noindex={data.draft}
   adSlot={false}
   jsonLd={jsonLd}
-  article={{ published: notAfterNow(data.publishDate), modified: data.updatedDate && notAfterNow(data.updatedDate), author: data.author, section: 'Blog', tags: data.tags }}
+  article={{ published: notAfterNow(data.publishDate), modified: data.updatedDate && notAfterNow(data.updatedDate), author: bylineName(data.author), section: 'Blog', tags: data.tags }}
 >
   {data.draft && (
     <div class="draft-banner">
@@ -66,7 +68,7 @@ const jsonLd = blogPostLd({ entry, canonical, path: Astro.url.pathname, ogImage 
         <h1 class="display post-title">{data.title}</h1>
         <p class="post-standfirst">{data.description}</p>
         <p class="byline label label--muted">
-          <span>By {data.author}</span>
+          <span>By {AUTHOR ? <a href={AUTHOR_PATH}>{bylineName(data.author)}</a> : data.author}</span>
           <span aria-hidden="true">·</span>
           <time datetime={isoDate(data.publishDate)}>{formatDate(data.publishDate)}</time>
           <span aria-hidden="true">·</span>
@@ -101,6 +103,8 @@ const jsonLd = blogPostLd({ entry, canonical, path: Astro.url.pathname, ogImage 
             </ol>
           </section>
         )}
+
+        <AuthorBox />
 
         <p class="hubs label label--muted">
           Browse <a href="/blog/">all posts</a> · <a href="/archive/">the archive</a>

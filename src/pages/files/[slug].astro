@@ -29,6 +29,8 @@ import {
 import { HUB_MIN_FILES, SITE } from '../../lib/site';
 import { blogUrl, getPublishedPosts } from '../../lib/blog';
 import { entityPagesForFile, entityUrl, liveRefs } from '../../lib/entities';
+import AuthorBox from '../../components/AuthorBox.astro';
+import { AUTHOR, AUTHOR_PATH, bylineName } from '../../lib/author';
 import { founderFileLd } from '../../lib/schema';
 import { placementForPillar } from '../../../lib/ads/shared';
 
@@ -78,7 +80,7 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
   noindex={data.draft}
   adSlot={false}
   jsonLd={jsonLd}
-  article={{ published: notAfterNow(data.publishDate), modified: data.updatedDate && notAfterNow(data.updatedDate), author: data.author, section: pillar.name, tags: data.tags }}
+  article={{ published: notAfterNow(data.publishDate), modified: data.updatedDate && notAfterNow(data.updatedDate), author: bylineName(data.author), section: pillar.name, tags: data.tags }}
 >
   {data.draft && (
     <div class="draft-banner">
@@ -106,7 +108,7 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
           <h1 class="display file-title">{headline}</h1>
           <p class="file-standfirst">{data.standfirst}</p>
           <p class="byline label label--muted">
-            <span>By {data.author}</span>
+            <span>By {AUTHOR ? <a href={AUTHOR_PATH}>{bylineName(data.author)}</a> : data.author}</span>
             <span aria-hidden="true">·</span>
             <time datetime={isoDate(data.publishDate)}>{formatDate(data.publishDate)}</time>
             <span aria-hidden="true">·</span>
@@ -158,6 +160,8 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
             ))}
           </ol>
         </section>
+
+        <AuthorBox />
 
         {profiles.length > 0 && (
           <p class="hubs label label--muted">
