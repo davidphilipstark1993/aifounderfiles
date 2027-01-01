@@ -22,6 +22,11 @@ company:
   businessModel: "Newsletter sponsorships and six-month partnerships; previously paid memberships"
 pillar: "business-models"
 tags: ["ben-tossell", "bens-bites", "makerpad", "newsletter", "no-code", "digital-products", "ai-education"]
+atAGlance:
+  built: "Ben’s Bites, a free email newsletter about AI paid for by sponsors, after selling the no-code tutorial company Makerpad."
+  tools: "Gemini, Slack, Substack"
+  firstCustomer: "About 15 people paid $50 each for his first tutorials before he had built a website, by his account[^saas-club:claim]."
+  copy: "Notice the question people keep asking you, then sell the answer before you build anything around it."
 sources:
   - id: saas-club
     title: "How a Bootstrapped SaaS Hit $240K Without Paid Ads, SaaS Club interview transcript (4 February 2020)"

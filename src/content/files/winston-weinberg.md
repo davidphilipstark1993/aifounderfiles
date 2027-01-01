@@ -22,6 +22,11 @@ company:
   funding: "$550m at a $15.5bn valuation (September 2026)"
   businessModel: "Per-seat enterprise contracts with law firms and in-house teams"
 tags: ["harvey", "legal-ai", "openai", "applied-ai", "enterprise"]
+atAGlance:
+  built: "Harvey, AI software that helps law firms and company legal teams with research, drafting and due diligence."
+  tools: "OpenAI’s GPT-3 and GPT-4"
+  firstCustomer: "Allen & Overy was testing it by November 2022[^wikipedia], the month Harvey came out of stealth[^techcrunch-2022]."
+  copy: "Test an AI tool on real questions from your own trade, and let people who know the work judge the answers."
 sources:
   - id: harvey-sep-2026
     title: "Harvey raises $550M at a $15.5B valuation, Harvey (9 September 2026)"

@@ -22,6 +22,11 @@ company:
   businessModel: "Subscriptions from $29 a month, plus API and MCP connections that let AI assistants post for you"
 pillar: "how-they-built-it"
 tags: ["sabrina-ramonov", "blotato", "content-automation", "claude", "ai-agents", "solo-founder"]
+atAGlance:
+  built: "Blotato, a tool that turns one piece of content into versions for each social platform and posts them."
+  cost: "At launch, no budget beyond her tools, plus a $60 website template, by her account[^solo-business-post]. She later listed $110,000 of paid marketing in 2025 (our sum)[^playbook-2025]."
+  tools: "Claude, Cursor AI, Blotato"
+  copy: "Do the thinking, the original recording and the final check yourself, and let AI do the repetitive rewriting in between."
 sources:
   - id: blotato-about
     title: "About Sabrina Ramonov, founder of Blotato, Blotato"

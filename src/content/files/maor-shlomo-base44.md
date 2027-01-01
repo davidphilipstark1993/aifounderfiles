@@ -23,6 +23,9 @@ company:
   businessModel: "Subscriptions to an AI tool that builds apps from plain language"
 pillar: "how-they-built-it"
 tags: ["base44", "wix", "vibe-coding", "bootstrapped", "exit", "solo-founder"]
+atAGlance:
+  built: "Base44, a tool that turns a written description into a working app, with the screens, database and log-in included."
+  copy: "Start with a job that should have been easy and wasn’t, build the fix, and show your costs and progress in public as you go."
 toolsMentioned: [bolt-new]
 sources:
   - id: calcalist-jun-2025

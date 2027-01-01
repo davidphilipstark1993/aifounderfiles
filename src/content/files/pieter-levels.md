@@ -23,6 +23,11 @@ company:
   businessModel: "Subscriptions, credits and sponsorship across a portfolio of products"
 pillar: "how-they-built-it"
 tags: ["pieter-levels", "photo-ai", "interior-ai", "solo-founder", "php", "vibe-coding"]
+atAGlance:
+  built: "A set of products he runs alone, including Photo AI, Interior AI, Nomads.com and Remote OK."
+  cost: "About $300 a month for everything except Photo AI in November 2026, and about $8,000 with it, he says[^costs-2026:claim]."
+  tools: "PHP, jQuery, SQLite, Cursor and Claude Code[^fridman][^x-flight-sim][^costs-2026]"
+  copy: "Launch something small by a date you have told people, see whether anyone pays, and keep running costs close to nothing."
 sources:
   - id: mar-2026
     title: "Photoai.com is a 40,870 line index.php making $105,000/mo revenue and $80,000/mo profit, levels.io (6 March 2026)"

@@ -23,6 +23,12 @@ company:
   businessModel: "One-time licences for individuals, subscriptions for teams"
 pillar: "how-they-built-it"
 tags: ["typingmind", "chatgpt-api", "bootstrapped", "indie-hacker", "pricing"]
+atAGlance:
+  built: "TypingMind, a chat window for AI models that people use with their own account at OpenAI, Anthropic, Google and others."
+  cost: "No server or database to pay for at launch, because the first version ran entirely in the customer’s browser[^launch-week]."
+  tools: "Claude Code and Cursor, for the side projects he wrote about in 2026[^aug-2026]"
+  firstCustomer: "Five days after OpenAI opened its API, and the same day he shared the app[^launch-week]."
+  copy: "Find one thing that annoys you about a popular tool, fix only that, and ask for money the day you show it."
 sources:
   - id: launch-week
     title: "Making $22K in 7 days: the story, Tony Dinh's Newsletter (2 April 2023, recapping March 2023)"

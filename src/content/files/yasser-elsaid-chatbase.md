@@ -23,6 +23,11 @@ company:
   businessModel: "SaaS subscriptions from $40/month ($32/month yearly) plus usage-based message credits"
 pillar: "business-models"
 tags: ["yasser-elsaid", "chatbase", "bootstrapped", "ai-agents", "customer-support", "solo-founder", "b2b-saas"]
+atAGlance:
+  built: "Chatbase, which lets a business build AI agents that answer its customers by chat, email, WhatsApp and phone."
+  tools: "OpenAI’s API, Supabase, Stripe"
+  firstCustomer: "About 30 minutes after he put up a pricing page, by his account[^solo-founders:claim]."
+  copy: "Release a small, useful version early, charge for it, then build the dull but important extras that customers ask for."
 sources:
   - id: chatbase-home
     title: "Chatbase home page (product overview and agent lifecycle)"

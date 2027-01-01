@@ -5,9 +5,10 @@ interface Props {
   sources: { title: string; url: string; id?: string }[];
   body?: string;
   glance?: string;
+  steps?: string;
 }
-const { sources, body = '', glance = '' } = Astro.props;
-const back = backlinks(sources, glance, body);
+const { sources, body = '', glance = '', steps = '' } = Astro.props;
+const back = backlinks(sources, glance, body, steps);
 const cited = back.some((b) => b.length > 0);
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 ---

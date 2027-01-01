@@ -28,6 +28,10 @@ company:
   funding: "$65bn Series H at a $965bn valuation (May 2026)"
   businessModel: "Enterprise and API first, subscriptions second"
 tags: ["anthropic", "claude", "frontier-ai", "ai-safety", "siblings"]
+atAGlance:
+  built: "Anthropic, the company behind Claude, an AI model and assistant sold mainly to businesses and developers."
+  cost: "Anthropic lost more than $8 billion at the operating level in 2025, on revenue of about $4.6 billion[^techcrunch-prospectus:reported]."
+  copy: "Decide early what your business will not do, write it down, and keep to it when it costs you something."
 sources:
   - id: dario-essay
     title: "Dario Amodei, We Must Pace the Frontier (12 September 2026)"

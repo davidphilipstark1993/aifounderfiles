@@ -23,6 +23,12 @@ company:
   businessModel: "Sells compounded GLP-1 prescriptions direct to patients; clinical work outsourced to partners"
 pillar: "how-they-built-it"
 tags: ["medvi", "telehealth", "glp-1", "ai-ethics", "small-team", "compliance"]
+atAGlance:
+  built: "An online shopfront for weight-loss medication. Partner companies supply the doctors, pharmacies and shipping."
+  cost: "About $20,000 to launch, which Gallagher says covered software and the first month of advertising[^gv-wire]."
+  tools: "ChatGPT, Claude, Grok, Midjourney, Runway"
+  firstCustomer: "Reportedly signed up 300 customers in its first month[^gv-wire]."
+  copy: "Rent the specialist, regulated work from licensed partners and do the customer side yourself, with honest marketing."
 sources:
   - id: nyt
     title: "How A.I. Helped One Man (and His Brother) Build a $1.8 Billion Company, The New York Times (Erin Griffith, 2 April 2026, updated 9 April 2026)"

@@ -33,7 +33,7 @@ export function citer(sources = [], prefix = 'cite') {
   };
 }
 
-/** Plain text with markers → safe HTML. Used for frontmatter lines. */
+/** Plain text with markers and **bold** → safe HTML. Used for frontmatter lines. */
 export function citedHtml(text, cite) {
   let out = '';
   let last = 0;
@@ -41,18 +41,19 @@ export function citedHtml(text, cite) {
     out += esc(text.slice(last, m.index)) + cite(m[1], m[2]);
     last = m.index + m[0].length;
   }
-  return out + esc(text.slice(last));
+  return (out + esc(text.slice(last))).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 }
 
 /** For the Sources list: the ids of every place each source is cited, in reading order. */
-export function backlinks(sources = [], glanceText = '', body = '') {
-  const count = (text, id) => citationsIn(text).filter((c) => c.id === id).length;
+export function backlinks(sources = [], glance = '', body = '', steps = '') {
+  const parts = [['glance', glance], ['cite', body], ['step', steps]].map(([prefix, text]) => ({ prefix, cited: citationsIn(text) }));
   return sources.map((s, i) =>
-    s.id
-      ? [...Array(count(glanceText, s.id)).keys()].map((k) => `glance-${i + 1}-${k + 1}`).concat([...Array(count(body, s.id)).keys()].map((k) => `cite-${i + 1}-${k + 1}`))
-      : [],
+    s.id ? parts.flatMap(({ prefix, cited }) => cited.filter((c) => c.id === s.id).map((_, k) => `${prefix}-${i + 1}-${k + 1}`)) : [],
   );
 }
+
+/** The "At a glance" lines in the order the page shows them. */
+export const glanceText = (g) => (g ? [g.built, g.cost, g.tools, g.firstCustomer, g.copy].filter(Boolean).join('\n') : '');
 
 const SKIP = new Set(['code', 'inlineCode', 'html', 'yaml', 'definition']);
 

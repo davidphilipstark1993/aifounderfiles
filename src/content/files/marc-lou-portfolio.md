@@ -23,6 +23,11 @@ company:
   businessModel: "One-time products, now shifting to subscriptions and a marketplace"
 pillar: "how-they-built-it"
 tags: ["marc-lou", "shipfast", "datafast", "trustmrr", "build-in-public", "cursor"]
+atAGlance:
+  built: "A changing set of small products, including ShipFast (a starter kit for web apps), DataFast (analytics) and TrustMRR (a marketplace for small startups)."
+  tools: "Cursor, a code editor with an AI assistant built in[^x-mar-2025]"
+  firstCustomer: "About two years from starting out in 2016 to earning his first dollar online, by his own account[^story-2023]."
+  copy: "Treat each product as a small experiment, decide early what would make you stop, and publish what happened."
 sources:
   - id: recap-2025
     title: "I made $1,032,000 in 2025, Marc Lou's newsletter (January 2026)"

@@ -23,6 +23,11 @@ company:
   businessModel: "One-time purchases for individuals, credits for company teams"
 pillar: "how-they-built-it"
 tags: ["headshotpro", "danny-postma", "seo", "affiliates", "bootstrapped", "ai-images"]
+atAGlance:
+  built: "HeadshotPro, which turns a few selfies into a set of professional-looking AI headshots for individuals and company teams."
+  cost: "The domain name cost $3,000[^bootstrapped-founder]."
+  tools: "Ahrefs, Rewardful, Stable Diffusion, Google Gemini, Google Cloud, Google Ads"
+  copy: "Check what people already search for before you build, and drop the ideas that don’t sell."
 sources:
   - id: bootstrapped-founder
     title: "Danny Postma, An Indie Hacker's Business Evolution, The Bootstrapped Founder (9 August 2023)"

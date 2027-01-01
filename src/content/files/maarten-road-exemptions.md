@@ -22,6 +22,11 @@ company:
   businessModel: "Charged per vehicle, invoiced monthly"
 pillar: "how-they-built-it"
 tags: ["claude-code", "small-business", "netherlands", "automation", "solo-founder"]
+atAGlance:
+  built: "A custom app that runs his road-exemption business, checking plates and addresses before bad data gets in."
+  cost: "About €354 a month to run, plus a Claude Max plan, by his own billing[^create-with-case]."
+  tools: "Claude Code, Supabase, Vercel, Mollie, Resend, Sentry, RDW open data, ADDI, MailShield, Squarespace"
+  copy: "Run the process by hand until you understand it, then put the checking at the very front."
 sources:
   - id: create-with-case
     title: "Case Study 01: Maarten, road exemptions, Create With (interview of 4 September 2026)"

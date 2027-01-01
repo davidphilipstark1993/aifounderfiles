@@ -23,6 +23,10 @@ company:
   funding: "$122bn round at an $852bn valuation (March 2026)"
   businessModel: "Subscriptions, business and API, advertising"
 tags: ["openai", "chatgpt", "frontier-ai", "y-combinator", "energy"]
+atAGlance:
+  built: "OpenAI, the company behind ChatGPT and the AI models that many other businesses build on."
+  cost: "OpenAI burned about $8 billion in 2025, on revenue of $13.1 billion[^cnbc-compute:reported]."
+  copy: "Look after the people you meet through your work. Altman’s first startup sold modestly, but the relationships from it shaped what came next."
 sources:
   - id: wiki-altman
     title: "Sam Altman (biography, with citations), Wikipedia"

@@ -23,6 +23,11 @@ company:
   businessModel: "Free open-source apps; roomGPT sold credit packs"
 pillar: "how-they-built-it"
 tags: ["hassan-el-mghari", "roomgpt", "open-source", "viral-apps", "developer-relations", "nutlope"]
+atAGlance:
+  built: "A run of small, free, open-source AI apps, including roomGPT, which redesigns a room from a photo."
+  cost: "No figure published. Together AI, Neon and Clerk have sponsored the models, database and sign-in[^talk-2025]."
+  tools: "TypeScript, Next.js, Postgres, Together AI, Vercel, Clerk, Google sign-in"
+  copy: "When a new AI feature appears, build the one small thing it makes possible and share how you did it."
 sources:
   - id: nutlope-site
     title: "Hassan El Mghari, personal site (apps, visitor counts, role)"
