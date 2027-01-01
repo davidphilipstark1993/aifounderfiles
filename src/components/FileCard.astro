@@ -15,6 +15,7 @@ const upcoming = isUpcoming(entry);
   <p class="label label--muted card__meta">
     File {fileNumberLabel(data.fileNumber)} · {teaser ? 'Coming ' : upcoming ? 'Out ' : ''}<time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate, 'short')}</time>
     {upcoming && !teaser && <span class="tag">Early read</span>}
+    {data.spokeToFounder && <span class="tag">We spoke to the founder</span>}
     {data.draft && <span class="tag tag--draft">Draft</span>}
   </p>
   <Heading class="display card__title">{teaser ? data.title : <a href={fileUrl(entry)}>{data.title}</a>}</Heading>

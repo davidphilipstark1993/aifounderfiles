@@ -57,6 +57,7 @@ export function checkItem(item, { factcheck, grandfathered }) {
   for (const label of evidenceLabelsIn(item)) if (!EVIDENCE_LABELS.includes(label)) problems.push(`${id}: evidence label "${label}" is not one of ${EVIDENCE_LABELS.join(', ')}`);
   const age = proseOf(item.body).match(AGE_PATTERN);
   if (age) problems.push(`${id}: age written as "${age[0]}" goes stale; use a birth year or an "as of" date`);
+  if (item.data.spokeToFounder && /haven[’']t (?:spoken to|asked)/i.test(item.body)) problems.push(`${id}: labelled as spoken to the founder, but the text says we haven't`);
   const unsourced = unsourcedFigureParagraphs(item.body).length;
   if (unsourced) warnings.push(`${id}: ${unsourced} paragraph(s) with figures but no inline link or attribution (heuristic, check by hand)`);
 
