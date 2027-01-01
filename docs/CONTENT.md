@@ -24,6 +24,12 @@ Also fill in `atAGlance` (leave out anything unknown) and `copySteps` (3 to 7 fr
 
 The numbers and arrows are built by `src/lib/citations.mjs`. Emails and PDFs leave the markers out.
 
+### Notes to the owner, and posts for letting agents
+
+- Write a question for David as `[DAVID: short question]` in a draft, and repeat it in `OWNER-TODO.md`. The build fails if a published or scheduled entry still has one (`npm run check:notes`).
+- `audience: letting-agents` puts a post in the "For letting agents" group on `/blog/` and under "Useful for your team" on `/ai-for-letting-agents/`, links it to the others, and ends it with one button. `authorNote` adds a line to the author box.
+- The damp log files are built by `scripts/templates/make-damp-log.py`. They can only be downloaded while their post is live (`src/pages/downloads/[file].ts`).
+
 ### Client stories
 
 A story about a business that pays us goes in `src/content/client-stories/`, never in `files/`. Copy the template there. You need the client's written agreement first.

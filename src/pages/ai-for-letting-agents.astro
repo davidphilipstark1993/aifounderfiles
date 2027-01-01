@@ -5,6 +5,8 @@ import PageLayout from '../layouts/PageLayout.astro';
 import { auditUrl } from '../lib/founding-client';
 import { servicePageLd } from '../lib/schema';
 import { SERVICES, SERVICE_TIERS } from '../lib/services';
+import { blogUrl, postsFor } from '../lib/blog';
+const posts = await postsFor('letting-agents'); // live posts only
 const path = '/ai-for-letting-agents/';
 const audit = auditUrl('letting-agents');
 const description = 'We run your lettings team’s most hated admin job with AI, free for 30 days. If it doesn’t save at least 5 hours a week, you owe nothing and keep it.';
@@ -65,6 +67,17 @@ const faq: { q: string; a: string; link?: { href: string; text: string } }[] = [
     <li>Within 48 hours we email you the three jobs we’d automate first in your office.</li>
     <li>You keep that list whether or not you work with us. The audit doesn’t need a call.</li>
   </ol>
+
+  {posts.length > 0 && (
+    <>
+      <h2>Useful for your team</h2>
+      <p>Free to read and use. Written by David Stark, who carries out damp surveys and repairs for letting agents.</p>
+      <ul>
+        {posts.map((p) => <li><a href={blogUrl(p)}>{p.data.title}</a></li>)}
+      </ul>
+      <p><a href="/blog/#letting-agents">All posts for letting agents</a></p>
+    </>
+  )}
 
   <h2>Questions from agents</h2>
   {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}{f.link && <> <a href={f.link.href}>{f.link.text}</a>.</>}</p></>)}

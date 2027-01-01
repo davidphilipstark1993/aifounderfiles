@@ -5,20 +5,23 @@ import { SERVICES, SERVICE_TIERS, formatPrice } from '../lib/services';
 interface Props {
   /** A page about the same workflow, shown as a second link. Articles pass null: one services link only. */
   related?: { href: string; text: string } | null;
+  /** Replaces the standard panel with one for a single trade's page. */
+  panel?: { label: string; heading: string; text: string; button: string; href: string };
 }
-const { related = { href: '/services/automation-calculator/', text: 'Free: work out which tasks to automate first' } } = Astro.props;
+const { related = { href: '/services/automation-calculator/', text: 'Free: work out which tasks to automate first' }, panel } = Astro.props;
 const { cta } = SERVICES;
 const tier = SERVICE_TIERS.find((t) => t.slug === cta.tier) ?? SERVICE_TIERS[0];
+const p = panel ?? { ...cta, label: `Paid service · ${tier.name} · ${formatPrice(tier.price)}`, href: '/services/' };
 ---
 <aside class="services-cta on-manila" aria-labelledby="services-cta-title">
   <div class="wrap services-cta__inner">
     <div>
-      <p class="label label--signal">Paid service · {tier.name} · {formatPrice(tier.price)}</p>
-      <h2 id="services-cta-title" class="display services-cta__title">{cta.heading}</h2>
-      <p class="services-cta__text">{cta.text}</p>
+      <p class="label label--signal">{p.label}</p>
+      <h2 id="services-cta-title" class="display services-cta__title">{p.heading}</h2>
+      <p class="services-cta__text">{p.text}</p>
       {related && <p class="services-cta__text"><a href={related.href}>{related.text}</a></p>}
     </div>
-    <a class="btn" href="/services/">{cta.button}</a>
+    <a class="btn" href={p.href}>{p.button}</a>
   </div>
 </aside>
 

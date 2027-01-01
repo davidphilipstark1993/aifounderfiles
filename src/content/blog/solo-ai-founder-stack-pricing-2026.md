@@ -1,6 +1,6 @@
 ---
-title: "The Solo AI Founder Stack: Verified December 2026 Pricing for Sites, Newsletters, and Automation"
-seoTitle: "Solo AI Founder Stack: Verified Dec 2026 Tool Pricing"
+title: "What a Whole Solo Founder Stack Costs: Website, Newsletter and Automation (December 2026)"
+seoTitle: "Solo AI Founder Stack Cost: Site, Newsletter, Automation"
 seoDescription: "What a marketing site, newsletter, and AI workflow stack costs in Dec 2026. Verified vendor pricing for Framer, Webflow, beehiiv, Kit, Make, and n8n."
 description: "Three layers cover most solo AI founder launches: a marketing site, a newsletter, and workflow automation. Here is what Framer, Webflow, beehiiv, Kit, Make, and n8n actually cost in December 2026 — verified directly against vendor pricing pages."
 publishDate: 2026-12-21
@@ -53,6 +53,8 @@ sources:
     accessed: 2026-12-22
     type: primary
 ---
+
+**This guide adds up the whole set:** a website, a newsletter and automation together. If you only need to choose an automation tool, read [n8n, Make or Bolt.new compared](/blog/best-no-code-ai-automation-tools-solopreneurs-2026/).
 
 Most solo AI founders do not need a twenty-tool stack on day one. Before you pay for specialised analytics or enterprise CRMs, three layers carry almost every bootstrapped launch: a marketing site to capture search and social traffic, a newsletter to own your audience, and an automation layer to connect AI models to your daily operations.
 
