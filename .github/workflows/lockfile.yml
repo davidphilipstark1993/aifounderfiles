@@ -28,7 +28,7 @@ jobs:
           npm install --package-lock-only --no-audit --no-fund
           npm ci --no-audit --no-fund
           if git diff --quiet package-lock.json; then echo "::notice::package-lock.json was already correct for Linux."; else echo "::warning::package-lock.json needed regenerating: download the artifact and commit it."; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: package-lock
           path: package-lock.json
