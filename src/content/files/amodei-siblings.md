@@ -1,7 +1,7 @@
 ---
 title: "The Amodei siblings and the lab built on saying no"
 headline: "The Amodei siblings and Claude, the AI many founders build with"
-standfirst: "A physicist and a literature graduate left OpenAI to build Anthropic. Five years on it is valued at $965 billion, locked in a fight with the Pentagon, and heading for a stock-market listing that could be the largest ever."
+standfirst: "A physicist and a literature graduate left OpenAI to build Anthropic. Five years on it has joined the stock market in a record listing, and is locked in a fight with the Pentagon."
 seoTitle: "The Amodeis and Anthropic: Who Runs Claude"
 metaDescription: "Anthropic makes Claude, the AI assistant many founders build and code with. Who runs it, how it makes money, and the line its founders won't cross."
 coverage: "behind-the-tools"
@@ -24,7 +24,7 @@ company:
   founded: "2021"
   hq: "San Francisco"
   sector: "Frontier AI"
-  stage: "Private, IPO confidentially filed (June 2026)"
+  stage: "Public, listed on Nasdaq (November 2026)"
   funding: "$65bn Series H at a $965bn valuation (May 2026)"
   businessModel: "Enterprise and API first, subscriptions second"
 tags: ["anthropic", "claude", "frontier-ai", "ai-safety", "siblings"]
@@ -39,6 +39,9 @@ copySteps:
   - "**Split the work by strength.** If you work with someone, write down who leads on the product and who leads on running the business. If you work alone, mark which half you avoid and give it a fixed hour this week."
   - "**Work out how much rests on your biggest customers.** Add up what share of last year’s income came from your top two. If losing one would sink you, write down one way to find another."
 sources:
+  - id: techrepublic-ipo
+    title: "Anthropic IPO: Claude Maker Opens at $111.50 in Record Nasdaq Debut, TechRepublic (November 2026)"
+    url: "https://www.techrepublic.com/article/news-anthropic-ipo-nasdaq-trading-debut/"
   - id: dario-essay
     title: "Dario Amodei, We Must Pace the Frontier (12 September 2026)"
     url: "https://darioamodei.com/post/we-must-pace-the-frontier"
@@ -115,6 +118,8 @@ Hello again, and welcome back to the Founder Files. Thank you for coming back fo
 On Saturday 12 September 2026, the chief executive of a company valued at close to a trillion dollars published an essay asking his own industry to slow down. It was long, and careful, and full of the kind of argument you would expect: evaluators, standards, coordination between governments. But tucked inside it was a short, quiet, human passage that is easy to read past.
 
 Dario Amodei wrote that his father had died of a disease that was cured just a few years after his death. And that he himself had survived an early-stage cancer that would not have been treatable fifty years ago.[^dario-essay]
+
+**Update, 1 January 2027:** we wrote this file before Anthropic joined the stock market. Its shares were sold at $83 each and began trading on Nasdaq on 19 November 2026[^techrepublic-ipo:reported]. Where the text below talks about the listing as something still to come, read it as the position in early October.
 
 Hold on to that, because it is the best way into this week's file. It is the story of a brother and sister who grew up in San Francisco, took two very different roads into the AI industry, left the most famous lab in the world together, and built the company that now sits at the top of the private valuation tables. Dario is the scientist and the voice. His younger sister Daniela is the president, and the person who turned a research idea into an institution. (All figures are in US dollars.)
 
@@ -221,4 +226,4 @@ That's File #002. Thank you for reading it. If it made you think of someone, for
 
 *Corrected on 1 January 2027: this file said Claude reached the public about a year after ChatGPT; it was under four months (30 November 2022 to March 2023). It also said Anthropic had reported a second quarter in a row of adjusted operating profit, when the reports said it was on track for one, and it was unclear about the year Dario's father died, which was 2006.*
 
-*A note on disclosure: Anthropic makes Claude, the AI assistant that helped research and draft this file. We checked each claim against independent sources and list them below. Where a figure is reported rather than confirmed by the company, we say so. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*
+*A note on disclosure: Anthropic makes Claude, the AI assistant that helped research and draft this file. The sources are listed below. Where a figure is reported rather than confirmed by the company, or we couldn't match it to a source, we say so. Spotted a mistake? Email info@aifounderfiles.com and we'll correct it.*

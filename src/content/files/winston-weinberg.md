@@ -130,7 +130,7 @@ In [File #001](/files/sam-altman/) we met Sam Altman, the most powerful person i
 
 ## The founders
 
-Weinberg's route to this point was not a straight line, and he is refreshingly honest about it. He has said that for most of his life he was a poor student who kept getting thrown out of schools, that he struggled with his mental health when he was younger, and that he hadn't found anything he wanted to get up for in the morning. He has also said that part of his intensity today comes from the memory of that stretch, and from a fear of drifting back into it. So he deliberately looks for discomfort: every week, he says, he tries to do a few things that make him properly uneasy.
+Weinberg's route to this point was not a straight line, and he is refreshingly honest about it. He has said that for most of his life he was a poor student who kept getting thrown out of schools, that he struggled with his mental health when he was younger, and that he hadn't found anything he wanted to get up for in the morning[^sequoia]. He has also said that part of his intensity today comes from the memory of that stretch, and from a fear of drifting back into it.
 
 He went on to study at Kenyon College and then at the University of Southern California's law school, graduating in 2021. He joined O'Melveny & Myers, a big Los Angeles firm, as a litigator working on securities and antitrust cases. It was the kind of first-year job that comes with long weeks and a great deal of routine work.
 

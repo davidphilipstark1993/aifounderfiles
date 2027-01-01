@@ -34,6 +34,9 @@ copySteps:
   - "**Check how much you lean on one AI company.** List each job in your business that relies on one AI tool. Beside each, write what you would do if its price rose or it stopped working for a day."
   - "**Name your conflicts early.** Write down any deal where you would gain on both sides. Decide who you will tell, and which decisions you will step out of."
 sources:
+  - id: opb-attack
+    title: "Man accused in Molotov cocktail attack of OpenAI CEO's home charged with attempted murder, OPB/AP (14 April 2026)"
+    url: "https://www.opb.org/article/2026/04/14/man-accused-of-openai-ceo-attack-charged-with-attempted-murder/"
   - id: wiki-altman
     title: "Sam Altman (biography, with citations), Wikipedia"
     url: "https://en.wikipedia.org/wiki/Sam_Altman"
@@ -200,7 +203,7 @@ Which brings up the obvious awkward question. In March this year Altman stepped 
 
 **Safety, and the pace of it all.** In mid-September, [Anthropic's Dario Amodei](/files/amodei-siblings/) published an essay urging AI labs to slow the pace of their most advanced models. Both Altman and Musk backed it, and Altman said OpenAI would give independent evaluators employee-like access to its work, with details to follow[^siliconangle]. It was a notable change of tone from a company known for shipping fast. Caution as policy, acceleration as strategy: that is the Altman tension in one sentence.
 
-**The human cost of being him.** On 10 April a man threw a Molotov cocktail at Altman's San Francisco home, setting fire to part of a gate. No one was hurt. The suspect, a 20-year-old[^fortune-family], had reportedly written essays about AI ending humanity. Altman responded by posting a photo of his family and asking everyone to turn down the rhetoric. A second incident followed days later. Whatever you think of him, the stakes of this story have become very personal.
+**The human cost of being him.** On 10 April a man threw a Molotov cocktail at Altman's San Francisco home, setting fire to part of a gate. No one was hurt. The suspect, a 20-year-old[^fortune-family], carried a document about AI's risk to humanity that also made threats against Altman, according to court papers[^opb-attack:reported]. He has been charged with attempted murder, and the case hasn't been decided. Altman responded by posting a photo of his family and asking everyone to turn down the rhetoric. A second incident followed days later. Whatever you think of him, the stakes of this story have become very personal.
 
 ## What to watch
 
@@ -213,6 +216,8 @@ Which brings up the obvious awkward question. In March this year Altman stepped 
 ---
 
 That's File #001. Thank you for reading it. If it made you think of someone, forward it along, and if there's a founder you'd like to see opened next, tell us at info@aifounderfiles.com. File #002 lands next Sunday.
+
+*Corrected on 1 January 2027: this file said the man accused of attacking Altman's home had reportedly written essays; court papers describe a document.*
 
 *Corrected on 1 January 2027: this file gave OpenAI's annualised revenue as nearing $70 billion; it now adds the later report that OpenAI told investors it was about $50 billion at the end of September 2026. It also said the board that fired Altman was gone within five days; one of its four members, Adam D'Angelo, stayed on.*
 

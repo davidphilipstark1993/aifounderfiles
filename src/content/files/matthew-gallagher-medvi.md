@@ -185,7 +185,7 @@ A warning letter is a formal caution. It doesn't amount to a finding of guilt, a
 
 Medvi's answer, in a statement on 8 April, was that the website the FDA cited, medvi.io, belonged to an affiliate marketing agency, that its real site is medvi.org, and that it had "never received a letter from the FDA"[^medvi-statement][^futurism-response]. It said it had told the affiliate to remove the material, and that it understood the affiliate had responded to the FDA directly. We have now read the official warning letter. It is dated 20 February 2026, is published on fda.gov, and is addressed to MEDVi, LLC dba MEDVi, at 131 Continental Drive, Suite 305, Newark, Delaware, and was sent to help@medvi.io[^fda-letter]. The agency says that in December 2025 it reviewed content at medvi.io offering compounded semaglutide and tirzepatide, and that claims on that site were false or misleading. These included labels that suggested MEDVi was the compounder, and phrases such as "Same active ingredient as Wegovy® and Ozempic®."[^fda-letter] The Newark address on the letter is the same one Medvi's own website gives today. Drug Discovery & Development has argued that the addressing, email and branding undercut Medvi's claim that the letter was not aimed at it[^drug-discovery].
 
-**The doctors who didn't exist.** Business Insider searched Meta's public library of adverts and found Facebook and Instagram ads for Medvi fronted by doctors who appeared to be AI-generated. Some of the profiles had garbled text and watermarks from image generators. Some of the accounts had reportedly belonged, in an earlier life, to a gospel musician and a clothing shop[^business-insider].
+**The doctors who don't appear to exist.** Business Insider searched Meta's public library of adverts and found Facebook and Instagram ads for Medvi fronted by doctors who appeared to be AI-generated. Some of the profiles had garbled text and watermarks from image generators. Some of the accounts had reportedly belonged, in an earlier life, to a gospel musician and a clothing shop[^business-insider].
 
 Gallagher told Business Insider that "maybe 30 percent" of Medvi's advertising ran through affiliates, outside marketers who are paid for each customer they bring in[^business-insider:claim]. On X, he blamed the fake-doctor ads on affiliates, Futurism reported[^futurism-response]. He told Business Insider that Medvi's policy is to disclose any actor or AI portrayal of a doctor, or not to use one. "If we find an affiliate doing this we work to take these ads down," he said. He didn't respond to BI's questions about whether and how Medvi monitored its affiliates[^business-insider].
 
@@ -213,7 +213,7 @@ There are two stories in this file, and it matters to keep them apart.
 
 **The marketing isn't to be copied.**
 
-- AI-generated before-and-after photos, invented doctors and media logos you haven't earned aren't clever shortcuts. In health they are the exact things regulators, platforms and journalists look for, and they destroy the trust that's the only thing a medical brand really sells.
+- AI-generated before-and-after photos, doctors who don't exist and media logos you haven't earned aren't clever shortcuts. In health they are the exact things regulators, platforms and journalists look for, and they destroy the trust that's the only thing a medical brand really sells.
 - Paying affiliates for every customer and not watching what they do is a decision, and "the affiliates did it" won't protect you. Regulators generally hold the brand responsible, and so do customers.
 - Notice the margin. Hims & Hers keeps 5.5 percent with 2,442 staff. Medvi kept 16.2 percent with two[^gv-wire]. Some of that gap is AI doing work people used to do. Some of it may be the cost of compliance staff Medvi doesn't employ.
 
@@ -223,7 +223,7 @@ There are two stories in this file, and it matters to keep them apart.
 
 **The partners.** Two companies provide the doctors and pharmacies, and a handful of advertising platforms provide the customers. Any of them could change its terms or come under investigation itself.
 
-**Trust.** People are buying injectable medication from a website. The coverage that made Medvi famous also told the public about swapped faces and invented doctors, and that's hard to live down.
+**Trust.** People are buying injectable medication from a website. The coverage that made Medvi famous also told the public about swapped faces and adverts fronted by doctors who appeared to be AI-generated, and that's hard to live down.
 
 **The forecast.** The 2025 figures were reviewed by a newspaper. The 2026 figures are the founder's own projection, made before the criticism landed.
 
