@@ -24,7 +24,7 @@
       "We build an AI workflow (n8n or Make) that handles it",
       "We run it for you: monitoring, fixes and upkeep"
     ],
-    "guarantee": "If it isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow. Setup is free, so that means everything you’ve paid us by then: your first month’s £300.",
+    "guarantee": "If it isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow. Setup is free, so that means everything you’ve paid us by then: your first month’s £300. The three-month minimum ends too.",
     "bonuses": [
       "Free AI Operations Audit (normally £249)",
       "One new workflow added every month",
@@ -165,7 +165,7 @@
   "faq": [
     {
       "q": "How does the Founding Client guarantee work?",
-      "a": "If the workflow isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow. Setup is free, so a full refund means everything you’ve paid us by then, which is your first month’s £300."
+      "a": "If the workflow isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow. Setup is free, so a full refund means everything you’ve paid us by then, which is your first month’s £300. Your three-month minimum ends too, so you owe nothing more."
     },
     {
       "q": "How do you measure the 5 hours a week?",
@@ -201,7 +201,7 @@
     },
     {
       "q": "Can I get a refund?",
-      "a": "It depends on the service. Founding Client: the 30-day guarantee above. Audit, Build and Retainer: we put the refund terms in writing, with the scope, before you pay anything. Your statutory rights are not affected."
+      "a": "It depends on the service. Founding Client: the 30-day guarantee above. Audit: a full refund if you cancel before we start, or if we don’t deliver within 7 days of your intake being complete. There’s no refund once we’ve delivered the plan. Build: a full refund if you cancel before we start. After that, we refund the share of the price for any workflow we haven’t delivered. Retainer: cancel any time. It stops at the end of the month you’ve paid for, and we don’t refund part of a month. Your statutory rights are not affected."
     },
     {
       "q": "Are the tools included in the price?",
@@ -284,7 +284,7 @@
       },
       {
         "q": "How do I cancel?",
-        "a": "Email us. We put the cancellation terms in writing with the scope, before you pay."
+        "a": "Email us at any time. The Retainer stops at the end of the month you’ve paid for, and we don’t refund part of a month. Your statutory rights are not affected."
       },
       {
         "q": "Do you only look after workflows you built?",
