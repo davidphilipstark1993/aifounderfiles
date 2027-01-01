@@ -11,6 +11,23 @@ node scripts/new-content.mjs tool lovable           # also: founder, company, id
 ```
 The new file starts as `draft: true`, dated today. Templates are `_template-*.md` and are never built.
 
+### Citations, the box and the free steps (Founder Files)
+
+Every figure in a file needs a citation, or the build fails (`npm run check:citations`).
+
+1. Give each source a short `id`: `- { id: starter-story, title: "...", url: "..." }`.
+2. Put a marker straight after the figure: `$22,000[^starter-story]`.
+3. On the important figures, add a label: `[^id:claim]` (founder's claim), `[^id:reported]` (independently reported) or `[^id:checked]` (checked by us, only for an original record you opened).
+4. No source? Use `[^unconfirmed]` and list the figure in `OWNER-TODO.md`. Never guess which source it came from.
+
+Also fill in `atAGlance` (leave out anything unknown) and `copySteps` (3 to 7 free steps, never a paid service). `spokeToFounder` is only for founders we interviewed: see `INTERVIEW-KIT.md`.
+
+The numbers and arrows are built by `src/lib/citations.mjs`. Emails and PDFs leave the markers out.
+
+### Client stories
+
+A story about a business that pays us goes in `src/content/client-stories/`, never in `files/`. Copy the template there. You need the client's written agreement first.
+
 ## Founders, companies, tools, ideas and comparisons
 
 These collections are in `src/content/{founders,companies,tools,ideas,comparisons}/`, and each has a `_template-*.md` that explains its fields. Nothing in them is published yet; the pages appear as soon as you publish an entry.

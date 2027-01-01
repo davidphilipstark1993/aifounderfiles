@@ -40,6 +40,8 @@ jobs:
         run: node scripts/checks/links.mjs
       - name: Orphan pages
         run: node scripts/checks/orphans.mjs
+      - name: Citations (sources and built links)
+        run: npm run check:citations
       - name: Editorial policy
         run: node scripts/checks/editorial.mjs
       - name: Duplicate and thin content
