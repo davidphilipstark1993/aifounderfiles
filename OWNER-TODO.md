@@ -2,6 +2,28 @@
 
 Things only you can supply or decide, most important first. Nothing here has been guessed or filled in on the site. This repository is public, so don't paste customer details or private evidence into it.
 
+## 0. Letting agent posts (drafts, added 1 January 2027)
+
+Nothing here is published. A post can't go live while it still has a `[DAVID: …]` note: the build fails. When a post's notes are gone, it also needs a fact-check verdict (`factCheck`) and `draft: false`. It then goes live on its `publishDate`.
+
+Most important first:
+
+- [ ] **Post 3, condensation or a leak:** are the signs in the table right, and would you change any row from what you see on surveys? I wrote it from government guidance and general trade knowledge, not from your jobs
+- [ ] **Post 3:** which damp or surveying qualifications do you hold, if any? The government guidance tells agents to look for them
+- [ ] **Post 2, what to ask a tenant:** would you add or cut any question, especially for damp and roofs?
+- [ ] **Post 1, damp log:** what one detail is most often missing when an agent sends you a damp job?
+- [ ] **Post 2:** can you describe one job where missing details meant a second visit or the wrong parts? No names or addresses
+- [ ] **Post 3:** can you describe a job where the first guess at the cause was wrong? No names or addresses
+- [ ] **Dates:** confirm 6, 14, 21 and 28 January 2027. They're in each draft as targets
+- [ ] **Author line on all five posts:** is this right? "David also carries out damp surveys and repairs for letting agents, through his renovation and damp firm in Hull."
+- [ ] **The renovation write-up:** there's no such page in this repository. Is it on another computer, in the `letting-agent-offer` branch that never reached GitHub? Or did you mean the East Yorkshire Renovation part of `/proof/`?
+- [ ] **Post 5, 30 days of AI replies:** the Proof page says a person replies to enquiries and automated follow-ups are still being tested. AI needs to be drafting your replies before the 30 days can start. Update the Proof page when it is
+- [ ] **Post 5:** on what date did the measurements start and end? Log each enquiry in `ENQUIRY-TIME-LOG.csv`. Use numbers only, because this repository is public
+- [ ] **Post 4, software or a service:** how many hours of an agent's time does your setup take, from a real job or test?
+- [ ] **Post 4:** do you have any business link with Fixflo, Tenote or Lettie that should be disclosed?
+- [ ] **Post 4:** check every price again on the day it's published
+- [ ] Before each post goes live, check the two Awaab's Law links in Post 1 for a government response
+
 ## 1. Who you are (blocks the score)
 
 Your name now shows in the byline, author box, About, Services and Proof pages, and structured data. The details live in `src/data/author.json`. Still missing:
