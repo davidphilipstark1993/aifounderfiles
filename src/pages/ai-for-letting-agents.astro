@@ -1,28 +1,43 @@
 ---
-// Landing page for the Founding Client offer. The jobs below are examples of what could be automated, never results.
+// The letting agent offer. It has its own terms, all written on this page: it does not share the Founding Client offer
+// in services.json, which has a three-month minimum. The jobs below are examples of what could be automated, never results.
 import PageLayout from '../layouts/PageLayout.astro';
-import FoundingOffer from '../components/FoundingOffer.astro';
 import { auditUrl } from '../lib/founding-client';
 import { servicePageLd } from '../lib/schema';
 import { SERVICES, SERVICE_TIERS } from '../lib/services';
 const path = '/ai-for-letting-agents/';
-const description = 'AI for letting agents: have tenant enquiries, repair reports or viewing bookings handled by a workflow we build and run. Free setup, then £300 a month.';
+const audit = auditUrl('letting-agents');
+const description = 'We run your lettings team’s most hated admin job with AI, free for 30 days. If it doesn’t save at least 5 hours a week, you owe nothing and keep it.';
 const monthly = SERVICE_TIERS.find((t) => t.slug === 'ai-operations-retainer')!.price;
-const faq = [
-  { q: 'Would it reply to tenants without us seeing it?', a: 'Only if you want it to. You decide which messages can go out by themselves and which wait for someone in the office to approve. Anything about safety, money or a dispute should go to a person.' },
+const included = [
+  { name: 'Free audit.', text: 'We find the job costing your team the most time.' },
+  { name: 'Free setup.', text: 'It works with the inbox you already use.' },
+  { name: 'Live within 14 days', text: 'of us receiving the information and access we need.' },
+  { name: 'Free for 30 days.', text: 'We run it, watch it and fix it. We also pay for any new tools it needs during that time.' },
+  { name: 'You stay in control.', text: 'You choose which messages go out automatically. Safety, money and disputes always go to a person.' },
+  { name: 'Damp and mould log.', text: 'Reports handled by the system are recorded with the date, photos and replies.' },
+];
+const faq: { q: string; a: string; link?: { href: string; text: string } }[] = [
+  { q: 'Would it reply to tenants without us seeing it?', a: 'Only if you want it to. You decide which messages can go out by themselves and which wait for someone in the office to approve. Anything about safety, money or a dispute always goes to a person.' },
   { q: 'Does it replace our property management software?', a: 'No. The aim is to work around the software and inbox you already use. Tell us what you use in the audit form, and we’ll say if it can’t be connected.' },
   { q: 'Can it decide who gets a tenancy?', a: 'No. It can chase missing documents and tell you when an application is complete. Choosing a tenant stays with you.' },
+  { q: 'Who runs this?', a: 'David Stark, who also owns East Yorkshire Renovation, a renovation and damp firm in Hessle, near Hull.', link: { href: '/proof/renovation-enquiries/', text: 'Read how that firm handles its enquiries' } },
+  { q: 'You own a repairs firm. Will jobs be sent to it?', a: 'No. You choose the contractor every time, and the system never favours ours.' },
+  { q: 'Will this make us compliant with Awaab’s Law?', a: 'No. It keeps a dated record, which is useful, but it isn’t legal advice or a compliance service.' },
+  { q: 'What happens to tenants’ details?', a: 'We sign a data processing agreement with you before we handle any tenant information.' },
 ];
 ---
 <PageLayout
-  title="AI for Letting Agents: Admin Handled for You"
+  title="AI for Letting Agents: Free for 30 Days"
   description={description}
   label="For letting and estate agents"
-  heading="AI for letting agents: one admin job off your desk"
-  lede="For letting agents, estate agents and property managers whose day disappears into tenant messages, repair reports and viewing diaries. We automate one of those jobs and run it for you."
+  heading="Your worst admin job, done for you. Free for 30 days."
+  lede="We take the admin job your team hates most and run it with AI. If it doesn’t save you at least 5 hours a week, you owe nothing and keep it."
   adSlot={false}
   jsonLd={servicePageLd({ name: 'AI admin workflows for letting agents', heading: 'AI for letting agents', path, description, currency: SERVICES.currency, price: monthly, monthly: true, faq })}
 >
+  <p><a class="btn" href={audit}>Get my free AI time audit</a></p>
+
   <h2>Where the time goes in a lettings office</h2>
   <p>These are examples of admin that could be automated. They aren’t results, and yours may be different.</p>
   <ul>
@@ -32,16 +47,53 @@ const faq = [
     <li><strong>Application chasing.</strong> It could check which references and documents are still missing, ask for them politely, and tell you when a file is ready to review.</li>
   </ul>
 
-  <FoundingOffer id="offer" from="letting-agents" heading="One lettings job, built and run for you" />
+  <section class="letting" id="offer" aria-labelledby="offer-title">
+    <h2 id="offer-title" class="display letting__title">What you get</h2>
+    <ul>{included.map((x) => <li><strong>{x.name}</strong> {x.text}</li>)}</ul>
+    <p><strong>After 30 days:</strong> If it saves your team at least 5 hours a week, it’s £300 a month. Cancel with 30 days’ notice. There’s no minimum term. We’re not VAT-registered, so there’s no VAT to add.</p>
+    <p class="letting__guarantee"><strong>Our guarantee:</strong> If it hasn’t saved at least 5 hours a week by day 30, you owe nothing and keep the workflow.</p>
+    <p><strong>How we measure it:</strong> Before we start, we agree in writing how many minutes each task takes now. On day 30 we multiply that by the number of tasks handled, then take off any time your team spent checking or correcting.</p>
+    <p><strong>What we ask from you:</strong> 45 minutes at the start, 10 minutes a week, an honest review at the end, and permission to publish the numbers.</p>
+    <p><strong>Availability:</strong> We’re taking on three letting agents to start with.</p>
+    <a class="btn" href={audit}>Get my free AI time audit</a>
+  </section>
+  <p><a href="/proof/renovation-enquiries/">At my own renovation firm, I estimate this saves about an hour on each enquiry, and another one to two hours on each quote.</a></p>
 
   <h2>How the free AI time audit works</h2>
   <ol>
-    <li>You <a href={auditUrl('letting-agents')}>fill in a short form</a>: your agency, the tools you use and the admin that swallows the most hours.</li>
+    <li>You <a href={audit}>fill in a short form</a>: your agency, the tools you use and the admin that swallows the most hours.</li>
     <li>Within 48 hours we email you the three jobs we’d automate first in your office.</li>
-    <li>You keep that list whether or not you work with us. There’s no call to sit through.</li>
+    <li>You keep that list whether or not you work with us. The audit doesn’t need a call.</li>
   </ol>
 
   <h2>Questions from agents</h2>
-  {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
-  <p>More on scope, refunds and tools is on the <a href="/services/">services page</a>. Look after repairs rather than tenancies? See <a href="/ai-for-trades/">AI for trades</a>.</p>
+  {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}{f.link && <> <a href={f.link.href}>{f.link.text}</a>.</>}</p></>)}
+  <p>Look after repairs rather than tenancies? See <a href="/ai-for-trades/">AI for trades</a>.</p>
 </PageLayout>
+
+<style>
+  .letting {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+    margin-block: 2.5rem 1.5rem;
+    padding: clamp(1.25rem, 3.5vw, 2.5rem);
+    background: var(--manila);
+    border-radius: var(--radius);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    scroll-margin-top: 1rem;
+  }
+  .letting p,
+  .letting h2,
+  .letting ul {
+    margin: 0;
+  }
+  .letting .letting__title {
+    font-size: clamp(1.875rem, 4.6vw, 3rem);
+  }
+  .letting .letting__guarantee {
+    padding-left: 1rem;
+    border-left: 3px solid var(--signal);
+  }
+</style>
