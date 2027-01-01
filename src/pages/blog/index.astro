@@ -9,10 +9,17 @@ import { SITE } from '../../lib/site';
 
 const posts = await getPublishedPosts(); // already newest first
 const byYear = new Map<number, typeof posts>();
-for (const p of posts) {
+const lettings = posts.filter((p) => p.data.audience === 'letting-agents');
+for (const p of posts.filter((p) => !p.data.audience)) {
   const y = p.data.publishDate.getUTCFullYear();
   byYear.set(y, [...(byYear.get(y) ?? []), p]);
 }
+
+// Posts for a trade come first, in their own group. It appears once one of them is live.
+const groups: { title: number | string; id?: string; items: typeof posts }[] = [
+  ...(lettings.length ? [{ title: 'For letting agents', id: 'letting-agents', items: lettings }] : []),
+  ...[...byYear.entries()].map(([title, items]) => ({ title, items })),
+];
 
 const listed = posts.filter((p) => !p.data.draft);
 const jsonLd = listed.length
@@ -53,9 +60,9 @@ const jsonLd = listed.length
   jsonLd={jsonLd}
 >
   {posts.length > 0 ? (
-    [...byYear.entries()].map(([year, items]) => (
+    groups.map(({ title, id, items }) => (
       <>
-        <h2 class="index__year">{year}</h2>
+        <h2 class="index__year" id={id}>{title}</h2>
         <ul class="index" role="list">
           {items.map((p) => (
             <li>

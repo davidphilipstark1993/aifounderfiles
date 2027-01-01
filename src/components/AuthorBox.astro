@@ -4,8 +4,10 @@
 import { AUTHOR, AUTHOR_PATH } from '../lib/author';
 interface Props {
   full?: boolean;
+  /** One extra line for this page, after the bio. */
+  note?: string;
 }
-const { full = false } = Astro.props;
+const { full = false, note } = Astro.props;
 ---
 {AUTHOR && (
   <aside class:list={['author-box', 'not-prose', { 'author-box--full': full }]} aria-label="About the author">
@@ -13,6 +15,7 @@ const { full = false } = Astro.props;
     <div>
       <p class="author-box__name"><strong>{full ? AUTHOR.name : <a href={AUTHOR_PATH}>{AUTHOR.name}</a>}</strong>{AUTHOR.role && <span class="label label--muted"> {AUTHOR.role}</span>}</p>
       <p>{AUTHOR.bio}</p>
+      {note && <p>{note}</p>}
       {full && AUTHOR.links.length > 0 && <p>{AUTHOR.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.url} rel="me noopener">{l.label}</a></>)}</p>}
     </div>
   </aside>

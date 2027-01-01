@@ -1,13 +1,16 @@
 ---
 // The numbered Sources list. Each entry can be linked to (#source-3) and links back to every place it is cited.
+import { formatDate } from '../lib/files';
 import { backlinks } from '../lib/citations.mjs';
 interface Props {
-  sources: { title: string; url: string; id?: string }[];
+  sources: { title: string; url: string; id?: string; accessed?: Date }[];
+  /** Show the day each source was last checked. */
+  showChecked?: boolean;
   body?: string;
   glance?: string;
   steps?: string;
 }
-const { sources, body = '', glance = '', steps = '' } = Astro.props;
+const { sources, showChecked = false, body = '', glance = '', steps = '' } = Astro.props;
 const back = backlinks(sources, glance, body, steps);
 const cited = back.some((b) => b.length > 0);
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
@@ -20,7 +23,7 @@ const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
       <li id={`source-${i + 1}`}>
         <a href={s.url} rel="noopener noreferrer" target="_blank">{s.title}<span class="visually-hidden"> (opens in a new tab)</span></a>
         <span class="sources__host label label--muted">
-          {hostOf(s.url)}
+          {hostOf(s.url)}{showChecked && s.accessed && ` · checked ${formatDate(s.accessed)}`}
           {back[i].length > 0 && <span class="sources__back">{back[i].map((id, k) => <a href={`#${id}`} aria-label={`Back to citation ${k + 1} of source ${i + 1}`}>↑{k + 1}</a>)}</span>}
         </span>
       </li>
