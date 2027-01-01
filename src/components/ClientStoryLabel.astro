@@ -1,0 +1,25 @@
+---
+// Goes at the top of anything about a business that pays us. Never used on a Founder File.
+interface Props {
+  client: string;
+}
+---
+<p class="client-label"><strong>Client story</strong> {Astro.props.client} pays us for AI services. This isn’t one of our Founder Files. <a href="/editorial-policy/#client-stories">Why it’s separate</a></p>
+
+<style>
+  .client-label {
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--slate);
+    color: var(--paper);
+  }
+  .client-label strong {
+    margin-right: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    background: var(--paper);
+    color: var(--slate);
+  }
+  .client-label a {
+    color: inherit;
+  }
+</style>
