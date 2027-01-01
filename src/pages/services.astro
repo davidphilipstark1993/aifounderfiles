@@ -19,8 +19,9 @@ const { page, steps, faq, currency } = SERVICES;
   prose={false}
   jsonLd={servicesLd({ name: page.seoTitle, path: '/services/', description: page.metaDescription, currency, tiers: OFFERED_TIERS, faq })}
 >
+  <p class="run-by">These services are run by <a href="/about/#author">David Stark</a>. Letting agents: you have <a href="/ai-for-letting-agents/">your own page</a>, and the terms on that page apply to you.</p>
   <FoundingOffer id="founding-client" from="services" />
-  <p class="for-you">See what this could look like for <a href="/ai-for-letting-agents/">letting agents</a> or for <a href="/ai-for-trades/">trades and property maintenance firms</a>, or go straight to the <a href="/services/ai-time-audit/">free AI time audit</a>.</p>
+  <p class="for-you">See what this could look like for <a href="/ai-for-trades/">trades and property maintenance firms</a>, or go straight to the <a href="/services/ai-time-audit/">free AI time audit</a>.</p>
 
   <section class="block" aria-labelledby="tiers-title">
     <div class="section-head"><h2 id="tiers-title">{page.tiersHeading}</h2></div>
@@ -63,10 +64,18 @@ const { page, steps, faq, currency } = SERVICES;
 </PageLayout>
 
 <style>
+  .run-by {
+    margin-bottom: 1.25rem;
+  }
+  .run-by,
+  .for-you {
+    font-size: 1.0625rem;
+  }
   .for-you {
     margin-top: 1.25rem;
     font-size: 1.0625rem;
   }
+  .run-by a,
   .for-you a {
     color: var(--ink);
     text-decoration-color: var(--signal);

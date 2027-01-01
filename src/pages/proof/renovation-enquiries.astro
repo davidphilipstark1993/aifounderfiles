@@ -1,0 +1,52 @@
+---
+// The owner's own business, not a client result. The times are his estimates and the counts are dated:
+// change a figure and its date together, here and on /proof/.
+import PageLayout from '../../layouts/PageLayout.astro';
+import { simplePageLd } from '../../lib/schema';
+const heading = 'How I stopped losing track of enquiries at my renovation firm';
+const path = '/proof/renovation-enquiries/';
+const description = 'David Stark on how his own renovation firm handles enquiries and quotes with AI: what runs today, his time estimates and what isn’t finished.';
+---
+<PageLayout
+  title="How I stopped losing track of enquiries"
+  description={description}
+  label="Proof"
+  heading={heading}
+  lede="This is my own business, not a client result."
+  adSlot={false}
+  jsonLd={simplePageLd({ name: heading, path, description, section: { name: 'Proof', path: '/proof/' } })}
+>
+  <p class="label label--muted">By <a href="/about/#author">David Stark</a></p>
+  <p>I run <a href="https://www.eastyorkshirerenovation.com/">East Yorkshire Renovation</a>, a renovation and damp firm in Hessle, near Hull. I had a problem most small firms will recognise: I was slow to answer emails, and I missed phone calls.</p>
+
+  <h2>What I built</h2>
+  <p>Since December 2026, customers have been able to send photos and job details through an estimate form on the website. Each enquiry goes into one tracking system, so I can see who has been in touch and which quotes are out. When an enquiry arrives, the system:</p>
+  <ul>
+    <li>replies to the customer</li>
+    <li>answers any questions they asked</li>
+    <li>asks for a time to visit</li>
+    <li>lets me know</li>
+    <li>helps prepare the quote after the visit, and sends it once I’ve approved the price</li>
+  </ul>
+
+  <h2>The time it saves</h2>
+  <ul>
+    <li>About 1 hour on each enquiry</li>
+    <li>Another 1 to 2 hours on each quote</li>
+  </ul>
+  <p>That’s 2 to 3 hours on every enquiry that becomes a quote. These are my own estimates, not measured times.</p>
+
+  <h2>The numbers so far</h2>
+  <ul>
+    <li>14 enquiries tracked by 29 December 2026</li>
+    <li>5 quotes sent</li>
+  </ul>
+  <p>These are enquiries and quotes, not won jobs.</p>
+
+  <h2>What isn’t finished</h2>
+  <p>The first replies go to real customers today, and they’re monitored. The automatic follow-ups that come later are still in test mode, so no customer has received one of those yet.</p>
+
+  <h2>What a letting agent can take from it</h2>
+  <p>Collect the details and photos at the first contact, keep everything in one place, and let a person approve anything that matters. The same approach suits repair reports.</p>
+  <p><a class="btn" href="/ai-for-letting-agents/">See the letting agent offer</a></p>
+</PageLayout>

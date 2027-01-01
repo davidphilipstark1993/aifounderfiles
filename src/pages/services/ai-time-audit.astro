@@ -1,10 +1,8 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import TimeAuditForm from '../../components/TimeAuditForm.astro';
-import { spotsLine } from '../../lib/founding-client';
 import { simplePageLd } from '../../lib/schema';
 const description = 'Tell us what admin eats most of your time. Within 48 hours we email you the three jobs we’d automate first. Free, with no call.';
-const left = spotsLine();
 ---
 <PageLayout
   title="Free AI Time Audit for Small Businesses"
@@ -20,7 +18,7 @@ const left = spotsLine();
   <ol>
     <li>We read your answers ourselves.</li>
     <li>Within 48 hours you get an email listing the three jobs we’d automate first.</li>
-    <li>The list is yours. If you’d like us to build and run one of them, the <a href="/services/#founding-client">Founding Client offer</a> explains how.{left && ` ${left}.`}</li>
+    <li>The list is yours. If you’d like us to build and run one of them, the <a href="/services/#founding-client">Founding Client offer</a> explains how. Letting agents have <a href="/ai-for-letting-agents/#offer">their own offer and terms</a>.</li>
   </ol>
-  <p>See examples for <a href="/ai-for-letting-agents/">letting agents</a> and for <a href="/ai-for-trades/">trades</a>. If you want to ask about a one-off service instead, use the <a href="/services/consultation/">consultation form</a>.</p>
+  <p>See examples for <a href="/ai-for-trades/">trades</a>. If you want to ask about a one-off service instead, use the <a href="/services/consultation/">consultation form</a>.</p>
 </PageLayout>

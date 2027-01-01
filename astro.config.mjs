@@ -68,7 +68,7 @@ for (const p of ['/tools/', '/compare/', '/solutions/']) {
   if (d) lastmod.set(`${SITE_URL}${p}`, d);
 }
 
-const STATIC_PAGES = ['about', 'contact', 'editorial-policy', 'privacy', 'proof', 'sponsor', 'subscribe', 'terms', 'ai-for-letting-agents', 'ai-for-trades'];
+const STATIC_PAGES = ['about', 'contact', 'editorial-policy', 'privacy', 'proof', 'proof/renovation-enquiries', 'sponsor', 'subscribe', 'terms', 'ai-for-letting-agents', 'ai-for-trades'];
 for (const [file, d] of gitDates(STATIC_PAGES.map((p) => `src/pages/${p}.astro`))) lastmod.set(`${SITE_URL}/${file.slice('src/pages/'.length, -'.astro'.length)}/`, d);
 // /services/ gets its prices and copy from a data file, so either file changing counts.
 const servicesDate = [...gitDates(['src/pages/services.astro', 'src/data/services.json']).values()].sort((a, b) => b.getTime() - a.getTime())[0];
