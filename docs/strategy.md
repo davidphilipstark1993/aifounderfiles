@@ -10,7 +10,7 @@ Written 17 October 2026 from the codebase and the live site. Nothing here assume
 | --- | --- |
 | Stack | Astro 7 static site on Vercel; two Vercel Functions (signup, SendGrid webhook); Supabase for subscribers. `astro check` 0 errors, build passes. |
 | Indexing | Live `robots.txt` references `sitemap-index.xml`; sitemap lists 11 URLs; canonicals on every page; empty index pages auto-`noindex`; drafts excluded from production. |
-| Structured data | `NewsArticle` with founder (`Person`) and company (`Organization`) under `about`, plus `citation` list; `Organization` and `WebSite` on home. |
+| Structured data | `Article` with founder (`Person`) and company (`Organization`) under `about`, plus `citation` list; `Organization` and `WebSite` on home. |
 | Social | Per-article 1200x630 OG image generated at build; Twitter cards. |
 | Performance | Static HTML, self-hosted preloaded fonts, immutable asset caching. No third-party fonts. |
 | Accessibility | Skip link, 44px tap targets, aria-live form messages, honeypot, AA-checked colour rules in the CSS. |

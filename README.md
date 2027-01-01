@@ -47,7 +47,7 @@ The home page features the most recent file by `publishDate`, so publishing a ne
 | `fileNumber` | integer | Shown as `FOUNDER FILE #001`. |
 | `publishDate` | date | `2026-10-04`. Newest first everywhere. |
 | `updatedDate` | date, optional | Shows an "Updated" date and sets `dateModified` for search engines. |
-| `author` | string | Byline. Becomes the `author` in the NewsArticle JSON-LD. |
+| `author` | string | Byline. Becomes the `author` in the Article JSON-LD. |
 | `founder.name`, `founder.role` | string | |
 | `founder.linkedin` | URL, optional | |
 | `company.name` | string | |
@@ -224,6 +224,6 @@ brand/                     the four brand sheets (reference only, not served)
 
 **Social images.** `/og/<slug>.png` is generated per article at build time with satori + resvg. It uses static instances of Archivo (900, width 85 and 100) in `src/assets/fonts/`, cut from the variable font. `npm run brand` regenerates `favicon.svg`, the PNG icons and `og-default.png` with the text converted to outlines, so those files don't depend on any font.
 
-**SEO.** Each page has its own title, description and canonical URL (`https://aifounderfiles.com/...`), Open Graph and Twitter tags. The home page has `Organization` and `WebSite` JSON-LD. Articles have `NewsArticle` JSON-LD with the author as `Person` and the founder (`Person`) and company (`Organization`) under `about`. Also included: `sitemap-index.xml`, `rss.xml`, `robots.txt`.
+**SEO.** Each page has its own title, description and canonical URL (`https://aifounderfiles.com/...`), Open Graph and Twitter tags. The home page has `Organization` and `WebSite` JSON-LD. Articles have `Article` JSON-LD with the author as `Person` and the founder (`Person`) and company (`Organization`) under `about`. Also included: `sitemap-index.xml`, `rss.xml`, `robots.txt`.
 
 **Known limitation.** `npm audit` reports a moderate `fflate` advisory pulled in by `satori`. It's a ZIP parser that isn't used on untrusted input here (satori only runs at build time on your own content).
