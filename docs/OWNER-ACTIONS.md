@@ -46,7 +46,7 @@ Apply in order with `applyMigration` (or `executeSql`) on project `rmheearjtbclg
    - **Undo:** `supabase/migrations/down/008_revenue_crm.sql`. It refuses to run once there are live subscriptions or new-stream ledger entries.
 
 6. **`supabase/migrations/009_payment_link_subscriptions.sql`** (Revenue). Needs 008 first.
-   - **Why:** the Retainer button opens a Stripe Payment Link, so those subscriptions have no agreement. This lets the webhook record them.
+   - **Why:** the Retainer button opened a Stripe Payment Link until 1 January 2027, and the link may still work, so those subscriptions have no agreement. This lets the webhook record them.
    - **Until applied:** a Retainer sale makes the webhook answer an error. Stripe keeps retrying for about three days, then stops.
    - **Check:** `select service_slug from subscriptions limit 1;` runs without an error.
 
@@ -72,7 +72,7 @@ Nothing can be charged through the new system until all of these are done.
 - **C. Stripe webhook.** Stripe > Developers > Webhooks > Add endpoint `https://aifounderfiles.com/api/stripe-webhook/`, API version `2026-09-30.endive`, with these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `customer.subscription.created`, `.updated`, `.deleted`, `.paused`, `.resumed`, `invoice.paid`, `invoice.payment_failed`, `charge.refunded`, `charge.dispute.created`, `.funds_withdrawn`, `.funds_reinstated`, `radar.early_fraud_warning.created`. Add the signing secret in Vercel as `STRIPE_WEBHOOK_SECRET`, then redeploy.
 - **D. Stripe customer portal.** Stripe > Settings > Billing > Customer portal: allow cancelling, card updates and invoices. Match the cancellation setting to your terms.
 - **E. The two existing Payment Links** (Audit £249, Build £1,250) still work for anyone who has the address, and they show no scope or terms. Either switch them off in Stripe, or keep them for customers who have agreed a scope, and add metadata `service` = `ai-operations-audit` or `ai-workflow-build` so that payments are recorded.
-- **E2. The Retainer Payment Link** is live on /services/. Stripe > Payment Links > the £300 monthly link > add metadata `service` = `ai-operations-retainer`. Without it the site ignores the sale, because the Stripe account may be shared. For a sale made before the tag, add the same metadata to the subscription itself in Stripe. Recording needs migrations 008 and 009, B and C. It doesn't need A or F.
+- **E2. The Retainer Payment Link** is no longer on the site (1 January 2027): turn it off in Stripe, or send it only to Build customers. If you keep it: Stripe > Payment Links > the £300 monthly link > add metadata `service` = `ai-operations-retainer`. Without it the site ignores the sale, because the Stripe account may be shared. For a sale made before the tag, add the same metadata to the subscription itself in Stripe. Recording needs migrations 008 and 009, B and C. It doesn't need A or F.
 - **F. Turn it on:** `update flags set enabled = true, updated_at = now() where key = 'service_billing';`. Make the first sale with someone you know, and check it on /admin/ > Sales.
 
 ### Decisions

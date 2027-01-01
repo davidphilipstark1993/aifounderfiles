@@ -35,7 +35,7 @@
   },
   "home": {
     "heading": "AI operations services",
-    "text": "Want this in your own business? We plan it, build it or run the whole setup with you."
+    "text": "Want this in your own business? We plan it, build it, or build it and run it for you."
   },
   "cta": {
     "tier": "ai-operations-audit",
@@ -46,6 +46,7 @@
   "tiers": [
     {
       "slug": "ai-marketing-teardown",
+      "offer": "withdrawn",
       "name": "AI Marketing Teardown",
       "shortName": "Teardown",
       "price": 99,
@@ -62,9 +63,7 @@
       ],
       "delivery": "Within 3 working days.",
       "checkoutUrl": "",
-      "billing": "one_off",
-      "page": "/teardown/",
-      "bookUrl": "/teardown/#book"
+      "billing": "one_off"
     },
     {
       "slug": "ai-operations-audit",
@@ -107,6 +106,7 @@
     },
     {
       "slug": "full-ai-operations-partnership",
+      "offer": "withdrawn",
       "name": "Full AI Operations Partnership",
       "shortName": "Partnership",
       "price": 5000,
@@ -127,6 +127,7 @@
     },
     {
       "slug": "ai-operations-retainer",
+      "offer": "after-build",
       "name": "AI Operations Retainer",
       "shortName": "Retainer",
       "price": 300,
@@ -134,17 +135,16 @@
       "billing": "monthly",
       "badge": "Ongoing support",
       "recommended": false,
-      "summary": "For a business that wants its AI workflows monitored, fixed and improved every month after an Audit or Build.",
+      "summary": "For a business that wants its AI workflows monitored, fixed and improved every month after a Build.",
       "includesFrom": "Includes:",
       "includes": [
-        "Monitoring of the workflows we built or reviewed.",
+        "Monitoring of the workflows we built.",
         "Fixes and small workflow tweaks.",
         "One new small automation each month.",
         "Scope confirmed in writing before it starts, with no long-term lock-in."
       ],
       "delivery": "Starts after the scope is confirmed in writing.",
       "checkoutUrl": "https://buy.stripe.com/4gM7sEgX92N63aP9Lr6sw02",
-      "directCheckout": true,
       "page": "/services/ai-operations-management/"
     }
   ],
@@ -155,11 +155,11 @@
     },
     {
       "title": "Agree the scope",
-      "text": "If you want to go ahead, we write down which job we’ll automate, what it costs and the terms. Founding Clients pay only after agreeing them. The same goes for the Audit, Build and Partnership. The Retainer can be booked online, and starts once the scope is confirmed in writing."
+      "text": "If you want to go ahead, we write down which job we’ll automate, what it costs and the terms. Founding Clients pay only after agreeing them. The same goes for the Audit and the Build."
     },
     {
       "title": "We build it and run it",
-      "text": "For Founding Clients, we build the workflow, then monitor it, fix it and keep it up to date. If you chose another service, you complete the intake, then get the plan, workflows, setup or monthly support you picked."
+      "text": "For Founding Clients, we build the workflow, then monitor it, fix it and keep it up to date. If you chose another service, you complete the intake, then get the plan or the workflows you picked."
     }
   ],
   "faq": [
@@ -173,7 +173,7 @@
     },
     {
       "q": "What’s the difference between the Founding Client offer and the Retainer?",
-      "a": "Founding Client: we build your first workflow free, then run it and add a new one each month, for at least three months. Retainer: we look after workflows from an Audit or Build you’ve already had, with no minimum term. Both cost £300 a month."
+      "a": "Founding Client: we build your first workflow free, then run it and add a new one each month, for at least three months. Retainer: we look after the workflows from a Build you’ve already had, with no minimum term. We only offer it after a Build. Both cost £300 a month."
     },
     {
       "q": "Is there a minimum term?",
@@ -189,19 +189,19 @@
     },
     {
       "q": "What is in scope?",
-      "a": "For Founding Clients, one admin job to start with, agreed in writing, plus one new workflow each month. For everything else, the items listed under each service. The Audit is a review and a written plan, and we don’t build anything as part of it. The Build covers up to three workflows, and the Partnership covers up to eight. The Retainer covers the workflows we built or reviewed, plus one new small automation each month. If you need something that isn’t listed, ask before you book."
+      "a": "For Founding Clients, one admin job to start with, agreed in writing, plus one new workflow each month. For everything else, the items listed under each service. The Audit is a review and a written plan, and we don’t build anything as part of it. The Build covers up to three workflows. The Retainer covers the workflows we built for you, plus one new small automation each month. If you need something that isn’t listed, ask before you book."
     },
     {
       "q": "How long does it take?",
-      "a": "The free AI time audit reaches you within 48 hours. For Founding Clients, we agree the build date in writing with the scope. The Audit is delivered within 7 days of the intake being complete, and the Build within 14 days. The Partnership runs for three months, and the Retainer runs month to month. The intake is complete when we have the information we asked you for."
+      "a": "The free AI time audit reaches you within 48 hours. For Founding Clients, we agree the build date in writing with the scope. The Audit is delivered within 7 days of the intake being complete, and the Build within 14 days. The intake is complete when we have the information we asked you for."
     },
     {
       "q": "What do you need from me?",
-      "a": "A list of the tools you use, a description of your weekly workflows, and someone who can answer questions and make decisions. For the Founding Client offer, the Build, the Partnership and the Retainer we also need access to the accounts the workflows run on."
+      "a": "A list of the tools you use, a description of your weekly workflows, and someone who can answer questions and make decisions. For the Founding Client offer and the Build we also need access to the accounts the workflows run on."
     },
     {
       "q": "Can I get a refund?",
-      "a": "It depends on the service. Founding Client: the 30-day guarantee above. Teardown, Audit, Build and Partnership: we put the refund terms in writing, with the scope, before you pay anything. Retainer: it runs month to month and can be booked online, so ask us for its refund terms in writing before you book. Your statutory rights are not affected."
+      "a": "It depends on the service. Founding Client: the 30-day guarantee above. Audit, Build and Retainer: we put the refund terms in writing, with the scope, before you pay anything. Your statutory rights are not affected."
     },
     {
       "q": "Are the tools included in the price?",
@@ -212,65 +212,29 @@
       "a": "No. Coverage is never paid for. A company that has paid us in the last 12 months, including for a service, is not eligible for editorial coverage."
     },
     {
-      "q": "Can you keep supporting us after an Audit or Build?",
-      "a": "Yes, if you want to. After an Audit or Build, you can move onto an optional ongoing AI Operations Retainer from £300/month, covering monitoring, workflow tweaks and new small automations. We confirm the scope in writing before it starts, and there is no long-term lock-in."
+      "q": "Can you keep supporting us after a Build?",
+      "a": "Yes, if you want to. After a Build, you can move onto an optional AI Operations Retainer at £300 a month, covering monitoring, workflow tweaks and new small automations. We confirm the scope in writing before it starts, and there is no long-term lock-in."
     },
     {
       "q": "Do you charge VAT?",
       "a": "No. We are not VAT-registered, so the price shown is the total you pay."
     }
   ],
-  "teardown": {
-    "seoTitle": "AI Marketing Teardown — £99",
-    "metaDescription": "A written teardown of your marketing for £99: where AI search names you, what competitors push, your lead gaps and the five fixes to do first.",
-    "heading": "Your marketing, torn down by an AI operator. £99.",
-    "lede": "Send us your website. Within 3 working days you get a written teardown: where AI search names you (and where it doesn’t), what your competitors are pushing that you’re not, your lead list gaps, and the 5 fixes we’d do first, in order, with costs.",
-    "credit": "Credited in full against an AI Operations Audit (£249) or Workflow Build (£1,250) if you go ahead within 30 days.",
-    "proof": [
-      "We own several small businesses ourselves, including two directories, a renovation firm and a cleaning company. Our proof page shows dated figures for them, including the ones that earn nothing. They are our own businesses, not client results."
-    ],
-    "includes": [
-      { "name": "AI-search score", "text": "10 buyer prompts in your market, who gets named, and where you rank." },
-      { "name": "Competitor spy", "text": "Your top 5 rivals, the angles they push, and the gap none of them own." },
-      { "name": "Lead check", "text": "Where your next 50 prospects are, and whether you can legally email them (UK PECR)." },
-      { "name": "Five fixes", "text": "Ranked by impact vs effort, with honest costs, including “do nothing” where that’s right." },
-      { "name": "A 20-minute call", "text": "To walk through it. Optional." }
-    ],
-    "limits": [
-      "No guaranteed rankings, leads or revenue.",
-      "Research is public sources only.",
-      "If AI isn’t worth it for your business, the teardown will say so. That’s part of what you’re paying for."
-    ],
-    "faq": [
-      {
-        "q": "How long does it take?",
-        "a": "You get the written teardown within 3 working days."
-      },
-      {
-        "q": "Does the £99 count towards anything else?",
-        "a": "Yes. It is credited in full against an AI Operations Audit (£249) or an AI Workflow Build (£1,250) if you go ahead within 30 days."
-      },
-      {
-        "q": "Do you guarantee results?",
-        "a": "No. We don’t guarantee rankings, leads or revenue. You are paying for the research and an honest, ranked list of fixes."
-      }
-    ]
-  },
   "management": {
     "seoTitle": "AI Operations Retainer: Monthly Support at £300",
     "metaDescription": "A monthly AI operations retainer for small businesses: we monitor and fix your workflows and add one small automation a month. £300 per month.",
     "heading": "AI operations retainer for small businesses",
-    "lede": "Automations break quietly: a login expires, an app changes, a form gains a field. After an Audit or Build, we monitor your AI workflows, fix them and improve them every month.",
+    "lede": "Automations break quietly: a login expires, an app changes, a form gains a field. After a Build, we monitor your AI workflows, fix them and improve them every month.",
     "who": [
-      "You have had an Audit or a Build from us, and want the workflows looked after.",
+      "You have had a Build from us, and want the workflows looked after.",
       "Nobody in the business has time to check that they still work.",
       "You want small improvements every month, not a one-off project."
     ],
-    "notFor": "If we haven’t built or reviewed your workflows yet, start with the Audit or the Build.",
+    "notFor": "If we haven’t built your workflows yet, start with the Audit or the Build.",
     "includes": [
       {
         "name": "Monitoring",
-        "text": "We monitor the workflows we built or reviewed."
+        "text": "We monitor the workflows we built."
       },
       {
         "name": "Fixes and small tweaks",
@@ -288,21 +252,21 @@
     "excludes": [
       "Larger builds and rebuilds. We quote for these separately, before any work starts.",
       "Your software subscriptions and usage charges, which you pay directly.",
-      "Workflows we haven’t built or reviewed.",
+      "Workflows we haven’t built.",
       "Any promise of a set saving or result."
     ],
     "steps": [
       {
-        "title": "Start with an Audit or Build",
+        "title": "Start with a Build",
         "text": "That is how we get to know the workflows we will look after."
       },
       {
-        "title": "Book the Retainer",
-        "text": "Subscribe online, or ask us a question first with the consultation form."
+        "title": "Ask for the Retainer",
+        "text": "Send us the consultation form, or reply to the email that came with your Build."
       },
       {
         "title": "Agree the scope",
-        "text": "We confirm in writing which workflows are covered."
+        "text": "We confirm in writing which workflows are covered and the terms. You pay after accepting them."
       },
       {
         "title": "We start work",
@@ -320,11 +284,11 @@
       },
       {
         "q": "How do I cancel?",
-        "a": "Email us. If you want the cancellation terms in writing first, ask before you book."
+        "a": "Email us. We put the cancellation terms in writing with the scope, before you pay."
       },
       {
         "q": "Do you only look after workflows you built?",
-        "a": "We look after workflows we built or reviewed. If someone else built yours, start with an Audit so we can review them."
+        "a": "Yes. If someone else built yours, start with the Audit and we’ll tell you what we’d do with them."
       },
       {
         "q": "Will this save me money?",

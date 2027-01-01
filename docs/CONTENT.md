@@ -54,7 +54,8 @@ Guides for one workflow or one industry, and our own case studies, at `/solution
 
 Prices, copy, FAQ and checkout links for `/services/`, the home page section and the services link at the end of articles all come from this one file. No code change is needed to edit them.
 
-- **Buttons lead to the consultation form**, not to a payment page, because customers pay only after a written scope and accepted terms. `directCheckout: true` would send buttons straight to each `checkoutUrl` again: only the owner decides that. A tier can set its own `directCheckout: true`: by the owner's decision (26 December 2026) the Retainer does, so its button opens Stripe.
+- **Buttons lead to the consultation form**, not to a payment page, because customers pay only after a written scope and accepted terms. `directCheckout: true` would send buttons straight to each `checkoutUrl` again: only the owner decides that. A tier can set its own `directCheckout: true`. None does: the Retainer did until 1 January 2027, when the owner chose to offer it only after a Build.
+- **`offer`** says who can buy a tier. Leave it out for a service on sale. `after-build` (the Retainer) keeps its own page but no card. `withdrawn` (the Teardown and the Partnership) hides it everywhere. Never delete a tier: old records and payments look it up. To bring one back, remove `offer`; the Teardown also needs its page from git history and its redirect removed from `vercel.json`.
 - **`management`** holds the copy of the Retainer's page, `/services/ai-operations-management/` (the address predates the name).
 - **Enquiries:** the chosen tier is the first line of the message in /admin/ and in the notification email.
 - **Slugs:** clicks are counted by `slug`, so changing one starts a new count.

@@ -106,7 +106,7 @@ test('suppression sync: batches of 500, counts what changed, reads paged lists',
 
 
 import { checkEnquiry } from '../lib/ops/enquiry.ts';
-import { SERVICES, SERVICE_TIERS, formatPrice, serviceAction, tierPrice } from '../src/lib/services.ts';
+import { ENQUIRY_TIERS, OFFERED_TIERS, SERVICES, SERVICE_TIERS, formatPrice, serviceAction, tierPrice } from '../src/lib/services.ts';
 import { present, THRESHOLDS } from '../lib/ops/public-metrics.ts';
 import { verifyStripe, verifyLemonSqueezy, parseStripe, parseLemonSqueezy } from '../lib/products/webhooks.ts';
 import { productBySlug } from '../lib/products/catalog.ts';
@@ -138,16 +138,17 @@ test('enquiries: a known service tier heads the message; unknown ones are ignore
   assert.ok(unknown.ok && unknown.service === undefined && unknown.value.message === base.message);
 });
 
-test('services: five GBP tiers, one recommended; only the retainer button goes straight to checkout', () => {
+test('services: the Audit and Build are on sale, the Retainer is for Build customers, and no button goes straight to checkout', () => {
   assert.equal(SERVICES.currency, 'GBP');
   assert.deepEqual(SERVICE_TIERS.map((t) => formatPrice(t.price)), ['£99', '£249', '£1,250', '£5,000', '£300']);
   assert.deepEqual(SERVICE_TIERS.filter((t) => t.recommended).map((t) => t.slug), ['ai-workflow-build']);
   for (const t of SERVICE_TIERS) assert.doesNotThrow(() => serviceAction(t));
   assert.deepEqual(serviceAction({ slug: 'x', checkoutUrl: '' }), { href: '/services/consultation/?service=x', label: 'Ask about this' });
-  assert.equal(SERVICES.directCheckout, false); // the other tiers are paid after scope and terms
-  assert.deepEqual(SERVICE_TIERS.map((t) => serviceAction(t).label), ['Book my teardown', 'Ask about this', 'Ask about this', 'Ask about this', 'Book this']);
-  assert.equal(serviceAction(SERVICE_TIERS[0]).href, '/teardown/#book');
-  assert.equal(serviceAction(SERVICE_TIERS[4]).href, 'https://buy.stripe.com/4gM7sEgX92N63aP9Lr6sw02');
+  assert.equal(SERVICES.directCheckout, false); // everything is paid for after scope and terms
+  assert.deepEqual(OFFERED_TIERS.map((t) => t.slug), ['ai-operations-audit', 'ai-workflow-build']);
+  assert.deepEqual(ENQUIRY_TIERS.map((t) => t.slug), ['ai-operations-audit', 'ai-workflow-build', 'ai-operations-retainer']);
+  assert.deepEqual(SERVICE_TIERS.filter((t) => t.offer).map((t) => [t.slug, t.offer]), [['ai-marketing-teardown', 'withdrawn'], ['full-ai-operations-partnership', 'withdrawn'], ['ai-operations-retainer', 'after-build']]);
+  for (const t of SERVICE_TIERS) assert.equal(serviceAction(t).label, 'Ask about this');
   assert.equal(tierPrice(SERVICE_TIERS[4]), '£300/month');
   assert.deepEqual(serviceAction({ slug: 'x', checkoutUrl: 'https://pay.example/x' }, true), { href: 'https://pay.example/x', label: 'Book this' });
   assert.throws(() => serviceAction({ slug: 'x', checkoutUrl: 'http://pay.example/x' }));

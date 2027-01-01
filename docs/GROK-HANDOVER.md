@@ -64,10 +64,10 @@ The database refuses an outbound entry unless the lead has a lawful basis. This 
 
 ## 4. From proposal to payment
 
-Nobody pays before they have a written scope and have accepted the terms. The system enforces this. The one exception, by the owner's decision, is the AI Operations Retainer: its button on the site opens a Stripe Payment Link. Confirm the scope in writing before starting work.
+Nobody pays before they have a written scope and have accepted the terms. The system enforces this. This includes the AI Operations Retainer, which is offered only after a Build (owner's decision, 1 January 2027).
 
 1. Create an `agreements` record: `lead_id`, `service_slug`, `billing` (`monthly` or `one_off`), `amount`, `scope`, `excluded`, and `support_allowance` for monthly work. Put separate set-up work in `onboarding_fee`. A price under the published one is refused.
-2. **Ask the owner to approve the scope** before the first few go out, and always for the Partnership or anything unusual.
+2. **Ask the owner to approve the scope** before the first few go out, and always for anything unusual.
 3. `POST ?action=send-agreement {"id":"…","days":14}` returns a private link. **Nothing is emailed: send the link yourself.** After this the terms of the offer are locked. To change one, withdraw it (`status: "withdrawn"`) and make another.
 4. The customer reads the scope, price and terms, types their name, ticks the box and pays on Stripe. We store exactly what they accepted.
 5. Stripe tells the site. The agreement becomes `active`, the lead `won`, and you get an email.

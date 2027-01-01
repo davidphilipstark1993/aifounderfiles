@@ -1,18 +1,18 @@
 ---
 // The service tiers side by side. `compact` is the home page version: no feature list, and it links to /services/.
-import { SERVICE_TIERS, formatPrice, serviceAction } from '../lib/services';
+import { OFFERED_TIERS, formatPrice, serviceAction } from '../lib/services';
 interface Props {
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
 ---
 <ul class="tiers" role="list">
-  {SERVICE_TIERS.map((tier) => {
+  {OFFERED_TIERS.map((tier) => {
     const action = serviceAction(tier);
     return (
-      <li class:list={['tier', tier.recommended && 'tier--recommended', tier.bookUrl && 'tier--start']} id={compact ? undefined : tier.slug}>
-        <p class:list={['label', 'tier__badge', tier.recommended || tier.bookUrl ? 'label--signal' : 'label--muted']}>{tier.badge}</p>
-        <h3 class="display tier__name">{compact ? <a href={tier.bookUrl && tier.page ? tier.page : `/services/#${tier.slug}`}>{tier.name}</a> : tier.name}</h3>
+      <li class:list={['tier', tier.recommended && 'tier--recommended']} id={compact ? undefined : tier.slug}>
+        <p class:list={['label', 'tier__badge', tier.recommended ? 'label--signal' : 'label--muted']}>{tier.badge}</p>
+        <h3 class="display tier__name">{compact ? <a href={`/services/#${tier.slug}`}>{tier.name}</a> : tier.name}</h3>
         <p class="tier__price"><span class="display tier__amount">{tier.from && <span class="tier__from">from </span>}{formatPrice(tier.price)}</span> <span class="label label--muted">{tier.priceNote}</span></p>
         <p class="tier__summary">{tier.summary}</p>
         {!compact && (
@@ -42,10 +42,6 @@ const { compact = false } = Astro.props;
   @media (min-width: 900px) {
     .tiers {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    /* The entry offer runs the full width, so the other four stay in pairs. */
-    .tier--start {
-      grid-column: 1 / -1;
     }
   }
   .tier {

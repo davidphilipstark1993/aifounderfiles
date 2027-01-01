@@ -5,7 +5,7 @@ import NewsletterBand from '../components/NewsletterBand.astro';
 import WhoIsBehind from '../components/WhoIsBehind.astro';
 import FoundingOffer from '../components/FoundingOffer.astro';
 import ServiceCards from '../components/ServiceCards.astro';
-import { SERVICES, SERVICE_TIERS } from '../lib/services';
+import { SERVICES, OFFERED_TIERS } from '../lib/services';
 import { servicesLd } from '../lib/schema';
 const { page, steps, faq, currency } = SERVICES;
 ---
@@ -16,7 +16,7 @@ const { page, steps, faq, currency } = SERVICES;
   heading={page.heading}
   lede={page.lede}
   prose={false}
-  jsonLd={servicesLd({ name: page.seoTitle, path: '/services/', description: page.metaDescription, currency, tiers: SERVICE_TIERS, faq })}
+  jsonLd={servicesLd({ name: page.seoTitle, path: '/services/', description: page.metaDescription, currency, tiers: OFFERED_TIERS, faq })}
 >
   <FoundingOffer id="founding-client" from="services" />
   <p class="for-you">See what this could look like for <a href="/ai-for-letting-agents/">letting agents</a> or for <a href="/ai-for-trades/">trades and property maintenance firms</a>, or go straight to the <a href="/services/ai-time-audit/">free AI time audit</a>.</p>
@@ -24,6 +24,7 @@ const { page, steps, faq, currency } = SERVICES;
   <section class="block" aria-labelledby="tiers-title">
     <div class="section-head"><h2 id="tiers-title">{page.tiersHeading}</h2></div>
     <ServiceCards />
+    <p class="for-you">Already had a Build from us? We can look after it with the <a href="/services/ai-operations-management/">monthly Retainer</a>.</p>
   </section>
 
   <section class="block" aria-labelledby="calc-title">
