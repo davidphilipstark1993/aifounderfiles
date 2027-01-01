@@ -17,6 +17,7 @@ interface Business {
   domain: string;
   what: string;
   runs?: string;
+  more?: { text: string; url: string };
   figures: Figure[];
 }
 const OWN = { text: 'Our own records, not independently checked' };
@@ -34,10 +35,11 @@ const businesses: Business[] = [
     name: 'East Yorkshire Renovation',
     domain: 'www.eastyorkshirerenovation.com',
     what: 'A renovation and damp-proofing firm near Hull.',
-    runs: 'Its website takes photos from a customer and a person replies with an estimate. Automated follow-up messages are still being tested and aren’t sent to customers.',
+    runs: 'Its website takes photos from a customer and a person replies with an estimate. Automatic first replies are live, and they’re monitored. Later follow-up messages are still in test, so no customer has received one.',
+    more: { text: 'How I stopped losing track of enquiries at my renovation firm', url: '/proof/renovation-enquiries/' },
     figures: [
       { value: '14 enquiries', means: 'People who asked for work. Not all will become jobs.', date: '29 December 2026', source: OWN },
-      { value: '5 quotes sent, not won: £199,800', means: 'The total of the prices quoted. None of it is income.', date: '29 December 2026', source: OWN },
+      { value: '£199,800: quotes sent, not won work', means: 'The total of 5 quotes. None of it is income.', date: '29 December 2026', source: OWN },
     ],
   },
   {
@@ -82,6 +84,7 @@ const businesses: Business[] = [
       <h2>{b.name}</h2>
       <p>{b.what} <a href={`https://${b.domain}/`}>{b.domain.replace(/^www\./, '')}</a></p>
       {b.runs && <p><strong>What runs today:</strong> {b.runs}</p>}
+      {b.more && <p>Read more: <a href={b.more.url}>{b.more.text}</a>.</p>}
       {b.figures.length > 0 ? (
         <dl class="figures not-prose">
           {b.figures.map((f) => (

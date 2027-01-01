@@ -74,8 +74,13 @@ test('Founding Client offer: spots come from the config, prices match the tiers,
   assert.equal(spotsLine('2027-01-01', new Date('2027-01-20'), 5, 2), '3 of 5 Founding Client spots left, as of 1 January 2027');
   assert.equal(spotsLine('2027-01-01', new Date('2027-03-01'), 5, 2), null);
   const price = (slug: string) => formatPrice(SERVICE_TIERS.find((t) => t.slug === slug)!.price);
-  assert.ok(FOUNDING.price.includes(`normally ${price('ai-workflow-build')}`) && FOUNDING.price.includes(`${price('ai-operations-retainer')} a month`));
-  assert.ok(FOUNDING.bonuses[0].includes(price('ai-operations-audit')));
+  assert.ok(FOUNDING.price.includes(`${price('ai-operations-retainer')} a month`));
+  // Nobody has paid the Build or Audit price yet, so the free versions don't quote one as the "normal" price.
+  assert.doesNotMatch(JSON.stringify(FOUNDING), /normally/);
+  // Letting agents have their own terms, written on their page: the same monthly price, with no minimum term or spots count.
+  const letting = fs.readFileSync('src/pages/ai-for-letting-agents.astro', 'utf8').split('---').slice(2).join('---');
+  assert.ok(letting.includes(`it’s ${price('ai-operations-retainer')} a month`) && letting.includes('There’s no minimum term'));
+  assert.doesNotMatch(letting, /FoundingOffer|3-month|normally £|spots/);
   assert.equal(auditUrl('trades'), '/services/ai-time-audit/?from=trades');
   for (const f of ['components/FoundingOffer.astro', 'pages/ai-for-letting-agents.astro', 'pages/ai-for-trades.astro', 'pages/services/ai-time-audit.astro']) assert.doesNotMatch(fs.readFileSync(`src/${f}`, 'utf8'), /buy\.stripe\.com|checkoutUrl/, f);
 });
