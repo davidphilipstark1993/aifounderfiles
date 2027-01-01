@@ -28,6 +28,12 @@ atAGlance:
   cost: "About $300 a month for everything except Photo AI in November 2026, and about $8,000 with it, he says[^costs-2026:claim]."
   tools: "PHP, jQuery, SQLite, Cursor and Claude Code[^fridman][^x-flight-sim][^costs-2026]"
   copy: "Launch something small by a date you have told people, see whether anyone pays, and keep running costs close to nothing."
+copySteps:
+  - "**Make a public deadline.** Pieter kept failing to finish things until he promised the internet a launch a month. Tell one person, or your customers, the date your next thing ships."
+  - "**Start as a spreadsheet.** Nomad List’s first version was a shared Google Sheet. Before you build software, ask whether a sheet, a form or a document would prove the idea."
+  - "**Plan to use a payment link.** If you can sell it through a hosted checkout page, don’t build a payments system yet."
+  - "**Give AI one small, repeating job.** His was moderating a community. Yours might be sorting enquiries, tagging invoices or drafting first replies. Choose a job where a wrong answer is cheap to fix."
+  - "**Keep the old things alive.** Before you shut down something that still earns a little and costs almost nothing, ask what it would cost to simply leave it running."
 sources:
   - id: mar-2026
     title: "Photoai.com is a 40,870 line index.php making $105,000/mo revenue and $80,000/mo profit, levels.io (6 March 2026)"
@@ -248,18 +254,6 @@ From his interviews, it comes down to six habits.
 - **Speed.** He had an avatar app on sale while the craze was still going.
 
 Readers can use the last two straight away. The first two took him a decade.
-
-> **Try this**
->
-> **Make a public deadline.** Pieter couldn't finish anything until he promised the internet a launch a month. Tell one person, or your customers, the date your next thing ships.
->
-> **Start as a spreadsheet.** Nomad List's first version was a shared Google Sheet. Before you build software, ask whether a sheet, a form or a document would prove the idea.
->
-> **Use a payment link.** If you can sell it through a hosted checkout page, don't build a payments system yet.
->
-> **Give AI one small, repeating job.** His was moderating a community. Yours might be sorting enquiries, tagging invoices or drafting first replies. Choose a job where a wrong answer is cheap to fix.
->
-> **Keep the old things alive.** Before you shut down something that still earns a little and costs almost nothing, ask what it would cost to simply leave it running.
 
 ## What could go wrong
 

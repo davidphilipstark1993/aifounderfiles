@@ -27,6 +27,13 @@ atAGlance:
   tools: "Gemini, Slack, Substack"
   firstCustomer: "About 15 people paid $50 each for his first tutorials before he had built a website, by his account[^saas-club:claim]."
   copy: "Notice the question people keep asking you, then sell the answer before you build anything around it."
+copySteps:
+  - "**Write down the repeat question.** List what customers or friends have asked you more than once this month. Pick the one you answer best."
+  - "**Offer the answer before you build it.** Email or message a handful of people who asked. Say what they would get and what it would cost, and see who says yes."
+  - "**Choose a format you can keep up.** Short and regular beats long and rare. Plan around the time you have, not the time you would like."
+  - "**Let AI narrow the reading.** Paste in the articles you meant to read and ask for two sentences on each. Then choose the useful ones yourself."
+  - "**Write the opening by hand.** Keep your own introduction and the final check, whatever else you hand over."
+  - "**Make buying simpler.** Go through your own buying process as a customer would, and remove one step."
 sources:
   - id: saas-club
     title: "How a Bootstrapped SaaS Hit $240K Without Paid Ads, SaaS Club interview transcript (4 February 2020)"

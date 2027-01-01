@@ -32,6 +32,12 @@ atAGlance:
   built: "Anthropic, the company behind Claude, an AI model and assistant sold mainly to businesses and developers."
   cost: "Anthropic lost more than $8 billion at the operating level in 2025, on revenue of about $4.6 billion[^techcrunch-prospectus:reported]."
   copy: "Decide early what your business will not do, write it down, and keep to it when it costs you something."
+copySteps:
+  - "**Write your “we don’t” list.** Name two or three kinds of work or customer your business will turn down, and the reason for each. Keep it somewhere you will see it before you say yes."
+  - "**Give your AI tool a short rulebook.** Anthropic trains Claude against written principles. Write five plain rules for how AI should behave in your business, such as never inventing a price, and paste them in before each task."
+  - "**Set your stop points.** List the jobs where a mistake by AI would hurt a customer. For each, write who checks the work and what would make you stop using AI for it."
+  - "**Split the work by strength.** If you work with someone, write down who leads on the product and who leads on running the business. If you work alone, mark which half you avoid and give it a fixed hour this week."
+  - "**Work out how much rests on your biggest customers.** Add up what share of last year’s income came from your top two. If losing one would sink you, write down one way to find another."
 sources:
   - id: dario-essay
     title: "Dario Amodei, We Must Pace the Frontier (12 September 2026)"

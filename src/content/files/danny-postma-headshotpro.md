@@ -28,6 +28,12 @@ atAGlance:
   cost: "The domain name cost $3,000[^bootstrapped-founder]."
   tools: "Ahrefs, Rewardful, Stable Diffusion, Google Gemini, Google Cloud, Google Ads"
   copy: "Check what people already search for before you build, and drop the ideas that don’t sell."
+copySteps:
+  - "**Search before you build.** Type the thing you want to sell into Google the way a customer would. Use the free version of a keyword tool to see how many people search for it each month. If it’s almost none, plan another way to find customers now."
+  - "**Give each idea an end date.** Set a deadline and a sales target before you start. Danny rented a domain for $500 a month and stopped paying after three months[^bootstrapped-founder]."
+  - "**Follow the sales, not the applause.** One of his ideas got the press and another got the customers. Write down which of those you’re measuring."
+  - "**Give people a reason to write about you.** List a few bloggers or reviewers in your field and decide what commission you’d pay on a sale. Their links also help your search ranking."
+  - "**Automate the thing that wakes you up.** For him it was refunds. Decide what can be refunded or answered automatically, and write the rule down."
 sources:
   - id: bootstrapped-founder
     title: "Danny Postma, An Indie Hacker's Business Evolution, The Bootstrapped Founder (9 August 2023)"
@@ -250,18 +256,6 @@ These revenue figures are roughly consistent with each other, but they all come 
 - **Years of SEO practice.** Landingfolio, his first site, was itself an exercise in getting found on Google.
 - **A cheap way to test ideas,** and a willingness to drop the ones that didn't sell.
 - **Narrow focus.** He sold professional headshots and didn't branch out.
-
-> **Try this**
->
-> **Search before you build.** Type the thing you want to sell into Google the way a customer would. Use a keyword tool (several have free versions) to see how many people search for it each month. If the answer is almost none, you'll need another way to find customers, so plan it now.
->
-> **Run cheap tests with an end date.** Give each idea a deadline and a sales target before you start. Danny rented a domain for $500 a month and stopped paying after three months[^bootstrapped-founder].
->
-> **Follow the sales, not the applause.** One of his ideas got the press and another got the customers. Know which of those you're measuring.
->
-> **Pay people to write about you.** If you sell online, set up a simple affiliate programme early. A commission gives reviewers a reason to cover you, and their links help your search ranking.
->
-> **Automate the thing that wakes you up.** For him it was refunds. Decide what can be refunded or answered automatically, and write the rule down.
 
 ## What could go wrong
 

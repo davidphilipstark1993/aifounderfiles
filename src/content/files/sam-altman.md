@@ -27,6 +27,12 @@ atAGlance:
   built: "OpenAI, the company behind ChatGPT and the AI models that many other businesses build on."
   cost: "OpenAI burned about $8 billion in 2025, on revenue of $13.1 billion[^cnbc-compute:reported]."
   copy: "Look after the people you meet through your work. Altman’s first startup sold modestly, but the relationships from it shaped what came next."
+copySteps:
+  - "**List the people, not only the projects.** Write down everyone useful you met through your last job or business, including one that didn’t work out. Send one of them a friendly message this week."
+  - "**Put out a modest first version.** ChatGPT arrived as a “research preview”. Show one real person the simplest version of your idea, call it a test, and write down what they do with it."
+  - "**Look at what your customers also need.** Altman invested in the things AI depends on, such as energy. List what your customers need before and after they buy from you, and pick one you could offer."
+  - "**Check how much you lean on one AI company.** List each job in your business that relies on one AI tool. Beside each, write what you would do if its price rose or it stopped working for a day."
+  - "**Name your conflicts early.** Write down any deal where you would gain on both sides. Decide who you will tell, and which decisions you will step out of."
 sources:
   - id: wiki-altman
     title: "Sam Altman (biography, with citations), Wikipedia"

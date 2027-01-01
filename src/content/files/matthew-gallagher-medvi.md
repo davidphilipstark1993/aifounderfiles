@@ -29,6 +29,13 @@ atAGlance:
   tools: "ChatGPT, Claude, Grok, Midjourney, Runway"
   firstCustomer: "Reportedly signed up 300 customers in its first month[^gv-wire]."
   copy: "Rent the specialist, regulated work from licensed partners and do the customer side yourself, with honest marketing."
+copySteps:
+  - "**Draw the line between your work and theirs.** List every step between a stranger finding you and getting what they paid for. Mark the steps that need a licence or a specialist. Those are the ones to rent from a qualified partner, not to improvise."
+  - "**Ask a partner three questions in writing.** Who is legally responsible for the claims on my website? Who approves my ads before they run? What happens to my business if you are investigated?"
+  - "**Write your AI’s “never” list.** Medvi’s chatbot invented prices and products. Decide what yours may never state on its own (prices, medical or legal claims, refunds, guarantees), and where a person takes over."
+  - "**Give customers a real way to reach a human.** Test it yourself as a customer would. Make it something other than your own mobile."
+  - "**Search for yourself.** Look up every ad, affiliate page and review that carries your name, including in the ad libraries the big platforms publish. Put a repeat in your calendar for each quarter."
+  - "**Don’t copy the marketing.** No invented experts or customers, no altered before-and-after photos, no media logos you haven’t earned, and no affiliates you don’t check. Go through your own site today and take down anything you couldn’t prove."
 sources:
   - id: nyt
     title: "How A.I. Helped One Man (and His Brother) Build a $1.8 Billion Company, The New York Times (Erin Griffith, 2 April 2026, updated 9 April 2026)"
@@ -209,16 +216,6 @@ There are two stories in this file, and it matters to keep them apart.
 - AI-generated before-and-after photos, invented doctors and media logos you haven't earned aren't clever shortcuts. In health they are the exact things regulators, platforms and journalists look for, and they destroy the trust that's the only thing a medical brand really sells.
 - Paying affiliates for every customer and not watching what they do is a decision, and "the affiliates did it" won't protect you. Regulators generally hold the brand responsible, and so do customers.
 - Notice the margin. Hims & Hers keeps 5.5 percent with 2,442 staff. Medvi kept 16.2 percent with two[^gv-wire]. Some of that gap is AI doing work people used to do. Some of it may be the cost of compliance staff Medvi doesn't employ.
-
-> **Try this**
->
-> **Three questions before you rent anyone's regulated layer.** Ask them in writing. Who is legally responsible for the claims on my website? Who approves my ads before they run? What happens to my business if my partner is investigated?
->
-> **Write your AI's "never" list.** Medvi's chatbot invented prices and products. Decide today what yours may never state on its own (prices, medical or legal claims, refunds, guarantees) and where a person takes over.
->
-> **Search for yourself once a quarter.** Look up every ad, affiliate page and review that carries your name, including in the ad libraries the big platforms publish. If you can't find them, you can't control them.
->
-> **Give customers a real way to reach a human.** One that isn't your own mobile.
 
 ## What could go wrong
 

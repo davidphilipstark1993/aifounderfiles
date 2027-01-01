@@ -28,6 +28,12 @@ atAGlance:
   tools: "Cursor, a code editor with an AI assistant built in[^x-mar-2025]"
   firstCustomer: "About two years from starting out in 2016 to earning his first dollar online, by his own account[^story-2023]."
   copy: "Treat each product as a small experiment, decide early what would make you stop, and publish what happened."
+copySteps:
+  - "**Package what you’ve built three times.** Look back over your last few projects. What did you rebuild from scratch each time? A checklist, a template or a spreadsheet could be a product, and the people you already work with are its first customers."
+  - "**Set the kill rule before you start.** Write down how long a new idea gets and what it has to earn. Marc tried ten versions of one idea and dropped nine[^recap-2025]."
+  - "**Ask whether each sale is once or monthly.** List everything you sell and mark it one or the other. If it is all bought once, your income resets every month, so sketch one thing people would pay for regularly."
+  - "**Count what you ship.** For one month, track how many things you put in front of real customers, however small. That is his measure, and it’s a good one."
+  - "**Have someone else check your numbers.** If you publish revenue, use a method you don’t own, or say clearly that you own it."
 sources:
   - id: recap-2025
     title: "I made $1,032,000 in 2025, Marc Lou's newsletter (January 2026)"
@@ -247,18 +253,6 @@ When you have no users you can get away with shipping fast and fixing later. Onc
 - **Cheap building.** AI writes most of his code (90 percent, he said in March 2025)[^x-mar-2025], so the cost of an experiment keeps falling.
 
 The first of those takes years. The other three are choices.
-
-> **Try this**
->
-> **Package what you've built three times.** Look back over your last few projects. What did you rebuild from scratch each time? A checklist, a template, a spreadsheet, a bit of code? That could be a product, and the people you already work with are its first customers.
->
-> **Set the kill rule before you start.** Decide in advance how long a new idea gets and what it has to earn. Marc tried ten versions of one idea and dropped nine[^recap-2025].
->
-> **Ask whether a sale is once or monthly.** If everything you sell is bought once, your income resets every month. Start the recurring product while the one-time product is still doing well.
->
-> **Count what you ship.** For one month, track how many things you put in front of real customers, however small. That's his measure, and it's a good one.
->
-> **Have someone else check your numbers.** If you publish revenue, use a method you don't own, or say clearly that you own it.
 
 ## What could go wrong
 

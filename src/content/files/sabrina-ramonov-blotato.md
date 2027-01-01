@@ -27,6 +27,12 @@ atAGlance:
   cost: "At launch, no budget beyond her tools, plus a $60 website template, by her account[^solo-business-post]. She later listed $110,000 of paid marketing in 2025 (our sum)[^playbook-2025]."
   tools: "Claude, Cursor AI, Blotato"
   copy: "Do the thinking, the original recording and the final check yourself, and let AI do the repetitive rewriting in between."
+copySteps:
+  - "**Teach AI your voice first.** Paste ten things you’ve written that sound most like you into an AI assistant. Ask it to describe your style: sentence length, favourite words, what you never say. Save the description and use it before every draft."
+  - "**Make one good source.** It could be a recording, an article or a customer story. One a week is enough."
+  - "**Turn it into several versions.** Ask the AI for one version for each place you post, in that place’s style and in your voice."
+  - "**Draw your own table.** List the stages of your content work. Mark which are judgment and which are repetition, and only automate the repetition."
+  - "**Keep one rule you never break.** Decide what you will always check yourself before anything goes live."
 sources:
   - id: blotato-about
     title: "About Sabrina Ramonov, founder of Blotato, Blotato"
@@ -226,16 +232,6 @@ She teaches people how to use AI for content, for free, in public. Every lesson 
 In effect her content is her marketing, and it also shows the product working. Marc Lou and Pieter Levels do the same thing with code.
 
 There's a catch you should keep in mind as a reader. Almost everything written about her method promotes her product: her tutorials, her podcast appearances, Blotato's blog and press-release-based trade articles. You should treat all of it as a founder's own account, and that applies to our sources too.
-
-> **Try this**
->
-> **Teach it your voice first.** Paste ten things you've written that sound most like you into an AI assistant. Ask it to describe your style: sentence length, favourite words, what you never say. Save that description and give it to the AI every time, before you ask for a draft.
->
-> **Start from one source and make several versions.** Make one good thing a week, whether that's a recording, an article or a customer story. Ask for a version for each place you post, in that place's style.
->
-> **Draw your own table.** List the stages of your content work, as we did above. Mark which are judgment and which are repetition, and only automate the repetition.
->
-> **Keep one rule you never break.** Decide what you will always check yourself before anything goes live.
 
 ## What could go wrong
 

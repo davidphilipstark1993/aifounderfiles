@@ -28,6 +28,12 @@ atAGlance:
   tools: "OpenAI’s API, Supabase, Stripe"
   firstCustomer: "About 30 minutes after he put up a pricing page, by his account[^solo-founders:claim]."
   copy: "Release a small, useful version early, charge for it, then build the dull but important extras that customers ask for."
+copySteps:
+  - "**Pick one small, useful job.** Choose something AI can already do, such as answering questions from a long document, that your customers would want."
+  - "**Record a short demo.** Show it working on your screen and post it where you already are, even if few people follow you."
+  - "**Put a price next to it.** Write one plain offer and say how to pay. Someone paying tells you more than likes do."
+  - "**List what people ask for next.** Note every request for a week. The dull ones that keep coming up are often what makes a product hard to leave."
+  - "**Decide when a person steps in.** Write down the questions an AI should always pass to you, such as refunds and complaints."
 sources:
   - id: chatbase-home
     title: "Chatbase home page (product overview and agent lifecycle)"

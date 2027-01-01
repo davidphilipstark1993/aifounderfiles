@@ -8,7 +8,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import FactBox from '../../components/FactBox.astro';
 import FileCard from '../../components/FileCard.astro';
 import NewsletterBand from '../../components/NewsletterBand.astro';
-import CopyThis from '../../components/CopyThis.astro';
+import AtAGlance from '../../components/AtAGlance.astro';
+import CopySteps from '../../components/CopySteps.astro';
 import ServicesCta from '../../components/ServicesCta.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Arrow from '../../components/Arrow.astro';
@@ -32,6 +33,7 @@ import { entityPagesForFile, entityUrl, liveRefs } from '../../lib/entities';
 import Sources from '../../components/Sources.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
 import { AUTHOR, AUTHOR_PATH, bylineName } from '../../lib/author';
+import { glanceText } from '../../lib/citations.mjs';
 import { founderFileLd } from '../../lib/schema';
 import { placementForPillar } from '../../../lib/ads/shared';
 
@@ -92,7 +94,6 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
     <div class="early-banner on-manila">
       <div class="wrap early-banner__inner">
         <p class="label"><strong>Early read.</strong> This file goes out to subscribers on {formatDate(data.publishDate)}.</p>
-        <a class="early-banner__link label" href="/subscribe/">Get it in your inbox</a>
       </div>
     </div>
   )}
@@ -107,6 +108,9 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
           <p class="label label--signal">Founder File {fileNumberLabel(data.fileNumber)}{hubIsLive && <><span aria-hidden="true"> · </span><a class="topic-link" href={`/topics/${pillar.slug}/`}>{pillar.short}</a></>}</p>
           <h1 class="display file-title">{headline}</h1>
           <p class="file-standfirst">{data.standfirst}</p>
+          {data.spokeToFounder && (
+            <p class="spoke"><strong>We spoke to the founder.</strong> {data.spokeToFounder.how}, {formatDate(data.spokeToFounder.date)}.</p>
+          )}
           <p class="byline label label--muted">
             <span>By {AUTHOR ? <a href={AUTHOR_PATH}>{bylineName(data.author)}</a> : data.author}</span>
             <span aria-hidden="true">·</span>
@@ -136,7 +140,8 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
     <div class="file-body">
       <div class="wrap">
         {affiliateDisclosure && <AffiliateDisclosure />}
-        {(brief.who || brief.what) && (
+        {data.atAGlance && <AtAGlance glance={data.atAGlance} sources={data.sources} />}
+        {!data.atAGlance && (brief.who || brief.what) && (
           <section class="brief" aria-label="In brief">
             <p class="label label--signal">In brief</p>
             {brief.who && <p><strong>Who:</strong> {brief.who}</p>}
@@ -147,9 +152,9 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
           <Content components={{ AffiliateLink }} />
         </div>
 
-        <CopyThis fileId={entry.id} />
+        <CopySteps fileId={entry.id} steps={data.copySteps} sources={data.sources} />
 
-        <Sources sources={data.sources} body={entry.body} />
+        <Sources sources={data.sources} body={entry.body} glance={glanceText(data.atAGlance)} steps={data.copySteps?.join('\n')} />
 
         <AuthorBox />
 
@@ -167,7 +172,7 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
 
   <AdSlot placement={placementForPillar(pillar.slug)} tone="rule" />
 
-  <ServicesCta />
+  <ServicesCta related={null} />
 
   <NewsletterBand id="file-subscribe" source={`article:${entry.id}`} heading="Get next week’s file" text="One founder, one company, one deep dive, in your inbox every week." />
 
@@ -227,17 +232,6 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
     gap: 0.25rem 1.25rem;
     text-align: center;
   }
-  .early-banner__link {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap);
-    color: var(--ink);
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-color: var(--signal);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
-  }
   .file-head {
     padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem);
   }
@@ -279,6 +273,14 @@ const jsonLd = founderFileLd({ entry, canonical, path: Astro.url.pathname, headl
     padding-top: 1rem;
     border-top: 1px solid var(--rule);
     max-width: 46ch;
+  }
+  .spoke {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 0.4rem 0.75rem;
+    background: var(--manila);
+    border-left: 3px solid var(--signal);
+    color: var(--ink);
   }
   .file-head__fact {
     max-width: 28rem;

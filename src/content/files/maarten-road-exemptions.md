@@ -27,6 +27,12 @@ atAGlance:
   cost: "About €354 a month to run, plus a Claude Max plan, by his own billing[^create-with-case]."
   tools: "Claude Code, Supabase, Vercel, Mollie, Resend, Sentry, RDW open data, ADDI, MailShield, Squarespace"
   copy: "Run the process by hand until you understand it, then put the checking at the very front."
+copySteps:
+  - "**Count your corrections.** Look at the last ten you made by hand. Count how many were a value that could have been looked up: a plate, an address, a postcode, a company number. That count is the size of your problem."
+  - "**Put one lookup at the front.** Find a free or public lookup for the field where a mistake costs you most. Check it before anything else happens, so bad data never gets in."
+  - "**Review your code every week.** If you’ve built something with AI, ask it to go back over the code for security, stability and scale. Do it again when a new model arrives, and set up error alerts so problems come to you."
+  - "**Test drafted replies.** Have an AI draft replies to your last twenty emails. Count how many you could send unchanged."
+  - "**Write your data rules first.** List the rules for your spreadsheet, then count how many rows fail them. That’s your migration estimate."
 sources:
   - id: create-with-case
     title: "Case Study 01: Maarten, road exemptions, Create With (interview of 4 September 2026)"
@@ -180,14 +186,6 @@ He isn't guessing, either. A decade of ISO 27001[^create-with-case] means he kno
 3. **Solve the customer's problem, not yours.** The customer wanted a correct card on the dashboard. They didn't care that he laminated it in his kitchen. Making life easier for himself came later.
 
 And one more, which he gives as his answer to the obvious question: if he started the same business today, he'd go straight to Claude Code on day one[^create-with-case].
-
-> **Try this**
->
-> **The lookup at the front.** Look at the last ten corrections you made by hand. Count how many were a value that could have been looked up: a plate, an address, a postcode, a company number. That count is the size of your problem. Then find the one free or public lookup for the most expensive field, and put the check at the very front, so bad data never gets in.
->
-> **The weekly review.** Once a week, ask your AI tool to go back over your code for security, stability and scale. Run it again when a new model arrives. Add error monitoring so problems come to you.
->
-> **Two quick counts.** Have an AI draft replies to your last twenty emails and count how many you could send unchanged. Write the data rules for your spreadsheet first, then count how many rows fail them. That's your migration estimate.
 
 ## What could go wrong
 

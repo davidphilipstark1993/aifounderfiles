@@ -26,6 +26,13 @@ tags: ["base44", "wix", "vibe-coding", "bootstrapped", "exit", "solo-founder"]
 atAGlance:
   built: "Base44, a tool that turns a written description into a working app, with the screens, database and log-in included."
   copy: "Start with a job that should have been easy and wasn’t, build the fix, and show your costs and progress in public as you go."
+copySteps:
+  - "**Find the job that should have been easy.** What have you tried to do lately, for yourself or someone close to you, that took far longer than it should have? Write down the job and where you got stuck."
+  - "**Name your first three users.** His were friends. Ask yours whether they would actually use the thing, and what they do now instead, before you build it."
+  - "**Build a rough version with a free AI tool.** Describe the one job in plain words and see how far it gets. If it’s not right, throw it away and describe it again."
+  - "**Post what you’re building, costs included.** Write one honest post about what you made this week, what went wrong and what it cost you."
+  - "**Work out your cost per customer.** If your product runs an AI model every time someone uses it, estimate what one active customer costs you a month and compare it with what they’d pay."
+  - "**Read the deal, not the headline.** If you ever sell a business, ask for three numbers in writing: cash on the day, payments that depend on your staying, and payments that depend on results. Assume only the first is certain."
 toolsMentioned: [bolt-new]
 sources:
   - id: calcalist-jun-2025
@@ -230,16 +237,6 @@ So the founder's side project is now, in effect, the main thing Wix is betting o
 - **His track record.** He'd already run a company that raised $125 million[^calcalist-jun-2025]. People listened when he posted, and Wix knew who it was dealing with.
 - **The timing.** Early 2025 was the first wave of excitement about AI app builders. It's a crowded field now.
 - **The buyer.** A large listed company felt threatened by exactly this technology and needed an answer quickly. You can't plan on finding a buyer in that position.
-
-> **Try this**
->
-> **Find the job that should have been easy.** What have you tried to do recently, for yourself or someone close to you, that took far longer than it should have? A website, a booking system, a report? Ask whether an AI tool can now do a rough version, and whether other people would pay for that.
->
-> **Find your first three users.** His were friends. Name yours before you build, and ask them whether they'd actually use it.
->
-> **Work out your cost per customer.** If your product runs an AI model every time someone uses it, calculate what one active customer costs you a month. Base44 grew to $100 million[^calcalist-mar-2026] with almost no margin[^calcalist-250m], and it needed Wix's money to do it.
->
-> **Read the deal, not the headline.** If you ever sell a business, ask for three numbers in writing: cash on the day, payments that depend on your staying, and payments that depend on results. Assume only the first is certain.
 
 ## What could go wrong
 

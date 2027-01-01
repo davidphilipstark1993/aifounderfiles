@@ -1,0 +1,54 @@
+---
+// "What you can copy": free steps a reader can do alone (frontmatter `copySteps`), then links to our free guides.
+// Nothing paid goes in here. The one services link on an article is <ServicesCta>, further down.
+import { citedHtml, citer } from '../lib/citations.mjs';
+import { freeGuides } from '../lib/copy-this';
+interface Props {
+  fileId: string;
+  steps?: string[];
+  sources: { title: string; url: string; id?: string }[];
+}
+const { fileId, steps = [], sources } = Astro.props;
+const cite = citer(sources, 'step');
+const guides = await freeGuides(fileId);
+---
+{steps.length > 0 && (
+  <section class="copy on-manila" aria-labelledby="copy-title">
+    <h2 id="copy-title" class="display copy__title">What you can copy</h2>
+    <p>Free steps you can do on your own.</p>
+    <ol>{steps.map((s) => <li set:html={citedHtml(s, cite)} />)}</ol>
+  </section>
+)}
+<p class="guides label label--muted">Free guides: {guides.map((g, i) => <>{i > 0 && ' · '}<a href={g.href}>{g.text}</a></>)}</p>
+
+<style>
+  .copy {
+    max-width: var(--measure);
+    margin: 2.5rem auto 0;
+    padding: 1.5rem;
+    background: var(--manila);
+    border-radius: var(--radius);
+    color: var(--ink);
+  }
+  .copy__title {
+    font-size: 1.5rem;
+  }
+  p {
+    margin: 0.5rem 0 0;
+  }
+  ol {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1rem 0 0;
+    padding-left: 1.4em;
+  }
+  .guides {
+    max-width: var(--measure);
+    margin: 1.25rem auto 0;
+  }
+  .guides a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

@@ -29,6 +29,12 @@ atAGlance:
   tools: "Claude Code and Cursor, for the side projects he wrote about in 2026[^aug-2026]"
   firstCustomer: "Five days after OpenAI opened its API, and the same day he shared the app[^launch-week]."
   copy: "Find one thing that annoys you about a popular tool, fix only that, and ask for money the day you show it."
+copySteps:
+  - "**Write down the annoyance, not the idea.** Pick a tool you use every day and list what irritates you about it. Choose one item, and plan a fix for that and nothing else."
+  - "**Check whether your costs can be someone else’s.** Could your customer bring their own account, API key or storage? If their usage costs you nothing, you can charge once and still be safe."
+  - "**Ask for money, not likes.** Tony’s two flops got thousands of likes and about $100[^launch-week]. Before you build, ask ten people to pay."
+  - "**Set a stopping rule before you buy any ads.** Write down the most you could pay to win one customer. If you ever run a test, stop when it costs more than that."
+  - "**Find out what a company would need.** Ask one person who likes your product what their employer would want before buying it: security paperwork, a contract, staff sign-in. Don’t promise any of it yet."
 sources:
   - id: launch-week
     title: "Making $22K in 7 days: the story, Tony Dinh's Newsletter (2 April 2023, recapping March 2023)"
@@ -268,18 +274,6 @@ It's worth being honest about what he had going for him, because not all of it c
 - **Speed.** Five days from announcement to first sale.
 
 The first two took years. The last two are available to anyone.
-
-> **Try this**
->
-> **Write down the annoyance, not the idea.** Next time a new tool or model arrives, don't ask "what could I build with this?" Ask "what is irritating about the official version?" Build that one fix and nothing else.
->
-> **Check whether your costs can be someone else's.** Could your customer bring their own account, their own API key or their own storage? If their usage costs you nothing, you can charge once and still be safe.
->
-> **Test demand before you trust applause.** Tony's two flops got thousands of likes and about $100[^launch-week]. Before you build, ask ten people to pay, not to like.
->
-> **Give a paid channel one small, honest test.** His was $600. It bought two customers[^oct-2025]. Know your number, and stop when it's bad.
->
-> **Let individual buyers pull you into teams.** He planned a business version early, but it grew because people who had bought it for themselves brought it to work. Find out what a company will need (security paperwork, contracts, sign-on) before you promise anything.
 
 ## What could go wrong
 

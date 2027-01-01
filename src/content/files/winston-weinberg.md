@@ -27,6 +27,13 @@ atAGlance:
   tools: "OpenAI’s GPT-3 and GPT-4"
   firstCustomer: "Allen & Overy was testing it by November 2022[^wikipedia], the month Harvey came out of stealth[^techcrunch-2022]."
   copy: "Test an AI tool on real questions from your own trade, and let people who know the work judge the answers."
+copySteps:
+  - "**Collect real questions from your trade.** Find a public forum where people ask for help with the work you know. Copy out twenty questions, and leave out anything that identifies a person."
+  - "**Run them through a free AI tool.** Write one careful prompt with the rules of your field in it, use it for every question, and save the answers exactly as they come."
+  - "**Ask someone who knows the work to mark them.** Ask one thing: would you send this as it is, or change it? Tell them an AI wrote the answers once they’ve finished. Count the passes, and keep the failures too."
+  - "**Write down what the test doesn’t prove.** A small test shows interest, not accuracy. Note where the answers were wrong and where a qualified person would still have to check."
+  - "**Send the results to one person who’d care.** Keep the email short: what you tested, what happened, what you’d like to do next. Weinberg and Pereyra led with results, not a pitch deck."
+  - "**Pick the one customer others would follow.** List three respected names in your field and work out who there might be willing to try something new."
 sources:
   - id: harvey-sep-2026
     title: "Harvey raises $550M at a $15.5B valuation, Harvey (9 September 2026)"

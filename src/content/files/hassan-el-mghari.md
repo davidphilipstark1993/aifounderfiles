@@ -28,6 +28,12 @@ atAGlance:
   cost: "No figure published. Together AI, Neon and Clerk have sponsored the models, database and sign-in[^talk-2025]."
   tools: "TypeScript, Next.js, Postgres, Together AI, Vercel, Clerk, Google sign-in"
   copy: "When a new AI feature appears, build the one small thing it makes possible and share how you did it."
+copySteps:
+  - "**Keep a “newly possible” list.** Each time a new AI model or feature is announced, write one line: what can a normal person do with this today that they couldn’t last month? Most weeks the answer is nothing."
+  - "**Apply the one-sentence test.** If you can’t describe your idea in a sentence that a friend would understand, it’s too big for a first version."
+  - "**Add the boring parts.** Plan a sign-in, a history page and a clear price. They’re why people treat a demo as a product."
+  - "**Decide what it’s for before you launch.** Money, reputation and a job lead to different choices. For reputation, give the work away and make it easy to share. For money, you’ll need something that open code doesn’t hand to your competitors."
+  - "**Show your working.** You don’t have to be a programmer. A consultant can publish the template and a designer can publish the file. Things people can reuse get passed around."
 sources:
   - id: nutlope-site
     title: "Hassan El Mghari, personal site (apps, visitor counts, role)"
@@ -209,18 +215,6 @@ He's open about his tools and chooses them for speed. In a 2025 interview he lis
 - **A job that rewards the work.** His employer benefits when his demos spread.
 - **Sponsored infrastructure.** Companies give him computing and services that a stranger would have to pay for.
 - **Paying attention.** He noticed ControlNet in the week it mattered. Most people didn't.
-
-> **Try this**
->
-> **Keep a "newly possible" list.** Each time a new AI model or feature is announced, write one line: what can a normal person do with this today that they couldn't last month? Most weeks the answer is nothing. Occasionally there's a roomGPT in it.
->
-> **Apply the one-sentence test.** If you can't describe the thing in a sentence that a friend would understand, it's too big for a first version.
->
-> **Add the boring parts.** Sign-in, a history page, a clear price. They take a day and they're why people treat a demo as a product.
->
-> **Decide what it's for before you launch.** Money, reputation and a job lead to different choices. If it's reputation, give the work away and make it easy to share. If it's money, you'll need something that open code doesn't hand to your competitors.
->
-> **Show your working.** You don't have to be a programmer. A consultant can publish the template and a designer can publish the file. Things people can reuse get passed around.
 
 ## What could go wrong
 
