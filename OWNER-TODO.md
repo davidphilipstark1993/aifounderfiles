@@ -18,11 +18,10 @@ Your name now shows in the byline, author box, About, Services and Proof pages, 
 
 ## 3. Service terms (blocks the score)
 
-- [ ] Refund terms for every paid service. The site now says what the guarantee refunds (the first month's £300), and tells buyers to get refund terms in writing for the rest
+- [x] Refund terms for the Audit, Build and Retainer (agreed 1 January 2027)
 - [ ] Does using the guarantee also end the three-month minimum?
 - [ ] Confirm the way the 5 hours a week is measured, as written on `/services/`
-- [ ] Fill in the `[OWNER: …]` gaps in `src/data/service-terms.json`: legal name and address, failed payments, notice, refunds, consumers, data processing and liability. Consider advice on the last three
-- [ ] That file says monthly services have "no long-term lock-in", but the Founding Client offer has a three-month minimum. Decide which is right
+- [ ] Fill in the `[OWNER: …]` gaps in `src/data/service-terms.json`: legal name and address, failed payments, ending a Founding Client agreement, onboarding-fee refunds, consumers, data processing and liability. Consider advice on the last three
 - [ ] Each month, check `spotsTaken` in `src/data/services.json` and change `spotsCheckedOn`. The spots line disappears if the date is more than 45 days old
 
 ## 4. Services (decided 1 January 2027)
