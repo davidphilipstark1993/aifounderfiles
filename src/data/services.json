@@ -10,9 +10,10 @@
     "tiersHeading": "Other ways to work with us"
   },
   "foundingClient": {
-    "_comment": "spotsTaken is updated by hand when a client takes a spot. The site shows spotsTotal minus spotsTaken and nothing else.",
+    "_comment": "spotsTaken and spotsCheckedOn are updated by hand: when a client takes a spot, and at least once a month. The site shows spotsTotal minus spotsTaken with that date. If spotsCheckedOn is more than 45 days old, the number disappears from the site.",
     "spotsTotal": 5,
     "spotsTaken": 0,
+    "spotsCheckedOn": "2026-12-30",
     "label": "Founding Client · 5 spots only",
     "heading": "Get your most annoying admin job handled by AI, with setup free.",
     "lede": "We find the single most annoying admin job in your business, such as quote requests, tenant enquiries or booking follow-ups, build an AI workflow that handles it, and run it for you.",
@@ -23,11 +24,11 @@
       "We build an AI workflow (n8n or Make) that handles it",
       "We run it for you: monitoring, fixes and upkeep"
     ],
-    "guarantee": "If it isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow.",
+    "guarantee": "If it isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow. Setup is free, so that means everything you’ve paid us by then: your first month’s £300.",
     "bonuses": [
       "Free AI Operations Audit (normally £249)",
       "One new workflow added every month",
-      "A feature as a case study in the AI Founder Files newsletter, only if you want it and agree in writing"
+      "A Client story in the newsletter, labelled as one and kept apart from our Founder Files, only if you want it and agree in writing"
     ],
     "scarcity": "5 Founding Client spots. We build and run each workflow ourselves, so we only take on a few at a time.",
     "button": "Get my free AI time audit"
@@ -164,7 +165,15 @@
   "faq": [
     {
       "q": "How does the Founding Client guarantee work?",
-      "a": "If the workflow isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow. Before we start, we agree with you in writing how long the job takes now and how we’ll measure the time saved."
+      "a": "If the workflow isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow. Setup is free, so a full refund means everything you’ve paid us by then, which is your first month’s £300."
+    },
+    {
+      "q": "How do you measure the 5 hours a week?",
+      "a": "Before we build anything, you time the job over a normal week. By day 30 you time it again for a week, doing the same job at about the same volume, and you count any time spent checking or fixing what the AI did. The difference is the time saved. We agree the starting figure and the method with you in writing first."
+    },
+    {
+      "q": "What’s the difference between the Founding Client offer and the Retainer?",
+      "a": "Founding Client: we build your first workflow free, then run it and add a new one each month, for at least three months. Retainer: we look after workflows from an Audit or Build you’ve already had, with no minimum term. Both cost £300 a month."
     },
     {
       "q": "Is there a minimum term?",
@@ -175,8 +184,8 @@
       "a": "No. You fill in the form and we reply by email. We can agree the scope by email too."
     },
     {
-      "q": "Is the case study bonus editorial coverage?",
-      "a": "No. It is optional, and we only run it if you want it and agree in writing. It would be labelled as a paying client’s story and kept separate from our Founder Files."
+      "q": "Is a Client story editorial coverage?",
+      "a": "No. It’s about a paying client, so it carries a “Client story” label, looks different, has no file number and never appears among our Founder Files. It’s optional, and we only run it if you agree in writing."
     },
     {
       "q": "What is in scope?",
@@ -192,7 +201,7 @@
     },
     {
       "q": "Can I get a refund?",
-      "a": "Founding Clients are covered by the 30-day guarantee above. For the Audit, the Build and the Partnership, we confirm the refund terms in writing, together with the scope, before you pay anything. The Retainer can be booked online, so if you want its terms in writing first, contact us before you book. Your statutory rights are not affected."
+      "a": "It depends on the service. Founding Client: the 30-day guarantee above. Teardown, Audit, Build and Partnership: we put the refund terms in writing, with the scope, before you pay anything. Retainer: it runs month to month and can be booked online, so ask us for its refund terms in writing before you book. Your statutory rights are not affected."
     },
     {
       "q": "Are the tools included in the price?",
@@ -218,8 +227,7 @@
     "lede": "Send us your website. Within 3 working days you get a written teardown: where AI search names you (and where it doesn’t), what your competitors are pushing that you’re not, your lead list gaps, and the 5 fixes we’d do first, in order, with costs.",
     "credit": "Credited in full against an AI Operations Audit (£249) or Workflow Build (£1,250) if you go ahead within 30 days.",
     "proof": [
-      "We run this exact system across seven live businesses: a true crime directory AI cites in 5/5 buyer searches, a Hull renovation firm named in 6/10, directories, a cleaning company, a handmade shop. Same tools, same weekly scoreboard.",
-      "Your teardown uses the same three checks: AI-search visibility, competitor angles, lead enrichment."
+      "We own several small businesses ourselves, including two directories, a renovation firm and a cleaning company. Our proof page shows dated figures for them, including the ones that earn nothing. They are our own businesses, not client results."
     ],
     "includes": [
       { "name": "AI-search score", "text": "10 buyer prompts in your market, who gets named, and where you rank." },
