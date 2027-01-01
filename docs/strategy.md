@@ -20,7 +20,7 @@ Written 17 October 2026 from the codebase and the live site. Nothing here assume
 ### Confirmed issues
 
 1. **Analytics fires before consent.** GA4 (`G-1Z82S4LNVM`) loads unconditionally in `BaseLayout.astro`. For UK visitors, non-essential analytics cookies need prior consent under PECR. The privacy page discloses GA but disclosure is not consent. *Not changed: it is a product/legal decision (see section 2).*
-2. **Editorial policy claims a practice that may not be happening.** "Before publication we check facts about the company and founder with them." Nothing in the repo shows this happens for the published files. Either do it (and say so per article) or soften the sentence. *Not changed: only you know.*
+2. **Editorial policy claims a practice that may not be happening.** "Before publication we check facts about the company and founder with them." Nothing in the repo shows this happens for the published files. Either do it (and say so per article) or soften the sentence. *Not changed: only you know.* (Fixed on 1 January 2027: the policy now says most files are desk research.)
 3. **Byline typed as a `Person`.** `author: "AI Founder Files"` was emitted as a person in JSON-LD. **Fixed** (now `Organization`).
 4. **No breadcrumb markup or visible breadcrumbs.** **Fixed.**
 5. **No topic architecture.** The four pillars did not exist in the site; `sector` was used as the section. **Fixed** (see section 3).

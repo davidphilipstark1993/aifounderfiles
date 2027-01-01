@@ -1,5 +1,6 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import { AUTHOR } from '../lib/author';
 import { SITE } from '../lib/site';
 const jsonLd = [
   {
@@ -34,7 +35,7 @@ const jsonLd = [
 >
   <h2>Coverage is never paid for</h2>
   <p>
-    No company, founder, investor or agency can pay to be featured in a Founder File, to influence what a file says, or to see it before publication beyond the fact-check described below. Choosing who to cover is an editorial decision, made by us.
+    No company, founder, investor or agency can pay to be featured in a Founder File, to influence what a file says, or to approve it before publication. Choosing who to cover is an editorial decision, made by us.
   </p>
 
   <h2>Sponsored content is always labelled</h2>
@@ -57,8 +58,17 @@ const jsonLd = [
     <li>We rely on primary sources first: company filings, announcements, product documentation, and on-the-record interviews.</li>
     <li>Every figure and factual claim in a file is traced to a source, and the sources are listed at the end of the file.</li>
     <li>Where a figure can’t be verified, we say it is undisclosed or unverified. We don’t estimate it and present the estimate as fact.</li>
-    <li>Before publication we check facts about the company and founder with them. They don’t get to approve or change our conclusions.</li>
+    <li>Most files are desk research. We read what the founder has published and what others have reported, and we haven’t spoken to the founder. If we have, the file says so at the top.</li>
   </ul>
+
+  <h2 id="ai">How we use AI</h2>
+  <p>
+    We use AI tools, including Claude, to help research and draft our files and posts. AI can get things wrong, so a figure it finds doesn’t count until it’s matched to a source we can point you to. Automated checks also look for missing sources and broken links within the site.
+  </p>
+  {AUTHOR?.humanChecks && <p>{AUTHOR.humanChecks}</p>}
+  <p>
+    Anthropic makes Claude. We have written about Anthropic and its founders, and about companies that compete with it.
+  </p>
 
   <h2 id="evidence">How we label evidence</h2>
   <p>Not every claim in a file carries the same weight, so we say which kind it is:</p>

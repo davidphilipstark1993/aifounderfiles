@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import WhoIsBehind from '../components/WhoIsBehind.astro';
+import { AUTHOR } from '../lib/author';
 import { SITE } from '../lib/site';
 const jsonLd = [
   {
@@ -54,6 +55,11 @@ const jsonLd = [
   <h2>How we work</h2>
   <p>
     Our <a href="/editorial-policy/">editorial policy</a> sets out the rules: coverage is never paid for, sponsored content is always labelled, and how we fact-check and correct our work.
+  </p>
+
+  <h2>How we use AI</h2>
+  <p>
+    We write about people who use AI, and we use it too. AI tools, including Claude, help research and draft our files. Every file lists its sources so you can check the work yourself. {AUTHOR?.humanChecks} <a href="/editorial-policy/#ai">How we use AI, in full</a>.
   </p>
 
   <h2 id="author">Who’s behind this</h2>
