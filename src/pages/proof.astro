@@ -2,6 +2,7 @@
 // The owner's own businesses. Not client results, and not reviews: no ratings, testimonials or review schema here.
 // Every figure needs all four parts: value, what it means, date and source. No source, no figure.
 // Anything waiting for evidence is listed in OWNER-TODO.md. Change a figure and its date together.
+import { AUTHOR } from '../lib/author';
 import PageLayout from '../layouts/PageLayout.astro';
 import { simplePageLd } from '../lib/schema';
 const description = 'The small businesses behind AI Founder Files, with dated figures and where each one comes from. These are our own businesses, not client results.';
@@ -70,7 +71,7 @@ const businesses: Business[] = [
   description={description}
   label="Proof"
   heading="What we run on our own businesses"
-  lede="These are our own businesses, not client results. The person who owns AI Founder Files owns them too. We have no client results to show yet."
+  lede={`These are our own businesses, not client results. ${AUTHOR?.name ?? 'The person who owns AI Founder Files'} owns them${AUTHOR ? '' : ' too'}. We have no client results to show yet.`}
   adSlot={false}
   jsonLd={simplePageLd({ name: 'Proof', path: '/proof/', description })}
 >

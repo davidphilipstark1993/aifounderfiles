@@ -1,8 +1,8 @@
 {
   "_comment": "The person behind the site. Only the owner fills this in. While name or bio is empty, pages show no person at all: bylines stay as the publication, and there is no author box or Person data. photo is a path under public/, e.g. /author.jpg.",
-  "name": "",
-  "role": "",
-  "bio": "",
+  "name": "David Stark",
+  "role": "Founder",
+  "bio": "Founder of AI Founder Files, Listen True Crime, Soft Play Near Me, Hull Trades, East Yorkshire Renovation, Cleaners Hull and The Sova Studio. David has automated all of these sites and spends about two hours a week on them.",
   "photo": "",
   "links": [],
   "humanChecks": ""

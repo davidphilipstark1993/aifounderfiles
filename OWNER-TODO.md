@@ -4,10 +4,9 @@ Things only you can supply or decide, most important first. Nothing here has bee
 
 ## 1. Who you are (blocks the score)
 
-Fill in `src/data/author.json`. The byline, author box, About page, Services page and structured data then appear by themselves. While `name` is blank they stay hidden.
+Your name now shows in the byline, author box, About, Services and Proof pages, and structured data. The details live in `src/data/author.json`. Still missing:
 
-- [ ] Name, as you want it shown
-- [ ] Role, and a short background you're happy to publish
+- [x] Name, role and background (1 January 2027)
 - [ ] Photo of you
 - [ ] One or two links that prove it's you
 - [ ] `humanChecks`: what a person really does before a file is published. Until you say, the site makes no claim about this
