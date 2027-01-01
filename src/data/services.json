@@ -24,7 +24,7 @@
       "We build an AI workflow (n8n or Make) that handles it",
       "We run it for you: monitoring, fixes and upkeep"
     ],
-    "guarantee": "If it isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow. Setup is free, so that means everything you’ve paid us by then: your first month’s £300.",
+    "guarantee": "If it isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow. Setup is free, so that means everything you’ve paid us by then: your first month’s £300. The three-month minimum ends too.",
     "bonuses": [
       "Free AI Operations Audit (normally £249)",
       "One new workflow added every month",
@@ -165,7 +165,7 @@
   "faq": [
     {
       "q": "How does the Founding Client guarantee work?",
-      "a": "If the workflow isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow. Setup is free, so a full refund means everything you’ve paid us by then, which is your first month’s £300."
+      "a": "If the workflow isn’t saving you at least 5 hours a week by day 30, you get a full refund and you keep the workflow. Setup is free, so a full refund means everything you’ve paid us by then, which is your first month’s £300. Your three-month minimum ends too, so you owe nothing more."
     },
     {
       "q": "How do you measure the 5 hours a week?",

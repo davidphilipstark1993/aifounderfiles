@@ -9,7 +9,7 @@ Your name now shows in the byline, author box, About, Services and Proof pages, 
 - [x] Name, role and background (1 January 2027)
 - [ ] Photo of you
 - [ ] One or two links that prove it's you
-- [ ] `humanChecks`: what a person really does before a file is published. Until you say, the site makes no claim about this
+- [x] What a person checks: David reads and checks every article before it's published (1 January 2027)
 
 ## 2. First-hand evidence (blocks the score)
 
@@ -19,7 +19,7 @@ Your name now shows in the byline, author box, About, Services and Proof pages, 
 ## 3. Service terms (blocks the score)
 
 - [x] Refund terms for the Audit, Build and Retainer (agreed 1 January 2027)
-- [ ] Does using the guarantee also end the three-month minimum?
+- [x] Using the guarantee also ends the three-month minimum (agreed 1 January 2027)
 - [ ] Confirm the way the 5 hours a week is measured, as written on `/services/`
 - [ ] Fill in the `[OWNER: …]` gaps in `src/data/service-terms.json`: legal name and address, failed payments, ending a Founding Client agreement, onboarding-fee refunds, consumers, data processing and liability. Consider advice on the last three
 - [ ] Each month, check `spotsTaken` in `src/data/services.json` and change `spotsCheckedOn`. The spots line disappears if the date is more than 45 days old
