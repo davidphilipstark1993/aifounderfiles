@@ -56,7 +56,7 @@ We'll call him Maarten, because that's all we're allowed to. He has asked us to 
 - **Who:** Maarten, founder and only employee of a Dutch company he started in 2020.
 - **What:** he handles road-traffic exemption paperwork for infrastructure repair firms: the gas, water and telecoms crews who have to park where nobody is normally allowed to.
 - **Why it matters:** it is a small, unglamorous, very real business, and it shows what changes when a non-developer can build custom software for a process he already understands.
-- **The number to remember:** four weeks. That's how long he was away on a boat last summer, on about three calls a week and an hour of email, without opening Claude Code once[^create-with-case].
+- **The number to remember:** four weeks. That's how long he was away on a boat last summer, on about three calls a week and an hour of email, without opening Claude Code once[^create-with-case:claim].
 
 ## The business, in plain language
 
@@ -151,13 +151,13 @@ A note on that plate lookup, because it's smaller than it sounds. The Dutch vehi
 | MailShield | Email deliverability | Nothing |
 | Squarespace | Marketing site | Nothing |
 
-The running cost is about €354 a month, plus a Claude Max plan[^create-with-case]. That comes from his own billing, and he thought it sounded high and offered to check it, so treat it as an upper estimate. He had also bought a customer-support tool, Intercom, on a startup plan at about €65 a month[^unconfirmed], which would have been over €900 a month at standard prices after three years[^unconfirmed]. He replaced it with custom in-app support.
+The running cost is about €354 a month, plus a Claude Max plan[^create-with-case:claim]. That comes from his own billing, and he thought it sounded high and offered to check it, so treat it as an upper estimate. He had also bought a customer-support tool, Intercom, on a startup plan at about €65 a month[^unconfirmed], which would have been over €900 a month at standard prices after three years[^unconfirmed]. He replaced it with custom in-app support.
 
 ## What changed
 
-- **Time:** operations take about four hours a week, down from about eight[^create-with-case]. These are his estimates, and nobody was timing either period. The difference that matters is that the old eight had to happen every day as requests came in. The new four can wait.
+- **Time:** operations take about four hours a week, down from about eight[^create-with-case:claim]. These are his estimates, and nobody was timing either period. The difference that matters is that the old eight had to happen every day as requests came in. The new four can wait.
 - **The boat:** last summer he took four weeks off[^create-with-case]. He had about three calls a week and roughly an hour of email, and didn't open Claude Code once. Anything that occurred to him went on a list for when he got back.
-- **Revenue:** about €300,000 a year[^create-with-case]. Please read that carefully. The business was already growing before the platform, so the platform doesn't get all the credit. What he does credit it with is helping him win bigger, more established clients, because a self-service product looks professional, and freeing time for sales and marketing.
+- **Revenue:** about €300,000 a year[^create-with-case:claim]. Please read that carefully. The business was already growing before the platform, so the platform doesn't get all the credit. What he does credit it with is helping him win bigger, more established clients, because a self-service product looks professional, and freeing time for sales and marketing.
 - **The one thing left:** selling. When he paused outbound over the summer holiday, that was the part that slowed[^create-with-case]. Sales is the only part of the business that still needs him.
 
 ## The part he is blunt about

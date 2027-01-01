@@ -131,7 +131,7 @@ Hello again, and welcome to File #008.
 
 Somewhere on a rented server there is a file called index.php. In March 2026 it was 40,870 lines long[^mar-2026]. If you printed it, you'd get a stack of paper about as thick as two or three novels.
 
-According to the man who wrote it, that one file is the whole of the Photo AI website. There's no team behind it and no tidy folder of well-organised code. In a post dated 6 March he said it was making $105,000 a month, and that $80,000 of that was profit[^mar-2026].
+According to the man who wrote it, that one file is the whole of the Photo AI website. There's no team behind it and no tidy folder of well-organised code. In a post dated 6 March he said it was making $105,000 a month, and that $80,000 of that was profit[^mar-2026:claim].
 
 Professional software engineers tend to wince when they hear this. You aren't supposed to build things this way. And yet the man who did, Pieter Levels, is, in the words of Stripe's co-founder John Collison, "maybe the most prominent indie hacker"[^collison], meaning someone who builds software businesses on their own, without investors. He has been at it for more than a decade, he tells the internet what he earns as he goes, and he has never taken a cent of investment.
 
@@ -140,7 +140,7 @@ This week we look at how he works, what the numbers say, and which parts are wor
 ## The short version
 
 - **Who:** Pieter Levels, a self-taught Dutch developer known online as @levelsio.
-- **What:** a portfolio of products he runs alone. Photo AI turns a few selfies into realistic photos of you. Interior AI redesigns a room from a picture. Nomads.com (formerly Nomad List) and Remote OK are older, non-AI sites. In September 2026 he made Nomads.com almost free, at $1 to sign up, to grow its community[^nomads-2026].
+- **What:** a portfolio of products he runs alone. Photo AI turns a few selfies into realistic photos of you. Interior AI redesigns a room from a picture. Nomads.com (formerly Nomad List) and Remote OK are older, non-AI sites. In September 2026 he made Nomads.com almost free, at $1 to sign up, to grow its community[^nomads-2026:claim].
 - **Why it matters:** he's the working proof that one person with simple tools can run several profitable products at once, and AI has made that easier for him in three different ways.
 - **The number to remember:** 40,870. That was the number of lines in the single file behind Photo AI in March 2026[^mar-2026]. In July 2023 it was almost 14,000[^jul-2023].
 
@@ -182,7 +182,7 @@ When image-generating AI arrived in 2022, Pieter treated it the way he treats ev
 
 Interior AI came first: upload a photo of your living room and see it restyled. On the Fridman podcast he said it reached about $10,000 a month within a week and was making "forty, fifty" thousand a month two years in[^fridman]. His X bio now puts it at $23,000 a month[^x-profile].
 
-Then came an app that made AI avatars from your selfies, which were everywhere on social media for a few weeks in late 2022. The app, AvatarAI.me, sold $100,000 of avatars in its first ten days, he posted at the time (2,943 sales at about $33 each)[^avatar-2022]. He later recalled it as about $150,000 in a week and "ten k a day" at the peak[^fridman]. Then the craze passed, and bigger companies with iPhone apps, such as Lensa, moved in.
+Then came an app that made AI avatars from your selfies, which were everywhere on social media for a few weeks in late 2022. The app, AvatarAI.me, sold $100,000 of avatars in its first ten days, he posted at the time (2,943 sales at about $33 each)[^avatar-2022:claim]. He later recalled it as about $150,000 in a week and "ten k a day" at the peak[^fridman]. Then the craze passed, and bigger companies with iPhone apps, such as Lensa, moved in.
 
 What he did next is the useful part. He didn't cling to the avatar app, and he didn't throw it away either. He turned it into Photo AI, a steadier product built on the same idea: train a model on your face, then produce photos of you in any setting or outfit, good enough to replace a photographer for a profile picture or a product shot. He charges a monthly subscription for it.
 
@@ -193,13 +193,13 @@ Every figure here is his. None has been audited.
 | When | Product | What he said |
 |---|---|---|
 | November 2022 | AvatarAI.me | $100,000 in the first 10 days[^avatar-2022]; "ten k a day" at the peak (recalled in 2024)[^fridman] |
-| July 2023 | Photo AI | Almost 14,000 lines of code, $61,808 a month[^jul-2023] |
+| July 2023 | Photo AI | Almost 14,000 lines of code, $61,808 a month[^jul-2023:claim] |
 | 2024 | Interior AI | "Forty, fifty" thousand a month[^fridman] |
 | September 2024 | Photo AI | $161,000 a month at a one-day peak after the Lex Fridman podcast, which he said quickly "dropped WAY down". GPUs (about $60,000 a month for Photo AI and Interior AI) were his biggest cost[^sep-2024] |
 | July 2025 | The whole portfolio | About $3.1 million a year (as stated by John Collison)[^collison] |
-| March 2026 | Photo AI | $105,000 a month in revenue, $80,000 a month in profit (posted 6 March)[^mar-2026] |
-| September 2026 | The whole portfolio | Business revenue "very stable" at about $200,000 to $250,000 a month, at about 94.5% profit. With investment gains, mostly unrealised, past $10 million a year[^sep-2026] |
-| November 2026 | Photo AI | $68,000 a month, in his X bio (read 11 November 2026)[^x-profile] |
+| March 2026 | Photo AI | $105,000 a month in revenue, $80,000 a month in profit (posted 6 March)[^mar-2026:claim] |
+| September 2026 | The whole portfolio | Business revenue "very stable" at about $200,000 to $250,000 a month, at about 94.5% profit. With investment gains, mostly unrealised, past $10 million a year[^sep-2026:claim] |
+| November 2026 | Photo AI | $68,000 a month, in his X bio (read 11 November 2026)[^x-profile:claim] |
 | November 2026 | Interior AI | $23,000 a month, in his X bio[^x-profile] |
 | November 2026 | Vibe Jam | $44,000 a month, in his X bio[^x-profile] |
 | November 2026 | Nomads.com | $7,000 a month, in his X bio[^x-profile] |
@@ -218,7 +218,7 @@ People tend to lump these together, and they're quite different.
 
 **AI is the product.** Photo AI and Interior AI are, underneath, other people's image models with a well-made product wrapped around them. He didn't invent the technology. What he did was package it quickly and price it sensibly.
 
-**AI helps him build.** In February 2025, by his own account never having made a game (though in November 2023 he had posted about a text adventure he made with ChatGPT)[^game-2023], he asked Cursor, an AI coding tool, for a flight simulator. About three hours later it was running in a web browser[^x-flight-sim], and it was multiplayer about eight hours in[^x-multiplayer]. It's at fly.pieter.com. He says it reached a $1 million annual run rate in 17 days[^flight-sim]. That is a run rate, not a year's takings. One gaming site reported $87,000 in the first month, from in-game advertising and sales of virtual planes[^vgtimes]. That may be the same run rate seen from another angle, since $1 million a year is about $83,000 a month by our sum[^flight-sim]. At least one blog says the income later fell away. He then ran a competition, Vibe Jam, for games built the same way. The first drew 1,170 entries[^x-vibe-jam-2025], and a second followed in 2026[^vibe-jam-2026]. Vibe Jam is now sponsored, and his bio puts it at $44,000 a month[^x-profile], his second-biggest line. On 1 August 2026 he posted that he had "vibecoded" a full video editor into Photo AI[^video-editor], meaning he described what he wanted and let the AI write it. He also invested in Cursor in 2025[^sep-2026], and his fund page records that stake as exited when SpaceX acquired the company in June 2026[^levels-vc].
+**AI helps him build.** In February 2025, by his own account never having made a game (though in November 2023 he had posted about a text adventure he made with ChatGPT)[^game-2023], he asked Cursor, an AI coding tool, for a flight simulator. About three hours later it was running in a web browser[^x-flight-sim], and it was multiplayer about eight hours in[^x-multiplayer]. It's at fly.pieter.com. He says it reached a $1 million annual run rate in 17 days[^flight-sim:claim]. That is a run rate, not a year's takings. One gaming site reported $87,000 in the first month, from in-game advertising and sales of virtual planes[^vgtimes]. That may be the same run rate seen from another angle, since $1 million a year is about $83,000 a month by our sum[^flight-sim]. At least one blog says the income later fell away. He then ran a competition, Vibe Jam, for games built the same way. The first drew 1,170 entries[^x-vibe-jam-2025], and a second followed in 2026[^vibe-jam-2026]. Vibe Jam is now sponsored, and his bio puts it at $44,000 a month[^x-profile], his second-biggest line. On 1 August 2026 he posted that he had "vibecoded" a full video editor into Photo AI[^video-editor], meaning he described what he wanted and let the AI write it. He also invested in Cursor in 2025[^sep-2026], and his fund page records that stake as exited when SpaceX acquired the company in June 2026[^levels-vc].
 
 **AI does a job for him.** Nomads.com, formerly Nomad List, has a community chat of about 40,000 people (his figure in July 2025[^collison]; it had 43,252 paid members when he cut the price to $1 in September 2026[^nomads-2026]), and communities need moderating. He handed that to an AI model. It reads the messages and, when someone breaks the rules, mutes them for a set time, where he would have banned them. He says it's more even-handed than he was.
 

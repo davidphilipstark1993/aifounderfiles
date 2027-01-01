@@ -121,7 +121,7 @@ This file is about how he got from the first situation to the second, and about 
 
 - **Who:** Danny Postma, a Dutch founder who has been building small internet products since he was 21[^unite-ai], and who sold his first AI company in 2021.
 - **What:** HeadshotPro. Upload a handful of selfies, and an AI returns a set of professional-looking headshots in different outfits and backdrops. Individuals pay once. Companies buy them for whole teams.
-- **Why it matters:** it shows how far search traffic and affiliates can carry a business. They were the engine at the start, though by 2026 he says about half of revenue goes back to Google, on AI, cloud storage and ads[^x-google-jul-2026].
+- **Why it matters:** it shows how far search traffic and affiliates can carry a business. They were the engine at the start, though by 2026 he says about half of revenue goes back to Google, on AI, cloud storage and ads[^x-google-jul-2026:claim].
 - **The number to remember:** four, the products he built on the new image AI in about six months before one stuck[^bootstrapped-founder], out of a portfolio of many more.
 
 ## The founder
@@ -130,7 +130,7 @@ Danny started in 2015, at 21[^unite-ai], with a site called Landingfolio: a gall
 
 His second act went much better. He built Headlime, a tool that helped people write marketing copy. Then he got into the first batch of outside developers given access to GPT-3, the model that came before ChatGPT, and Headlime became one of the earliest AI writing products anywhere.
 
-He sold it in March 2021, about eight months after launch. Indie Maker List says the buyer was Conversion.ai, the company later renamed Jasper, and the price was "seven figures"[^indie-maker-list]. By Danny's own account it was over a million dollars[^unconfirmed]. Headlime was making about $20,000 a month at the time[^indie-maker-list].
+He sold it in March 2021, about eight months after launch. Indie Maker List says the buyer was Conversion.ai, the company later renamed Jasper, and the price was "seven figures"[^indie-maker-list:claim]. By Danny's own account it was over a million dollars[^unconfirmed]. Headlime was making about $20,000 a month at the time[^indie-maker-list:claim].
 
 His reason for selling tells you a lot about him. He told Arvid Kahl on the Bootstrapped Founder podcast that he'd had three options: raise money from investors, keep bootstrapping and hire a team, or sell. Two buyers were interested[^bootstrapped-founder]. And he didn't want to manage people.
 
@@ -159,7 +159,7 @@ He then narrowed further. Competitors were branching into dating-profile photos 
 
 ## The domain name
 
-He paid $3,000 for headshotpro.com[^bootstrapped-founder].
+He paid $3,000 for headshotpro.com[^bootstrapped-founder:claim].
 
 For a product with no customers that might seem a lot. His argument is that a strong, obvious .com helps you rank in search and stops a competitor from picking up people who half-remember your name. Remember that a few months earlier he had refused to pay $25,000 for a domain[^bootstrapped-founder] on an idea he hadn't proven. With Stock AI he rented the name and tested the idea first. With HeadshotPro the idea had already worked on a smaller scale, so he bought the name outright.
 
@@ -171,7 +171,7 @@ Search was the first source of customers. The second was affiliates.
 
 An affiliate programme pays people a commission for every customer they send you. A blogger writes "the 7 best AI headshot tools", links to you with a tracked link, and earns a share of each sale.
 
-He started on 17 March 2023, the day after launch, offering affiliates 20 percent of every sale[^x-affiliates]. HeadshotPro runs its programme through a tool called Rewardful, and Rewardful has published a case study about it. That study says the programme brings in more than $50,000 a month and accounts for over 15 percent of HeadshotPro's revenue[^rewardful]. The caveats are that it's written by the vendor, has no date on it and doesn't say how many affiliates there are.
+He started on 17 March 2023, the day after launch, offering affiliates 20 percent of every sale[^x-affiliates]. HeadshotPro runs its programme through a tool called Rewardful, and Rewardful has published a case study about it. That study says the programme brings in more than $50,000 a month and accounts for over 15 percent of HeadshotPro's revenue[^rewardful:claim]. The caveats are that it's written by the vendor, has no date on it and doesn't say how many affiliates there are.
 
 Danny's reasoning is the useful part. Bloggers and reviewers need a reason to write about you, he says, and without a commission, far fewer would. Their articles also link to his site, which helps his search ranking. So the affiliates feed the search traffic as well as bringing in sales themselves.
 
@@ -223,13 +223,13 @@ A review by BetterPic, which sells a rival product and says so, rated HeadshotPr
 
 | What | Claim | Who says so |
 |---|---|---|
-| Revenue since launch | More than $10 million[^headshotpro-about] | The company's About page |
-| Customers | More than 250,000 (see the note below)[^headshotpro-home] | The company's home page |
-| Headshots generated | 17 million[^headshotpro-about] | The company |
-| Satisfaction | 96.7 percent satisfied and 3.3 percent refunded, across 217,879 purchases from 2023 to 2026[^headshotpro-home] | The company |
-| Price | $29 for 30 headshots, up to $59 for 70[^headshotpro-pricing]. Team volume discounts of up to 50 percent[^headshotpro-pricing] (one line on the home page says 60)[^headshotpro-home] | The company |
+| Revenue since launch | More than $10 million[^headshotpro-about:claim] | The company's About page |
+| Customers | More than 250,000 (see the note below)[^headshotpro-home:claim] | The company's home page |
+| Headshots generated | 17 million[^headshotpro-about:claim] | The company |
+| Satisfaction | 96.7 percent satisfied and 3.3 percent refunded, across 217,879 purchases from 2023 to 2026[^headshotpro-home:claim] | The company |
+| Price | $29 for 30 headshots, up to $59 for 70[^headshotpro-pricing:checked]. Team volume discounts of up to 50 percent[^headshotpro-pricing] (one line on the home page says 60)[^headshotpro-home] | The company |
 | Monthly revenue | About $300,000, as of December 2024[^starter-story] | Starter Story's estimate, from public sources; not confirmed |
-| Affiliate programme | More than $50,000 a month, over 15 percent of revenue[^rewardful] | Rewardful, the vendor |
+| Affiliate programme | More than $50,000 a month, over 15 percent of revenue[^rewardful:claim] | Rewardful, the vendor |
 
 The customer and purchase counts don't match, and the company doesn't say why. Its home page says "250,000+ customers" and, lower down, more than 250,000 orders since 2023[^headshotpro-home]. The same page bases its satisfaction rate on 217,879 purchases between 2023 and 2026[^headshotpro-home], and the About page says "200,000+ shoots completed"[^headshotpro-about]. Customers, orders, purchases and shoots may be counted differently, but the site doesn't explain the difference.
 

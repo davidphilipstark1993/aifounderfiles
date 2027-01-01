@@ -116,7 +116,7 @@ factCheck:
 
 Hello again, and welcome to File #007. Thank you for reading.
 
-In the thirty days to 11 November 2026, a piece of software called ShipFast made $1,146, according to its creator's own website[^marclou-site]. That is a perfectly nice amount of money for a side project. It's a strange amount for ShipFast, which by his figures has taken in more than a million dollars[^streakr], made its creator famous, and was earning over $20,000 a month as recently as December 2025[^recap-2025].
+In the thirty days to 11 November 2026, a piece of software called ShipFast made $1,146, according to its creator's own website[^marclou-site:claim]. That is a perfectly nice amount of money for a side project. It's a strange amount for ShipFast, which by his figures has taken in more than a million dollars[^streakr:claim], made its creator famous, and was earning over $20,000 a month as recently as December 2025[^recap-2025].
 
 Its creator doesn't seem worried. By the time it faded, he had already built the products that replaced it.
 
@@ -127,7 +127,7 @@ His name is Marc Lou. He is French, he works alone, and he has launched roughly 
 - **Who:** Marc Louvion, known online as Marc Lou, a French solo founder who builds in public.
 - **What:** a rotating portfolio. ShipFast is a starter kit that saves developers weeks of set-up. CodeFast is a coding course for beginners. DataFast is analytics that tell you which visitors turn into paying customers. TrustMRR is a database of verified startup revenue that has grown into a marketplace for buying and selling small startups.
 - **Why it matters:** it's the clearest worked example we know of a portfolio approach, where most things fail, a few pay for everything, and the founder's real skill is knowing when to move.
-- **The number to remember:** about five in 35. That's his own estimate of his hit rate[^starter-story-2026].
+- **The number to remember:** about five in 35. That's his own estimate of his hit rate[^starter-story-2026:claim].
 
 ## The founder
 
@@ -152,7 +152,7 @@ Here is why it worked:
 - **The timing was good.** The tools ShipFast is built on were becoming the default choice for small web projects just as it launched.
 - **It was sold once.** Launch prices were $49 and $69[^unconfirmed], with no subscription.
 
-Streakr, quoting Marc, puts the launch month at about $40,000[^streakr][^story-sep-2026], and dates the launch to 1 September 2023. An April 2024 Starter Story article was headlined "$528K in 4 months"[^starter-story-2024]. Marc's own later account puts ShipFast at almost $200,000 by the end of 2023[^story-sep-2026], which covers roughly its first four months. The two can't both be right. Starter Story now marks its figures as "estimated from public sources", and it dates the launch to 23 August 2023 rather than 1 September[^starter-story-2024], so we treat its figure with caution. Streakr notes that it still turns up in search results. Streakr also says Product Hunt named him Maker of the Year. When we checked ShipFast's page on 11 November 2026 it was advertising $100 off for the first 8,460 customers, with 8,447 makers listed, and prices of $199 and $249 (or $299 bundled with CodeFast)[^shipfast-site], against launch prices of $49 and $69[^unconfirmed]. Streakr notes that the number of discounted places left has sat in the low double digits for three years[^streakr].
+Streakr, quoting Marc, puts the launch month at about $40,000[^streakr][^story-sep-2026], and dates the launch to 1 September 2023. An April 2024 Starter Story article was headlined "$528K in 4 months"[^starter-story-2024]. Marc's own later account puts ShipFast at almost $200,000 by the end of 2023[^story-sep-2026:claim], which covers roughly its first four months. The two can't both be right. Starter Story now marks its figures as "estimated from public sources", and it dates the launch to 23 August 2023 rather than 1 September[^starter-story-2024], so we treat its figure with caution. Streakr notes that it still turns up in search results. Streakr also says Product Hunt named him Maker of the Year. When we checked ShipFast's page on 11 November 2026 it was advertising $100 off for the first 8,460 customers, with 8,447 makers listed, and prices of $199 and $249 (or $299 bundled with CodeFast)[^shipfast-site], against launch prices of $49 and $69[^unconfirmed]. Streakr notes that the number of discounted places left has sat in the low double digits for three years[^streakr].
 
 For a while it was most of his income. In July 2024 it brought in $61,700 of the $66,700 he reported for the month[^x-jul-2024].
 
@@ -164,7 +164,7 @@ Marc publishes his revenue, so we can watch the curve happen. These are monthly 
 
 | Month | ShipFast | CodeFast | DataFast | TrustMRR |
 |---|---|---|---|---|
-| December 2025 | $20,281 | $22,267 | $16,187 | $22,883[^streakr] |
+| December 2025 | $20,281 | $22,267 | $16,187 | $22,883[^streakr:claim] |
 | March 2026 | $9,463 | $8,268 | $21,306 | $31,921[^streakr] |
 | June 2026 | $3,338 | $9,788 | $21,487 | $28,603[^streakr] |
 | July 2026 | $4,832 | $6,682 | $27,158 | $42,373[^streakr] |
@@ -185,7 +185,7 @@ Its marketing is built in. "Users do the marketing by sharing screenshots of the
 
 **TrustMRR** came from a different irritation: people posting fake revenue screenshots. Marc built a site where a founder connects their payment account and the site displays their real revenue, checked hourly against the payment provider. In January 2026 he wrote that he built the first version in 24 hours[^recap-2025]. In September he put it at six hours, and said he had used Cursor to build it[^trustmrr-story].
 
-It wasn't an instant success in the usual sense. He has written that he tried ten different versions of the idea and that nine failed[^recap-2025]. The one that worked was a marketplace. If you can prove a small startup's revenue, you can sell it. The marketplace opened on 30 November 2025, by his later account[^trustmrr-story] (his January recap says December), and he says a dozen startups changed hands in the first two weeks[^recap-2025]. On 9 November 2026 he posted that TrustMRR had handled 215 acquisitions that year, including its first $1 million sale, completed in October[^x-nov-2026]. Those figures are his own. By July 2026 TrustMRR was his biggest earner, according to the table above.
+It wasn't an instant success in the usual sense. He has written that he tried ten different versions of the idea and that nine failed[^recap-2025]. The one that worked was a marketplace. If you can prove a small startup's revenue, you can sell it. The marketplace opened on 30 November 2025, by his later account[^trustmrr-story] (his January recap says December), and he says a dozen startups changed hands in the first two weeks[^recap-2025]. On 9 November 2026 he posted that TrustMRR had handled 215 acquisitions that year, including its first $1 million sale, completed in October[^x-nov-2026:claim]. Those figures are his own. By July 2026 TrustMRR was his biggest earner, according to the table above.
 
 A third new line appeared in 2026. **Ship or Die** is a paid community he runs with another founder, Jack Friks. Members pay a one-time fee and commit to launching a startup every 30 days, or they're out. His June 2026 revenue post lists it at $15,000 that month[^x-jun-2026]. In May he said the two founders split it equally and that he reports only his own share[^x-may-2026].
 
@@ -211,7 +211,7 @@ His comment on it was dry: "A good reminder that having an audience doesn't guar
 
 In September 2026 he went further. "I have no idea what's going to work," he wrote. ShipFast and TrustMRR "blew up overnight", DataFast was "slow and steady", and "90% of my 36 startups failed"[^story-sep-2026].
 
-He reported 2025 income of $1,032,000, 20 percent less than in 2024[^recap-2025], and said he wouldn't change anything.
+He reported 2025 income of $1,032,000, 20 percent less than in 2024[^recap-2025:claim], and said he wouldn't change anything.
 
 ## What to know about the numbers
 

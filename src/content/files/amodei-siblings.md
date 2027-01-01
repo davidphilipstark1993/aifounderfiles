@@ -113,7 +113,7 @@ Hold on to that, because it is the best way into this week's file. It is the sto
 - **Who:** Dario Amodei, CEO, and his sister Daniela Amodei, president, co-founders of Anthropic.
 - **What:** Anthropic builds Claude, the AI model and assistant that businesses, developers and coders have made one of the most used in the world.
 - **Why it matters:** Anthropic is the counter-argument to [OpenAI](/files/sam-altman/), built by people who left it. Its bet is that safety is not a blog post beside the product. It is the product, and in 2026 it cost them a fight with the Pentagon.
-- **The number to remember:** $965 billion. That is what Anthropic was valued at in May[^techcrunch-series-h], more than OpenAI's $852 billion at the time[^cnbc-series-h].
+- **The number to remember:** $965 billion. That is what Anthropic was valued at in May[^techcrunch-series-h:claim], more than OpenAI's $852 billion at the time[^cnbc-series-h].
 
 ## The founders
 
@@ -157,11 +157,11 @@ Anthropic's money has come in stages, and each stage has been bigger than the la
 - **September 2025:** a $13 billion Series F at a $183 billion valuation[^wiki-anthropic].
 - **November 2025:** Microsoft and Nvidia commit up to $15 billion between them, alongside a $30 billion Azure computing deal[^wiki-anthropic].
 - **February 2026:** a $30 billion Series G at $380 billion[^wiki-anthropic].
-- **28 May 2026:** a $65 billion Series H, led by Altimeter, Dragoneer, Greenoaks and Sequoia, at a $965 billion valuation[^techcrunch-series-h], making Anthropic the most valuable AI startup in the world on paper.
+- **28 May 2026:** a $65 billion Series H, led by Altimeter, Dragoneer, Greenoaks and Sequoia, at a $965 billion valuation[^techcrunch-series-h:claim], making Anthropic the most valuable AI startup in the world on paper.
 
-On 1 June Anthropic confidentially filed for a stock-market listing. The prospectus leaked in late September, and reports suggest the shares could price after the US midterm elections in November at a valuation of more than $2 trillion[^techcrunch-prospectus]. Nothing there is final.
+On 1 June Anthropic confidentially filed for a stock-market listing. The prospectus leaked in late September, and reports suggest the shares could price after the US midterm elections in November at a valuation of more than $2 trillion[^techcrunch-prospectus:reported]. Nothing there is final.
 
-Now the part that is easy to miss. The seven co-founders each own about 1.6 percent of the company[^unconfirmed]. Forbes estimated each fortune at about $15.5 billion after the May round[^wiki-dario], and six of them appeared on this year's Forbes 400. In January all seven pledged to give away 80 percent of their wealth[^fortune-pledge]. Dario's reasoning, in the Fortune interview, is that the thing to worry about is a level of wealth concentration that could break society.[^fortune-pledge]
+Now the part that is easy to miss. The seven co-founders each own about 1.6 percent of the company[^unconfirmed]. Forbes estimated each fortune at about $15.5 billion after the May round[^wiki-dario], and six of them appeared on this year's Forbes 400. In January all seven pledged to give away 80 percent of their wealth[^fortune-pledge:claim]. Dario's reasoning, in the Fortune interview, is that the thing to worry about is a level of wealth concentration that could break society.[^fortune-pledge]
 
 It is a very different shape from [File #001](/files/sam-altman/). Altman owns no direct stake in OpenAI and builds his wealth through a private portfolio. The Amodeis own a small slice of the thing they run, and have promised most of it away.
 
@@ -169,9 +169,9 @@ It is a very different shape from [File #001](/files/sam-altman/). Altman owns n
 
 Anthropic made its name by selling to businesses first. Most of its revenue comes from companies and developers paying to use Claude through its API, with consumer and team subscriptions a smaller part. Amazon and Google are both investors and suppliers of computing power.
 
-The prospectus shows how fast that has grown. Revenue in 2025 was about $4.6 billion, roughly twelve times the year before[^techcrunch-prospectus]. In the second quarter of 2026 alone it was $11.5 billion[^techcrunch-prospectus], and the run rate passed an annualised $65 billion by July[^unconfirmed]. The company was also reported to be on track for a second straight quarter of adjusted operating profit[^techcrunch-prospectus], which is rare in this industry. Even so, it lost more than $8 billion at the operating level in 2025[^techcrunch-prospectus], and it reported a net loss of about $42 billion[^fortune-prospectus], most of that reportedly a non-cash accounting charge.
+The prospectus shows how fast that has grown. Revenue in 2025 was about $4.6 billion, roughly twelve times the year before[^techcrunch-prospectus:reported]. In the second quarter of 2026 alone it was $11.5 billion[^techcrunch-prospectus:reported], and the run rate passed an annualised $65 billion by July[^unconfirmed]. The company was also reported to be on track for a second straight quarter of adjusted operating profit[^techcrunch-prospectus], which is rare in this industry. Even so, it lost more than $8 billion at the operating level in 2025[^techcrunch-prospectus:reported], and it reported a net loss of about $42 billion[^fortune-prospectus:reported], most of that reportedly a non-cash accounting charge.
 
-Two numbers in the filing deserve a second read. About a quarter of 2025 revenue came from just two customers[^techcrunch-prospectus]. And the company has committed to around $518 billion[^techcrunch-prospectus] of cloud, computing and infrastructure spending over the next decade, a very large long-term obligation.
+Two numbers in the filing deserve a second read. About a quarter of 2025 revenue came from just two customers[^techcrunch-prospectus]. And the company has committed to around $518 billion[^techcrunch-prospectus:reported] of cloud, computing and infrastructure spending over the next decade, a very large long-term obligation.
 
 That is the model in one sentence: sell to businesses at high speed, and spend almost as fast on the computers that let you do it.
 

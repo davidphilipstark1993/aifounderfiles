@@ -115,7 +115,7 @@ On Wednesday 1 March 2023, OpenAI announced that developers could plug ChatGPT i
 
 Tony Dinh registered a domain the next day. Then, by his own account, he dithered. For a couple of days he worked on it "on and off", unmotivated and distracted. On Saturday he finally sat down and gave it the whole weekend. On Monday he shared a free version, then added a payment page the same day. The first sale came that Monday[^launch-week].
 
-By the following Saturday it had made about $22,000[^launch-week].
+By the following Saturday it had made about $22,000[^launch-week:claim].
 
 That week is the famous part, and we'll go through it day by day. But the more useful story is on either side of it. Before it, there were two AI products that flopped. After it, there were more than three years in which a weekend project turned into a real company with security audits, sales calls and staff, run by a man who says he works about four hours a day and spent[^nov-2024] much of 2025 surfing his way round the world[^oct-2025]. (All figures are in US dollars, and they are Tony's own.)
 
@@ -124,7 +124,7 @@ That week is the famous part, and we'll go through it day by day. But the more u
 - **Who:** Tony Dinh, a Vietnamese-born developer who quit his job in 2021 to build small software products on his own.
 - **What:** TypingMind, a chat window for AI models. You plug in your own account with OpenAI, Anthropic, Google or others, pay them directly for what you use, and pay Tony once for the interface.
 - **Why it matters:** it's the cleanest example we know of shipping a small, useful product in the week a new technology arrives. It also shows what that kind of product has to become if it is going to last.
-- **The number to remember:** five. That's the number of days between OpenAI's announcement and the first paid sale[^launch-week].
+- **The number to remember:** five. That's the number of days between OpenAI's announcement and the first paid sale[^launch-week:claim].
 
 ## The founder
 
@@ -190,7 +190,7 @@ For the customer there was a bonus he hadn't had to invent. With no server in th
 
 Within three weeks of TypingMind's launch, another Twitter app company told Tony privately what the API would cost. In his newsletter recapping March 2023, he wrote that the cheapest tier usable by a business like his was $42,000 a month[^launch-week]. Twitter also announced a free tier and a $100 tier, but he judged both too limited for "any serious business"[^launch-week].
 
-Black Magic was making about $14,000 a month at the time of the sale, by his account[^may-2023]. It couldn't pay that bill, and Twitter was expected to cut off free access within about two weeks[^may-2023]. He sold it to Hypefury for $128,000[^may-2023], less than one year's revenue, about three months after turning down an offer of $500,000[^may-2023]. He called his feelings about it "mixed". He counted not selling earlier as his own failure, but he was glad customers could keep using the product. Black Magic carried on after the sale; its website now says it shut down on 1 July 2026[^black-magic].
+Black Magic was making about $14,000 a month at the time of the sale, by his account[^may-2023]. It couldn't pay that bill, and Twitter was expected to cut off free access within about two weeks[^may-2023]. He sold it to Hypefury for $128,000[^may-2023:claim], less than one year's revenue, about three months after turning down an offer of $500,000[^may-2023:claim]. He called his feelings about it "mixed". He counted not selling earlier as his own failure, but he was glad customers could keep using the product. Black Magic carried on after the sale; its website now says it shut down on 1 July 2026[^black-magic].
 
 So the platform risk he had priced into TypingMind arrived from a different direction, weeks later, and took his best-earning product with it. With Black Magic sold, he wrote, he had no other recurring revenue, and TypingMind had all his focus[^apr-2023].
 
@@ -202,7 +202,7 @@ It also stopped being a one-man show almost at once. Less than four weeks after 
 
 He had wanted a business-to-business product since Black Magic, and within a month of launch he was planning a version for teams. By May 2023 he was offering a custom deployment for companies[^apr-2023]. The business side took off when people who had bought TypingMind for themselves brought it into work. That became the Team version: a private, company-branded AI workspace that a business sets up once and gives to its staff, with the company's own keys, documents and controls. And companies pay monthly.
 
-By November 2024 he was describing deals for 1,000 seats, and one for 3,000[^nov-2024]. About half his monthly revenue was still one-off licences, and the other half was now recurring. That month he checked his profit-and-loss statement and found that TypingMind had taken in $1 million over the previous twelve months[^nov-2024].
+By November 2024 he was describing deals for 1,000 seats, and one for 3,000[^nov-2024]. About half his monthly revenue was still one-off licences, and the other half was now recurring. That month he checked his profit-and-loss statement and found that TypingMind had taken in $1 million over the previous twelve months[^nov-2024:claim].
 
 It changed the kind of work he was doing, and he's honest that he doesn't love all of it.
 
@@ -230,13 +230,13 @@ Every figure here is Tony's own, from his newsletter or his posts. Nothing has b
 
 | When | What he said | Where |
 |---|---|---|
-| March 2023 | About $22,000 in the first week[^launch-week] | Newsletter |
+| March 2023 | About $22,000 in the first week[^launch-week:claim] | Newsletter |
 | November 2024 | $1 million in the previous 12 months. One-off licences were then about half of monthly revenue[^nov-2024] | Newsletter |
 | March 2025 (posted April) | $148,000 in the month, an all-time high at the time[^x-apr-2025] | X |
-| October 2025 | About $130,000 to $160,000 a month, more than half from teams. "More than $1M a year"[^oct-2025] | Newsletter |
-| December 2025 | $210,000 or more in the month, the highest in this table. The same post gives 8,000+ new customers. We could not confirm whether that number covers the month or the whole year[^x-dec-2025] | X (1 Jan 2026) |
+| October 2025 | About $130,000 to $160,000 a month, more than half from teams. "More than $1M a year"[^oct-2025:claim] | Newsletter |
+| December 2025 | $210,000 or more in the month, the highest in this table. The same post gives 8,000+ new customers. We could not confirm whether that number covers the month or the whole year[^x-dec-2025:claim] | X (1 Jan 2026) |
 
-Two things are missing. The first is profit. He gives revenue and doesn't say what he keeps. Software with no usage costs usually has healthy margins, and he describes himself as financially independent, but that's our reasoning and he hasn't published a figure. The second is anything more recent: the latest month of TypingMind revenue we could find him reporting is December 2025. A Starter Story page quotes his X profile showing $137,000 a month, with no month attached[^starter-story].
+Two things are missing. The first is profit. He gives revenue and doesn't say what he keeps. Software with no usage costs usually has healthy margins, and he describes himself as financially independent, but that's our reasoning and he hasn't published a figure. The second is anything more recent: the latest month of TypingMind revenue we could find him reporting is December 2025. A Starter Story page quotes his X profile showing $137,000 a month, with no month attached[^starter-story:claim].
 
 ## How he lives
 

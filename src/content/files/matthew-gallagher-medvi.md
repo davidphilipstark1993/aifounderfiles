@@ -77,7 +77,7 @@ factCheck:
 
 Hello again, and welcome to File #006. Thank you for staying with us.
 
-Picture a man in Los Angeles whose mobile phone would not stop ringing. He runs a company that took in $401 million in 2025[^gv-wire]. The callers are his customers. They asked his website's chatbot for a human being, and the chatbot, having no other human to offer, put them through to the founder's own phone. This happened more than a thousand times, he recalled[^gv-wire].
+Picture a man in Los Angeles whose mobile phone would not stop ringing. He runs a company that took in $401 million in 2025[^gv-wire:reported]. The callers are his customers. They asked his website's chatbot for a human being, and the chatbot, having no other human to offer, put them through to the founder's own phone. This happened more than a thousand times, he recalled[^gv-wire].
 
 That detail comes from the New York Times, which on 2 April 2026 published a profile of Matthew Gallagher headlined "How A.I. Helped One Man (and His Brother) Build a $1.8 Billion Company"[^nyt]. Within a week it was being argued over widely.
 
@@ -88,7 +88,7 @@ We'll say plainly where we stand. The Times says it was given access to Medvi's 
 - **Who:** Matthew Gallagher, 41 at the time of the Times profile[^gv-wire], of Los Angeles, founder of Medvi. His brother Elliot is the only other full-time employee.
 - **What:** Medvi sells weight-loss medication online. It runs the website, the advertising, the checkout and customer service. The doctors, pharmacies and shipping belong to other companies.
 - **Why it matters:** it's the nearest thing we have to proof that a tiny team with AI tools can build a very large business. It also shows what happens when AI-made marketing meets medicine.
-- **The numbers to remember:** $401 million, Medvi's sales in 2025 according to the Times[^gv-wire]. And 20 February 2026, the date on a warning letter from the US drug regulator, six weeks before the Times story ran[^fda-letter].
+- **The numbers to remember:** $401 million, Medvi's sales in 2025 according to the Times[^gv-wire:reported]. And 20 February 2026, the date on a warning letter from the US drug regulator, six weeks before the Times story ran[^fda-letter].
 
 ## The founder
 
@@ -106,7 +106,7 @@ Medvi isn't a clinic. It works more like a shop window.
 
 The drugs in question are GLP-1 medications, the class that includes Ozempic, Wegovy and Zepbound. They work, they're expensive, and for a long stretch they were in short supply. During that shortage, US rules allowed specialist pharmacies to "compound" their own versions using the same active ingredients, and sell them for far less. A wave of online companies sprang up to connect patients to those pharmacies.
 
-Medvi is one of them. A customer lands on the website, fills in a health questionnaire and pays. From there, other companies do the regulated work. A licensed clinician from a partner network reviews the answers and decides whether to prescribe. If they do, a pharmacy makes up the medication, and it's shipped to the customer's door. The first month started at about $179[^gv-wire].
+Medvi is one of them. A customer lands on the website, fills in a health questionnaire and pays. From there, other companies do the regulated work. A licensed clinician from a partner network reviews the answers and decides whether to prescribe. If they do, a pharmacy makes up the medication, and it's shipped to the customer's door. The first month started at about $179[^gv-wire:reported].
 
 The Times names two partners that provide this machinery. CareValidate sells what the paper calls "essentially a telehealth-in-a-box kit"[^gv-wire]: software plus a network of online doctors. OpenLoop Health offers a similar bundle covering doctors, pharmacies, shipping and compliance. Any business can rent them. Gallagher met one of CareValidate's co-founders in 2024, and that meeting is where Medvi began.
 
@@ -116,7 +116,7 @@ One more piece of context. Medvi sells compounded versions of two ingredients: t
 
 ## How AI helped him start: two months and $20,000
 
-Medvi opened for business in September 2024. He told the Times it took about two months and $20,000 to get the site live[^gv-wire], a sum that covered the software and the first month of advertising.
+Medvi opened for business in September 2024. He told the Times it took about two months and $20,000 to get the site live[^gv-wire:claim], a sum that covered the software and the first month of advertising.
 
 | Job | What did it |
 |---|---|
@@ -136,13 +136,13 @@ The growth was fast from the first week. Medvi reportedly signed up 300 customer
 
 | What | Figure | Who says so |
 |---|---|---|
-| 2025 sales | $401 million[^gv-wire] | The New York Times, which says it reviewed the financials |
-| Customers at the end of 2025 | About 250,000[^gv-wire] | Same |
-| 2025 net profit | 16.2 percent, about $65 million | Same[^gv-wire] |
+| 2025 sales | $401 million[^gv-wire:reported] | The New York Times, which says it reviewed the financials |
+| Customers at the end of 2025 | About 250,000[^gv-wire:reported] | Same |
+| 2025 net profit | 16.2 percent, about $65 million | Same[^gv-wire:reported] |
 | For comparison, Hims & Hers | About $2.4 billion in revenue, 2,442 employees, 5.5 percent net margin | As cited by the Times[^gv-wire] |
-| 2026 sales | "On track" for about $1.8 billion, at over $3 million a day | Gallagher. A projection[^gv-wire] |
-| Total profit since launch, as of spring 2026 | $70 million to $80 million | The New York Times[^gv-wire] |
-| Men's health line, launched February 2026 | 50,000 customers in its first month | Gallagher[^gv-wire] |
+| 2026 sales | "On track" for about $1.8 billion, at over $3 million a day | Gallagher. A projection[^gv-wire:claim] |
+| Total profit since launch, as of spring 2026 | $70 million to $80 million | The New York Times[^gv-wire:reported] |
+| Men's health line, launched February 2026 | 50,000 customers in its first month | Gallagher[^gv-wire:claim] |
 
 A word about that headline. "$1.8 billion company" sounds like a valuation[^nyt]. It isn't one. Medvi has never raised outside money, so nobody has ever put a price on it. The $1.8 billion was Gallagher's forecast of 2026 sales, made in the spring of that year[^gv-wire]. It also doesn't match the daily figure he gave. By our sum, $3 million a day is about $1.1 billion a year[^gv-wire], so $1.8 billion would need sales to keep growing well past that. We haven't seen any update on whether the forecast is holding.
 
@@ -174,13 +174,13 @@ Medvi's answer, in a statement on 8 April, was that the website the FDA cited, m
 
 **The doctors who didn't exist.** Business Insider searched Meta's public library of adverts and found Facebook and Instagram ads for Medvi fronted by doctors who appeared to be AI-generated. Some of the profiles had garbled text and watermarks from image generators. Some of the accounts had reportedly belonged, in an earlier life, to a gospel musician and a clothing shop[^business-insider].
 
-Gallagher told Business Insider that "maybe 30 percent" of Medvi's advertising ran through affiliates, outside marketers who are paid for each customer they bring in[^business-insider]. On X, he blamed the fake-doctor ads on affiliates, Futurism reported[^futurism-response]. He told Business Insider that Medvi's policy is to disclose any actor or AI portrayal of a doctor, or not to use one. "If we find an affiliate doing this we work to take these ads down," he said. He didn't respond to BI's questions about whether and how Medvi monitored its affiliates[^business-insider].
+Gallagher told Business Insider that "maybe 30 percent" of Medvi's advertising ran through affiliates, outside marketers who are paid for each customer they bring in[^business-insider:claim]. On X, he blamed the fake-doctor ads on affiliates, Futurism reported[^futurism-response]. He told Business Insider that Medvi's policy is to disclose any actor or AI portrayal of a doctor, or not to use one. "If we find an affiliate doing this we work to take these ads down," he said. He didn't respond to BI's questions about whether and how Medvi monitored its affiliates[^business-insider].
 
-Between Friday 3 and Monday 6 April, after Business Insider raised the profiles with Gallagher, the number of active ads mentioning or linking to Medvi in Meta's ad library fell from more than 5,000 to about 2,800, BI reported[^business-insider]. Medvi's April statement said it had only "recently become aware" of ads featuring "potentially AI-generated medical practitioners"[^medvi-statement]. Its site now says that people appearing in its ads may be actors or models, and that some material on the site may be generated or enhanced using AI.
+Between Friday 3 and Monday 6 April, after Business Insider raised the profiles with Gallagher, the number of active ads mentioning or linking to Medvi in Meta's ad library fell from more than 5,000 to about 2,800, BI reported[^business-insider:reported]. Medvi's April statement said it had only "recently become aware" of ads featuring "potentially AI-generated medical practitioners"[^medvi-statement]. Its site now says that people appearing in its ads may be actors or models, and that some material on the site may be generated or enhanced using AI.
 
 **The real doctors.** Drug Discovery & Development also looked up two physicians named on Medvi's website. It reported that their Florida Department of Health profiles listed no certifications from specialty boards recognised by the Florida board, though it later corrected its story to note that one of them is certified in emergency medicine by a national board. Both were removed from Medvi's site on 10 April, after the publication's story first ran and it had asked them for comment[^drug-discovery].
 
-**Complaints and lawsuits.** In September 2025, months before any of this, the National Consumers League had asked the Federal Trade Commission to investigate Medvi and five other telehealth firms over phrases like "doctor-approved"[^moneywise]. Separately, a class action filed in California on 20 March 2026 accuses Medvi of benefiting from spam emails sent by affiliates[^moneywise]. Business Insider reported that Medvi had been sued at least three times in 11 months over unsolicited texts and emails[^business-insider]. One suit was dropped and two were pending. In a response to one of the lawsuits, Medvi said it "denies that it engaged in any illegal conduct in any jurisdiction". Gallagher told BI that Medvi has "a strict 'no spam' policy"[^business-insider].
+**Complaints and lawsuits.** In September 2025, months before any of this, the National Consumers League had asked the Federal Trade Commission to investigate Medvi and five other telehealth firms over phrases like "doctor-approved"[^moneywise]. Separately, a class action filed in California on 20 March 2026 accuses Medvi of benefiting from spam emails sent by affiliates[^moneywise]. Business Insider reported that Medvi had been sued at least three times in 11 months over unsolicited texts and emails[^business-insider:reported]. One suit was dropped and two were pending. In a response to one of the lawsuits, Medvi said it "denies that it engaged in any illegal conduct in any jurisdiction". Gallagher told BI that Medvi has "a strict 'no spam' policy"[^business-insider].
 
 **The wider crackdown.** Medvi wasn't singled out. In September 2025 and February 2026 the FDA sent warning letters to dozens of telehealth companies, drug companies and pharmacies about their direct-to-consumer advertising. Medvi's statement made that point, and Futurism confirmed it[^futurism-response].
 

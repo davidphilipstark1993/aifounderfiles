@@ -108,7 +108,7 @@ Hello again, and welcome to File #011. Thank you for reading.
 
 In early March 2023, a developer called Hassan El Mghari put a small website online. You gave it a photo of a room in your home, picked a style, and a few seconds later it showed you the same room redecorated: same walls, same windows, new everything else. He called it roomGPT.
 
-A week later he posted the numbers. More than 515,000 people had visited, and they had generated 728,000 rooms between them[^linkedin-week-one]. He has since said he spent "one or two weekends" building it[^cloudflare-tv]; Starter Story puts it at about a week[^starter-story].
+A week later he posted the numbers. More than 515,000 people had visited, and they had generated 728,000 rooms between them[^linkedin-week-one:claim]. He has since said he spent "one or two weekends" building it[^cloudflare-tv]; Starter Story puts it at about a week[^starter-story].
 
 Then he gave the code away. Anyone could copy it, and plenty of people did.
 
@@ -119,7 +119,7 @@ Most of the founders in this series built a business. Hassan built a reputation,
 - **Who:** Hassan El Mghari, a developer in New York who builds small AI apps in public. Online he goes by Nutlope.
 - **What:** a run of free, open-source apps. roomGPT redesigns a room from a photo. restorePhotos repairs old, damaged pictures. LlamaCoder builds a small working app from a one-line request. BlinkShot draws images as fast as you can type.
 - **Why it matters:** it's the clearest example of a simple method, building one small demo the week a new AI capability arrives, and of what that method earns you when you aren't trying to start a company.
-- **The number to remember:** 12 million. That's the number of visitors his site lists for roomGPT alone[^nutlope-site]. roomGPT's own home page gives a different number: over 4 million users[^roomgpt-home]. A visitor opened the page and a user did something on it, so the two count different things, but neither site explains the gap. Neither is a count of paying customers, and we'll come back to that.
+- **The number to remember:** 12 million. That's the number of visitors his site lists for roomGPT alone[^nutlope-site:claim]. roomGPT's own home page gives a different number: over 4 million users[^roomgpt-home:claim]. A visitor opened the page and a user did something on it, so the two count different things, but neither site explains the gap. Neither is a count of paying customers, and we'll come back to that.
 
 ## The founder
 
@@ -151,15 +151,15 @@ He has described how he works in enough talks that the steps are easy to set out
 
 | App | What it does | What his site lists (some star counts are now higher on GitHub) |
 |---|---|---|
-| roomGPT | Redesigns a room from a photo | 12 million visitors[^nutlope-site], 10,000 GitHub stars[^nutlope-site] |
+| roomGPT | Redesigns a room from a photo | 12 million visitors[^nutlope-site:claim], 10,000 GitHub stars[^nutlope-site] |
 | restorePhotos | Repairs old photos | 5 million visitors, 4,000 stars[^nutlope-site] |
 | LlamaCoder | Builds an app from a prompt | 2 million visitors, 6,000 stars[^nutlope-site] |
 | BlinkShot | Generates images in real time | 1.5 million visitors, 1,000 stars[^nutlope-site] |
 | Self.so | Turns a LinkedIn profile into a personal website | 80,000 visitors, 2,000 stars[^nutlope-site] |
 | AI Commits | Writes notes describing code changes | 8,000 stars[^nutlope-site] |
-| Hallmark | Design rules for AI coding tools | Not yet on his site; 74,200 GitHub stars (1 January 2027)[^hallmark-github] and 60,000 installs, by his count (October 2026)[^x-hallmark-v2-oct-2026] |
+| Hallmark | Design rules for AI coding tools | Not yet on his site; 74,200 GitHub stars (1 January 2027)[^hallmark-github:checked] and 60,000 installs, by his count (October 2026)[^x-hallmark-v2-oct-2026:claim] |
 
-You'll see other totals quoted: 2.5 million users in one short biography[^convex-bio], 3 million on a slide in his 2025 talk[^talk-2025]. In May 2026 he said his apps had reached "5M+ combined users"[^x-users-may-2026]. They aren't necessarily contradictions. They come from different years and count different things.
+You'll see other totals quoted: 2.5 million users in one short biography[^convex-bio], 3 million on a slide in his 2025 talk[^talk-2025]. In May 2026 he said his apps had reached "5M+ combined users"[^x-users-may-2026:claim]. They aren't necessarily contradictions. They come from different years and count different things.
 
 It helps to be clear about three words here. A **visitor** opened the page. A **user** did something on it. A **customer** paid. The big numbers on Hassan's own site are visitors[^nutlope-site]. The 4 million on roomGPT's home page is given as users[^roomgpt-home]. Both tell you about reach and nothing about money.
 
@@ -190,7 +190,7 @@ He's still working the same way.
 
 LlamaCoder, from 2024, was a deliberately open version of a feature that the big AI labs had just introduced: type a request and get a small working app. He built it on an open Llama model running on Together[^ai-engineer-bio].
 
-In July 2026 he released AI Browser Games, in which open and closed AI models each build a small game from the same instructions. His finding was that open models were "faster, cheaper" and produced games similar to the closed ones[^x-games-jul-2026], which is Together's pitch in one sentence. In October he released Bygga, which takes the instruction booklet for flat-pack furniture and turns it into a 3D walkthrough that reads each step aloud[^x-bygga-oct-2026]. And in May 2026 he released Hallmark, an open-source set of design rules that developers give to their AI coding tools so that what comes out looks less generic. It passed 1,000 installations in its first day[^x-hallmark-may-2026] and 20,000 by mid-July, by his count[^x-hallmark-jul-2026]. In October he released a rebuilt version, saying the first had reached 30,000 GitHub stars and 60,000 installations[^x-hallmark-v2-oct-2026]. On 1 January 2027, GitHub showed 74,200 stars for Hallmark[^hallmark-github] and 10,700 for roomGPT[^roomgpt-github], so Hallmark has about seven times as many.
+In July 2026 he released AI Browser Games, in which open and closed AI models each build a small game from the same instructions. His finding was that open models were "faster, cheaper" and produced games similar to the closed ones[^x-games-jul-2026], which is Together's pitch in one sentence. In October he released Bygga, which takes the instruction booklet for flat-pack furniture and turns it into a 3D walkthrough that reads each step aloud[^x-bygga-oct-2026]. And in May 2026 he released Hallmark, an open-source set of design rules that developers give to their AI coding tools so that what comes out looks less generic. It passed 1,000 installations in its first day[^x-hallmark-may-2026] and 20,000 by mid-July, by his count[^x-hallmark-jul-2026]. In October he released a rebuilt version, saying the first had reached 30,000 GitHub stars and 60,000 installations[^x-hallmark-v2-oct-2026]. On 1 January 2027, GitHub showed 74,200 stars for Hallmark[^hallmark-github:checked] and 10,700 for roomGPT[^roomgpt-github:checked], so Hallmark has about seven times as many.
 
 Hallmark is a shift worth noticing, and on the developer measure it is already his biggest project. His earlier apps were for the public. This one is for other builders who use AI to write their software. He has gone from making demos to making tools for people who make demos.
 

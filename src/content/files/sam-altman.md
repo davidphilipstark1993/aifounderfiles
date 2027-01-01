@@ -107,14 +107,14 @@ At about noon on Friday 17 November 2023, Sam Altman was asked to join a video c
 
 Within the hour, the most visible founder in technology had lost the job of his life. Within five days he had it back, most of the board that fired him was gone, and almost the whole company had signed a letter saying they would follow him out of the door if that's what it took.
 
-Hold on to that week, because it explains more about Sam Altman than any résumé could. And here is the odd part, the reason he is File #001: the man at the centre of OpenAI, the company behind ChatGPT, has no direct stake in it. His salary is reported at somewhere between $65,000[^newsnation] and $76,000 a year[^unconfirmed], depending on the source. His fortune, which Forbes put at about $3.3 billion this spring[^newsnation], was built almost entirely elsewhere. And still, when a board tried to remove him, it found that it couldn't.
+Hold on to that week, because it explains more about Sam Altman than any résumé could. And here is the odd part, the reason he is File #001: the man at the centre of OpenAI, the company behind ChatGPT, has no direct stake in it. His salary is reported at somewhere between $65,000[^newsnation:reported] and $76,000 a year[^unconfirmed], depending on the source. His fortune, which Forbes put at about $3.3 billion this spring[^newsnation], was built almost entirely elsewhere. And still, when a board tried to remove him, it found that it couldn't.
 
 This is the story of how that happens: a Missouri kid with a Mac, a first startup that didn't quite work, a decade running the most famous startup school in the world, and a bet on artificial intelligence so large that it needed more money than any charity could ever raise. (All figures are in US dollars.)
 
 ## The short version
 
 - **Who:** Sam Altman, born 1985, co-founder and CEO of OpenAI.
-- **What:** OpenAI builds the AI models and products behind ChatGPT, which had 900 million weekly users by February this year[^techcrunch-users].
+- **What:** OpenAI builds the AI models and products behind ChatGPT, which had 900 million weekly users by February this year[^techcrunch-users:claim].
 - **Why it matters:** every other AI founder is now racing, copying or negotiating with the company Altman runs. It is also the clearest case study you will find of leading a company without owning it.
 - **The number to remember:** $0[^startuphub]. That is Altman's direct stake in OpenAI, according to Forbes and the evidence in his own court case.
 
@@ -140,7 +140,7 @@ That gap was the real problem. Training frontier AI models costs money on a scal
 
 ## The product
 
-ChatGPT arrived on 30 November 2022 as a modest "research preview". It wasn't OpenAI's first model. It was the first one that ordinary people could simply talk to. A million people signed up in five days[^wiki-altman]. By February this year it had 900 million weekly users[^techcrunch-users], and more recent figures put it close to a billion[^unconfirmed].
+ChatGPT arrived on 30 November 2022 as a modest "research preview". It wasn't OpenAI's first model. It was the first one that ordinary people could simply talk to. A million people signed up in five days[^wiki-altman:claim]. By February this year it had 900 million weekly users[^techcrunch-users], and more recent figures put it close to a billion[^unconfirmed].
 
 Behind the chat window sits the real product: the models themselves, which OpenAI also sells to developers and businesses through its API, and which Microsoft and others build into their own software. All of it runs on enormous amounts of computing power that OpenAI buys and builds with partners, which is why you hear so much about data centres and a project called Stargate whenever Altman speaks.
 
@@ -161,8 +161,8 @@ OpenAI's money has come in stages, each one bigger than the last.
 - **2015:** $1 billion pledged, around $130 million collected by 2019[^wiki-altman].
 - **2019:** Microsoft puts in $1 billion[^unconfirmed] and becomes the company's key cloud partner.
 - **October 2025:** OpenAI reorganises. The business becomes a public benefit corporation, OpenAI Group PBC, with the nonprofit OpenAI Foundation still in control and holding about 26%, and Microsoft holding about 27%[^unconfirmed].
-- **31 March 2026:** OpenAI closes a record $122 billion round at an $852 billion valuation[^cnbc-funding], co-led by SoftBank alongside Andreessen Horowitz, D.E. Shaw, MGX, TPG and T. Rowe Price-advised accounts, with Amazon, Nvidia and Microsoft joining.
-- **Late September 2026:** reports say OpenAI is in early talks to raise at least $30 billion more at a valuation of around $1.4 trillion[^bloomberg-sept-2026]. Altman has said an IPO this year would be "ill-advised", given the current mood around AI safety, and that it won't happen in 2026[^fortune-ipo].
+- **31 March 2026:** OpenAI closes a record $122 billion round at an $852 billion valuation[^cnbc-funding:claim], co-led by SoftBank alongside Andreessen Horowitz, D.E. Shaw, MGX, TPG and T. Rowe Price-advised accounts, with Amazon, Nvidia and Microsoft joining.
+- **Late September 2026:** reports say OpenAI is in early talks to raise at least $30 billion more at a valuation of around $1.4 trillion[^bloomberg-sept-2026:reported]. Altman has said an IPO this year would be "ill-advised", given the current mood around AI safety, and that it won't happen in 2026[^fortune-ipo].
 
 Notice who is missing from that cap table. Altman is. Court filings and Forbes show no direct OpenAI equity, and he has said as much. His own money sits in a private portfolio of more than 400 companies[^wiki-altman]. The biggest disclosed position is Helion Energy, a fusion-power startup he has backed for over a decade, put at around $1.7 billion in filings from the Musk trial (as of the end of 2025)[^startuphub]. Others include early stakes in Stripe and Reddit and the longevity company Retro Biosciences, where he put in $180 million of his own money[^unconfirmed].
 
@@ -170,9 +170,9 @@ Notice who is missing from that cap table. Altman is. Court filings and Forbes s
 
 OpenAI earns money in four ways: paid ChatGPT subscriptions for individuals, subscriptions and contracts for businesses, access to its models through the API, and, new this year, advertising.
 
-The ads are the story of 2026. They began testing in the US in February, appear at the bottom of ChatGPT's answers, are clearly labelled, and are not shown to under-18s[^cnbc-ads]. OpenAI says they don't influence the answers. By late August the ad business had reached a $1 billion annualised run rate in about 200 days[^cnbc-ads].
+The ads are the story of 2026. They began testing in the US in February, appear at the bottom of ChatGPT's answers, are clearly labelled, and are not shown to under-18s[^cnbc-ads]. OpenAI says they don't influence the answers. By late August the ad business had reached a $1 billion annualised run rate in about 200 days[^cnbc-ads:claim].
 
-The overall numbers are huge and so are the costs. OpenAI made $13.1 billion in revenue in 2025 and burned about $8 billion[^cnbc-compute]. In late September its annualised revenue was reported to be nearing $70 billion[^bloomberg-sept-2026], but CNBC has since reported that OpenAI told investors it was about $50 billion at the end of that month[^cnbc-dec-2026]. It forecasts more than $280 billion of revenue in 2030[^fortune-forecast], split roughly evenly between consumers and businesses[^cnbc-compute]. But in February it also told investors to expect spending of around $600 billion on computing by 2030, down from the $1.4 trillion Altman talked about last November[^cnbc-compute], and the Financial Times reports its own projections show a cumulative cash burn of about $278 billion between 2026 and 2030[^ft-burn].
+The overall numbers are huge and so are the costs. OpenAI made $13.1 billion in revenue in 2025 and burned about $8 billion[^cnbc-compute:reported]. In late September its annualised revenue was reported to be nearing $70 billion[^bloomberg-sept-2026:reported], but CNBC has since reported that OpenAI told investors it was about $50 billion at the end of that month[^cnbc-dec-2026:reported]. It forecasts more than $280 billion of revenue in 2030[^fortune-forecast], split roughly evenly between consumers and businesses[^cnbc-compute]. But in February it also told investors to expect spending of around $600 billion on computing by 2030, down from the $1.4 trillion Altman talked about last November[^cnbc-compute], and the Financial Times reports its own projections show a cumulative cash burn of about $278 billion between 2026 and 2030[^ft-burn:reported].
 
 That is the business model in one sentence: spend almost unimaginable sums now, on the bet that revenue arrives faster than the bills.
 

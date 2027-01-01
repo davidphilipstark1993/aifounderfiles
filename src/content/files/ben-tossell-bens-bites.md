@@ -134,7 +134,7 @@ What makes the second company worth reading about is how often he changed what h
 - **Who:** Ben Tossell, founder of Ben's Bites and previously of Makerpad, which Zapier bought in 2021[^techcrunch].
 - **What:** Ben's Bites, a free AI newsletter that has also sold paid memberships, tutorials and sponsorships.
 - **Why it matters:** our view is that it shows a practical route from sharing your own experiments to selling education and advertising, and what happens when the format stops suiting the founder.
-- **The number to remember:** nearly 80% of Ben's Bites advertising revenue had come through its own self-serve booking platform by August 2025 (company-reported)[^sponsorship-revenue].
+- **The number to remember:** nearly 80% of Ben's Bites advertising revenue had come through its own self-serve booking platform by August 2025 (company-reported)[^sponsorship-revenue:claim].
 
 ## The founder
 
@@ -142,19 +142,19 @@ Tossell started working at Product Hunt in 2015, according to a short career tim
 
 At Product Hunt he saw new products launching constantly and wanted to make things himself. He picked up Zapier, Typeform, Bubble and Webflow, and combined them into projects he shared online. In December 2026 his separate cookbook site still sums him up in two short sentences: "I can't code. I build with agents."[^cookbook]
 
-After the failed $500 service, he went back to the people who had signed up to hear about it. Before building a website, he emailed them a Typeform offering lifetime access to no-code tutorials for $50. About 15 people paid, he said on SaaS Club[^saas-club]. That first tutorial site drifted away from teaching as he tried to turn it into a broader platform.
+After the failed $500 service, he went back to the people who had signed up to hear about it. Before building a website, he emailed them a Typeform offering lifetime access to no-code tutorials for $50. About 15 people paid, he said on SaaS Club[^saas-club:claim]. That first tutorial site drifted away from teaching as he tried to turn it into a broader platform.
 
 He took time off to travel, read Paul Jarvis's Company of One, and restarted with a narrower offer. Makerpad would be a Webflow site with tutorials and a payment form. He gave existing customers free access. Tossell dated that restart to January 2019[^saas-club].
 
 ## Selling tutorials without writing code
 
-Makerpad's early website was assembled from off-the-shelf services: Webflow for the site, Airtable for the database, Zapier for automation and MemberStack for memberships, according to SaaS Club[^saas-club]. Tossell said he charged a one-off $169 for the first Makerpad memberships[^saas-club]. Later he added a yearly subscription through MemberStack.
+Makerpad's early website was assembled from off-the-shelf services: Webflow for the site, Airtable for the database, Zapier for automation and MemberStack for memberships, according to SaaS Club[^saas-club]. Tossell said he charged a one-off $169 for the first Makerpad memberships[^saas-club:claim]. Later he added a yearly subscription through MemberStack.
 
-On the same podcast, published in February 2020, he recalled about $7,000 of revenue in February 2019, rising to $30,000 in April (founder-reported; he said this income was not recurring)[^saas-club]. Companies such as Webflow and Glide also paid to collaborate on tutorials. He named Twitter, word of mouth and his email list as his main channels.
+On the same podcast, published in February 2020, he recalled about $7,000 of revenue in February 2019, rising to $30,000 in April (founder-reported; he said this income was not recurring)[^saas-club:claim]. Companies such as Webflow and Glide also paid to collaborate on tutorials. He named Twitter, word of mouth and his email list as his main channels.
 
-Makerpad was not entirely self-funded for its whole life. In November 2022 Tossell said he had taken about $350,000 from investors in September and October 2019 (founder-reported)[^startup-ideas].
+Makerpad was not entirely self-funded for its whole life. In November 2022 Tossell said he had taken about $350,000 from investors in September and October 2019 (founder-reported)[^startup-ideas:claim].
 
-In March 2021 Zapier announced that Makerpad was joining it[^zapier]. TechCrunch reported that this was Zapier's first acquisition and that the terms were not disclosed[^techcrunch]. Tossell told TechCrunch that Zapier's chief executive, Wade Foster, had got in touch after reading one of his tweets. He described the sale as a "no-brainer" compared with "alternative routes such as VC funding."[^techcrunch]
+In March 2021 Zapier announced that Makerpad was joining it[^zapier]. TechCrunch reported that this was Zapier's first acquisition and that the terms were not disclosed[^techcrunch:reported]. Tossell told TechCrunch that Zapier's chief executive, Wade Foster, had got in touch after reading one of his tweets. He described the sale as a "no-brainer" compared with "alternative routes such as VC funding."[^techcrunch]
 
 ## The problem
 
@@ -162,7 +162,7 @@ Generative AI brought the same question back for a wider audience. By November 2
 
 His first two posts were long pieces, he wrote on X in December 2023[^x-dec-2023]. He was still working the job that came with selling Makerpad, so he switched to curating news and product launches, which was quicker to produce. On 5 April 2023 he announced that he had left Zapier to concentrate on Ben's Bites and investing. By then, he said, three other people were helping with writing, editing and the community[^x-apr-2023].
 
-"Ben's Bites is an accidental company," he wrote in the December 2023 post. He said the newsletter then had more than 100,000 subscribers (founder-reported)[^x-dec-2023].
+"Ben's Bites is an accidental company," he wrote in the December 2023 post. He said the newsletter then had more than 100,000 subscribers (founder-reported)[^x-dec-2023:claim].
 
 ## How the newsletter gets made
 
@@ -182,19 +182,19 @@ Stewart-Jones wrote that most of the newsletter was still done by hand[^day-in-t
 
 Tossell tried several ways to charge Ben's Bites readers.
 
-**Annual subscription.** On 11 December 2023 he announced Ben's Bites Pro, a deeper weekly edition without adverts. He wrote that a recent experiment with more detailed posts had worked: each had been the most-clicked link in its email. Pro cost $100 a year for the first 200 people and $150 a year after that, according to his post[^x-dec-2023].
+**Annual subscription.** On 11 December 2023 he announced Ben's Bites Pro, a deeper weekly edition without adverts. He wrote that a recent experiment with more detailed posts had worked: each had been the most-clicked link in its email. Pro cost $100 a year for the first 200 people and $150 a year after that, according to his post[^x-dec-2023:claim].
 
-**Lifetime membership.** In September 2024 he told Peter Yang that the business had moved to an AI education portal with a lifetime plan. He said the portal launched with 50 tutorials and had more than 300 by then (founder-reported)[^peter-yang]. By October 2024 the newsletter was also advertising workshops for Pro members[^two-years].
+**Lifetime membership.** In September 2024 he told Peter Yang that the business had moved to an AI education portal with a lifetime plan. He said the portal launched with 50 tutorials and had more than 300 by then (founder-reported)[^peter-yang:claim]. By October 2024 the newsletter was also advertising workshops for Pro members[^two-years].
 
 > "I did it to avoid things I hate doing." — Ben Tossell, on the move to the education portal, in Peter Yang's newsletter (September 2024)[^peter-yang]
 
 He told Yang that neither he nor his readers particularly liked adverts, and that a single payment was easier to understand than another monthly subscription. He also said it was "probably not the best business model", but that he was optimising for his members and his own lifestyle[^peter-yang]. Yang's introduction described Ben's Bites as a seven-figure business[^peter-yang]; we have not seen accounts supporting that figure.
 
-**Sponsorships.** Advertising did not disappear. In August 2025 Stewart-Jones wrote that sponsorships brought in six-figure quarterly revenue[^sponsorship-revenue]. She said the company had more than 140,000 active subscribers and had raised its advertising prices three times without revenue falling (company-reported)[^sponsorship-revenue].
+**Sponsorships.** Advertising did not disappear. In August 2025 Stewart-Jones wrote that sponsorships brought in six-figure quarterly revenue[^sponsorship-revenue:claim]. She said the company had more than 140,000 active subscribers and had raised its advertising prices three times without revenue falling (company-reported)[^sponsorship-revenue:claim].
 
-Making adverts easy to buy mattered, she wrote. Tossell's brother Adam built a self-serve booking platform, and nearly 80% of advertising revenue came through it[^sponsorship-revenue]. The rest came from advertisers who needed invoices or a conversation, which Stewart-Jones said had brought in around $130,000 in sales[^sponsorship-revenue]. She also said early paid advertising to win subscribers had attracted people who rarely opened the emails, and that the team now cared more about audience fit.
+Making adverts easy to buy mattered, she wrote. Tossell's brother Adam built a self-serve booking platform, and nearly 80% of advertising revenue came through it[^sponsorship-revenue:claim]. The rest came from advertisers who needed invoices or a conversation, which Stewart-Jones said had brought in around $130,000 in sales[^sponsorship-revenue:claim]. She also said early paid advertising to win subscribers had attracted people who rarely opened the emails, and that the team now cared more about audience fit.
 
-**Six-month partnerships.** The partnership page, checked on 31 December 2026, offers up to four partners per six-month season, one per category. Tossell builds demonstrations and explainers around each partner, and the partner appears in every newsletter. The listed prices are $150,000 per partner for January to June 2027 (a launch price) and $200,000 for July to December 2027[^partner-page]. These are asking prices, not evidence of sales. Tossell's newsletter of 22 October 2026 had described a season as a quarter[^seasons-post], not six months, and we found no explanation for the difference. The same page says partners cannot sign off on what he writes, and that partnerships with companies he has invested in are disclosed[^partner-page].
+**Six-month partnerships.** The partnership page, checked on 31 December 2026, offers up to four partners per six-month season, one per category. Tossell builds demonstrations and explainers around each partner, and the partner appears in every newsletter. The listed prices are $150,000 per partner for January to June 2027 (a launch price) and $200,000 for July to December 2027[^partner-page:claim]. These are asking prices, not evidence of sales. Tossell's newsletter of 22 October 2026 had described a season as a quarter[^seasons-post], not six months, and we found no explanation for the difference. The same page says partners cannot sign off on what he writes, and that partnerships with companies he has invested in are disclosed[^partner-page].
 
 The old education catalogue now carries a notice that the site is no longer maintained or updated, though its content remains accessible. Its footer says all tutorials are free to read[^catalogue].
 

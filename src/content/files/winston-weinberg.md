@@ -114,7 +114,7 @@ In [File #001](/files/sam-altman/) we met Sam Altman, the most powerful person i
 - **Who:** Winston Weinberg, CEO, and Gabe Pereyra, president, co-founders of Harvey.
 - **What:** Harvey sells AI to lawyers: research, drafting, due diligence and "agents" that carry out multi-step legal work. Its customers are law firms and the legal teams inside big companies.
 - **Why it matters:** it is the clearest example of a company built on top of someone else's model, by the person who understood the work. It also shows how fast a whole profession can reprice itself once it gets nervous about being late.
-- **The number to remember:** 86[^techcrunch-2025]. That is how many of 100 answers at least two of three lawyers said they'd send to a client, without editing, in the test that started it all. (More on how much weight that number can bear below.)
+- **The number to remember:** 86[^techcrunch-2025:claim]. That is how many of 100 answers at least two of three lawyers said they'd send to a client, without editing, in the test that started it all. (More on how much weight that number can bear below.)
 
 ## The founders
 
@@ -136,7 +136,7 @@ That is also exactly why law firms had not embraced earlier AI tools. They have 
 
 ## The GPT-3 test and the product
 
-The idea started with a test. Pereyra showed Weinberg GPT-3 at the end of 2021. They didn't write a pitch deck. They wrote a careful prompt around California landlord-tenant law, took 100 real questions from Reddit's r/legaladvice forum, and had the model answer them. Then they showed the answers to three landlord-tenant lawyers, without mentioning AI, and asked whether they would change anything. According to Weinberg, for 86 of the 100 questions at least two of the three said they would send the answer to a client without changes[^techcrunch-2025].
+The idea started with a test. Pereyra showed Weinberg GPT-3 at the end of 2021. They didn't write a pitch deck. They wrote a careful prompt around California landlord-tenant law, took 100 real questions from Reddit's r/legaladvice forum, and had the model answer them. Then they showed the answers to three landlord-tenant lawyers, without mentioning AI, and asked whether they would change anything. According to Weinberg, for 86 of the 100 questions at least two of the three said they would send the answer to a client without changes[^techcrunch-2025:claim].
 
 It's worth being clear about what that does and doesn't prove. The test was small, and the scoring has never been published. It is not evidence that a model is 86 percent accurate at law[^techcrunch-2025]. It is evidence that practising lawyers, looking blind, might treat the output as usable. That is a different and more commercial fact, and it was enough.
 
@@ -148,7 +148,7 @@ They emailed the results to Sam Altman and to Jason Kwon, then OpenAI's general 
 
 That is the distribution lesson. Legal AI doesn't spread through an app store. It spreads through one firm that is willing to look bold, then through every other firm that is afraid of looking late.
 
-**From chatbot to workspace.** Early on, the founders sent thousands of LinkedIn messages[^lawnext-jan-2026] to get anyone to look at the product, and early access to GPT-4 transformed what they could build. Today Harvey is a workspace for research, drafting and analysis, with a secure vault for a firm's own documents and tools that let teams build their own workflows. By March 2026 customers had built more than 25,000 custom agents on it[^harvey-mar-2026]. In June 2025 a deal with LexisNexis put US case law, statutes and its Shepard's citation checks inside Harvey[^artificial-lawyer-lexis]. That matters, because a model that invents a case isn't a drafting assistant. It's a malpractice risk.
+**From chatbot to workspace.** Early on, the founders sent thousands of LinkedIn messages[^lawnext-jan-2026] to get anyone to look at the product, and early access to GPT-4 transformed what they could build. Today Harvey is a workspace for research, drafting and analysis, with a secure vault for a firm's own documents and tools that let teams build their own workflows. By March 2026 customers had built more than 25,000 custom agents on it[^harvey-mar-2026:claim]. In June 2025 a deal with LexisNexis put US case law, statutes and its Shepard's citation checks inside Harvey[^artificial-lawyer-lexis]. That matters, because a model that invents a case isn't a drafting assistant. It's a malpractice risk.
 
 **The twist.** In August 2026 Harvey launched its first model of its own, called Tenet. It isn't built from scratch. Harvey took an open-weight model, Kimi K3 from the Chinese lab Moonshot AI, and trained it further on long, multi-step legal work with a partner, Fireworks AI. Harvey says Tenet completes almost twice as many of its test tasks as the base model at roughly the same cost[^harvey-tenet]. The company also published a new open benchmark, Harvey LAB, of more than 1,200 legal tasks across 24 practice areas[^harvey-lab], so that it can show its working. Harvey says the motive is cost and quality: cheaper tokens, and a model tuned for the work.
 
@@ -166,7 +166,7 @@ The round history is a chart of how fast a market can reprice when its buyers ge
 - **June 2025:** $300 million at $5 billion, led by Kleiner Perkins and Coatue[^wikipedia].
 - **December 2025:** $160 million at $8 billion, led by Andreessen Horowitz[^wikipedia].
 - **March 2026:** $200 million at $11 billion, co-led by GIC and Sequoia[^harvey-mar-2026].
-- **9 September 2026:** $550 million at $15.5 billion[^harvey-sep-2026], co-led by Lightspeed and Diffusion, with Sapphire Ventures and Whale Rock joining Sequoia, Kleiner Perkins, Andreessen Horowitz, Coatue, GIC and others. Some outlets, citing Bloomberg, put the valuation at $15.6 billion[^tech-startups].
+- **9 September 2026:** $550 million at $15.5 billion[^harvey-sep-2026:claim], co-led by Lightspeed and Diffusion, with Sapphire Ventures and Whale Rock joining Sequoia, Kleiner Perkins, Andreessen Horowitz, Coatue, GIC and others. Some outlets, citing Bloomberg, put the valuation at $15.6 billion[^tech-startups].
 
 Put differently, the valuation grew about 41 percent in six months[^harvey-mar-2026][^harvey-sep-2026], and Harvey has now raised more than $1.5 billion in total[^lawnext-sep-2026]. By our sum, the rounds listed above come to about $1.72 billion[^wikipedia][^siliconangle], so the two fit together. On the same day it announced the round, Harvey bought Guardrails AI, a San Francisco company that builds safety controls for AI agents[^guardrails]. It was Harvey's fourth acquisition of 2026[^lawnext-sep-2026].
 
@@ -176,16 +176,16 @@ Harvey sells mostly through per-seat contracts with law firms, in-house legal te
 
 Here is what has been confirmed or widely reported:
 
-- Annual recurring revenue passed $100 million in August 2025, about three years after founding[^techcrunch-2025], and ended the year at around $190 million[^eo-magazine].
+- Annual recurring revenue passed $100 million in August 2025, about three years after founding[^techcrunch-2025:claim], and ended the year at around $190 million[^eo-magazine].
 - In September 2026 it was reported to be above $400 million[^tech-startups]. We haven't found Harvey confirming that figure, and it wasn't in its funding announcement. Treat it as reported, not confirmed.
-- Harvey says 80 percent of the Am Law 100, the biggest US law firms, now use it, along with five Fortune 10 companies[^harvey-sep-2026]. Customer counts have also grown, from about 1,300 in March[^harvey-mar-2026] to a reported 3,000 or more by September[^tech-startups]. For context, Contrary Research put Harvey in 28 percent of the Am Law 100 in 2024[^contrary]. Growth like that is very fast, and the latest figure comes from the company itself.
+- Harvey says 80 percent of the Am Law 100, the biggest US law firms, now use it, along with five Fortune 10 companies[^harvey-sep-2026:claim]. Customer counts have also grown, from about 1,300 in March[^harvey-mar-2026:claim] to a reported 3,000 or more by September[^tech-startups]. For context, Contrary Research put Harvey in 28 percent of the Am Law 100 in 2024[^contrary]. Growth like that is very fast, and the latest figure comes from the company itself.
 - The mix is shifting. At the start of 2025 about 96 percent of the business was law firms and 4 percent corporate legal teams. By late 2025 corporate teams were about a third[^techcrunch-2025].
 
 At $400 million of revenue, $15.5 billion is roughly 39 times sales[^tech-startups]. That is a growth multiple, not an earnings multiple. Investors pay it when they believe the workflow could become the system of record for professional services, not just law. Harvey is already talking about tax and finance.
 
 ## What could go wrong
 
-**The model still makes things up.** Stanford's RegLab tested the leading AI legal research tools in 2024-era versions and found they gave wrong or misleading answers between about 17 and 33 percent of the time[^stanford], better than a general chatbot but nowhere near safe to trust blindly. Courts have kept pace: a public database of cases involving AI-fabricated citations or content had reached 2,202 by 19 October 2026[^haqq]. Harvey's answer is sourcing, the Lexis partnership and a lawyer who still signs off. That helps, but the risk never fully goes away, and a single bad case in a famous firm would sting.
+**The model still makes things up.** Stanford's RegLab tested the leading AI legal research tools in 2024-era versions and found they gave wrong or misleading answers between about 17 and 33 percent of the time[^stanford:reported], better than a general chatbot but nowhere near safe to trust blindly. Courts have kept pace: a public database of cases involving AI-fabricated citations or content had reached 2,202 by 19 October 2026[^haqq]. Harvey's answer is sourcing, the Lexis partnership and a lawyer who still signs off. That helps, but the risk never fully goes away, and a single bad case in a famous firm would sting.
 
 **Everyone wants this market.** Legora, a Stockholm company, raised $550 million at a $5.5 billion valuation in March[^tech-insider]. Thomson Reuters has CoCounsel built into Westlaw, and Clio has bought the legal-research company vLex. Even Harvey's own partner, LexisNexis, is also a rival. And there is the question Weinberg raised himself: what happens if the labs ship a good enough legal agent?
 

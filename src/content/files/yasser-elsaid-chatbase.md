@@ -99,7 +99,7 @@ In February 2023, a final-year computer science student in Toronto posted a shor
 
 OpenAI did add file uploads. Most of the 2023 PDF wrappers died or stalled. Yasser Elsaid's did not.
 
-By May 2026, Chatbase had crossed $10 million in annual recurring revenue without raising a dollar of venture capital, according to both Elsaid and a Supabase customer case study published that month[^supabase]. By the end of 2026, the product looked nothing like a PDF toy: it was an omnichannel AI customer-support platform handling chat, email, WhatsApp and phone calls for thousands of paying businesses[^supabase].
+By May 2026, Chatbase had crossed $10 million in annual recurring revenue without raising a dollar of venture capital, according to both Elsaid and a Supabase customer case study published that month[^supabase:claim]. By the end of 2026, the product looked nothing like a PDF toy: it was an omnichannel AI customer-support platform handling chat, email, WhatsApp and phone calls for thousands of paying businesses[^supabase].
 
 The interesting part of Chatbase is not the viral tweet. Plenty of AI demos went viral in 2023. The interesting part is what Elsaid did in the years afterwards to escape the wrapper trap while staying 100% bootstrapped[^techbeat]. (All figures are in US dollars.)
 
@@ -108,7 +108,7 @@ The interesting part of Chatbase is not the viral tweet. Plenty of AI demos went
 - **Who:** Yasser Elsaid, solo founder and CEO of Chatbase, originally from Egypt and educated at York University in Toronto.
 - **What:** Chatbase, a platform for building, testing and deploying customer-facing AI support and sales agents across web chat, email, WhatsApp, Slack and voice.
 - **Why it matters:** it is one of the clearest proof points that a solo founder can start with a simple AI wrapper, fund the company purely from Stripe revenue, and move upmarket into enterprise software without venture capital.
-- **The number to remember:** $10 million ARR, passed by May 2026 with zero outside funding (company-reported and cited in Supabase's customer case study and TechBeat Canada)[^supabase][^techbeat].
+- **The number to remember:** $10 million ARR, passed by May 2026 with zero outside funding (company-reported and cited in Supabase's customer case study and TechBeat Canada)[^supabase:claim][^techbeat].
 
 ## The founder
 
@@ -130,20 +130,20 @@ On Chatbase's About page, Elsaid frames the frustration simply: small founders a
 
 Accounts of how long the first version took vary slightly depending on what counts as version one: Elsaid's founder letter says he built the very first version "in a weekend"[^chatbase-about], while he told the Solo Founders Podcast it took "about six weeks" to build the initial product[^solo-founders] (and TechBeat Canada describes a two-month build[^techbeat]). Either way, it shipped fast.
 
-In February 2023 he tweeted a demo of "ChatGPT for your PDFs" to his 16 followers[^indie-hackers]. The post went viral. On the Solo Founders Podcast he recalled receiving his first Stripe payment within 30 minutes of putting up a pricing page[^solo-founders]. Within weeks he made Chatbase his full-time focus, telling Indie Hackers he did so "even at the cost of failing two of my final classes"[^indie-hackers].
+In February 2023 he tweeted a demo of "ChatGPT for your PDFs" to his 16 followers[^indie-hackers]. The post went viral. On the Solo Founders Podcast he recalled receiving his first Stripe payment within 30 minutes of putting up a pricing page[^solo-founders:claim]. Within weeks he made Chatbase his full-time focus, telling Indie Hackers he did so "even at the cost of failing two of my final classes"[^indie-hackers].
 
 The growth curve that followed is unusually well documented across public interviews and X posts, though every revenue figure remains company-reported rather than audited:
 
-- **August 2023 (six months in):** $64,000 in monthly recurring revenue, reported by Indie Hackers[^indie-hackers].
-- **End of 2024:** $390,000 MRR — strong, though well short of the $1 million MRR goal Elsaid had set himself for 2024[^remarkable]. Remarkable Magazine quotes his candid post on X in early 2025: "I didn't realize how hard hiring is."[^remarkable]
-- **February 2025 (two-year anniversary):** $5 million ARR (over $417,000 a month), reported by Indie Hackers as he relaunched the platform as a broader B2B AI agent product[^indie-hackers].
-- **December 2025:** Elsaid announced on X that Chatbase had crossed $8 million ARR, 100% bootstrapped, with over 10,000 customers[^x-dec-2025].
-- **April 2026:** $9 million ARR, reported on the Solo Founders Podcast[^solo-founders].
-- **May 2026:** Crossed $10 million ARR and launched Chatbase Voice for inbound phone calls, confirmed in TechBeat Canada's November 2026 interview[^techbeat] and congratulated publicly by Supabase alongside its customer case study[^x-supabase-may-2026].
+- **August 2023 (six months in):** $64,000 in monthly recurring revenue, reported by Indie Hackers[^indie-hackers:claim].
+- **End of 2024:** $390,000 MRR — strong, though well short of the $1 million MRR goal Elsaid had set himself for 2024[^remarkable:claim]. Remarkable Magazine quotes his candid post on X in early 2025: "I didn't realize how hard hiring is."[^remarkable]
+- **February 2025 (two-year anniversary):** $5 million ARR (over $417,000 a month), reported by Indie Hackers as he relaunched the platform as a broader B2B AI agent product[^indie-hackers:claim].
+- **December 2025:** Elsaid announced on X that Chatbase had crossed $8 million ARR, 100% bootstrapped, with over 10,000 customers[^x-dec-2025:claim].
+- **April 2026:** $9 million ARR, reported on the Solo Founders Podcast[^solo-founders:claim].
+- **May 2026:** Crossed $10 million ARR and launched Chatbase Voice for inbound phone calls, confirmed in TechBeat Canada's November 2026 interview[^techbeat:claim] and congratulated publicly by Supabase alongside its customer case study[^x-supabase-may-2026].
 
-The sources don't agree on when it passed $10 million. Stripe's customer story about Chatbase says March 2026[^stripe]. That is two months before the May date above, and earlier than the April interview that gave $9 million[^solo-founders]. We found no explanation, so "by May 2026" is the safe version.
+The sources don't agree on when it passed $10 million. Stripe's customer story about Chatbase says March 2026[^stripe:claim]. That is two months before the May date above, and earlier than the April interview that gave $9 million[^solo-founders]. We found no explanation, so "by May 2026" is the safe version.
 
-One detail worth noting for readers checking the numbers: team size and customer counts differ slightly across 2026 sources. Supabase's May 2026 case study describes an 18-person company (11 engineers) with "more than 8,000 paying customers"[^supabase]; the Solo Founders Podcast in April 2026 referred to a 30-person team in Toronto[^solo-founders]; and TechBeat Canada in November 2026 reported "10,000+ business customers in more than 80 countries", naming IHG, Miele and National Grid among them[^techbeat]. None of these sources explains the gaps. "Paying customers" and "business customers" may not be the same count, and none of the figures are independently audited.
+One detail worth noting for readers checking the numbers: team size and customer counts differ slightly across 2026 sources. Supabase's May 2026 case study describes an 18-person company (11 engineers) with "more than 8,000 paying customers"[^supabase:claim]; the Solo Founders Podcast in April 2026 referred to a 30-person team in Toronto[^solo-founders]; and TechBeat Canada in November 2026 reported "10,000+ business customers in more than 80 countries", naming IHG, Miele and National Grid among them[^techbeat:claim]. None of these sources explains the gaps. "Paying customers" and "business customers" may not be the same count, and none of the figures are independently audited.
 
 ## The product: escaping the wrapper trap
 
@@ -157,7 +157,7 @@ Under the hood, Supabase's May 2026 case study highlights an architectural choic
 
 ## The funding — and why he said no
 
-Chatbase has raised $0 in venture capital (company-reported)[^techbeat]. On the Solo Founders Podcast and in TechBeat Canada, Elsaid gave three practical reasons for staying bootstrapped:
+Chatbase has raised $0 in venture capital (company-reported)[^techbeat:claim]. On the Solo Founders Podcast and in TechBeat Canada, Elsaid gave three practical reasons for staying bootstrapped:
 
 1. **Speed without alignment tax.** With no co-founder and no board, he can reverse a product decision the same day new AI models change the rules. "Dictatorships are good when you're trying to build a company," he told Solo Founders[^solo-founders], arguing that sunk-cost attachment kills AI startups faster than wrong first guesses.
 2. **Different success criteria.** "The definition of success changes as soon as you raise," he said. Reaching $100 million ARR bootstrapped is a generational win; reaching $100 million ARR after raising $100 million is merely meeting expectations[^solo-founders].
@@ -169,11 +169,11 @@ Chatbase has raised $0 in venture capital (company-reported)[^techbeat]. On the 
 
 Chatbase sells tiered SaaS subscriptions priced by message credits and channel features, with no per-seat fees on its team plans. On its pricing page (checked 1 January 2027):
 
-- **Hobby:** $40/month billed monthly ($32/month billed yearly)[^chatbase-pricing] — 700 message credits/month, two members, Actions & Procedures, MCP and API access[^chatbase-pricing].
-- **Basic:** $150/month ($120/month yearly)[^chatbase-pricing] — 4,000 message credits/month, unlimited members, Helpdesk inbox, Voice, Telephony and outbound WhatsApp/phone[^chatbase-pricing].
-- **Business:** $500/month ($400/month yearly)[^chatbase-pricing] — 15,000 message credits/month, advanced analytics, Zendesk macro/ticket sources, Missions and outbound email[^chatbase-pricing].
+- **Hobby:** $40/month billed monthly ($32/month billed yearly)[^chatbase-pricing:checked] — 700 message credits/month, two members, Actions & Procedures, MCP and API access[^chatbase-pricing].
+- **Basic:** $150/month ($120/month yearly)[^chatbase-pricing:checked] — 4,000 message credits/month, unlimited members, Helpdesk inbox, Voice, Telephony and outbound WhatsApp/phone[^chatbase-pricing].
+- **Business:** $500/month ($400/month yearly)[^chatbase-pricing:checked] — 15,000 message credits/month, advanced analytics, Zendesk macro/ticket sources, Missions and outbound email[^chatbase-pricing].
 - **Enterprise:** custom pricing — SSO, HIPAA-eligible workspaces, audit logs, white-labelling and SLAs[^chatbase-pricing].
-- **Auto-recharge credits:** $40 per 1,000 message credits that do not expire[^chatbase-pricing].
+- **Auto-recharge credits:** $40 per 1,000 message credits that do not expire[^chatbase-pricing:checked].
 
 Two pricing lessons stand out from Elsaid's Solo Founders interview. First, he treats pricing as the fastest growth lever in SaaS — change it, watch the market react, and iterate rather than agonising over spreadsheets. Second, he argues that early founders worry too much about margins: "It's much easier to cut costs than to get more customers and revenue."[^solo-founders]
 

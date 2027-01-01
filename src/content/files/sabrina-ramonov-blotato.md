@@ -106,7 +106,7 @@ If you post anything online for your business, you know the routine. You write s
 
 Sabrina Ramonov did that for a while and decided she hated it. She's an engineer, so she built a machine to do it for her.
 
-She now says on her About page that she publishes more than 250 pieces of content a week across major social platforms[^blotato-about]. She told the Behind the Brand podcast in October 2026 that the machine she built has become a software business earning millions of dollars a year, and that she got it there on her own before making her first hire a couple of months earlier[^behind-the-brand-iheart]. And she says she makes original content just one day a week[^blotato-about].
+She now says on her About page that she publishes more than 250 pieces of content a week across major social platforms[^blotato-about:claim]. She told the Behind the Brand podcast in October 2026 that the machine she built has become a software business earning millions of dollars a year, and that she got it there on her own before making her first hire a couple of months earlier[^behind-the-brand-iheart:claim]. And she says she makes original content just one day a week[^blotato-about].
 
 Those are big claims, and some of them can't be checked. So this file does two jobs. It shows you the workflow, which is useful whoever you are. And it sorts the claims into three groups: public record, her own account, and marketing. (All figures are in US dollars.)
 
@@ -115,7 +115,7 @@ Those are big claims, and some of them can't be checked. So this file does two j
 - **Who:** Sabrina Ramonov, an engineer and founder who sold her first company in 2021 and now teaches people how to use AI.
 - **What:** Blotato, a tool that takes one piece of content, reshapes it for social platforms and publishes across 13 of them via a web app, REST API or MCP server for AI assistants such as Claude and ChatGPT[^blotato-about].
 - **Why it matters:** it's a clear example of a founder building a tool for her own problem, using her own audience to sell it, and letting AI do the repetitive middle of the job while she does the two ends.
-- **The number to remember:** 250. That's how many pieces of content she says she publishes a week, starting from one day of original recording[^blotato-about].
+- **The number to remember:** 250. That's how many pieces of content she says she publishes a week, starting from one day of original recording[^blotato-about:claim].
 
 ## The founder
 
@@ -123,7 +123,7 @@ According to her own About page, Sabrina was born in Quezon City in the Philippi
 
 At 23, by her account, she started a company called Qurious[^three-million-post]. (Pega's announcement dates the company to 2016, in San Francisco[^pega].) The first idea was to use natural-language-processing software in healthcare. It didn't find customers. With her co-founder, George Ramonov, she later pivoted it and built software that listened to sales and customer-support calls in real time and prompted the person on the phone with what to say next.
 
-That version worked well enough to be bought. On 11 January 2021 the American software company Pegasystems announced it had acquired Qurious.io[^pega]. That part is public record. Pega didn't disclose the price[^pega]. Sabrina says, on her own site, that it was more than $10 million[^three-million-post]. Pega said the technology would go into its software portfolio with an initial focus on Pega Customer Service[^pega], and her About page says it powers Voice AI capabilities there.
+That version worked well enough to be bought. On 11 January 2021 the American software company Pegasystems announced it had acquired Qurious.io[^pega]. That part is public record. Pega didn't disclose the price[^pega]. Sabrina says, on her own site, that it was more than $10 million[^three-million-post:claim]. Pega said the technology would go into its software portfolio with an initial focus on Pega Customer Service[^pega], and her About page says it powers Voice AI capabilities there.
 
 In November 2017 Forbes named her and her co-founder, George Ramonov, Qurious's chief technology officer, to its 30 Under 30 list for enterprise technology (the 2018 list)[^forbes-list][^forbes-profile]. Pega's press release names her as Sabrina Atienza, her earlier name[^pega].
 
@@ -190,17 +190,17 @@ She does the beginning and the end. The AI does the repetitive middle. She hasn'
 
 | Claim | Where it comes from | How to treat it |
 |---|---|---|
-| Sold Qurious.io to Pegasystems in January 2021[^pega] | Pega's press release (11 January 2021) | Confirmed (public record). Price not disclosed by Pega; she says more than $10 million[^three-million-post] |
+| Sold Qurious.io to Pegasystems in January 2021[^pega] | Pega's press release (11 January 2021) | Confirmed (public record). Price not disclosed by Pega; she says more than $10 million[^three-million-post:claim] |
 | Forbes 30 Under 30, 2018 | Forbes's own list[^forbes-list]; Pega's press release[^pega] | Confirmed (public record) |
 | 250+ pieces of content a week | Her About page[^blotato-about] and interviews | Company-reported |
-| Followers and reach | Her About page claims 4M+ followers and 33M+ monthly organic views[^blotato-about] (earlier 2026 posts cited 3M+ followers)[^three-million-post] | Company-reported; we could not independently audit it |
+| Followers and reach | Her About page claims 4M+ followers and 33M+ monthly organic views[^blotato-about:claim] (earlier 2026 posts cited 3M+ followers)[^three-million-post] | Company-reported; we could not independently audit it |
 | A new Facebook page reached 46 million views in three months | Her, via MarTech Series (May 2026)[^martech-series] | Company-reported |
-| "$1M" (August 2026), then "millions in ARR" from Blotato alone (October 2026) | The title of a post in her sabrina.dev newsletter[^solo-business-post]; Behind the Brand podcast[^behind-the-brand-iheart] | Company-reported; unaudited. The August post doesn't say what the $1M measures |
+| "$1M" (August 2026), then "millions in ARR" from Blotato alone (October 2026) | The title of a post in her sabrina.dev newsletter[^solo-business-post]; Behind the Brand podcast[^behind-the-brand-iheart:claim] | Company-reported; unaudited. The August post doesn't say what the $1M measures |
 | $0 outside funding and ad budget | Her About page[^blotato-about] | Company-reported. The ad budget part conflicts with her own September 2025 post; see below |
 | No staff until 2026; first hire "a couple months" before October 2026[^inc] | Behind the Brand podcast transcript (October 2026)[^behind-the-brand-iheart] | Company-reported |
-| 10,000+ business owners on the platform; 667,000+ posts published last month | Blotato's home page[^blotato-home] | Company-reported (marketing) |
+| 10,000+ business owners on the platform; 667,000+ posts published last month | Blotato's home page[^blotato-home:claim] | Company-reported (marketing) |
 
-One claim needs unpacking, because you'll see it quoted. A tutorial of hers on sabrina.dev is headlined "This ONE thing made me $120,000 ARR"[^dm-tutorial]. A September 2026 report in MarTech Edge (via EIN Presswire, summarising her appearance on HubSpot's Marketing Against the Grain podcast) appears to show the maths behind it: she said one reel with roughly 200,000 views added about $10,000 in monthly recurring revenue, and twelve times $10,000 is $120,000[^martech-edge]. In the same report she contrasted it with another reel that passed 4 million views but mainly brought audience growth rather than sales[^martech-edge].
+One claim needs unpacking, because you'll see it quoted. A tutorial of hers on sabrina.dev is headlined "This ONE thing made me $120,000 ARR"[^dm-tutorial:claim]. A September 2026 report in MarTech Edge (via EIN Presswire, summarising her appearance on HubSpot's Marketing Against the Grain podcast) appears to show the maths behind it: she said one reel with roughly 200,000 views added about $10,000 in monthly recurring revenue, and twelve times $10,000 is $120,000[^martech-edge:claim]. In the same report she contrasted it with another reel that passed 4 million views but mainly brought audience growth rather than sales[^martech-edge].
 
 That makes the arithmetic clearer, and it remains her own attribution of her own sales. It is also the headline of a tutorial that teaches you to use her product.
 

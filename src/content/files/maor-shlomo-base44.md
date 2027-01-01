@@ -116,7 +116,7 @@ On 7 October 2023, Maor Shlomo was called up for reserve duty in the Israeli mil
 
 Shlomo's own account of Base44 starts after his service. On a two-month trip to Thailand and the Philippines with his partner, Yuval, a tattoo artist, he tried to build her a website and a system for managing clients in WordPress. "I was the CEO of a tech company, and yet it was so difficult," he told Calcalist. "That didn't make sense to me."[^calcalist-interview] (Remarkable Magazine tells a different story, of a nonprofit his reserve unit helped that was quoted a fortune for simple tools[^remarkable]. We couldn't find that in anything Shlomo has said.)
 
-He kept thinking about that. Base44 came out of stealth in early 2025. Once things started clicking, he says, it took three weeks to go from nothing to a rate of a million dollars a year[^x-apr-2025]. About four months after launch, Wix bought it.
+He kept thinking about that. Base44 came out of stealth in early 2025. Once things started clicking, he says, it took three weeks to go from nothing to a rate of a million dollars a year[^x-apr-2025:claim]. About four months after launch, Wix bought it.
 
 The headlines said: solo founder, six months, $80 million[^calcalist-jun-2025]. Each of those three claims is partly true, and the gaps are the most interesting part of this file. (All figures are in US dollars.)
 
@@ -151,11 +151,11 @@ The first users, by the account he gave on Lenny Rachitsky's podcast, were three
 
 Before things took off, by his own account, he "failed miserably at marketing". What worked was what several founders in this series have done: he posted what he was building, day by day, on LinkedIn and X, including the awkward parts. He published what the AI models were costing him and what he was earning. In a category full of companies losing money on every customer, here was a founder showing his working and a profit.
 
-It spread quickly. In his own words, it took three weeks to go from $0 to $1 million in annualised revenue once growth started, and seven weeks to pass 140,000 users[^x-apr-2025]. Remarkable Magazine adds that it reached $1.5 million within four weeks[^remarkable].
+It spread quickly. In his own words, it took three weeks to go from $0 to $1 million in annualised revenue once growth started, and seven weeks to pass 140,000 users[^x-apr-2025:claim]. Remarkable Magazine adds that it reached $1.5 million within four weeks[^remarkable].
 
-Counting the users is harder. Calcalist reported more than 100,000 at the time of the sale[^calcalist-jun-2025]; Shlomo later told the same paper 350,000[^calcalist-interview]. Remarkable Magazine says 250,000[^remarkable], and the podcast's notes say 400,000[^lennys-podcast]. They were counted on different dates and probably in different ways, and we can't tell you which is right. All of them are a lot for a product a few months old.
+Counting the users is harder. Calcalist reported more than 100,000 at the time of the sale[^calcalist-jun-2025]; Shlomo later told the same paper 350,000[^calcalist-interview:claim]. Remarkable Magazine says 250,000[^remarkable], and the podcast's notes say 400,000[^lennys-podcast]. They were counted on different dates and probably in different ways, and we can't tell you which is right. All of them are a lot for a product a few months old.
 
-Two weeks before the deal, Shlomo posted his profit for May 2025, by his own figures: about $189,000[^x-jun-2025]. He had forecast $100,000[^calcalist-jun-2025].
+Two weeks before the deal, Shlomo posted his profit for May 2025, by his own figures: about $189,000[^x-jun-2025:claim]. He had forecast $100,000[^calcalist-jun-2025].
 
 ## What "solo" meant
 
@@ -179,7 +179,7 @@ Now the detail. Wix's annual report sets out the split: $18.1 million in cash at
 
 | Piece | What's reported | Source |
 |---|---|---|
-| Headline price | About $80 million of "initial consideration", plus further payments to 2029 that depend on performance[^wix-announcement] | Wix's announcement, June 2025 |
+| Headline price | About $80 million of "initial consideration", plus further payments to 2029 that depend on performance[^wix-announcement:claim] | Wix's announcement, June 2025 |
 | Cash paid at the start | $18.1 million, of which $1 million was held in escrow for a year[^wix-20f] | Wix 20-F, Note 3 |
 | Earn-out, valued on day one | $74.1 million, bringing the total to $92.2 million. The payments depend on revenue measures for 2025 to 2028[^wix-20f] | Wix 20-F, Note 3 |
 | Retention pay | About $25 million of retention bonuses in 2025, which Wix's announcement counted as part of the $80 million[^wix-announcement]. Wix's annual report later put retention bonuses and similar payments, conditional on staying, at about $43 million, booked separately from the purchase price[^wix-20f] | Wix's announcement; Wix 20-F, Note 3 |
@@ -197,13 +197,13 @@ Wix hasn't published the thresholds that trigger each payment. Calcalist reports
 
 ## What happened next
 
-- **November 2025.** Wix said Base44 had 2 million users[^calcalist-nov-2025], seven times as many as when the deal closed, with more than 1,000 new paying subscribers a day. Its share of its market had gone from low single digits to more than 10 percent[^calcalist-nov-2025].
-- **March 2026.** Wix reported that Base44 had passed $100 million in annualised recurring revenue[^calcalist-mar-2026].
+- **November 2025.** Wix said Base44 had 2 million users[^calcalist-nov-2025:claim], seven times as many as when the deal closed, with more than 1,000 new paying subscribers a day. Its share of its market had gone from low single digits to more than 10 percent[^calcalist-nov-2025].
+- **March 2026.** Wix reported that Base44 had passed $100 million in annualised recurring revenue[^calcalist-mar-2026:claim].
 - **May 2026.** Wix said about $150 million as of May[^calcalist-payday].
 - **June 2026.** Base44 launched Base 1, its own AI model, built on an open-source model and tuned for building apps[^calcalist-base-1].
-- **August 2026.** About $200 million, Shlomo said[^calcalist-200m].
+- **August 2026.** About $200 million, Shlomo said[^calcalist-200m:claim].
 - **September 2026.** It launched Base Code, a tool for teams working on existing code[^x-base-code], pitched by Calcalist as a rival to Claude Code and Cursor[^calcalist-base-code].
-- **November 2026.** Wix said Base44 was nearing $250 million in annual recurring revenue[^calcalist-250m]. Calcalist put its staff at about 300, against six at the sale[^calcalist-280m].
+- **November 2026.** Wix said Base44 was nearing $250 million in annual recurring revenue[^calcalist-250m:claim]. Calcalist put its staff at about 300, against six at the sale[^calcalist-280m].
 
 Less than two years earlier this was a side project with three friends using it.
 
