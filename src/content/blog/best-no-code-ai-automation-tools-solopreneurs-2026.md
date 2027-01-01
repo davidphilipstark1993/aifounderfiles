@@ -1,6 +1,6 @@
 ---
-title: "Best No-Code AI Automation Tools for Solopreneurs (Verified December 2026 Pricing)"
-seoTitle: "Best No-Code AI Automation Tools for Solopreneurs 2026"
+title: "n8n, Make or Bolt.new? No-Code AI Automation Tools Compared (December 2026 Pricing)"
+seoTitle: "Best No-Code AI Automation Tools 2026: n8n, Make, Bolt"
 seoDescription: "n8n vs Make vs Bolt.new for solo founders: verified Dec 2026 pricing, executions vs credits vs tokens, monthly workload math, and honest pros and cons."
 description: "Choosing a no-code AI automation tool as a solo founder comes down to how you are billed: per workflow execution, per credit, or per token. Here is what n8n, Make, and Bolt.new actually cost in December 2026, verified against each vendor's live pricing page, with worked monthly examples."
 publishDate: 2026-12-24
@@ -48,6 +48,8 @@ sources:
     accessed: 2026-12-24
     type: primary
 ---
+
+**This guide is about automation tools only.** It helps you choose between n8n, Make and Bolt.new. If you also need a website and a newsletter, read [what the whole solo founder stack costs](/blog/solo-ai-founder-stack-pricing-2026/).
 
 If you run a business on your own, automation is usually the layer that buys back your evenings: routing leads, summarising enquiries, moving data between forms, spreadsheets, and your inbox. The hard part is not finding a tool. It is working out what you will actually pay once your workflows run every day.
 

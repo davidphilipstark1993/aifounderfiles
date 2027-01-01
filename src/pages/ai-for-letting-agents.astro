@@ -5,6 +5,8 @@ import FoundingOffer from '../components/FoundingOffer.astro';
 import { auditUrl } from '../lib/founding-client';
 import { servicePageLd } from '../lib/schema';
 import { SERVICES, SERVICE_TIERS } from '../lib/services';
+import { blogUrl, postsFor } from '../lib/blog';
+const posts = await postsFor('letting-agents'); // live posts only
 const path = '/ai-for-letting-agents/';
 const description = 'AI for letting agents: have tenant enquiries, repair reports or viewing bookings handled by a workflow we build and run. Free setup, then £300 a month.';
 const monthly = SERVICE_TIERS.find((t) => t.slug === 'ai-operations-retainer')!.price;
@@ -40,6 +42,17 @@ const faq = [
     <li>Within 48 hours we email you the three jobs we’d automate first in your office.</li>
     <li>You keep that list whether or not you work with us. There’s no call to sit through.</li>
   </ol>
+
+  {posts.length > 0 && (
+    <>
+      <h2>Useful for your team</h2>
+      <p>Free to read and use. Written by David Stark, who carries out damp surveys and repairs for letting agents.</p>
+      <ul>
+        {posts.map((p) => <li><a href={blogUrl(p)}>{p.data.title}</a></li>)}
+      </ul>
+      <p><a href="/blog/#letting-agents">All posts for letting agents</a></p>
+    </>
+  )}
 
   <h2>Questions from agents</h2>
   {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
