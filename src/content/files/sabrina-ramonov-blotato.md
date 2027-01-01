@@ -23,51 +23,74 @@ company:
 pillar: "how-they-built-it"
 tags: ["sabrina-ramonov", "blotato", "content-automation", "claude", "ai-agents", "solo-founder"]
 sources:
-  - title: "About Sabrina Ramonov, founder of Blotato, Blotato"
+  - id: blotato-about
+    title: "About Sabrina Ramonov, founder of Blotato, Blotato"
     url: "https://www.blotato.com/about"
     type: "company"
-  - title: "Blotato (product site, pricing and self-reported claims)"
+  - id: blotato-home
+    title: "Blotato (product site, pricing and self-reported claims)"
     url: "https://www.blotato.com"
     type: "company"
-  - title: "Sabrina Ramonov shares how she runs her solo marketing team with Claude AI and Blotato, MarTech Series (28 May 2026)"
+  - id: martech-series
+    title: "Sabrina Ramonov shares how she runs her solo marketing team with Claude AI and Blotato, MarTech Series (28 May 2026)"
     url: "https://martechseries.com/predictive-ai/ai-platforms-machine-learning/sabrina-ramonov-shares-how-she-runs-her-solo-marketing-team-with-claude-ai-and-blotato/"
     type: "news"
-  - title: "Blotato founder highlights social funnel behind 4M-view reel, MarTech Edge (September 2026)"
+  - id: martech-edge
+    title: "Blotato founder highlights social funnel behind 4M-view reel, MarTech Edge (September 2026)"
     url: "https://martechedge.com/news/blotato-founder-highlights-social-funnel-behind-4m-view-reel"
     type: "news"
-  - title: "This exit-backed founder hates making content. Her videos built a multimillion-dollar AI business, Inc. (October 2026)"
+  - id: inc
+    title: "This exit-backed founder hates making content. Her videos built a multimillion-dollar AI business, Inc. (October 2026)"
     url: "https://www.inc.com/bryan-elliott/exit-backed-founder-multimillion-dollar-ai-business/91416877"
     type: "news"
-  - title: "Sabrina Ramonov hates making content. Her content built a multimillion-dollar business, Behind the Brand with Bryan Elliott (8 October 2026), episode page with transcript, Buzzsprout"
+  - id: behind-the-brand
+    title: "Sabrina Ramonov hates making content. Her content built a multimillion-dollar business, Behind the Brand with Bryan Elliott (8 October 2026), episode page with transcript, Buzzsprout"
     url: "https://www.buzzsprout.com/2007996/episodes/19932385-sabrina-ramonov-hates-making-content-her-content-built-a-multimillion-dollar-business"
     type: "primary"
-  - title: "Sabrina Ramonov hates making content. Her content built a multimillion-dollar business, Behind the Brand with Bryan Elliott, iHeart"
+  - id: behind-the-brand-iheart
+    title: "Sabrina Ramonov hates making content. Her content built a multimillion-dollar business, Behind the Brand with Bryan Elliott, iHeart"
     url: "https://www.iheart.com/podcast/269-behind-the-brand-with-brya-99016487/episode/sabrina-ramonov-hates-making-content-her-content-built-a-multimillion-dollar-business-347237718"
     type: "primary"
-  - title: "This one thing made me $120,000 ARR: automate DMs with Claude and ChatGPT, sabrina.dev"
+  - id: dm-tutorial
+    title: "This one thing made me $120,000 ARR: automate DMs with Claude and ChatGPT, sabrina.dev"
     url: "https://www.sabrina.dev/p/facebook-instagram-dm-automation-with-claude-chatgpt-blotato"
     type: "company"
-  - title: "Sabrina Ramonov on X: why she downplays AI on the Blotato site (25 February 2025)"
+    accessed: 2027-01-01
+  - id: x-feb-2025
+    title: "Sabrina Ramonov on X: why she downplays AI on the Blotato site (25 February 2025)"
     url: "https://x.com/Sabrina_Ramonov/status/1894215712153243886"
     type: "primary"
-  - title: "Pega acquires Qurious.io, AI-powered speech analytics, Pegasystems press release (11 January 2021)"
+  - id: pega
+    title: "Pega acquires Qurious.io, AI-powered speech analytics, Pegasystems press release (11 January 2021)"
     url: "https://www.pega.com/about/news/press-releases/pega-acquires-quriousio-ai-powered-speech-analytics"
     type: "primary"
-  - title: "Sabrina Atienza, 27, George Ramonov, 28, Cofounders, Qurious, 30 Under 30 2018: Enterprise Technology, Forbes (14 November 2017)"
+  - id: forbes-list
+    title: "Sabrina Atienza, 27, George Ramonov, 28, Cofounders, Qurious, 30 Under 30 2018: Enterprise Technology, Forbes (14 November 2017)"
     url: "https://www.forbes.com/pictures/5a01ff7b4bbe6f37dda1e90e/sabrina-atienza-27-george/"
     type: "news"
-  - title: "Qurious profile, Forbes"
+  - id: forbes-profile
+    title: "Qurious profile, Forbes"
     url: "https://www.forbes.com/profile/qurious/"
     type: "news"
-  - title: "How I built a $1M solo AI business... then rebuilt it, sabrina.dev (August 2026)"
+  - id: solo-business-post
+    title: "How I built a $1M solo AI business... then rebuilt it, sabrina.dev (August 2026)"
     url: "https://www.sabrina.dev/p/how-i-built-a-1m-solo-ai-business"
     type: "primary"
-  - title: "Sabrina Ramonov milestone: 3 million followers, sabrina.dev"
+    accessed: 2027-01-01
+  - id: three-million-post
+    title: "Sabrina Ramonov milestone: 3 million followers, sabrina.dev"
     url: "https://www.sabrina.dev/p/sabrina-ramonov-milestone-3-million-followers"
     type: "primary"
-  - title: "Blotato review 2026: pricing and the credit catch, AI Funnel Insider (updated 3 December 2026)"
+    accessed: 2027-01-01
+  - id: ai-funnel-insider
+    title: "Blotato review 2026: pricing and the credit catch, AI Funnel Insider (updated 3 December 2026)"
     url: "https://aifunnelinsider.com/blotato-review/"
     type: "news"
+  - id: playbook-2025
+    title: "1.2M+ website visitors with founder-led brand, sabrina.dev (27 September 2025)"
+    url: "https://www.sabrina.dev/p/1-million-website-visitors-founder-brand"
+    type: "primary"
+    accessed: 2027-01-01
 draft: false
 status: scheduled
 lastVerified: 2026-12-24
@@ -83,38 +106,38 @@ If you post anything online for your business, you know the routine. You write s
 
 Sabrina Ramonov did that for a while and decided she hated it. She's an engineer, so she built a machine to do it for her.
 
-She now says on her About page that she publishes more than 250 pieces of content a week across major social platforms. She told the Behind the Brand podcast in October 2026 that the machine she built has become a software business earning millions of dollars a year, and that she got it there on her own before making her first hire a couple of months earlier. And she says she makes original content just one day a week.
+She now says on her About page that she publishes more than 250 pieces of content a week across major social platforms[^blotato-about]. She told the Behind the Brand podcast in October 2026 that the machine she built has become a software business earning millions of dollars a year, and that she got it there on her own before making her first hire a couple of months earlier[^behind-the-brand-iheart]. And she says she makes original content just one day a week[^blotato-about].
 
 Those are big claims, and some of them can't be checked. So this file does two jobs. It shows you the workflow, which is useful whoever you are. And it sorts the claims into three groups: public record, her own account, and marketing. (All figures are in US dollars.)
 
 ## The short version
 
 - **Who:** Sabrina Ramonov, an engineer and founder who sold her first company in 2021 and now teaches people how to use AI.
-- **What:** Blotato, a tool that takes one piece of content, reshapes it for social platforms and publishes across 13 of them via a web app, REST API or MCP server for AI assistants such as Claude and ChatGPT.
+- **What:** Blotato, a tool that takes one piece of content, reshapes it for social platforms and publishes across 13 of them via a web app, REST API or MCP server for AI assistants such as Claude and ChatGPT[^blotato-about].
 - **Why it matters:** it's a clear example of a founder building a tool for her own problem, using her own audience to sell it, and letting AI do the repetitive middle of the job while she does the two ends.
-- **The number to remember:** 250. That's how many pieces of content she says she publishes a week, starting from one day of original recording.
+- **The number to remember:** 250. That's how many pieces of content she says she publishes a week, starting from one day of original recording[^blotato-about].
 
 ## The founder
 
-According to her own About page, Sabrina was born in Quezon City in the Philippines. She studied computer science and physics at the University of California, Berkeley, and says she left with about $250,000 in student loans.
+According to her own About page, Sabrina was born in Quezon City in the Philippines. She studied computer science and physics at the University of California, Berkeley, and says she left with about $250,000 in student loans[^blotato-about].
 
-At 23, by her account, she started a company called Qurious. (Pega's announcement dates the company to 2016, in San Francisco.) The first idea was to use natural-language-processing software in healthcare. It didn't find customers. With her co-founder, George Ramonov, she later pivoted it and built software that listened to sales and customer-support calls in real time and prompted the person on the phone with what to say next.
+At 23, by her account, she started a company called Qurious[^three-million-post]. (Pega's announcement dates the company to 2016, in San Francisco[^pega].) The first idea was to use natural-language-processing software in healthcare. It didn't find customers. With her co-founder, George Ramonov, she later pivoted it and built software that listened to sales and customer-support calls in real time and prompted the person on the phone with what to say next.
 
-That version worked well enough to be bought. On 11 January 2021 the American software company Pegasystems announced it had acquired Qurious.io. That part is public record. Pega didn't disclose the price. Sabrina says, on her own site, that it was more than $10 million. Pega said the technology would go into its software portfolio with an initial focus on Pega Customer Service, and her About page says it powers Voice AI capabilities there.
+That version worked well enough to be bought. On 11 January 2021 the American software company Pegasystems announced it had acquired Qurious.io[^pega]. That part is public record. Pega didn't disclose the price[^pega]. Sabrina says, on her own site, that it was more than $10 million[^three-million-post]. Pega said the technology would go into its software portfolio with an initial focus on Pega Customer Service[^pega], and her About page says it powers Voice AI capabilities there.
 
-In November 2017 Forbes named her and her co-founder, George Ramonov, Qurious's chief technology officer, to its 30 Under 30 list for enterprise technology (the 2018 list). Pega's press release names her as Sabrina Atienza, her earlier name.
+In November 2017 Forbes named her and her co-founder, George Ramonov, Qurious's chief technology officer, to its 30 Under 30 list for enterprise technology (the 2018 list)[^forbes-list][^forbes-profile]. Pega's press release names her as Sabrina Atienza, her earlier name[^pega].
 
-After the sale, by her account, she stayed at Pega long enough to launch the technology as a product, then spent time angel investing and recovering from burnout. Later, by her own account, she started making videos to teach people about AI, first aiming to teach one million people for free and later raising that goal to ten million on her About page.
+After the sale, by her account, she stayed at Pega long enough to launch the technology as a product, then spent time angel investing and recovering from burnout. Later, by her own account, she started making videos to teach people about AI, first aiming to teach one million people for free and later raising that goal to ten million on her About page[^blotato-about].
 
 ## Why she built it
 
 Teaching millions of people means posting a great deal. She found herself in the routine from the top of this file, overwhelmed by rewriting captions, resizing videos, designing slides and juggling tools that didn't talk to one another.
 
-So she built a tool for herself and later turned it into a product. On the Behind the Brand podcast in October 2026 she put it plainly: "I built it for myself because I'm really lazy with content creation."
+So she built a tool for herself and later turned it into a product. On the Behind the Brand podcast in October 2026 she put it plainly: "I built it for myself because I'm really lazy with content creation."[^behind-the-brand-iheart]
 
-A post of hers on X from 25 February 2025 explains how she decided to sell it. She downplays the AI on Blotato's own website, she wrote, because "I want to attract ppl with the problem, not the curiosity". People who are curious about AI tend to try a tool and leave. People with a problem are more likely to stay and pay for it.
+A post of hers on X from 25 February 2025 explains how she decided to sell it. She downplays the AI on Blotato's own website, she wrote, because "I want to attract ppl with the problem, not the curiosity"[^x-feb-2025]. People who are curious about AI tend to try a tool and leave. People with a problem are more likely to stay and pay for it.
 
-She writes on sabrina.dev that she filmed herself building the first version in a seven-part YouTube series using Cursor AI in August 2024, tested it with about 50 early users, and officially launched Blotato on 20 October 2024.
+She writes on sabrina.dev that she filmed herself building the first version in a seven-part YouTube series using Cursor AI in August 2024, tested it with about 50 early users, and officially launched Blotato on 20 October 2024[^solo-business-post].
 
 ## What Blotato does
 
@@ -122,17 +145,17 @@ Going by its own pages (checked December 2026), Blotato does three things.
 
 **It reshapes.** Give it one source, such as a video, an article, a PDF or a voice note, and it produces versions suited to each platform, along with images, carousels, slideshows and short videos from design templates.
 
-**It posts.** Its About page lists publishing and scheduling across 13 platforms — Instagram, TikTok, LinkedIn, Facebook, X, Threads, Bluesky, Pinterest, YouTube, Slack, Discord, Google Business Profile and Telegram — and post analytics on eight of them.
+**It posts.** Its About page lists publishing and scheduling across 13 platforms — Instagram, TikTok, LinkedIn, Facebook, X, Threads, Bluesky, Pinterest, YouTube, Slack, Discord, Google Business Profile and Telegram — and post analytics on eight of them[^blotato-about].
 
 **It handles replies.** On Instagram and Facebook it can manage comments and run reply-only DM automation: comment a keyword under a video, and you're sent a link by private message.
 
-Its newer pitch is agent infrastructure. Blotato runs a hosted API and MCP server (`mcp.blotato.com/mcp`) so an AI assistant such as Claude, Claude Code or ChatGPT can create posts, pull analytics and run automations from a chat window.
+Its newer pitch is agent infrastructure. Blotato runs a hosted API and MCP server (`mcp.blotato.com/mcp`) so an AI assistant such as Claude, Claude Code or ChatGPT can create posts, pull analytics and run automations from a chat window[^blotato-home].
 
-Pricing starts at $29 a month for five social accounts, with no free plan (a seven-day card-required trial excludes API and MCP access) and no per-post fee. Blotato's own About page also notes two current limits: it is a single-user tool with no separate team logins yet, and it is hosted only, not self-hosted. An independent evidence-based review by AI Funnel Insider (updated December 2026, based on public and vendor documentation rather than hands-on testing) warns of a "credit catch": the $29 plan's 1,250 Solo credits "run out fast on video". Read the plan details before you depend on any one feature.
+Pricing starts at $29 a month for five social accounts, with no free plan (a seven-day card-required trial excludes API and MCP access) and no per-post fee[^blotato-home]. Blotato's own About page also notes two current limits: it is a single-user tool with no separate team logins yet, and it is hosted only, not self-hosted[^blotato-about]. An independent evidence-based review by AI Funnel Insider (updated December 2026, based on public and vendor documentation rather than hands-on testing) warns of a "credit catch": the $29 plan's 1,250 Solo credits "run out fast on video"[^ai-funnel-insider]. Read the plan details before you depend on any one feature.
 
 ## Her AI content workflow
 
-Across her About page, tutorials and 2026 trade coverage (including MarTech Series in May 2026), she describes running her posting solo with Claude and Blotato. We've restated it as six steps that you could follow with almost any tools.
+Across her About page, tutorials and 2026 trade coverage (including MarTech Series in May 2026)[^martech-series], she describes running her posting solo with Claude and Blotato. We've restated it as six steps that you could follow with almost any tools.
 
 1. **Teach the AI your voice before anything else.** She starts by teaching Claude how she writes, before asking it for a single post.
 2. **Start from one source.** One idea, one recording or one rough draft, including raw screenshots and photos.
@@ -145,16 +168,16 @@ Two habits matter more than the tools.
 
 The first is voice. Unprompted AI drafts tend to sound generic and interchangeable, which is why step one comes before any drafting. If you ask a model to write before you've shown it how you sound, you get the average of the internet.
 
-The second is keeping a human in the loop. Blotato's own website explicitly warns off people who want to spam low-effort AI content without adding their own perspective, and Sabrina emphasises reviewing output rather than letting an unmonitored pipeline publish on its own.
+The second is keeping a human in the loop. Blotato's own website explicitly warns off people who want to spam low-effort AI content without adding their own perspective[^blotato-home], and Sabrina emphasises reviewing output rather than letting an unmonitored pipeline publish on its own.
 
 ## Where the human is
 
-Her About page describes the one day: on a Saturday she films a YouTube tutorial, shoots 20 short-form videos and writes her newsletter. Blotato then repurposes, schedules and publishes everything across her channels. Put her workflow in a table and you can see the principle.
+Her About page describes the one day: on a Saturday she films a YouTube tutorial, shoots 20 short-form videos and writes her newsletter[^blotato-about]. Blotato then repurposes, schedules and publishes everything across her channels. Put her workflow in a table and you can see the principle.
 
 | Stage | Who does it |
 |---|---|
 | Deciding what to say | Her |
-| Recording or writing the original | Her, one Saturday a week by her account |
+| Recording or writing the original | Her, one Saturday a week by her account[^blotato-about] |
 | Rewriting for each platform | AI, in her voice |
 | Making slides, carousels and clips | AI |
 | Scheduling and posting | AI |
@@ -167,27 +190,27 @@ She does the beginning and the end. The AI does the repetitive middle. She hasn'
 
 | Claim | Where it comes from | How to treat it |
 |---|---|---|
-| Sold Qurious.io to Pegasystems in January 2021 | Pega's press release (11 January 2021) | Confirmed (public record). Price not disclosed by Pega; she says more than $10 million |
-| Forbes 30 Under 30, 2018 | Forbes's own list; Pega's press release | Confirmed (public record) |
-| 250+ pieces of content a week | Her About page and interviews | Company-reported |
-| Followers and reach | Her About page claims 4M+ followers and 33M+ monthly organic views (earlier 2026 posts cited 3M+ followers) | Company-reported; we could not independently audit it |
-| A new Facebook page reached 46 million views in three months | Her, via MarTech Series (May 2026) | Company-reported |
-| "$1M" (August 2026), then "millions in ARR" from Blotato alone (October 2026) | The title of a post in her sabrina.dev newsletter; Behind the Brand podcast | Company-reported; unaudited. The August post doesn't say what the $1M measures |
-| $0 outside funding and ad budget | Her About page | Company-reported. The ad budget part conflicts with her own September 2025 post; see below |
-| No staff until 2026; first hire "a couple months" before October 2026 | Behind the Brand podcast transcript (October 2026) | Company-reported |
-| 10,000+ business owners on the platform; 667,000+ posts published last month | Blotato's home page | Company-reported (marketing) |
+| Sold Qurious.io to Pegasystems in January 2021[^pega] | Pega's press release (11 January 2021) | Confirmed (public record). Price not disclosed by Pega; she says more than $10 million[^three-million-post] |
+| Forbes 30 Under 30, 2018 | Forbes's own list[^forbes-list]; Pega's press release[^pega] | Confirmed (public record) |
+| 250+ pieces of content a week | Her About page[^blotato-about] and interviews | Company-reported |
+| Followers and reach | Her About page claims 4M+ followers and 33M+ monthly organic views[^blotato-about] (earlier 2026 posts cited 3M+ followers)[^three-million-post] | Company-reported; we could not independently audit it |
+| A new Facebook page reached 46 million views in three months | Her, via MarTech Series (May 2026)[^martech-series] | Company-reported |
+| "$1M" (August 2026), then "millions in ARR" from Blotato alone (October 2026) | The title of a post in her sabrina.dev newsletter[^solo-business-post]; Behind the Brand podcast[^behind-the-brand-iheart] | Company-reported; unaudited. The August post doesn't say what the $1M measures |
+| $0 outside funding and ad budget | Her About page[^blotato-about] | Company-reported. The ad budget part conflicts with her own September 2025 post; see below |
+| No staff until 2026; first hire "a couple months" before October 2026[^inc] | Behind the Brand podcast transcript (October 2026)[^behind-the-brand-iheart] | Company-reported |
+| 10,000+ business owners on the platform; 667,000+ posts published last month | Blotato's home page[^blotato-home] | Company-reported (marketing) |
 
-One claim needs unpacking, because you'll see it quoted. A tutorial of hers on sabrina.dev is headlined "This ONE thing made me $120,000 ARR". A September 2026 report in MarTech Edge (via EIN Presswire, summarising her appearance on HubSpot's Marketing Against the Grain podcast) appears to show the maths behind it: she said one reel with roughly 200,000 views added about $10,000 in monthly recurring revenue, and twelve times $10,000 is $120,000. In the same report she contrasted it with another reel that passed 4 million views but mainly brought audience growth rather than sales.
+One claim needs unpacking, because you'll see it quoted. A tutorial of hers on sabrina.dev is headlined "This ONE thing made me $120,000 ARR"[^dm-tutorial]. A September 2026 report in MarTech Edge (via EIN Presswire, summarising her appearance on HubSpot's Marketing Against the Grain podcast) appears to show the maths behind it: she said one reel with roughly 200,000 views added about $10,000 in monthly recurring revenue, and twelve times $10,000 is $120,000[^martech-edge]. In the same report she contrasted it with another reel that passed 4 million views but mainly brought audience growth rather than sales[^martech-edge].
 
 That makes the arithmetic clearer, and it remains her own attribution of her own sales. It is also the headline of a tutorial that teaches you to use her product.
 
-The "$0 ad budget" claim needs care too. In a sabrina.dev post of 27 September 2025 she listed five paid marketing efforts for that year: $25,000 on newsletter promotions, $40,000 on paid influencers, $8,000 on a community making clips, $32,000 on a TikTok agency and a $5,000 contest. That comes to $110,000 by our sum. She called the results "VERY NEGATIVE ROI". So her following may have grown without adverts, but by her own account Blotato has paid for marketing. We found no explanation of the gap.
+The "$0 ad budget" claim needs care too. In a sabrina.dev post of 27 September 2025 she listed five paid marketing efforts for that year: $25,000 on newsletter promotions, $40,000 on paid influencers, $8,000 on a community making clips, $32,000 on a TikTok agency and a $5,000 contest. That comes to $110,000 by our sum[^playbook-2025]. She called the results "VERY NEGATIVE ROI"[^playbook-2025]. So her following may have grown without adverts, but by her own account Blotato has paid for marketing. We found no explanation of the gap.
 
 ## An honest look at the money
 
-Her own figures are headlines, not accounts. In August 2026 she titled a sabrina.dev post "How I Built a $1M Solo AI Business... Then Rebuilt It". The post itself never says whether that means yearly revenue, total sales or something else. On the Behind the Brand podcast in October 2026 she said she had "scaled to millions in ARR without anybody" from Blotato alone, with no courses or info products. In the August post she also wrote honestly that growth was steady and linear rather than explosive, and that it still felt like a lot of "pushing" to keep revenue rising. Nothing has been audited.
+Her own figures are headlines, not accounts. In August 2026 she titled a sabrina.dev post "How I Built a $1M Solo AI Business... Then Rebuilt It"[^solo-business-post]. The post itself never says whether that means yearly revenue, total sales or something else. On the Behind the Brand podcast in October 2026 she said she had "scaled to millions in ARR without anybody" from Blotato alone, with no courses or info products[^behind-the-brand-iheart]. In the August post she also wrote honestly that growth was steady and linear rather than explosive, and that it still felt like a lot of "pushing" to keep revenue rising[^solo-business-post]. Nothing has been audited.
 
-That doesn't mean the business isn't real. The product plainly exists, has an active API and MCP server, and draws independent reviews. But "$1M" in August and "millions" in October leaves a wide range, and until she publishes verifiable figures, treat them as company-reported.
+That doesn't mean the business isn't real. The product plainly exists, has an active API and MCP server, and draws independent reviews. But "$1M" in August[^solo-business-post] and "millions" in October[^behind-the-brand-iheart] leaves a wide range, and until she publishes verifiable figures, treat them as company-reported.
 
 ## The loop
 
@@ -213,13 +236,13 @@ There's a catch you should keep in mind as a reader. Almost everything written a
 
 Our view on the main risks:
 
-**Sameness.** If everyone uses AI to turn one idea into ten posts, feeds fill up with competent, similar content. At 250 pieces a week, keeping quality high takes real discipline.
+**Sameness.** If everyone uses AI to turn one idea into ten posts, feeds fill up with competent, similar content. At 250 pieces a week[^blotato-about], keeping quality high takes real discipline.
 
-**The platforms.** Blotato works by using the publishing and messaging interfaces that Instagram, TikTok and the other 11 platforms allow outsiders to use. Those companies change their rules on automation and AI content whenever they like.
+**The platforms.** Blotato works by using the publishing and messaging interfaces that Instagram, TikTok and the other 11 platforms allow outsiders to use[^blotato-about]. Those companies change their rules on automation and AI content whenever they like.
 
 **The assistants.** Her newer pitch depends on Claude, ChatGPT and others continuing to welcome third-party MCP tools rather than building similar publishing features themselves.
 
-**One person, then some help.** By her account she ran the product, the support and the content alone until 2026. On the Behind the Brand podcast in October 2026 she said she had hired her first person a couple of months earlier to free herself from "the normal operational chaos" of the business, and that she had been hiring video editors for YouTube. A lot of key-person risk still sits with her.
+**One person, then some help.** By her account she ran the product, the support and the content alone until 2026. On the Behind the Brand podcast in October 2026 she said she had hired her first person a couple of months earlier to free herself from "the normal operational chaos" of the business[^behind-the-brand], and that she had been hiring video editors for YouTube[^behind-the-brand-iheart]. A lot of key-person risk still sits with her.
 
 **Her audience.** The business is fed by her personal following. It took years to build and could shrink faster than that.
 
@@ -230,7 +253,7 @@ Our view on the main risks:
 1. **A verifiable revenue figure,** or anyone outside the company confirming one.
 2. **Platform rules.** Whether Meta, TikTok and others tighten up on automated posting and AI-made content.
 3. **The AI assistants.** Whether they keep supporting third-party MCP tools or start competing with them.
-4. **The first hires.** She said on Behind the Brand that hiring was meant to free her to take bigger bets; watch what a small team lets Blotato ship next, including multi-seat accounts.
+4. **The first hires.** She said on Behind the Brand that hiring was meant to free her to take bigger bets[^behind-the-brand]; watch what a small team lets Blotato ship next, including multi-seat accounts.
 
 She built a machine to do the part of the work she hated, and she kept the two parts that need a person: deciding what to say and checking it before it goes out. That division of labour is worth copying. As for the revenue, it may well be what she says, but nobody outside the company can confirm it yet.
 
