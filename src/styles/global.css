@@ -367,6 +367,39 @@ a {
 .prose strong {
   font-weight: 650;
 }
+/* A message to copy and paste: wraps on phones, in the site's colours instead of the code highlighter's. */
+.prose pre {
+  padding: 1rem 1.1rem;
+  background-color: var(--manila) !important;
+  color: var(--ink) !important;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+/* Wide tables scroll sideways inside the page on phones instead of stretching it. */
+.prose table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.prose th,
+.prose td {
+  min-width: 8.5rem;
+  padding: 0.6rem 0.9rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
 .prose blockquote {
   border-left: 4px solid var(--ink);
   padding-left: 1.25rem;

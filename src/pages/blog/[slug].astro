@@ -9,7 +9,7 @@ import NewsletterBand from '../../components/NewsletterBand.astro';
 import ServicesCta from '../../components/ServicesCta.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { formatDate, isoDate, notAfterNow, readingTime } from '../../lib/files';
-import { blogUrl, getPublishedPosts, resolveRelatedFiles, type BlogEntry } from '../../lib/blog';
+import { AUDIENCE_PANELS, blogUrl, getPublishedPosts, postsFor, resolveRelatedFiles, type BlogEntry } from '../../lib/blog';
 import { SITE } from '../../lib/site';
 import Sources from '../../components/Sources.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
@@ -31,7 +31,9 @@ const affiliateDisclosure = needsAffiliateDisclosure(entry.body);
 
 const minutes = readingTime(entry.body);
 const related = await resolveRelatedFiles(data.relatedFiles);
-const morePosts = (await getPublishedPosts()).filter((p) => p.id !== entry.id).slice(0, 3);
+// A trade's posts link to each other; the rest show the three newest.
+const panel = data.audience && AUDIENCE_PANELS[data.audience];
+const morePosts = (await (data.audience ? postsFor(data.audience) : getPublishedPosts())).filter((p) => p.id !== entry.id).slice(0, data.audience ? undefined : 3);
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const seoTitle = data.seoTitle ?? data.title;
 const metaDescription = data.seoDescription ?? data.description;
@@ -91,10 +93,10 @@ const jsonLd = blogPostLd({ entry, canonical, path: Astro.url.pathname, ogImage 
         </div>
 
         {data.sources.length > 0 && (
-          <Sources sources={data.sources} body={entry.body} />
+          <Sources sources={data.sources} body={entry.body} showChecked={!!data.audience} />
         )}
 
-        <AuthorBox />
+        <AuthorBox note={data.authorNote} />
 
         <p class="hubs label label--muted">
           Browse <a href="/blog/">all posts</a> · <a href="/archive/">the archive</a>
@@ -103,11 +105,12 @@ const jsonLd = blogPostLd({ entry, canonical, path: Astro.url.pathname, ogImage 
     </div>
   </article>
 
-  <AdSlot placement="sitewide" tone="rule" />
+  {/* A trade's posts end with one button only: no advert and no newsletter form. */}
+  {!panel && <AdSlot placement="sitewide" tone="rule" />}
 
-  <ServicesCta related={null} />
+  <ServicesCta related={null} panel={panel} />
 
-  <NewsletterBand id="blog-subscribe" source={`blog:${entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
+  {!panel && <NewsletterBand id="blog-subscribe" source={`blog:${entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />}
 
   {related.length > 0 && (
     <section class="section" aria-labelledby="related-title">
@@ -123,7 +126,7 @@ const jsonLd = blogPostLd({ entry, canonical, path: Astro.url.pathname, ogImage 
   {morePosts.length > 0 && (
     <section class="section section--rule" aria-labelledby="more-posts-title">
       <div class="wrap">
-        <div class="section-head"><h2 id="more-posts-title">More from the blog</h2></div>
+        <div class="section-head"><h2 id="more-posts-title">{data.audience ? 'More for letting agents' : 'More from the blog'}</h2></div>
         <ul class="more-posts" role="list">
           {morePosts.map((p) => (
             <li>

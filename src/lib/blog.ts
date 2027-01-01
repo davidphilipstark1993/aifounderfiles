@@ -16,6 +16,20 @@ export async function getPublishedPosts(): Promise<BlogEntry[]> {
 
 export const blogUrl = (entry: BlogEntry) => `/blog/${entry.id}/`;
 
+/** Posts for one trade, newest first. Live posts only, except in `npm run dev`. */
+export const postsFor = async (audience: BlogEntry['data']['audience']) => (audience ? (await getPublishedPosts()).filter((p) => p.data.audience === audience) : []);
+
+/** The single button at the end of a trade's posts. */
+export const AUDIENCE_PANELS = {
+  'letting-agents': {
+    label: 'For letting agents · Paid service',
+    heading: 'Rather someone else handled the repair inbox?',
+    text: 'We can set up one admin job, such as sorting repair reports, and run it for you. See what it covers and what it costs.',
+    button: 'See AI for letting agents',
+    href: '/ai-for-letting-agents/',
+  },
+} as const;
+
 /** Resolve optional relatedFiles slugs to published founder files, in the order given. */
 export async function resolveRelatedFiles(slugs: string[] | undefined): Promise<FileEntry[]> {
   if (!slugs?.length) return [];

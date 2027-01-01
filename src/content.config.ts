@@ -105,6 +105,10 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     sources: z.array(source).default([]),
     relatedFiles: z.array(z.string()).optional(),
+    // Posts for one trade. They get their own group on /blog/, link to each other, and end with one button to that trade's page.
+    audience: z.enum(['letting-agents']).optional(),
+    // One extra line in the author box, for posts where the author's day job matters. Only what the owner has confirmed.
+    authorNote: z.string().optional(),
     draft: z.boolean().default(false),
     ...editorial,
   }),
