@@ -1,68 +1,113 @@
 ---
+// The AI Automation Opportunity Finder. It began as the automation calculator and keeps its address, sums
+// (src/lib/calculator.ts) and starting figures. The advice per job comes from src/data/automation-jobs.ts.
 import PageLayout from '../../layouts/PageLayout.astro';
 import NewsletterBand from '../../components/NewsletterBand.astro';
 import { DEFAULTS } from '../../lib/calculator';
+import { JOBS, JOB_GROUPS, KINDS, TOOL_NAMES, type Job } from '../../data/automation-jobs';
+import { OFFERED_TIERS, tierPrice } from '../../lib/services';
 import { simplePageLd } from '../../lib/schema';
-const description = 'Free calculator: add your repeated tasks and see which take the most time, with a low and high estimate you control. Nothing you type leaves your browser.';
-const tasks: [string, number, number][] = [
-  ['Answering customer enquiries', 20, 6],
-  ['Chasing quotes and invoices', 8, 8],
-  ['Booking and reminding', 15, 4],
-  ['Reports and copying data', 3, 40],
-  ['Newsletters and social posts', 3, 45],
-];
+const description = 'Free tool: pick the jobs you repeat and get a possible AI workflow for each, with tools, setup difficulty and a time estimate. Nothing you type is sent.';
+const OWN = 3;
 const assumptions: [string, string, number, string][] = [
-  ['hourlyValue', 'What an hour is worth to you (£)', DEFAULTS.hourlyValue, '1'],
+  ['hourlyValue', 'What an hour is worth to you', DEFAULTS.hourlyValue, '1'],
   ['lowPct', 'Low estimate: share that could be automated (%)', DEFAULTS.lowPct, '1'],
   ['highPct', 'High estimate: share that could be automated (%)', DEFAULTS.highPct, '1'],
-  ['toolCost', 'Software cost a month (£)', DEFAULTS.toolCost, '1'],
+  ['toolCost', 'Software cost a month', DEFAULTS.toolCost, '1'],
   ['upkeepHours', 'Hours a month checking it', DEFAULTS.upkeepHours, '0.5'],
 ];
+const STEPS = [['same', 'Yes, nearly always'], ['mixed', 'Mostly'], ['different', 'No, each one is different']];
+const RISKS = [['low', 'Easy to put right'], ['medium', 'It could cost money or trust'], ['high', 'It could do serious harm']];
+const rows: { id: string; own: boolean; job?: Job }[] = [...JOBS.map((job) => ({ id: job.id, own: false, job })), ...Array.from({ length: OWN }, (_, i) => ({ id: `own${i + 1}`, own: true }))];
+const services = Object.fromEntries(OFFERED_TIERS.map((t) => [t.slug, `${t.name} (${tierPrice(t)})`]));
 ---
 <PageLayout
-  title="AI Automation Opportunity Calculator (Free)"
+  title="AI Automation Opportunity Finder: Free Calculator"
   description={description}
   label="Free tool"
   heading="Which work should you automate first?"
-  lede="Put in the jobs that repeat. The calculator ranks them by the time they take and shows a low and a high estimate. It is a guide, not a promise."
+  lede="Pick the jobs that repeat. For each one you’ll see how AI could help, what it might take to set up and where a person is still needed. It is a guide, not a promise."
   adSlot={false}
-  jsonLd={simplePageLd({ name: 'Automation opportunity calculator', path: '/services/automation-calculator/', description, section: { name: 'Services', path: '/services/' } })}
+  jsonLd={simplePageLd({ name: 'AI Automation Opportunity Finder', path: '/services/automation-calculator/', description, section: { name: 'Services', path: '/services/' } })}
 >
-  <noscript><p>The calculator needs JavaScript. By hand: times a week × minutes each × 4.33 ÷ 60 = hours a month. Start with the biggest.</p></noscript>
+  <noscript><p>The finder needs JavaScript, but you can read about every job below. To work out the time by hand: times a week × minutes each × 4.33 ÷ 60 = hours a month. Start with the biggest.</p></noscript>
   <form class="calc" data-calc hidden>
     <fieldset>
-      <legend>Your repeated jobs</legend>
-      <p>These are example figures. Replace them with yours; use 0 for a job you don’t do.</p>
-      {tasks.map(([name, times, mins], i) => (
-        <div class="calc__row" data-task>
-          <label>Job <input name={`n${i}`} value={name} maxlength="60" /></label>
-          <label>Times a week <input name={`t${i}`} type="number" min="0" max="10000" value={times} inputmode="numeric" /></label>
-          <label>Minutes each <input name={`m${i}`} type="number" min="0" max="600" value={mins} inputmode="numeric" /></label>
+      <legend>1. Which jobs do you repeat?</legend>
+      <p>We’ve ticked five common ones to start you off.</p>
+      {JOB_GROUPS.map((group) => (
+        <div role="group" aria-label={group}>
+          <p class="calc__group">{group}</p>
+          <div class="calc__ticks">
+            {JOBS.filter((j) => j.group === group).map((j) => <label class="tick"><input type="checkbox" data-pick={j.id} checked={j.start} /> <span>{j.name}</span></label>)}
+          </div>
         </div>
       ))}
+      <button class="calc__add" type="button" data-add>Add a job of your own</button>
     </fieldset>
     <fieldset>
-      <legend>Assumptions</legend>
+      <legend>2. Tell us about each one</legend>
+      <p>These are example figures. Replace them with yours; use 0 for a job you don’t do.</p>
+      {rows.map(({ id, own, job }) => (
+        <div class="calc__row" data-task={id} role="group" aria-label={job?.name ?? 'Your own job'} hidden={!job?.start}>
+          <label class="wide">Job <input data-f="name" value={job?.name ?? ''} placeholder={own ? 'For example: weekly stock check' : undefined} maxlength="60" /></label>
+          {own && <label class="wide">What kind of work is it? <select data-f="kind">{KINDS.map((k) => <option value={k.id}>{k.name}</option>)}</select></label>}
+          <label>Times a week <input data-f="times" type="number" min="0" max="10000" value={job?.times ?? 5} inputmode="numeric" /></label>
+          <label>Minutes each <input data-f="minutes" type="number" min="0" max="600" value={job?.minutes ?? 15} inputmode="numeric" /></label>
+          <label>Same steps every time? <select data-f="steps">{STEPS.map(([v, t]) => <option value={v} selected={v === (job?.steps ?? 'mixed')}>{t}</option>)}</select></label>
+          <label>If it went wrong? <select data-f="risk">{RISKS.map(([v, t]) => <option value={v} selected={v === (job?.risk ?? 'medium')}>{t}</option>)}</select></label>
+          {own && <button class="calc__add wide" type="button" data-remove>Remove this job</button>}
+        </div>
+      ))}
+      <p data-none hidden>Tick a job above to begin.</p>
+    </fieldset>
+    <fieldset>
+      <legend>3. Check the assumptions</legend>
       <p>These are our starting assumptions, not research findings. Change any of them.</p>
       <div class="calc__grid">
+        <label>Currency <select name="currency"><option value="GBP">£ pounds</option><option value="USD">$ US dollars</option><option value="EUR">€ euros</option></select></label>
         {assumptions.map(([key, label, value, step]) => <label>{label} <input name={key} type="number" min="0" step={step} value={value} inputmode="decimal" /></label>)}
       </div>
+      <p class="calc__note">Changing the currency changes the symbol only. It doesn’t convert your figures.</p>
     </fieldset>
   </form>
-  <section class="result" data-result aria-labelledby="result-title" hidden>
+  <section class="result on-manila" data-result data-services={JSON.stringify(services)} aria-labelledby="result-title" hidden>
     <h2 id="result-title">Your estimate</h2>
     <div aria-live="polite" data-out></div>
-    <p class="label label--muted">An estimate from your figures and the assumptions above. Real results depend on the job, the software and how often it needs a person. We don’t guarantee any saving.</p>
+    <p class="label label--muted">An estimate from your figures and the assumptions above, not a measured result. Real results depend on the job, the software and how often it needs a person. We don’t guarantee any saving.</p>
+    <div data-plan></div>
+    <div class="result__next" data-next></div>
+    <p class="result__save"><button class="btn" type="button" data-copy>Copy my plan</button> <span data-copied role="status"></span></p>
   </section>
 
   <h2>How it works</h2>
   <p>Hours a month are times a week × minutes each × 52 weeks ÷ 12 months. The low and high estimates take your two percentages of that time, less the hours you spend checking the automation. The value is those hours at your hourly figure, less the software cost. Nothing you type is sent to us or stored.</p>
+  <p>The order of the jobs is our judgement. A job moves up if it takes more time, follows the same steps, is easy to put right and is simple to set up. Setup difficulty is our opinion too, and your software could change it.</p>
   <h2>What it can’t tell you</h2>
   <ul>
     <li>Whether a job is safe to automate. Anything that sends money, gives advice or handles a complaint still needs a person.</li>
     <li>What it costs to set up. That depends on your software, and we quote for it.</li>
     <li>Whether the freed time turns into money. It does only if you use it for something that pays.</li>
   </ul>
+  <h2>How AI could help with each job</h2>
+  <p>These are possible workflows, not finished recipes. Start with the software you already have.</p>
+  {JOB_GROUPS.map((group) => (
+    <>
+      <h3>{group}</h3>
+      {JOBS.filter((j) => j.group === group).map((j) => (
+        <details class="job">
+          <summary>{j.name}</summary>
+          <ol>{j.workflow.map((w) => <li>{w}</li>)}</ol>
+          <p><strong>Check first:</strong> {j.checkFirst}</p>
+          <p><strong>Setup: {j.setup}.</strong> {j.setupWhy}</p>
+          {j.tools.length > 0 && <p><strong>Tools to look at:</strong> {j.tools.map((t, i) => <>{i > 0 && ', '}<a href={`/tools/${t}/`}>{TOOL_NAMES[t]}</a></>)}</p>}
+          <p><strong>Keep with a person:</strong> {j.person}</p>
+          <p><strong>A small test:</strong> {j.firstTest}</p>
+          {j.more && <p><a href={j.more.href}>{j.more.text}</a></p>}
+        </details>
+      ))}
+    </>
+  ))}
   <h2>Next</h2>
   <p>Want a second opinion? <a href="/services/consultation/?from=calculator" data-track="service_cta_click" data-track-slug="calculator">Send us the jobs at the top of your list</a> and we’ll tell you which are worth automating. Prefer to build it yourself? See <a href="/compare/make-vs-n8n/">Make vs n8n</a> and the <a href="/tools/">tools founders use</a>.</p>
   <NewsletterBand slot="after" id="calculator-subscribe" source="calculator" heading="See how founders do it" text="Every week, one founder who uses AI to run their business: the tools, the workflow and the numbers, with sources." />
@@ -70,40 +115,161 @@ const assumptions: [string, string, number, string][] = [
 
 <script>
   import { calculate, type Assumptions } from '../../lib/calculator';
+  import { advise, nextStep, VERDICTS, type Advised, type FinderTask } from '../../lib/finder';
+  import { JOBS, KINDS, TOOL_NAMES, type Risk, type Steps } from '../../data/automation-jobs';
+
+  type Guide = Pick<(typeof JOBS)[number], 'setup' | 'setupWhy' | 'workflow' | 'checkFirst' | 'tools' | 'person' | 'firstTest' | 'more'>;
+  type Row = FinderTask & { id: string; guide: Guide };
   const form = document.querySelector<HTMLFormElement>('[data-calc]')!;
   const box = document.querySelector<HTMLElement>('[data-result]')!;
-  const out = box.querySelector<HTMLElement>('[data-out]')!;
+  const part = (name: string) => box.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const out = part('out'), planBox = part('plan'), nextBox = part('next'), copied = part('copied');
+  const services = JSON.parse(box.dataset.services!) as Record<string, string>;
+  const rows = [...form.querySelectorAll<HTMLElement>('[data-task]')];
   const num = (k: string) => Number((form.elements.namedItem(k) as HTMLInputElement).value);
+  const field = (row: HTMLElement, k: string) => row.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-f="${k}"]`)!.value;
   const hours = (n: number) => `${n.toLocaleString('en-GB', { maximumFractionDigits: n < 10 ? 1 : 0 })} hours`;
-  const pounds = (n: number) => n.toLocaleString('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
-  const el = (tag: string, text: string) => Object.assign(document.createElement(tag), { textContent: text });
+  const money = (n: number) => n.toLocaleString('en-GB', { style: 'currency', currency: (form.elements.namedItem('currency') as HTMLSelectElement).value, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
+  const el = (tag: string, text = '', kids: (Node | string)[] = []) => {
+    const e = Object.assign(document.createElement(tag), { textContent: text });
+    e.append(...kids);
+    return e;
+  };
+  const link = (href: string, text: string, track = false) => {
+    const a = Object.assign(document.createElement('a'), { href, textContent: text });
+    if (track) (a.dataset.track = 'service_cta_click'), (a.dataset.trackSlug = 'calculator');
+    return a;
+  };
+  const line = (label: string, ...kids: (Node | string)[]) => el('p', '', [el('strong', `${label} `), ...kids]);
 
+  const read = (): Row[] =>
+    rows.filter((r) => !r.hidden).map((r) => {
+      const id = r.dataset.task!;
+      const guide: Guide = JOBS.find((j) => j.id === id) ?? KINDS.find((k) => k.id === field(r, 'kind'))!;
+      return { id, guide, setup: guide.setup, name: field(r, 'name').trim() || 'Unnamed job', timesPerWeek: Number(field(r, 'times')), minutesEach: Number(field(r, 'minutes')), steps: field(r, 'steps') as Steps, risk: field(r, 'risk') as Risk };
+    });
+
+  const card = (j: Advised<Row>, n: number, open: boolean) => {
+    const g = j.guide;
+    const d = document.createElement('details');
+    d.className = 'plan';
+    d.dataset.id = j.id;
+    d.open = open;
+    const steps = el('ol');
+    for (const w of g.workflow) steps.append(el('li', w));
+    d.append(
+      el('summary', '', [el('strong', `${n}. ${j.name}`), el('span', VERDICTS[j.verdict].label)]),
+      el('p', VERDICTS[j.verdict].why),
+      line('Time now:', `${hours(j.hoursPerMonth)} a month. Automation might free ${hours(j.freed[0])} to ${hours(j.freed[1])} (an estimate, before checking time).`),
+      line('A possible workflow:'),
+      steps,
+      line('Check first:', g.checkFirst),
+      line(`Setup: ${g.setup}.`, g.setupWhy),
+      ...(g.tools.length ? [line('Tools to look at:', ...g.tools.flatMap((t, i) => [i ? ', ' : '', link(`/tools/${t}/`, TOOL_NAMES[t])]))] : []),
+      line('Keep with a person:', g.person),
+      line('A small test:', g.firstTest),
+      ...(g.more ? [el('p', '', [link(g.more.href, g.more.text)])] : []),
+    );
+    return d;
+  };
+
+  const formUrl = (slug?: string) => `/services/consultation/?from=calculator${slug ? `&service=${slug}` : ''}`;
+  const next = (jobs: Advised<Row>[], netHigh: number): (Node | string)[] => {
+    const top = jobs[0]?.name;
+    switch (nextStep(jobs, netHigh)) {
+      case 'wait':
+        return [el('p', 'Don’t buy anything yet. On these figures, automation is unlikely to pay for itself. Try the small test for one job, or tidy up how you do it by hand.')];
+      case 'diy':
+        return [el('p', '', [`You could start “${top}” yourself. Try the small test, then compare the `, link('/tools/', 'tools founders use'), '.']), el('p', '', ['Rather have help? ', link(formUrl(), 'Send us your list', true), '. It’s free to ask.'])];
+      case 'build':
+        return [el('p', '', [`“${top}” is a clear first job. Try the small test first. If it works and you’d like it built for you, see our `, link(formUrl('ai-workflow-build'), services['ai-workflow-build'], true), '.'])];
+      default:
+        return [el('p', '', ['Pick one job and try its small test. If you’d like someone to look at all of them and say what to do first, see our ', link(formUrl('ai-operations-audit'), services['ai-operations-audit'], true), ', or ', link(formUrl(), 'ask us a question for free', true), '.'])];
+    }
+  };
+
+  let jobs: Advised<Row>[] = [];
   const update = () => {
-    const rows = form.querySelectorAll('[data-task]').length;
-    const tasks = Array.from({ length: rows }, (_, i) => ({ name: (form.elements.namedItem(`n${i}`) as HTMLInputElement).value || 'Unnamed job', timesPerWeek: num(`t${i}`), minutesEach: num(`m${i}`) }));
+    const tasks = read();
     const a = Object.fromEntries(['hourlyValue', 'lowPct', 'highPct', 'toolCost', 'upkeepHours'].map((k) => [k, num(k)])) as unknown as Assumptions;
     const r = calculate(tasks, a);
-    if (!r.ranked.length) return out.replaceChildren(el('p', 'Add how often a job happens and how long it takes.'));
-    const list = document.createElement('ol');
+    const wasOpen = new Map([...planBox.querySelectorAll('details')].map((d) => [d.dataset.id, d.open]));
+    jobs = advise(tasks, a);
+    copied.textContent = '';
+    form.querySelector<HTMLElement>('[data-none]')!.hidden = tasks.length > 0;
+    part('copy').hidden = !jobs.length;
+    if (!r.ranked.length) {
+      out.replaceChildren(el('p', 'Add how often a job happens and how long it takes.'));
+      planBox.replaceChildren();
+      nextBox.replaceChildren();
+      return;
+    }
+    const list = el('ol');
     for (const t of r.ranked) list.append(el('li', `${t.name}: ${hours(t.hoursPerMonth)} a month (${Math.round(t.share * 100)}%)`));
     const verdict =
       r.net[1] <= 0
         ? 'On these figures automation costs more than it frees, even at the high estimate. It may not be worth doing.'
-        : `At your hourly figure, less software, that is worth between ${pounds(r.net[0])} and ${pounds(r.net[1])} a month.${r.net[0] < 0 ? ' The low end is a loss, so test it on one job first.' : ''}`;
+        : `At your hourly figure, less software, that is worth between ${money(r.net[0])} and ${money(r.net[1])} a month.${r.net[0] < 0 ? ' The low end is a loss, so test it on one job first.' : ''}`;
     out.replaceChildren(
       el('p', `These jobs take ${hours(r.hoursPerMonth)} a month. Automation might free between ${hours(r.freed[0])} and ${hours(r.freed[1])} of that, after checking time.`),
       el('p', verdict),
-      el('h3', 'Look at these first'),
+    );
+    planBox.replaceChildren(
+      el('h3', 'Where to start'),
+      el('p', 'Best place to start first. Open a job to see how it could work.'),
+      ...jobs.map((j, i) => card(j, i + 1, wasOpen.get(j.id) ?? (i === 0 && !wasOpen.size))),
+      el('h3', 'Your jobs by time taken'),
       list,
     );
+    nextBox.replaceChildren(el('h3', 'What to do next'), ...next(jobs, r.net[1]));
   };
-  form.hidden = box.hidden = false;
+
+  const planText = () =>
+    [
+      'My automation plan, from aifounderfiles.com/services/automation-calculator/',
+      out.innerText.trim(),
+      'These are estimates, not measured results.',
+      ...jobs.map((j, i) => [`${i + 1}. ${j.name}: ${VERDICTS[j.verdict].label}`, `Time now: ${hours(j.hoursPerMonth)} a month`, `Might free: ${hours(j.freed[0])} to ${hours(j.freed[1])}, before checking time`, `Workflow: ${j.guide.workflow.join(' > ')}`, `Check first: ${j.guide.checkFirst}`, `Setup: ${j.guide.setup}`, `Keep with a person: ${j.guide.person}`, `Small test: ${j.guide.firstTest}`].join('\n')),
+    ].join('\n\n');
+
   let counted = false;
-  form.addEventListener('input', () => {
+  const changed = () => {
     update();
     if (!counted) (counted = true), (window as unknown as { aiffTrack?: (e: string) => void }).aiffTrack?.('calculator_used');
+  };
+  const addButton = form.querySelector<HTMLButtonElement>('[data-add]')!;
+  const freeRow = () => rows.find((r) => r.hidden && r.dataset.task!.startsWith('own'));
+  // Ticking a job shows its row. Its figures are kept if it's unticked and ticked again.
+  const syncTicks = () => {
+    for (const tick of form.querySelectorAll<HTMLInputElement>('[data-pick]')) rows.find((r) => r.dataset.task === tick.dataset.pick)!.hidden = !tick.checked;
+  };
+  form.addEventListener('input', () => (syncTicks(), changed()));
+  addButton.addEventListener('click', () => {
+    const row = freeRow();
+    if (!row) return;
+    row.hidden = false;
+    addButton.hidden = !freeRow();
+    changed();
+    row.querySelector('input')!.focus();
+  });
+  for (const b of form.querySelectorAll<HTMLButtonElement>('[data-remove]'))
+    b.addEventListener('click', () => {
+      b.closest<HTMLElement>('[data-task]')!.hidden = true;
+      addButton.hidden = false;
+      changed();
+      addButton.focus();
+    });
+  part('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(planText());
+      copied.textContent = 'Copied. Paste it into an email or a document.';
+    } catch {
+      copied.textContent = 'Your browser didn’t allow copying. Select the text above instead.';
+    }
   });
   form.addEventListener('submit', (e) => e.preventDefault());
+  form.hidden = box.hidden = false;
+  syncTicks(); // a browser may restore ticks after "back"
   update();
 </script>
 
@@ -112,15 +278,38 @@ const assumptions: [string, string, number, string][] = [
   fieldset { margin: 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--white); min-width: 0; }
   legend { padding-inline: 0.4rem; font-weight: 700; }
   .calc label { display: grid; gap: 0.25rem; font-size: 1rem; line-height: 1.35; align-content: end; }
-  .calc input { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0.4rem 0.6rem; font: inherit; border: 1px solid var(--graphite); border-radius: var(--radius-sm); background: var(--white); color: var(--ink); }
-  .calc__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 0.9rem; padding-block: 0.9rem; border-top: 1px solid var(--rule); }
-  .calc__row label:first-child { grid-column: 1 / -1; }
+  .calc input:not([type='checkbox']), .calc select { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0.4rem 0.6rem; font: inherit; border: 1px solid var(--graphite); border-radius: var(--radius-sm); background: var(--white); color: var(--ink); }
+  .calc__group { margin: 1rem 0 0.25rem; font-weight: 700; }
+  .calc .tick { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; cursor: pointer; }
+  .tick input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ink); }
+  .calc__add { min-height: 2.75rem; margin-top: 0.75rem; padding: 0.4rem 1rem; font: inherit; font-size: 1rem; font-weight: 700; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: var(--radius-sm); cursor: pointer; }
+  .calc__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 0.9rem; padding-block: 1.1rem; border-top: 1px solid var(--rule); }
+  .calc__row[hidden], .calc__add[hidden], .btn[hidden] { display: none; }
+  .wide { grid-column: 1 / -1; }
+  .calc__row .calc__add { justify-self: start; margin-top: 0; }
   .calc__grid { display: grid; gap: 0.9rem; }
+  .calc__note { margin-top: 0.9rem; font-size: 1rem; }
   .result { margin-block: 1.75rem 2.5rem; padding: 1.25rem 1.5rem; background: var(--manila); border-radius: var(--radius); }
   .result h2 { margin-top: 0; }
+  .result :global(p + p), .result :global(.plan p), .result :global(.plan ol), .result > .label { margin-top: 0.75rem; }
+  .result :global(summary + p) { margin-top: 0; }
+  .result :global(a) { color: var(--ink); }
+  .result :global(.plan) { margin-top: 0.75rem; padding: 0 1rem; background: var(--white); border-radius: var(--radius-sm); }
+  .result :global(.plan[open]) { padding-bottom: 1.1rem; }
+  .result :global(summary) { padding-block: 0.8rem; cursor: pointer; line-height: 1.35; }
+  .result :global(summary span) { display: block; font-size: 1rem; color: var(--slate); }
+  .result__save { margin-top: 1.5rem; }
+  .job { border-top: 1px solid var(--rule); }
+  .job summary { padding-block: 0.8rem; font-weight: 700; cursor: pointer; }
+  .job[open] { padding-bottom: 1rem; }
+  .calc fieldset > p + div, .calc fieldset > p + .calc__row { margin-top: 1rem; }
+  @media (max-width: 479px) {
+    .calc__row label:has(select) { grid-column: 1 / -1; }
+  }
   @media (min-width: 640px) {
-    .calc__row { grid-template-columns: 2.2fr 1fr 1fr; }
-    .calc__row label:first-child { grid-column: auto; }
-    .calc__grid { grid-template-columns: 1fr 1fr; }
+    .calc__ticks, .calc__grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  }
+  @media print {
+    .calc, .result__save { display: none; }
   }
 </style>

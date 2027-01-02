@@ -16,8 +16,8 @@ Most important first:
 - [ ] **Post 3:** can you describe a job where the first guess at the cause was wrong? No names or addresses
 - [ ] **Dates:** confirm 6, 14, 21 and 28 January 2027. They're in each draft as targets
 - [ ] **Author line on all five posts:** is this right? "David also carries out damp surveys and repairs for letting agents, through his renovation and damp firm in Hull."
-- [ ] **The renovation write-up:** there's no such page in this repository. Is it on another computer, in the `letting-agent-offer` branch that never reached GitHub? Or did you mean the East Yorkshire Renovation part of `/proof/`?
-- [ ] **Post 5, 30 days of AI replies:** the Proof page says a person replies to enquiries and automated follow-ups are still being tested. AI needs to be drafting your replies before the 30 days can start. Update the Proof page when it is
+- [x] **The renovation write-up:** live at `/proof/renovation-enquiries/`
+- [ ] **Post 5, 30 days of AI replies:** the Proof page now says automatic first replies go to real customers, and later follow-ups are still in test. Confirm the day the 30 days started, and that every reply since then counts
 - [ ] **Post 5:** on what date did the measurements start and end? Log each enquiry in `ENQUIRY-TIME-LOG.csv`. Use numbers only, because this repository is public
 - [ ] **Post 4, software or a service:** how many hours of an agent's time does your setup take, from a real job or test?
 - [ ] **Post 4:** do you have any business link with Fixflo, Tenote or Lettie that should be disclosed?
@@ -109,7 +109,7 @@ X, LinkedIn, Forbes, Inc. and others block automated reading. These figures are 
 Each had no date, no source or no clear meaning. Send a date and where it came from to put one back.
 
 - [ ] Listen True Crime: subscriber counts, open rate, social media and sponsor pipeline figures
-- [ ] East Yorkshire Renovation: value of qualified leads. Also confirm what runs today: the page says a person replies to photo enquiries and automated follow-ups are still being tested
+- [ ] East Yorkshire Renovation: value of qualified leads. The page says automatic first replies are live and later follow-ups are still in test. Update it when that changes
 - [ ] Soft Play Near Me: hire company count. The listings and search figures shown are from your records and could not be checked
 - [ ] Cleaners Hull: prospect count and £20 figure
 - [ ] The Sova Studio: no figures supplied, so it isn't on the page

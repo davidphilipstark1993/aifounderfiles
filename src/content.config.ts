@@ -202,6 +202,8 @@ const tools = defineCollection({
     useCases: z.array(z.string()).default([]),
     noCode: z.boolean(),
     summary: z.string(),
+    // Search title, when the default ("<name>: prices, pros and cons for founders") isn't what people search for.
+    seoTitle: z.string().max(60).optional(),
     pricing: z
       .array(z.object({ plan: z.string(), price: z.number().nonnegative(), currency: z.string().regex(/^[A-Z]{3}$/), period: z.enum(['month', 'year', 'one-off', 'usage']), sourceUrl: z.url(), verifiedDate: z.coerce.date() }))
       .default([]),

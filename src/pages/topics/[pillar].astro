@@ -32,9 +32,12 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   {files.length > 0 ? (
+    <>
     <ul class="hub" role="list">
-      {files.map((f) => <li><FileCard entry={f} /></li>)}
+      {files.map((f) => <li><FileCard entry={f} level={2} /></li>)}
     </ul>
+    <p class="hub__more">See also <a href="/founders/">every founder</a>, <a href="/companies/">every company</a> and <a href="/archive/">the archive</a>.</p>
+    </>
   ) : (
     <div class="empty-state">
       <p class="label label--signal">Nothing filed yet</p>
@@ -52,5 +55,8 @@ const jsonLd = {
     padding: 0;
     margin: 0;
     list-style: none;
+  }
+  .hub__more {
+    margin-top: 2rem;
   }
 </style>

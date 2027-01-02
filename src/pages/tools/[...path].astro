@@ -89,7 +89,7 @@ const Content = props.kind === 'tool' && props.entry.body?.trim() ? (await rende
   const path = entityUrl(props.entry);
   return (
     <PageLayout
-      title={`${d.name}: prices, pros and cons for founders`}
+      title={d.seoTitle ?? `${d.name}: prices, pros and cons for founders`}
       description={`${d.summary}`.slice(0, 160)}
       label="Tool"
       heading={d.name}
