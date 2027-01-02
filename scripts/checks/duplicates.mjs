@@ -5,8 +5,8 @@ import { builtPages, isNoindex, mainOf, report } from '../lib/dist.mjs';
 
 export const MAX_OVERLAP = 0.35;
 export const MIN_WORDS = 250;
-const GUIDES = /^\/((solutions|services|ideas|compare|tools)\/(?!category\/)[^/]+|ai-for-[^/]+)\/$/;
-const ARTICLES = /^\/((files|blog|founders|companies|solutions|services|ideas|compare|tools)\/(?!category\/)[^/]+|ai-for-[^/]+)\/$/;
+const GUIDES = /^\/((solutions|services|ideas|compare|tools|ai-automation|ai-for-business|make-money-with-ai)\/(?!category\/)[^/]+|ai-for-[^/]+)\/$/;
+const ARTICLES = /^\/((files|blog|founders|companies|solutions|services|ideas|compare|tools|ai-automation|ai-for-business|make-money-with-ai)\/(?!category\/)[^/]+|ai-for-[^/]+)\/$/;
 const TOOL_PAGES = new Set(['/services/automation-calculator/', '/services/consultation/', '/services/ai-time-audit/']); // a form or a tool, not an article
 
 const wordsOf = (html) => mainOf(html).replace(/<(script|style|form|noscript)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[#\w]+;/g, ' ').toLowerCase().match(/[\p{L}\p{N}’']+/gu) ?? [];

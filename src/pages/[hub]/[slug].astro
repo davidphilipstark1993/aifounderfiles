@@ -1,0 +1,14 @@
+---
+// /<hub>/<slug>/: every guide in src/content/guides/, under the hub its `hub` field names (src/data/hubs.mjs).
+// Each hub's own page is a file in src/pages/. Other routes under the same address, such as /ideas/<idea>/, are separate.
+import { render } from 'astro:content';
+import GuidePage from '../../components/GuidePage.astro';
+import { getLive } from '../../lib/entities';
+
+export async function getStaticPaths() {
+  return (await getLive('guides')).map((entry) => ({ params: { hub: entry.data.hub, slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<GuidePage entry={entry}><Content /></GuidePage>

@@ -13,6 +13,8 @@ export const COLLECTIONS = {
   founders: { dir: 'src/content/founders', urlPrefix: '/founders/', minSources: 2 },
   companies: { dir: 'src/content/companies', urlPrefix: '/companies/', minSources: 2 },
   solutions: { dir: 'src/content/solutions', urlPrefix: '/solutions/', minSources: 2 },
+  // A guide's address starts with its hub: see loadContent.
+  guides: { dir: 'src/content/guides', urlPrefix: '/', minSources: 3 },
   // Products are our own: no source minimum or fact-check verdict (checked by checkTypeRules instead).
   products: { dir: 'src/content/products', urlPrefix: '/products/', minSources: 0, ownProduct: true },
 };
@@ -39,7 +41,7 @@ export function loadContent(names = Object.keys(COLLECTIONS), now = new Date()) 
       const file = path.join(dir, f);
       const { data, content } = matter(fs.readFileSync(file, 'utf8'));
       const slug = f.replace(/\.mdx?$/, '');
-      out.push({ collection: name, slug, file, data, body: content, public: isPublic(name, data, now), url: `${urlPrefix}${slug}/` });
+      out.push({ collection: name, slug, file, data, body: content, public: isPublic(name, data, now), url: name === 'guides' ? `/${data.hub}/${slug}/` : `${urlPrefix}${slug}/` });
     }
   }
   return out;

@@ -37,7 +37,7 @@ async function pool(jobs, n = 8) {
   }));
 }
 
-const PAGES_200 = ['/', '/archive/', '/founders/', '/companies/', '/blog/', '/about/', '/editorial-policy/', '/privacy/', '/terms/', '/contact/', '/sponsor/', '/services/', '/proof/', '/proof/renovation-enquiries/', '/services/ai-operations-management/', '/services/consultation/', '/services/ai-time-audit/', '/ai-for-letting-agents/', '/ai-for-trades/', '/services/automation-calculator/', '/subscribe/', '/subscribe/starter-worksheet/', '/rss.xml', '/sitemap-index.xml', '/robots.txt', '/llms.txt', '/files/rss.xml', '/blog/rss.xml'];
+const PAGES_200 = ['/', '/archive/', '/founders/', '/companies/', '/blog/', '/about/', '/editorial-policy/', '/privacy/', '/terms/', '/contact/', '/sponsor/', '/services/', '/proof/', '/proof/renovation-enquiries/', '/services/ai-operations-management/', '/services/consultation/', '/services/ai-time-audit/', '/ai-for-letting-agents/', '/ai-for-trades/', '/ai-for-business/', '/ai-automation/', '/make-money-with-ai/', '/services/automation-calculator/', '/subscribe/', '/subscribe/starter-worksheet/', '/rss.xml', '/sitemap-index.xml', '/robots.txt', '/llms.txt', '/files/rss.xml', '/blog/rss.xml'];
 const HUBS = { tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', products: '/products/', solutions: '/solutions/' };
 
 export async function runLive() {

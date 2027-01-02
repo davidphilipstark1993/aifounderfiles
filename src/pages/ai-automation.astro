@@ -1,0 +1,62 @@
+---
+// The AI automation hub: what it is, where to start, and every guide we have on it. Existing pages that belong here
+// keep their addresses and link up (src/data/hubs.mjs). Services are for buying; this page is for learning.
+import HubPage from '../components/HubPage.astro';
+import { entityUrl, getLive, guideUrl } from '../lib/entities';
+
+const guides = (await getLive('guides')).filter((g) => g.data.hub === 'ai-automation').map((g) => ({ href: guideUrl(g), name: g.data.title, text: g.data.description }));
+const workflows = (await getLive('solutions')).filter((s) => s.data.kind === 'workflow').map((s) => ({ href: entityUrl(s), name: s.data.title, text: s.data.description }));
+const tools = [
+  { href: '/compare/make-vs-n8n/', name: 'Make vs n8n', text: 'Two popular ways to connect your software, compared on price, limits and who each suits.' },
+  { href: '/blog/best-no-code-ai-automation-tools-solopreneurs-2026/', name: 'No-code automation tools compared', text: 'n8n, Make and Bolt.new worked through on the same three monthly workloads.' },
+  { href: '/tools/make/', name: 'Make', text: 'Prices, limits, and what it’s good and bad at.' },
+  { href: '/tools/n8n/', name: 'n8n', text: 'Prices, limits, and what it’s good and bad at.' },
+];
+const sections = [
+  { id: 'decide', heading: 'Decide what to do', list: guides },
+  { id: 'build', heading: 'See how one job works', list: workflows },
+  { id: 'tools', heading: 'Choose the software', list: tools },
+];
+const jobs = [
+  ['Customer enquiries', 'Log it and send a thank-you', 'Work out what they want and draft an answer', 'Complaints, prices and promises'],
+  ['Unpaid invoices', 'Send a reminder on day 7, stop when paid', 'Write it politely for that customer', 'Disputes and hardship'],
+  ['Weekly report', 'Collect the figures on a set day', 'Summarise what changed', 'Checking figures before acting'],
+  ['Bookings', 'Offer free times and send reminders', 'Usually nothing', 'Late changes'],
+  ['Newsletter', 'Send it on schedule', 'Turn your notes into a first draft', 'The facts and the final read'],
+];
+const description = 'AI automation for small businesses in plain English: what it is, which job to start with, what it costs, and what to keep with a person.';
+const heading = 'AI automation for small businesses';
+---
+<HubPage slug="ai-automation" title="AI Automation for Small Businesses: Where to Start" {description} {heading} {sections}
+  lede="How to hand over the work that repeats, without handing over your judgement."
+>
+  <p>AI automation means software does a repeated job for you, and AI handles the part that needs reading or writing. An enquiry comes in, the software logs it, and AI drafts the reply. You check it and press send.</p>
+  <p>If you only read one thing here, read <a href="/ai-automation/what-to-automate-first/">what to automate first</a>. If you’d rather just answer some questions, use the free <a href="/services/automation-calculator/">Opportunity Finder</a>.</p>
+
+  <h2>Use rules first, and AI second</h2>
+  <p>A lot of what’s sold as AI doesn’t need any. If you can write the rule down, ordinary software will follow it every time, usually for less money. AI is for the part you can’t write a rule for, such as understanding a long email.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="What rules, AI and people each do">
+    <table>
+      <thead><tr><th scope="col">Job</th><th scope="col">What a rule can do</th><th scope="col">What AI adds</th><th scope="col">What a person keeps</th></tr></thead>
+      <tbody>{jobs.map(([job, ...rest]) => <tr><th scope="row">{job}</th>{rest.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <p>Look at the third column before you pay for anything with AI in its name. For bookings, the answer is usually nothing.</p>
+
+  <Fragment slot="end">
+  <h2>What other businesses are doing</h2>
+  <p>In a 2026 UK government survey of 3,503 businesses, 32% were using at least one kind of AI, up from 16% the year before. Of those using it or planning to, 81% named administration, which makes it the most common use. Limited skills or knowledge had affected 67% of those already using it. <a href="https://www.gov.uk/government/publications/ai-adoption-survey-2026/ai-adoption-survey-report-2026-executive-summary">Read the survey summary</a>.</p>
+  <p>So most businesses haven’t started, and many that have are still finding their way. You have time to do it properly.</p>
+
+  <h2>Before you switch anything on</h2>
+  <ul>
+    <li><strong>Time the job first.</strong> Without a “before” figure, you’ll never know what you saved.</li>
+    <li><strong>Start with drafts.</strong> Let AI write and a person send, until you’ve stopped making changes.</li>
+    <li><strong>Plan for it to break.</strong> Decide who finds out when it stops, and how.</li>
+    <li><strong>Tell people how you use their details.</strong> In the UK <a href="https://www.gov.uk/data-protection-your-business">that’s the law</a>. Elsewhere, check your own rules.</li>
+  </ul>
+
+  <h2>See a real one</h2>
+  <p>The owner of this site uses AI to handle enquiries at his own renovation firm. We’ve written up <a href="/proof/renovation-enquiries/">what it does, what he thinks it saves and what isn’t finished</a>. For a whole business rebuilt this way, read <a href="/files/maarten-road-exemptions/">how Maarten did it without being a developer</a>.</p>
+  </Fragment>
+</HubPage>

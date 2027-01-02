@@ -12,7 +12,8 @@ export type IdeaEntry = CollectionEntry<'ideas'>;
 export type ComparisonEntry = CollectionEntry<'comparisons'>;
 export type SolutionEntry = CollectionEntry<'solutions'>;
 export type ProductEntry = CollectionEntry<'products'>;
-type EntityCollection = 'founders' | 'companies' | 'tools' | 'ideas' | 'comparisons' | 'products' | 'solutions';
+export type GuideEntry = CollectionEntry<'guides'>;
+type EntityCollection = 'founders' | 'companies' | 'tools' | 'ideas' | 'comparisons' | 'products' | 'solutions' | 'guides';
 
 const byName = (a: { data: { name?: string; title?: string } }, b: { data: { name?: string; title?: string } }) =>
   String(a.data.name ?? a.data.title).localeCompare(String(b.data.name ?? b.data.title), 'en-GB');
@@ -23,8 +24,11 @@ export async function getLive<C extends EntityCollection>(collection: C): Promis
   return all.sort(byName);
 }
 
-export const URL_PREFIX: Record<EntityCollection, string> = { founders: '/founders/', companies: '/companies/', tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', products: '/products/', solutions: '/solutions/' };
+export const URL_PREFIX: Record<EntityCollection, string> = { founders: '/founders/', companies: '/companies/', tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', products: '/products/', solutions: '/solutions/', guides: '/' };
 export const entityUrl = (e: { collection: EntityCollection; id: string }) => `${URL_PREFIX[e.collection]}${e.id}/`;
+
+/** A guide's address starts with its hub. */
+export const guideUrl = (e: GuideEntry) => `/${e.data.hub}/${e.id}/`;
 
 /** Anti-thin rule (src/lib/entity-index.mjs): the page is noindex and out of the sitemap until it passes. */
 export function isIndexable(e: { collection: EntityCollection; id: string }): boolean {

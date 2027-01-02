@@ -146,7 +146,7 @@ No email address is needed to see the result, and no saving is promised.
 
 ## Order of work
 
-Each stage is one pull request for David to read and merge. Production is checked after each merge.
+Each stage was planned as one pull request. Stages 1 and 2 went live on 2 January 2027. Stages 3 to 6 are in one pull request, because the next batch of work (phase 1) waits for all of them. Production is checked after each merge.
 
 | Stage | What | Depends on |
 |---|---|---|

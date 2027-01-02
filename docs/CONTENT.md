@@ -52,6 +52,10 @@ The hub pages (`/tools/`, `/ideas/`, `/compare/`) and their footer links appear 
 
 **Auto-links.** In Founder Files, blog posts and guides, the first mention of a founder, company or tool with an *indexable* page becomes a link: at most 8 per article, never in headings, quotes, existing links or Sources. Nothing to do by hand. A page that drops out of the index loses its links at the next build.
 
+## Guides (`src/content/guides/`)
+
+Articles under a hub, at `/<hub>/<slug>/`. The `hub` field picks the hub, from the list in `src/data/hubs.mjs`. `node scripts/new-content.mjs guide my-guide` makes a draft. To publish, CI needs 600+ words, 3+ sources, a unique `searchIntent`, a link to another page on the site and a PASS verdict. Existing pages that belong to a hub keep their address and are listed as `members` there.
+
 ## Solutions (`src/content/solutions/`)
 
 Guides for one workflow or one industry, and our own case studies, at `/solutions/<slug>/`. `node scripts/new-content.mjs solution my-guide` makes a draft. To publish, CI needs: a real `useCase`, 3+ `steps`, 2+ `limits`, 2+ sources, a unique `searchIntent`, 500+ words and a PASS verdict. Nine drafts are briefs waiting for a real example: `evidenceNeeded` says what to find. Never publish one by filling the gaps with general advice.

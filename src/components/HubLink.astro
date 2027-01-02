@@ -1,0 +1,6 @@
+---
+// "Part of our guide to …": links an existing page up to its hub (src/data/hubs.mjs). Shows nothing for other pages.
+import { hubFor } from '../data/hubs.mjs';
+const hub = hubFor(Astro.url.pathname);
+---
+{hub && <p>Part of our guide to <a href={`/${hub.slug}/`}>{hub.linkText}</a>.</p>}

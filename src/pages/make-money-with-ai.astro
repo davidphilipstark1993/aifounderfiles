@@ -1,0 +1,63 @@
+---
+// The Make Money with AI hub: realistic routes and sourced examples. Choosing an idea is /ideas/; this page is about getting paid.
+import HubPage from '../components/HubPage.astro';
+import { getLive, guideUrl } from '../lib/entities';
+
+const guides = (await getLive('guides')).filter((g) => g.data.hub === 'make-money-with-ai').map((g) => ({ href: guideUrl(g), name: g.data.title, text: g.data.description }));
+const sections = [
+  {
+    id: 'guides',
+    heading: 'Our guides',
+    list: [
+      ...guides,
+      { href: '/ideas/startup-costs/', name: 'How much does it cost to start an AI business?', text: 'What founders say they spent, and three budgets from checked prices.' },
+      { href: '/ideas/', name: 'AI business ideas', text: 'What each one costs to start and the skills it needs.' },
+      { href: '/blog/solo-ai-founder-stack-pricing-2026/', name: 'What a solo founder’s tools cost', text: 'A website, a newsletter and automation, priced and dated.' },
+    ],
+  },
+];
+const routes = [
+  ['Do your current job faster', 'You already have customers', 'Customers may expect lower prices', 'Maarten, road permits', '/files/maarten-road-exemptions/'],
+  ['Sell a service', 'You know a trade and can talk to people', 'You’re paid for your time, so it’s hard to grow', 'Our own services', '/services/'],
+  ['Sell software', 'You can build, or learn to', 'AI bills, support and copycats', 'Tony Dinh, TypingMind', '/files/tony-dinh-typingmind/'],
+  ['Sell know-how', 'You’ve done something others want to do', 'Sales fade when everyone who wants it has it', 'Marc Lou, ShipFast', '/files/marc-lou-portfolio/'],
+  ['Build an audience', 'You can publish every week for a long time', 'Slow, and it pays little at first', 'Pieter Levels', '/files/pieter-levels/'],
+];
+const description = 'Five realistic ways to make money with AI, who each one suits and what goes wrong, with real founders as examples and no promises about income.';
+---
+<HubPage slug="make-money-with-ai" title="How to Make Money with AI: Five Realistic Ways" {description} {sections} services={false} heading="How to make money with AI" lede="Five routes that real people have taken, and what goes wrong with each. No income promises.">
+  <p>AI doesn’t make money. People pay to have a problem solved, and AI can make solving it quicker or cheaper. Every business in our files works that way. So start with the problem, and who has it.</p>
+
+  <h2>Five realistic ways</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Five ways to make money with AI">
+    <table>
+      <thead><tr><th scope="col">Route</th><th scope="col">It suits you if</th><th scope="col">What goes wrong</th><th scope="col">An example</th></tr></thead>
+      <tbody>{routes.map(([route, suits, catchIt, who, href]) => <tr><th scope="row">{route}</th><td>{suits}</td><td>{catchIt}</td><td><a href={href}>{who}</a></td></tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2>Where we’d start</h2>
+  <p><strong>If you already run a business, use AI there first.</strong> You have customers, you know the work, and an hour saved this week is worth something this week. Read <a href="/ai-for-business/">how to use AI in a small business</a>.</p>
+  <p><strong>If you don’t, sell a service in a trade you know.</strong> You can begin with one customer and no product. You’ll also find out which part people would pay for as software later on.</p>
+  <p>That’s our opinion. Software accounts for many of the big sums in our files, but the founders who did it usually had an audience, a run of failures behind them, or both.</p>
+
+  <h2>What to be wary of</h2>
+  <ul>
+    <li><strong>Anyone selling a course on making money with AI.</strong> Ask how much they make from AI, and how much from the course.</li>
+    <li><strong>“Passive income.”</strong> The founders we’ve written about work at it, and their income goes down as well as up.</li>
+    <li><strong>Screenshots of earnings.</strong> They’re easy to fake. Look for a date and a source.</li>
+    <li><strong>Flooding the internet with AI writing, books or videos.</strong> Anyone can do it in an afternoon, so it’s rarely worth much.</li>
+  </ul>
+
+  <Fragment slot="end">
+  <h2>Your first month</h2>
+  <ol>
+    <li><strong>Week one:</strong> pick one kind of customer you can reach, and talk to ten of them about a job they hate.</li>
+    <li><strong>Week two:</strong> do that job for one of them. Use AI, and check everything.</li>
+    <li><strong>Week three:</strong> ask them to pay for the next one.</li>
+    <li><strong>Week four:</strong> if they said yes, find a second customer just like them. If they said no, ask why and try another job.</li>
+  </ol>
+  <p>You may earn nothing in that month. You’ll know whether to carry on, though, and it will have cost you very little to find out.</p>
+  <p>To see how other people did it, browse <a href="/founders/">the founders we’ve covered</a>.</p>
+  </Fragment>
+</HubPage>

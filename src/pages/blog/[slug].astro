@@ -13,6 +13,7 @@ import { AUDIENCE_PANELS, blogUrl, getPublishedPosts, postsFor, resolveRelatedFi
 import { SITE } from '../../lib/site';
 import Sources from '../../components/Sources.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
+import HubLink from '../../components/HubLink.astro';
 import { AUTHOR, AUTHOR_PATH, bylineName } from '../../lib/author';
 import { blogPostLd } from '../../lib/schema';
 
@@ -98,6 +99,7 @@ const jsonLd = blogPostLd({ entry, canonical, path: Astro.url.pathname, ogImage 
 
         <AuthorBox note={data.authorNote} />
 
+        <HubLink />
         <p class="hubs label label--muted">
           Browse <a href="/blog/">all posts</a> · <a href="/archive/">the archive</a>
         </p>

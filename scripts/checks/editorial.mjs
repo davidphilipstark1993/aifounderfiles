@@ -114,6 +114,11 @@ export function checkTypeRules(item, now = new Date()) {
     const n = [item.body, ...(d.steps ?? []).flatMap((s) => [s.text, s.check]), ...(d.limits ?? []), ...(d.faq ?? []).map((f) => f.a), d.useCase?.text].filter(Boolean).join(' ').split(/\s+/).length;
     if (n < 500) out.push(`${id}: only ${n} words of substance (minimum 500): too thin to publish`);
   }
+  if (item.collection === 'guides') {
+    const n = item.body.split(/\s+/).filter(Boolean).length;
+    if (n < 600) out.push(`${id}: only ${n} words (minimum 600): too thin to publish`);
+    if (!/\]\(\//.test(item.body)) out.push(`${id}: needs at least one link to another page on the site`);
+  }
   if (item.collection === 'ideas') {
     if ((d.evidence ?? []).length < 1) out.push(`${id}: needs at least one piece of evidence (a Founder File or a source)`);
     if ((d.steps ?? []).length < 3) out.push(`${id}: needs at least 3 steps`);
