@@ -1,0 +1,66 @@
+---
+// One guide under a hub: byline, short answer, the article, one next step, related pages and numbered sources.
+import PageLayout from '../layouts/PageLayout.astro';
+import NewsletterBand from './NewsletterBand.astro';
+import Sources from './Sources.astro';
+import AuthorBox from './AuthorBox.astro';
+import { HUBS } from '../data/hubs.mjs';
+import { AUTHOR, AUTHOR_PATH, bylineName } from '../lib/author';
+import { guideUrl, type GuideEntry } from '../lib/entities';
+import { formatDate } from '../lib/files';
+import { guideLd } from '../lib/schema';
+import { SITE } from '../lib/site';
+interface Props {
+  entry: GuideEntry;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const hub = HUBS.find((h) => h.slug === d.hub)!;
+const path = guideUrl(entry);
+const name = bylineName(SITE.name);
+---
+<PageLayout
+  title={d.seoTitle ?? d.title}
+  description={d.description}
+  label="Guide"
+  heading={d.title}
+  lede={d.lede}
+  jsonLd={guideLd({ path, headline: d.title, description: d.description, published: d.publishDate, modified: d.updatedDate ?? d.publishDate ?? d.lastVerified, section: { name: hub.name, path: `/${hub.slug}/` }, faq: d.faq, author: SITE.name })}
+>
+  <nav aria-label="Breadcrumb" class="label label--muted"><a href="/">Home</a> / <a href={`/${hub.slug}/`}>{hub.name}</a></nav>
+  <p class="label label--muted">By {AUTHOR ? <a href={AUTHOR_PATH}>{name}</a> : name} · Checked {formatDate(d.lastVerified)}</p>
+  <div class="answer on-manila">
+    <p class="label label--signal">The short answer</p>
+    <p>{d.answer}</p>
+  </div>
+  <slot />
+  {d.faq.length > 0 && <><h2>Questions</h2>{d.faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</>}
+  <h2>What to do next</h2>
+  <p>{d.next.intro}</p>
+  <p><a class="btn" href={d.next.href}>{d.next.text}</a></p>
+  <h2>Read next</h2>
+  <ul>
+    {d.related.map((r) => <li><a href={r.href}>{r.text}</a></li>)}
+    <li><a href={`/${hub.slug}/`}>Everything we have on {hub.linkText}</a></li>
+  </ul>
+  <Sources sources={d.sources} body={entry.body} showChecked />
+  <AuthorBox />
+  <NewsletterBand slot="after" id="guide-subscribe" source={`guide:${entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
+</PageLayout>
+
+<script>
+  // On a phone wide tables scroll sideways: let keyboard users reach them.
+  for (const t of document.querySelectorAll<HTMLTableElement>('.prose table')) if (t.scrollWidth > t.clientWidth) t.tabIndex = 0;
+</script>
+
+<style>
+  .answer {
+    margin-block: 1.5rem 2rem;
+    padding: 1.1rem 1.4rem;
+    background: var(--manila);
+    border-radius: var(--radius);
+  }
+  .answer p + p {
+    margin-top: 0.5rem;
+  }
+</style>

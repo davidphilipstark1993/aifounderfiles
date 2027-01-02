@@ -6,6 +6,7 @@ import { needsAffiliateDisclosure } from '../../lib/affiliate-disclosure';
 import PageLayout from '../../layouts/PageLayout.astro';
 import NewsletterBand from '../../components/NewsletterBand.astro';
 import ServicesCta from '../../components/ServicesCta.astro';
+import HubLink from '../../components/HubLink.astro';
 import { getLive, entityUrl, relatedSolution, type ComparisonEntry } from '../../lib/entities';
 import { collectionLd, guideLd } from '../../lib/schema';
 import { formatDate } from '../../lib/files';
@@ -86,6 +87,7 @@ if (props.kind === 'comparison') {
         <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
       </section>
       <p><a href="/compare/">All comparisons</a></p>
+      <HubLink />
       <ServicesCta slot="after" related={guide} />
       <NewsletterBand slot="after" id="comparison-subscribe" source={`compare:${props.entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
     </PageLayout>

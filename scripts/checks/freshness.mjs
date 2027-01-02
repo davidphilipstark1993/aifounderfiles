@@ -12,7 +12,7 @@ import { runEditorial, AGE_PATTERN } from './editorial.mjs';
 
 const SITE = (process.env.SITE_URL || 'https://aifounderfiles.com').replace(/\/$/, '');
 const DAY = 86_400_000;
-export const LIMITS = { files: 180, blog: 180, tools: 60, comparisons: 60, ideas: 180 };
+export const LIMITS = { files: 180, blog: 180, tools: 60, comparisons: 60, ideas: 180, guides: 90 };
 export const TIME_PHRASES = /\b(this year|next year|later this year|this month|upcoming|heading for|expected to|is set to|plans to|will soon)\b/i;
 const ANTI_BOT = /(^|\.)(linkedin\.com|x\.com|twitter\.com|instagram\.com|facebook\.com|reddit\.com|forbes\.com|bloomberg\.com|wsj\.com|ft\.com|crunchbase\.com|medium\.com|cloudflare\.com)$/i;
 const UA = 'AIFounderFilesLinkCheck/1.0 (+https://aifounderfiles.com/editorial-policy/)';

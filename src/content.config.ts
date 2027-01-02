@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { reference } from 'astro:content';
 import { TOOL_CATEGORY_SLUGS } from './data/tool-categories';
+import { GUIDE_HUBS } from './data/hubs.mjs';
 
 // Editorial-policy fields shared by every collection (master prompt §19). All optional, so existing content still builds;
 // scripts/checks/editorial.mjs decides what public content must have.
@@ -303,4 +304,26 @@ const solutions = defineCollection({
   }),
 });
 
-export const collections = { clientStories, files, blog, founders, companies, tools, ideas, comparisons, products, solutions };
+// Articles under a hub: src/content/guides/<slug>.md with `hub: ai-automation` becomes /ai-automation/<slug>/.
+// Hubs are listed in src/data/hubs.mjs; each has its own page in src/pages/.
+const guides = defineCollection({
+  loader: loaderFor('guides'),
+  schema: z.object({
+    hub: z.enum(GUIDE_HUBS as [string, ...string[]]),
+    title: z.string(),
+    seoTitle: z.string().max(60).optional(),
+    description: z.string().max(155),
+    // The one search this page answers, unique across the site.
+    searchIntent: z.string(),
+    lede: z.string(),
+    // Two or three sentences that answer the search, shown in a box at the top.
+    answer: z.string(),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    /** The one thing to do next, as a button. */
+    next: z.object({ href: z.string(), text: z.string(), intro: z.string() }),
+    related: z.array(z.object({ href: z.string(), text: z.string() })).min(2),
+    ...common,
+  }),
+});
+
+export const collections = { clientStories, files, blog, founders, companies, tools, ideas, comparisons, products, solutions, guides };

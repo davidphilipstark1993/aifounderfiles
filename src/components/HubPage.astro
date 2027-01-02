@@ -1,0 +1,41 @@
+---
+// Shared shell for a content hub: structured data, a breadcrumb, the page's own writing, then the services and newsletter panels.
+import PageLayout from '../layouts/PageLayout.astro';
+import ServicesCta from './ServicesCta.astro';
+import NewsletterBand from './NewsletterBand.astro';
+import { HUBS } from '../data/hubs.mjs';
+import { collectionLd } from '../lib/schema';
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  heading: string;
+  lede: string;
+  sections: { id: string; heading: string; list: { href: string; name: string; text: string }[] }[];
+  /** False on a hub for readers who aren't business owners. */
+  services?: boolean;
+}
+const { slug, title, description, heading, lede, sections, services = true } = Astro.props;
+const path = `/${slug}/`;
+const { name } = HUBS.find((h) => h.slug === slug)!;
+---
+<PageLayout {title} {description} label="Guides" {heading} {lede}
+  jsonLd={collectionLd({ name: heading, path, description, items: sections.flatMap((s) => s.list).map((i) => ({ name: i.name, path: i.href })), trail: [{ name, path }] })}
+>
+  <slot />
+  {sections.filter((s) => s.list.length > 0).map((s) => (
+    <section aria-labelledby={s.id}>
+      <h2 id={s.id}>{s.heading}</h2>
+      <ul>{s.list.map((i) => <li><a href={i.href}>{i.name}</a>{i.name.endsWith('?') ? ' ' : ': '}{i.text}</li>)}</ul>
+    </section>
+  ))}
+  <slot name="end" />
+  {services && <ServicesCta slot="after" />}
+  <NewsletterBand slot="after" id="hub-subscribe" source={slug} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
+</PageLayout>
+
+<style is:global>
+  .scroll { margin-block: 1.25rem; overflow-x: auto; }
+  .scroll table { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: 1rem; line-height: 1.4; }
+  .scroll :is(th, td) { padding: 0.7rem 0.9rem 0.7rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+</style>

@@ -9,6 +9,12 @@ const hasPosts = (await getPublishedPosts()).length > 0;
 const year = new Date().getFullYear();
 // Directory sections appear in the footer once they have published entries.
 const sections = [
+  { href: '/founders/', label: 'Founders', live: hasFiles },
+  { href: '/companies/', label: 'Companies', live: hasFiles },
+  { href: '/archive/', label: 'Archive', live: hasFiles },
+  { href: '/ai-for-business/', label: 'AI for business', live: true },
+  { href: '/ai-automation/', label: 'AI automation', live: true },
+  { href: '/make-money-with-ai/', label: 'Make money with AI', live: true },
   { href: '/tools/', label: 'Tools', live: (await getLive('tools')).length > 0 },
   { href: '/ideas/', label: 'Ideas', live: (await getLive('ideas')).length > 0 },
   { href: '/compare/', label: 'Compare', live: (await getLive('comparisons')).length > 0 },

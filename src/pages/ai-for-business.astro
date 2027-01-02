@@ -1,0 +1,66 @@
+---
+// The AI for Business hub: what AI is useful for in a small firm. Automation has its own hub (/ai-automation/).
+import HubPage from '../components/HubPage.astro';
+import { getLive, guideUrl } from '../lib/entities';
+
+const guides = (await getLive('guides')).filter((g) => g.data.hub === 'ai-for-business').map((g) => ({ href: guideUrl(g), name: g.data.title, text: g.data.description }));
+const sections = [
+  { id: 'guides', heading: 'Our guides', list: [...guides, { href: '/ai-automation/', name: 'AI automation for small businesses', text: 'The next step, once you want a job done without you: where to start and what it costs.' }] },
+  {
+    id: 'trades',
+    heading: 'For your line of work',
+    list: [
+      { href: '/ai-for-letting-agents/', name: 'AI for letting agents', text: 'Tenant enquiries, repairs and the admin around them.' },
+      { href: '/ai-for-trades/', name: 'AI for trades', text: 'Enquiries and quotes, when you’re on a job all day.' },
+    ],
+  },
+];
+const uses = [
+  ['Writing', 'Draft an email, an advert or a job post from your notes', 'Facts, tone and anything you’d have to stand behind'],
+  ['Reading', 'Sum up a long contract, thread or report', 'The original, for anything that matters'],
+  ['Sorting', 'Put enquiries or receipts into groups', 'A sample each week'],
+  ['Questions', 'Explain a spreadsheet formula or a letter you don’t follow', 'Anything about tax, law or health, with a professional'],
+  ['Building', 'Make a small tool that only you use', 'That it gives the right answer on real examples'],
+];
+const description = 'How to use AI in a small business: five jobs it’s good at, what to check, what to keep away from it, and real examples from owners who use it.';
+---
+<HubPage slug="ai-for-business" title="AI for Small Business: What It’s Good For" {description} {sections} heading="How to use AI in a small business" lede="Plain answers for owners who’d like some help with the work and don’t care about the technology.">
+  <p>AI is good at work made of words: writing, reading and sorting. It’s quick, it’s cheap, and it’s sometimes wrong while sounding sure. So give it jobs where you can see a mistake and fix it.</p>
+  <h2>Five jobs it’s good at</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Jobs AI is good at and what to check">
+    <table>
+      <thead><tr><th scope="col">Job</th><th scope="col">What to ask for</th><th scope="col">What you check</th></tr></thead>
+      <tbody>{uses.map(([job, ask, check]) => <tr><th scope="row">{job}</th><td>{ask}</td><td>{check}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p>Any of the big AI assistants can do the first four, and most have a free version. You don’t need a special “AI for business” product to begin.</p>
+
+  <h2>Try it this week</h2>
+  <ol>
+    <li>Pick a piece of writing you do often, such as a reply to a common question.</li>
+    <li>Find three you’ve already sent and were happy with. Take out names, addresses and anything private.</li>
+    <li>Paste them in and ask for a new one in the same style, for a new situation.</li>
+    <li>Correct it, and tell it what was wrong.</li>
+    <li>After a week, ask yourself whether it was quicker. If it wasn’t, try a different job.</li>
+  </ol>
+
+  <h2>What to keep away from it</h2>
+  <ul>
+    <li><strong>Final decisions about people</strong>, such as hiring, firing or turning down a customer.</li>
+    <li><strong>Promises.</strong> In 2024 a Canadian tribunal held <a href="https://en.wikipedia.org/wiki/Moffatt_v._Air_Canada">Air Canada responsible for what its chatbot told a customer</a>.</li>
+    <li><strong>Private details</strong>, unless you know what the tool does with them. In the UK you must <a href="https://www.gov.uk/data-protection-your-business">tell people how you use their information</a>.</li>
+    <li><strong>Anything you can’t check.</strong></li>
+  </ul>
+
+  <Fragment slot="end">
+  <h2>Who’s using it, and how</h2>
+  <p>In a 2026 government survey, 32% of UK businesses used at least one kind of AI, double the year before. More than half of those using it were concerned about bias or accuracy. <a href="https://www.gov.uk/government/publications/ai-adoption-survey-2026/ai-adoption-survey-report-2026-executive-summary">Read the survey summary</a>.</p>
+  <p>Surveys only tell you so much, so here are three real ones:</p>
+  <ul>
+    <li><a href="/proof/renovation-enquiries/">A renovation firm</a>, owned by the person who runs this site, uses AI to answer enquiries and help prepare quotes.</li>
+    <li><a href="/files/maarten-road-exemptions/">Maarten</a> rebuilt the system behind his one-person permit business with AI. He isn’t a developer.</li>
+    <li><a href="/files/matthew-gallagher-medvi/">Matthew Gallagher</a> grew a company fast with AI. Its chatbot also invented prices and products, so it’s a warning as well.</li>
+  </ul>
+  <p>If you’re looking for a business to start, not one to run better, see our <a href="/ideas/">AI business ideas</a>.</p>
+  </Fragment>
+</HubPage>

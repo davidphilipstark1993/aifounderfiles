@@ -12,11 +12,13 @@ export const SITE = {
   // Set these up as real mailboxes before launch (see README).
   contactEmail: 'info@aifounderfiles.com',
   correctionsEmail: 'info@aifounderfiles.com',
+  // The five hubs first. Companies, Archive and Comparisons are linked from the footer on every page.
   nav: [
-    { label: 'Latest', href: '/#latest' },
     { label: 'Founders', href: '/founders/' },
-    { label: 'Companies', href: '/companies/' },
-    { label: 'Archive', href: '/archive/' },
+    { label: 'Business', href: '/ai-for-business/' },
+    { label: 'Automation', href: '/ai-automation/' },
+    { label: 'Ideas', href: '/ideas/' },
+    { label: 'Make money', href: '/make-money-with-ai/' },
     { label: 'Blog', href: '/blog/' },
   ],
 } as const;

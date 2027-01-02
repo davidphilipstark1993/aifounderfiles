@@ -5,15 +5,14 @@ import { getPublishedFiles } from '../lib/files';
 import { getLive } from '../lib/entities';
 
 const hasFiles = (await getPublishedFiles()).length > 0;
-// Founders, Companies and Archive are indexes of published articles, so they only appear once there are some.
-const needsFiles = ['/founders/', '/companies/', '/archive/'];
-// The Tools and Comparisons hubs are only built once a tool or comparison is published, so link them only then.
+// These are only built once something in them is published, so link them only then.
+const needsFiles = ['/founders/'];
 const hubs = [
   { label: 'Tools', href: '/tools/', live: (await getLive('tools')).length > 0 },
-  { label: 'Comparisons', href: '/compare/', live: (await getLive('comparisons')).length > 0 },
 ];
+const hasIdeas = (await getLive('ideas')).length > 0;
 const navItems: { label: string; href: string }[] = [
-  ...SITE.nav.filter((item) => hasFiles || !needsFiles.includes(item.href)),
+  ...SITE.nav.filter((item) => (hasFiles || !needsFiles.includes(item.href)) && (hasIdeas || item.href !== '/ideas/')),
   ...hubs.filter((h) => h.live),
   { label: 'Services', href: '/services/' },
   { label: 'Proof', href: '/proof/' },

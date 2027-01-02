@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
 import ServicesCta from '../../components/ServicesCta.astro';
 import NewsletterBand from '../../components/NewsletterBand.astro';
-import { getLive, liveRefs, relatedSolution, entityUrl, type IdeaEntry } from '../../lib/entities';
+import { getLive, guideUrl, liveRefs, relatedSolution, entityUrl, type IdeaEntry } from '../../lib/entities';
 import { collectionLd, guideLd } from '../../lib/schema';
 import { fileUrl, formatDate, getPublishedFiles } from '../../lib/files';
 
@@ -18,6 +18,7 @@ export async function getStaticPaths() {
 
 const props = Astro.props as Props;
 const files = await getPublishedFiles();
+const guides = (await getLive('guides')).filter((g) => g.data.hub === 'ideas' || g.data.hub === 'make-money-with-ai');
 const skill = { beginner: 'Beginner', intermediate: 'Some experience', advanced: 'Advanced' } as const;
 let Content: Awaited<ReturnType<typeof render>>['Content'] | undefined;
 let tools: Awaited<ReturnType<typeof liveRefs<'tools'>>> = [];
@@ -36,14 +37,36 @@ if (props.kind === 'idea') {
     heading="AI business ideas, backed by evidence"
     lede="Each idea links to a founder who has done it or to reliable reporting. No made-up income figures."
     prose={false}
-    jsonLd={collectionLd({ name: 'AI business ideas', path: '/ideas/', description: 'AI business ideas backed by evidence.', items: props.ideas.map((i) => ({ name: i.data.title, path: entityUrl(i) })), trail: [{ name: 'Ideas', path: '/ideas/' }] })}
+    jsonLd={collectionLd({ name: 'AI business ideas', path: '/ideas/', description: 'AI business ideas backed by evidence.', items: [...props.ideas.map((i) => ({ name: i.data.title, path: entityUrl(i) })), ...guides.filter((g) => g.data.hub === 'ideas').map((g) => ({ name: g.data.title, path: guideUrl(g) }))], trail: [{ name: 'Ideas', path: '/ideas/' }] })}
   >
     <ul class="index" role="list">
       {props.ideas.map((i) => (
         <li><a class="index__row" href={entityUrl(i)}><span class="index__main"><span class="index__title">{i.data.title}</span><span class="index__sub">{i.data.summary}</span></span><span class="index__meta label label--muted">{i.data.startupCost.band} · {skill[i.data.skillLevel]}{i.data.codingRequired ? ' · Coding' : ' · No code'}</span></a></li>
       ))}
     </ul>
+    <div class="prose">
+      <h2>How to choose between them</h2>
+      <p>Don’t pick the one that sounds most exciting. Pick the one where you already know the customer. Three questions help:</p>
+      <ol>
+        <li><strong>Can you name ten people who have the problem?</strong> If you can’t, you’ll spend months looking for them.</li>
+        <li><strong>Can you do it by hand first?</strong> If so, you can be paid before you build anything.</li>
+        <li><strong>Could you keep it up for a year?</strong> A newsletter needs you every week. Software needs you whenever it breaks.</li>
+      </ol>
+      <h2>Ideas taken from businesses that exist</h2>
+      <p>These founders are in our files. We’ve put the idea underneath each business in one line, so you can ask whether it would work in a trade you know.</p>
+      <ul>
+        <li><strong>Check what people search for, then build that.</strong> <a href="/files/danny-postma-headshotpro/">Danny Postma</a> tried four ideas in six months. The fourth, AI headshots, stuck.</li>
+        <li><strong>Make a better front door for someone else’s AI.</strong> <a href="/files/tony-dinh-typingmind/">Tony Dinh</a> sold a nicer chat window, and customers paid for the AI themselves.</li>
+        <li><strong>Fix the paperwork in a trade nobody writes about.</strong> <a href="/files/maarten-road-exemptions/">Maarten</a> handles parking exemptions for repair crews, with software he built using AI.</li>
+        <li><strong>Sell your own shortcut.</strong> <a href="/files/marc-lou-portfolio/">Marc Lou</a> packaged the set-up work he kept repeating.</li>
+        <li><strong>Test AI on your own profession.</strong> <a href="/files/winston-weinberg/">Winston Weinberg</a>, a lawyer, tried it on 100 real legal questions before starting a company.</li>
+      </ul>
+      <h2>Before you start</h2>
+      <ul>{guides.map((g) => <li><a href={guideUrl(g)}>{g.data.title}</a>{g.data.title.endsWith('?') ? ' ' : ': '}{g.data.description}</li>)}</ul>
+      <p>Then read <a href="/make-money-with-ai/">the realistic ways to make money with AI</a>, which covers getting paid.</p>
+    </div>
     <ServicesCta slot="after" />
+    <NewsletterBand slot="after" id="ideas-subscribe" source="ideas" heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
   </PageLayout>
 )}
 
@@ -97,7 +120,7 @@ if (props.kind === 'idea') {
         <p class="label label--muted">Last checked {formatDate(d.lastVerified, 'long')}.</p>
         <ol>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ol>
       </section>
-      <p><a href="/ideas/">All ideas</a></p>
+      <p><a href="/ideas/">All ideas</a> · <a href="/ideas/startup-costs/">What it costs to start</a> · <a href="/make-money-with-ai/">How to make money with AI</a></p>
       <ServicesCta slot="after" related={guide} />
       <NewsletterBand slot="after" id="idea-subscribe" source={`idea:${props.entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
     </PageLayout>

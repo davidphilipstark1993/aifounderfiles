@@ -165,7 +165,7 @@ The investor Kobie Fuller of Upfront Ventures, who has advised Gallagher, put it
 
 The original profile is often described as a puff piece, but the article included some uncomfortable details of its own.
 
-- Early versions of the site showed smiling customers who looked AI-generated, and before-and-after weight-loss photos with faces swapped in from elsewhere on the internet. Gallagher acknowledged this to the paper.
+- Early versions of the site showed smiling customers who looked AI-generated, and before-and-after weight-loss photos with faces swapped in from elsewhere on the internet. Gallagher acknowledged the swapped faces to the paper.
 - Some of the ads were described as "AI slop".
 - A strip of media logos on the site suggested Medvi had been featured in Bloomberg and the Times. It had only bought advertising there.
 - The chatbot sometimes made up drug prices. Gallagher honoured them. It also told customers Medvi sold hair-loss drugs, which it didn't.

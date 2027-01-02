@@ -2,7 +2,7 @@
 import { fileUrl, getPublishedFiles } from '../lib/files';
 import { blogUrl, getPublishedPosts } from '../lib/blog';
 import { SITE } from '../lib/site';
-import { entityUrl, getLive } from '../lib/entities';
+import { entityUrl, getLive, guideUrl } from '../lib/entities';
 import { SERVICES, OFFERED_TIERS, formatPrice } from '../lib/services';
 import { OTHER_SITES } from '../lib/other-sites';
 
@@ -12,6 +12,7 @@ export async function GET() {
   const tools = await getLive('tools');
   const comparisons = await getLive('comparisons');
   const solutions = await getLive('solutions');
+  const guides = await getLive('guides');
   const abs = (p: string) => new URL(p, SITE.url).href;
   const lines = [
     `# ${SITE.name}`,
@@ -51,6 +52,7 @@ export async function GET() {
     ...(solutions.length
       ? ['## Workflow and industry guides', ...solutions.map((s) => `- [${s.data.title}](${abs(entityUrl(s))}): ${s.data.description}`), '']
       : []),
+    ...(guides.length ? ['## Guides', `- [AI for small business](${abs('/ai-for-business/')}): what AI is useful for in a small firm, and what to leave alone`, `- [AI automation for small businesses](${abs('/ai-automation/')}): where to start, what it costs and what to keep with a person`, `- [How to make money with AI](${abs('/make-money-with-ai/')}): the realistic routes, with sourced examples`, ...guides.map((g) => `- [${g.data.title}](${abs(guideUrl(g))}): ${g.data.description}`), ''] : []),
     '## Feeds',
     `- ${abs('/rss.xml')} (everything), ${abs('/files/rss.xml')} (Founder Files), ${abs('/blog/rss.xml')} (blog)`,
     '',

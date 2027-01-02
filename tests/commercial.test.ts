@@ -133,3 +133,16 @@ test('duplicates check: catches copied guides, shared titles and thin pages', ()
   assert.match(bad, /share 100%/);
   assert.match(bad, /thin/);
 });
+
+test('a guide lives under its hub, and existing pages link up to theirs', async () => {
+  const { loadContent } = await import('../scripts/lib/content.mjs');
+  const { GUIDE_HUBS, hubFor } = await import('../src/data/hubs.mjs');
+  const guides = loadContent().filter((i: { collection: string }) => i.collection === 'guides');
+  assert.ok(guides.length >= 7);
+  for (const g of guides) {
+    assert.ok(GUIDE_HUBS.includes(g.data.hub), g.slug);
+    assert.equal(g.url, `/${g.data.hub}/${g.slug}/`);
+  }
+  assert.equal(hubFor('/solutions/customer-enquiry-handling/')?.slug, 'ai-automation');
+  assert.equal(hubFor('/files/pieter-levels/'), undefined);
+});

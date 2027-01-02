@@ -333,7 +333,7 @@ function faqLd(faq: { q: string; a: string }[]): Ld {
   return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 }
 
-export function guideLd(o: { path: string; headline: string; description: string; published?: Date; modified: Date; section: { name: string; path: string }; faq?: { q: string; a: string }[] }): Ld[] {
+export function guideLd(o: { path: string; headline: string; description: string; published?: Date; modified: Date; section: { name: string; path: string }; faq?: { q: string; a: string }[]; /** The byline, when the page shows one. */ author?: string }): Ld[] {
   const url = abs(o.path);
   const out: Ld[] = [
     {
@@ -346,7 +346,7 @@ export function guideLd(o: { path: string; headline: string; description: string
       image: abs('/og-default.png'),
       datePublished: iso(o.published ?? o.modified),
       dateModified: iso(o.modified),
-      author: publisherLd(),
+      author: o.author ? authorLd(o.author) : publisherLd(),
       publisher: publisherLd(),
       inLanguage: 'en-GB',
     },

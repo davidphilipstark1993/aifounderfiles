@@ -11,7 +11,7 @@ import matter from 'gray-matter';
 import { isLive } from './publishing.mjs';
 
 const ROOT = 'src/content';
-const PREFIX = { files: '/files/', blog: '/blog/', founders: '/founders/', companies: '/companies/', tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', solutions: '/solutions/' };
+const PREFIX = { files: '/files/', blog: '/blog/', founders: '/founders/', companies: '/companies/', tools: '/tools/', ideas: '/ideas/', comparisons: '/compare/', solutions: '/solutions/', guides: '/' };
 export const MIN_SUMMARY_WORDS = 150;
 export const MIN_ENTITY_SOURCES = 2;
 
@@ -27,7 +27,7 @@ function read(collection, root) {
     .map((f) => {
       const { data, content } = matter(fs.readFileSync(path.join(dir, f), 'utf8'));
       const slug = f.replace(/\.mdx?$/, '');
-      return { collection, slug, data, body: content, url: `${PREFIX[collection]}${slug}/` };
+      return { collection, slug, data, body: content, url: collection === 'guides' ? `/${data.hub}/${slug}/` : `${PREFIX[collection]}${slug}/` };
     });
 }
 

@@ -24,6 +24,13 @@ Most important first:
 - [ ] **Post 4:** check every price again on the day it's published
 - [ ] Before each post goes live, check the two Awaab's Law links in Post 1 for a government response
 
+## 0b. The new hubs and eight articles (added 2 January 2027)
+
+- [ ] Read the eight articles and the hub pages before you merge. Merging puts them live under your name
+- [ ] **Customer enquiries guide:** is it still true that every price waits for your approval, and that no customer has had an automatic follow-up? It's written from `/proof/renovation-enquiries/`
+- [ ] **Customer enquiries guide:** can you time ten enquiries from first message to quote? Then your saving can be called measured instead of estimated
+- [ ] **AI automation cost:** the Make prices were last checked on 18 December 2026. Make blocks our checker, so open https://www.make.com/en/pricing and confirm Free (1,000 credits) and Core ($12 for 10,000)
+
 ## 1. Who you are (blocks the score)
 
 Your name now shows in the byline, author box, About, Services and Proof pages, and structured data. The details live in `src/data/author.json`. Still missing:
