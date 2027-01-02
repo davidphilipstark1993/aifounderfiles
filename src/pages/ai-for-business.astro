@@ -7,6 +7,14 @@ const guides = (await getLive('guides')).filter((g) => g.data.hub === 'ai-for-bu
 const sections = [
   { id: 'guides', heading: 'Our guides', list: [...guides, { href: '/ai-automation/', name: 'AI automation for small businesses', text: 'The next step, once you want a job done without you: where to start and what it costs.' }] },
   {
+    id: 'founders',
+    heading: 'How founders use it',
+    list: [
+      { href: '/blog/how-founders-use-claude/', name: 'How founders use Claude', text: 'Four real examples, what went wrong, and what to try first.' },
+      { href: '/blog/how-founders-use-chatgpt/', name: 'How founders use ChatGPT', text: 'What four founders built, wrote or tested with it.' },
+    ],
+  },
+  {
     id: 'trades',
     heading: 'For your line of work',
     list: [

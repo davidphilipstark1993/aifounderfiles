@@ -1,7 +1,7 @@
 // The content hubs that hold guides. Each has its own page in src/pages/, and a hub goes live only once three real pages can sit under it.
 /** @type {{slug: string, name: string, linkText: string, members: string[]}[]} `members`: existing pages that link up to the hub and keep their address. */
 export const HUBS = [
-  { slug: 'ai-for-business', name: 'AI for business', linkText: 'AI for small businesses', members: [] },
+  { slug: 'ai-for-business', name: 'AI for business', linkText: 'AI for small businesses', members: ['/blog/how-founders-use-claude/', '/blog/how-founders-use-chatgpt/'] },
   {
     slug: 'ai-automation',
     name: 'AI automation',

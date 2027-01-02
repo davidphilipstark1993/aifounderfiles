@@ -160,5 +160,9 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {adSlot && <AdSlot placement="sitewide" tone="rule" />}
     <Footer />
     <ConsentBanner />
+    <script>
+      // On a phone wide tables scroll sideways: let keyboard users reach them.
+      for (const t of document.querySelectorAll<HTMLTableElement>('.prose table')) if (t.scrollWidth > t.clientWidth) t.tabIndex = 0;
+    </script>
   </body>
 </html>

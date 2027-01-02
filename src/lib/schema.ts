@@ -27,7 +27,7 @@ export function breadcrumbLd(trail: { name: string; path: string }[]): Ld {
 }
 
 /** WebPage (or a subtype such as ContactPage) plus its breadcrumb. */
-export function simplePageLd(opts: { name: string; path: string; description: string; type?: 'WebPage' | 'ContactPage' | 'AboutPage'; dateModified?: string; section?: { name: string; path: string } }): Ld[] {
+export function simplePageLd(opts: { name: string; path: string; description: string; type?: 'WebPage' | 'ContactPage' | 'AboutPage'; dateModified?: string; section?: { name: string; path: string }; faq?: { q: string; a: string }[] }): Ld[] {
   return [
     {
       '@context': 'https://schema.org',
@@ -41,6 +41,7 @@ export function simplePageLd(opts: { name: string; path: string; description: st
       ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
     },
     breadcrumbLd([...(opts.section ? [opts.section] : []), { name: opts.name, path: opts.path }]),
+    ...(opts.faq?.length ? [faqLd(opts.faq)] : []),
   ];
 }
 
