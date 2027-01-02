@@ -1,14 +1,14 @@
 # Search audit and growth plan
 
-2 January 2027. Nothing on the site has been changed. This is the audit and plan to agree before any work starts. The keyword list is in [`keyword-map.csv`](keyword-map.csv).
+2 January 2027. Nothing on the site has been changed. This is the audit and plan to agree before any work starts. The keyword list is in [`keyword-map.csv`](keyword-map.csv). Updated the same day with David's Search Console exports.
 
 ## Summary
 
-**The site's technical base is strong. Its problem is that almost nobody finds it yet.** All 62 pages in the sitemap load, and five sampled pages scored 100 out of 100 for speed. In the week to 27 December the site had 113 page views, 4 visits from Google and no sign-ups (weekly report, issue #37).
+**The site's technical base is strong. Its problem is that few people find it yet, though that has started to change.** In the three months to 30 December, Google showed it 758 times and sent 7 clicks. Showings rose from about 5 a day in November to 38 a day from 19 December, as new pages were indexed.
 
 What should help most, in order:
 
-1. Connect Search Console, so decisions rest on real searches
+1. Improve the pages Google already shows for winnable searches: Founders and n8n pricing
 2. Publish pages that answer practical questions, using facts only our Founder Files and David's own businesses have
 3. Turn the calculator into the Opportunity Finder, and link to it from those pages
 4. Earn links and mentions from other sites. New pages alone are unlikely to beat Shopify or Zapier
@@ -41,8 +41,8 @@ These are lab speed figures. Google's figures from real visitors weren't availab
 
 | # | Problem | Fix |
 |---|---|---|
-| 1 | **Search Console isn't connected.** The code is ready, but the `GOOGLE_SERVICE_ACCOUNT_JSON` secret is missing, so every run skips it | David: steps in `docs/OWNER-ACTIONS.md`, item 3. Or export the CSVs |
-| 2 | **Hardly any pages answer a general question.** Most are founder profiles, tools and prices. Nothing covers what to automate first, what it costs or what an audit includes | The five hubs and eight articles |
+| 1 | **Hardly any pages answer a general question.** Most are founder profiles, tools and prices. Nothing covers what to automate first, what it costs or what an audit includes, and almost no automation searches show us | The five hubs and eight articles |
+| 2 | **Google has chosen not to index 10 pages:** 6 found but not visited, 4 visited but left out. The export doesn't name them | David: open both rows in Search Console's Pages report and send the addresses. Add internal links to them |
 | 3 | **The form was seen 26 times with no sign-ups** in the week to 27 December. That is too few to judge | Keep measuring. Test one change once there are a few hundred views |
 | 4 | **Six live articles have no recorded fact-check:** Sam Altman, the Amodeis, Winston Weinberg, Maarten and the two news posts. The site now says every article is checked before publication | David reads them, then the check is recorded |
 | 5 | **Useful pages are hard to find.** Ideas is only in the footer, Workflow guides is in neither menu. Few page bodies link to Proof (3), Trades (4) or Letting agents (5) | Put the five hubs in the menu and add links where they help |
@@ -55,17 +55,33 @@ These are lab speed figures. Google's figures from real visitors weren't availab
 
 ### Pages that already appear in search
 
-Only one result is on record: `/files/danny-postma-headshotpro/` had 57 impressions, no clicks and an average position of 7.2 from 30 November to 27 December 2026 (pull request #36).
+Google showed 44 addresses in the three months to 30 December. These had the most showings:
 
-Without Search Console we can't tell which others appear. **So every live page is treated as protected:** no page will be removed, redirected, merged or hidden from search in this plan.
+| Page | Showings | Clicks | Average position |
+|---|---|---|---|
+| Winston Weinberg | 125 | 3 | 37.6 |
+| Founders | 125 | 1 | 27.3 |
+| Sam Altman | 95 | 1 | 48.3 |
+| The Amodeis | 81 | 1 | 37.8 |
+| Matthew Gallagher | 69 | 1 | 21.5 |
+| Maor Shlomo | 66 | 0 | 30.5 |
+| Danny Postma | 57 | 0 | 7.2 |
+| Pieter Levels | 34 | 0 | 8.7 |
+| Tony Dinh | 32 | 0 | 7.6 |
+
+- Founder Files account for 589 of the 868 page showings. The services pages had 4. The trades and letting agent pages had none, but they are very new.
+- About half the showings were in the United States (397 of 758). The United Kingdom had 23. Guides should work for readers anywhere, while the services stay aimed at UK firms.
+- Danny Postma's search title was changed on 28 December. It is too early to judge.
+
+**Every live page is still treated as protected.** No page will be removed, redirected, merged or hidden from search in this plan.
 
 ## Keywords
 
-The map has 224 keywords across 72 pages. Each page has one main keyword, and no keyword is given to two pages.
+The map has 235 keywords across 72 pages. Each page has one main keyword, and no keyword is given to two pages.
 
 **How far to trust it**
 
-- **Search volume is blank.** No keyword tool or Search Console data was available, and nothing has been guessed.
+- **Search volume is blank.** No keyword tool was available, and nothing has been guessed. Where Search Console shows a keyword, our own showings and position are listed.
 - **Competition is an estimate** from reading 28 sets of search results on 2 January 2027. The "How we know" column says whether that keyword's own results were read or the estimate comes from a similar search.
 - The searches used a US web search tool, not Google itself. Check the Google results again before writing each page.
 
@@ -79,6 +95,13 @@ The map has 224 keywords across 72 pages. Each page has one main keyword, and no
 | First customers, what founders earn, whether wrappers pay | Mixed, with weak evidence | Our comparison tables would add something new |
 
 **Overlap to avoid:** `/services/` is for people ready to buy, and `/ai-automation/` is for people learning. Their titles must stay different.
+
+**What the Search Console queries add:** only 266 of the 758 showings come with a query, so this is a partial picture.
+
+- **Most named queries are about famous people:** Sam Altman, the Amodeis and Harvey's founder, mostly at positions 50 to 90. They are hard to win and don't bring our readers. Don't write more for them.
+- **"Founders AI", "AI founders" and "AI founders list"** support making `/founders/` a hub.
+- **n8n pricing** is the best existing tool topic: several versions of the search appear, at positions from 1 to 43.
+- One person searched for the cost of hiring an n8n expert. That fits the cost article, but one search isn't proof of demand.
 
 ## Site structure
 
@@ -128,18 +151,29 @@ Each stage is one pull request for David to read and merge. Production is checke
 
 | Stage | What | Depends on |
 |---|---|---|
-| 1 | Fix problems 7 to 11. Add the baseline to the weekly report | Nothing |
+| 1 | Improve what Google already shows: the Founders hub and the n8n pricing page. Fix problems 7 to 11 | Nothing |
 | 2 | Opportunity Finder | Stage 1 |
 | 3 | AI Automation hub and its three articles | Stage 2 |
 | 4 | AI for Business hub and its two articles | Stage 3 |
 | 5 | Ideas and Make Money hubs and their three articles | Stage 4 |
-| 6 | Fuller Founders page and the new menu | All hubs live |
+| 6 | The new menu | All hubs live |
 
 No database, payment, password or subscriber changes are needed.
 
 ## Search Console baseline
 
-**Not available.** To set one, record clicks, impressions, average position and indexed pages for the last 28 days, before stage 3 goes live. Until then the only baseline is the weekly report: 113 page views, 4 visits from Google and 0 sign-ups in the week to 27 December 2026.
+From David's exports. Compare the same number of days later.
+
+| | 28 days to 30 December 2026 | Three months to 30 December 2026 |
+|---|---|---|
+| Showings | 599 | 758 |
+| Clicks | 3 | 7 |
+| Average position | 27.7 | 29 |
+
+- **Indexed pages:** 48 on 28 December, up from 10 in mid-December. 17 were not indexed: 7 on purpose or as duplicates, and 10 by Google's choice.
+- **Three-month data starts on 2 November,** so it covers 59 days.
+- Average position can get worse as new pages appear for more searches. Judge it page by page.
+- Connecting Search Console directly would update this daily (`docs/OWNER-ACTIONS.md`, item 3). It is useful but no longer blocks the work.
 
 ## After 30 days
 
