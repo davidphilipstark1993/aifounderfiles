@@ -20,7 +20,7 @@ const { placement, heading, tone = 'paper', max } = Astro.props;
 const path = Astro.url.pathname;
 const PROMO_SLOTS = ['sitewide', 'home-between', 'newsletter', 'subscribed'];
 const PROMOS = {
-  calculator: { href: '/services/automation-calculator/', title: 'Which work should you automate first?', text: 'Free calculator. Nothing you type leaves your browser.', cta: 'Try the calculator' },
+  calculator: { href: '/services/automation-calculator/', title: 'Which work should you automate first?', text: 'Pick the jobs you repeat and see how AI could help. Free, and nothing you type leaves your browser.', cta: 'Try the Opportunity Finder' },
   timeAudit: { href: '/services/ai-time-audit/', title: 'Which three jobs would we automate first?', text: 'Free AI time audit, sent by email within 48 hours.', cta: 'Get the audit' },
 };
 const promo = !PROMO_SLOTS.includes(placement) ? undefined : path.startsWith('/tools/') || path.startsWith('/compare/') || path.startsWith('/solutions/') ? PROMOS.timeAudit : PROMOS.calculator;

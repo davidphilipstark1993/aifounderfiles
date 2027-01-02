@@ -32,7 +32,7 @@ export async function GET() {
     `- [Proof](${abs('/proof/')}): dated figures from businesses owned by the same owner as this site, including the £0s`,
     `- [Renovation enquiries](${abs('/proof/renovation-enquiries/')}): how the owner’s own renovation firm handles enquiries and quotes. Not a client result`,
     `- [AI Operations Retainer](${abs('/services/ai-operations-management/')}): paid monthly service that monitors, fixes and improves a small business’s AI workflows, offered only after a Build`,
-    `- [Automation opportunity calculator](${abs('/services/automation-calculator/')}): free tool that ranks repeated work by time taken, with editable assumptions`,
+    `- [AI Automation Opportunity Finder](${abs('/services/automation-calculator/')}): free tool that suggests a workflow, tools, setup difficulty and an estimated time range for repeated jobs, with editable assumptions`,
     `- [Editorial policy](${abs('/editorial-policy/')}): independence, sourcing, evidence labels and corrections`,
     `- [About](${abs('/about/')})`,
     '',

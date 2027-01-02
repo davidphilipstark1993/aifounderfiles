@@ -33,7 +33,7 @@ const now = Date.now();
 const pastDate = (dates) => dates.filter(Boolean).map((v) => new Date(/** @type {string} */ (v))).find((d) => !Number.isNaN(d.getTime()) && d.getTime() <= now);
 /** @type {Map<string, Date>} newest live tool date per /tools/category/<slug>/ */
 const categoryLastmod = new Map();
-for (const [dir, prefix, collection] of [['src/content/files', '/files/', 'files'], ['src/content/blog', '/blog/', 'blog'], ['src/content/tools', '/tools/', 'tools'], ['src/content/comparisons', '/compare/', 'comparisons'], ['src/content/solutions', '/solutions/', 'solutions']]) {
+for (const [dir, prefix, collection] of [['src/content/files', '/files/', 'files'], ['src/content/blog', '/blog/', 'blog'], ['src/content/tools', '/tools/', 'tools'], ['src/content/comparisons', '/compare/', 'comparisons'], ['src/content/solutions', '/solutions/', 'solutions'], ['src/content/ideas', '/ideas/', 'ideas']]) {
   if (!fs.existsSync(dir)) continue;
   for (const f of fs.readdirSync(dir).filter((f) => /^[^_].*\.mdx?$/.test(f))) {
     const { data } = matter(fs.readFileSync(`${dir}/${f}`, 'utf8'));
@@ -63,20 +63,22 @@ for (const p of ['/founders/', '/companies/', '/archive/', '/topics/']) if (newe
 if (newestAny) lastmod.set(`${SITE_URL}/`, newestAny);
 const blogNewest = newest('/blog/');
 if (blogNewest) lastmod.set(`${SITE_URL}/blog/`, blogNewest);
-for (const p of ['/tools/', '/compare/', '/solutions/']) {
+for (const p of ['/tools/', '/compare/', '/solutions/', '/ideas/']) {
   const d = newest(p);
   if (d) lastmod.set(`${SITE_URL}${p}`, d);
 }
 
 const STATIC_PAGES = ['about', 'contact', 'editorial-policy', 'privacy', 'proof', 'proof/renovation-enquiries', 'sponsor', 'subscribe', 'terms', 'ai-for-letting-agents', 'ai-for-trades'];
 for (const [file, d] of gitDates(STATIC_PAGES.map((p) => `src/pages/${p}.astro`))) lastmod.set(`${SITE_URL}/${file.slice('src/pages/'.length, -'.astro'.length)}/`, d);
+// The Opportunity Finder's advice lives in a data file, so either file changing counts.
+const finderDate = [...gitDates(['src/pages/services/automation-calculator.astro', 'src/data/automation-jobs.ts']).values()].sort((a, b) => b.getTime() - a.getTime())[0];
 // /services/ gets its prices and copy from a data file, so either file changing counts.
 const servicesDate = [...gitDates(['src/pages/services.astro', 'src/data/services.json']).values()].sort((a, b) => b.getTime() - a.getTime())[0];
 if (servicesDate) lastmod.set(`${SITE_URL}/services/`, servicesDate);
 
-for (const [file, d] of gitDates(['consultation', 'automation-calculator', 'ai-time-audit'].map((p) => `src/pages/services/${p}.astro`))) lastmod.set(`${SITE_URL}/${file.slice('src/pages/'.length, -'.astro'.length)}/`, d);
+for (const [file, d] of gitDates(['consultation', 'ai-time-audit'].map((p) => `src/pages/services/${p}.astro`))) lastmod.set(`${SITE_URL}/${file.slice('src/pages/'.length, -'.astro'.length)}/`, d);
+if (finderDate) lastmod.set(`${SITE_URL}/services/automation-calculator/`, finderDate);
 if (servicesDate) lastmod.set(`${SITE_URL}/services/ai-operations-management/`, servicesDate);
-if (servicesDate) lastmod.set(`${SITE_URL}/teardown/`, servicesDate);
 
 // Founders, Companies and Archive are empty (and noindex) until an article is published, so keep them out of the sitemap.
 const hasPublishedFiles = fs
