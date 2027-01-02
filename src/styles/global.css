@@ -160,6 +160,11 @@ a {
 .empty-state .label--signal {
   color: var(--ink);
 }
+/* Graphite is 4.3:1 on manila, also under AA for small text. */
+.on-manila .label--muted,
+.ad-slot--manila .label--muted {
+  color: var(--slate);
+}
 
 /* ---------- Buttons & links ---------- */
 .btn {
@@ -597,6 +602,10 @@ a {
   color: var(--signal);
   font-weight: 700;
   text-decoration: none;
+}
+.on-manila .cite a,
+.prose .on-manila .cite a {
+  color: var(--ink);
 }
 .cite a:hover {
   text-decoration: underline;

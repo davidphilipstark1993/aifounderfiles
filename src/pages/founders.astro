@@ -13,6 +13,16 @@ const builders = founders.filter((f) => f.coverage === 'built-with-ai');
 const toolmakers = founders.filter((f) => f.coverage === 'behind-the-tools');
 const ordered = [...builders, ...toolmakers];
 
+// What they spent and how soon someone paid, from each file's "At a glance" box. The sources are in the file;
+// here a citation keeps only its label, so a founder's claim still reads as one.
+const plain = (text?: string) =>
+  text
+    ?.replace(/\[\^[\w-]+(?::(claim|reported|checked))?\]/g, (_, label) => (label === 'claim' ? ' (the founder’s claim)' : label === 'reported' ? ' (reported)' : ''))
+    .trim();
+const compared = builders
+  .map((f) => ({ f, cost: plain(f.entry.data.atAGlance?.cost), first: plain(f.entry.data.atAGlance?.firstCustomer) }))
+  .filter((r) => r.cost || r.first);
+
 const url = `${SITE.url}/founders/`;
 const description =
   'A curated list of AI founders and the businesses they built: who they are, the AI tools they use and how, each linked to a fully sourced case study.';
@@ -101,6 +111,23 @@ const groups: { id: string; heading: string; note: string; list: Founder[] }[] =
           </ul>
         </section>
       ))}
+      {compared.length > 2 && (
+        <section class="compare" aria-labelledby="compare-title">
+          <h2 id="compare-title" class="index__year">What they spent and when someone paid</h2>
+          <p class="hub-intro">One had a paying customer within days of starting. Another took about two years. A dash means we haven’t found a reliable figure. Open a founder’s file for the sources.</p>
+          <div class="compare__scroll" tabindex="0" role="region" aria-label="Comparison table">
+            <table>
+              <thead><tr><th scope="col">Founder</th><th scope="col">What it cost</th><th scope="col">First customers</th></tr></thead>
+              <tbody>
+                {compared.map(({ f, cost, first }) => (
+                  <tr><th scope="row"><a href={fileUrl(f.entry)}>{f.name}</a></th><td>{cost ?? '–'}</td><td>{first ?? '–'}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hub-intro">Thinking about your own? Start with our <a href="/ideas/">AI business ideas</a>. Already run a business? See <a href="/services/automation-calculator/">which jobs AI could take on</a>.</p>
+        </section>
+      )}
     </>
   ) : (
     <div class="empty-state">
@@ -111,3 +138,11 @@ const groups: { id: string; heading: string; note: string; list: Founder[] }[] =
   )}
   <NewsletterBand slot="after" id="founders-subscribe" source="founders" heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
 </PageLayout>
+
+<style>
+  .compare { margin-top: clamp(3rem, 7vw, 4.5rem); }
+  .compare__scroll { margin-block: 1.25rem 1.75rem; overflow-x: auto; }
+  table { width: 100%; min-width: 38rem; border-collapse: collapse; font-size: 1.0625rem; line-height: 1.45; }
+  th, td { padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  tbody th { width: 11rem; font-weight: 700; }
+</style>

@@ -1,6 +1,6 @@
 # Search audit and growth plan
 
-2 January 2027. Nothing on the site has been changed. This is the audit and plan to agree before any work starts. The keyword list is in [`keyword-map.csv`](keyword-map.csv). Updated the same day with David's Search Console exports.
+2 January 2027. This describes the site before any of the work below. The keyword list is in [`keyword-map.csv`](keyword-map.csv). Updated the same day with David's Search Console exports.
 
 ## Summary
 
@@ -13,14 +13,13 @@ What should help most, in order:
 3. Turn the calculator into the Opportunity Finder, and link to it from those pages
 4. Earn links and mentions from other sites. New pages alone are unlikely to beat Shopify or Zapier
 
-## Decisions needed
+## Decisions made
 
-| # | Question | Recommendation |
-|---|---|---|
-| 1 | The brief lists five services. The Teardown (£99) and Partnership (£5,000) were withdrawn on 1 January. Bring them back? | **No.** Keep the Founding Client offer, Audit and Build, with the Retainer after a Build. Point readers to those |
-| 2 | Are the five hub addresses below right? | **Yes.** Three are new and two are existing pages made fuller, so no address changes |
-| 3 | Are the eight articles below right? | **Yes.** Each has evidence we already hold |
-| 4 | Upgrade the calculator where it is, or build the Finder at a new address? | **Upgrade it where it is.** 33 pages already link to it |
+David agreed these on 2 January 2027:
+
+1. The Teardown (£99) and Partnership (£5,000) stay withdrawn.
+2. The five hubs and eight articles below go ahead. Every existing address is kept.
+3. The calculator becomes the Opportunity Finder at its current address, and keeps everything it does now.
 
 ## What was found
 

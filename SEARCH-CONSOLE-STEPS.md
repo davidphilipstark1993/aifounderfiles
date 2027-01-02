@@ -41,7 +41,7 @@ Don't inspect these before their date. They don't exist yet.
 
 ## The renovation write-up
 
-It isn't in this list because there's no page for it on the site. See `OWNER-TODO.md`, section 0.
+It's live at `https://aifounderfiles.com/proof/renovation-enquiries/`. Inspect it once, the same way.
 
 ## What to look at after four weeks
 

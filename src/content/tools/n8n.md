@@ -11,6 +11,7 @@ useCases:
   - "Combining visual nodes with custom JavaScript and Python code steps"
 noCode: false
 summary: "n8n is a fair-code automation platform with 2,000+ integrations; n8n Cloud bills per workflow execution, and a Community Edition can be self-hosted."
+seoTitle: "n8n Pricing: Plans, Pros and Cons for Founders"
 pricing:
   - { plan: "Starter (Cloud, billed annually, 2,500 executions/mo)", price: 20, currency: EUR, period: month, sourceUrl: "https://n8n.io/pricing/", verifiedDate: 2026-12-24 }
   - { plan: "Starter (Cloud, billed monthly, 2,500 executions/mo)", price: 24, currency: EUR, period: month, sourceUrl: "https://n8n.io/pricing/", verifiedDate: 2026-12-24 }
@@ -30,6 +31,10 @@ affiliate: { slug: n8n, programme: "n8n Cloud Affiliate Program", disclosed: tru
 alternatives: [make]
 usedBy: []
 faq:
+  - q: "Which n8n plan is cheapest?"
+    a: "The cheapest hosted plan is Starter: €20/month billed annually, or €24/month billed monthly, for 2,500 executions a month. You can also host the Community Edition on your own server, which you then run and pay for."
+  - q: "What is the n8n Business plan?"
+    a: "Business costs €667/month billed annually and covers 40,000 executions a month. You host it yourself. Starter and Pro are the hosted n8n Cloud plans."
   - q: "How does n8n Cloud bill for workflows?"
     a: "According to n8n's pricing page, n8n Cloud bills per completed workflow execution with unlimited steps, unlimited workflows, and unlimited users. Starter Cloud is €20/month billed annually for 2,500 executions/month."
   - q: "Does n8n have a free cloud plan or self-hosted option?"
