@@ -1,9 +1,9 @@
 ---
 title: "The man who laminated every card at his kitchen table"
 headline: "How Maarten used AI to rebuild his kitchen-table business"
-seoTitle: "How Maarten Rebuilt His Business With AI — Revenue, Costs"
+seoTitle: "How Maarten Rebuilt His One-Person Business With Claude Code"
 standfirst: "A Dutch founder with a day job, a mortgage and two kids ran his business on Google Forms for five years. Then he rebuilt it with Claude Code, took a month on a boat, and says the hard part was understanding the process first."
-metaDescription: "Maarten puts his one-person firm at about €300,000 a year (Sept 2026 interview). How he rebuilt it with Claude Code: a sourced case study."
+metaDescription: "How Maarten, who runs a one-person Dutch firm, rebuilt his admin with Claude Code. His revenue figure and its source, the steps, costs and lessons."
 aiUseCase: "A non-developer who rebuilt the software that runs his one-person business with Claude Code."
 fileNumber: 4
 publishDate: 2026-10-25
@@ -207,6 +207,8 @@ And one more, which he gives as his answer to the obvious question: if he starte
 4. **The suppliers.** Does ADDI, and the public data he leans on, stay reliable and priced as they are?
 
 He was a man at a kitchen table with a laminator. What changed isn't that he stopped caring about the cards. It's that he finally got the checking to happen before the data came in, and not after.
+
+Want to see which jobs in your own business are worth automating? Try the free [AI Automation Opportunity Finder](/services/automation-calculator/). If you’re thinking of building something as he did, read [Claude Code for people who aren’t developers](/ai-for-business/claude-code-for-non-developers/) first. Or compare him with [the other founders we’ve covered](/founders/).
 
 ---
 

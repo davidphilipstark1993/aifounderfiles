@@ -24,6 +24,13 @@ Most important first:
 - [ ] **Post 4:** check every price again on the day it's published
 - [ ] Before each post goes live, check the two Awaab's Law links in Post 1 for a government response
 
+## 0c. Phase 1 batch (added 2 January 2027)
+
+- [ ] **Read the three new articles before you merge:** `/solutions/invoice-chasing/`, `/blog/how-founders-use-claude/` and `/blog/how-founders-use-chatgpt/`. The reminder dates in the invoice guide are our suggestion. Change them if you do it differently.
+- [ ] **The new late payment law.** A bill went to Parliament in May 2026. We couldn’t open Parliament’s website to see how far it has got. If it has passed, the UK section of the invoice guide needs updating.
+- [ ] **Sabrina Ramonov** isn’t in the Claude article because her file goes live on 3 January. Ask for her to be added after that.
+- [ ] **Landlord register.** The dates on `/ai-for-letting-agents/` were checked on 2 January 2027. Check them again each time a region’s deadline passes.
+
 ## 0b. The new hubs and eight articles (added 2 January 2027)
 
 - [ ] Read the eight articles and the hub pages before you merge. Merging puts them live under your name

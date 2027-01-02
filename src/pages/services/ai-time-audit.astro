@@ -3,6 +3,12 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import TimeAuditForm from '../../components/TimeAuditForm.astro';
 import { simplePageLd } from '../../lib/schema';
 const description = 'Tell us what admin eats most of your time. Within 48 hours we email you the three jobs we’d automate first. Free, with no call.';
+const faq = [
+  { q: 'What should I put in the form?', a: 'The jobs you dread, in your own words. Roughly how often each one comes up and how long it takes is a big help. So is a list of the tools you use, even if it’s only email and a notebook. Leave out passwords and your customers’ details.' },
+  { q: 'Does it cost anything?', a: 'No. It’s a free AI audit for small businesses, and we don’t ask for a card.' },
+  { q: 'Do I have to buy anything?', a: 'No. The list is yours to use yourself, give to somebody else or ignore.' },
+  { q: 'What happens after I send it?', a: 'We read your answers and email you within 48 hours with the three jobs we’d automate first. There’s no call. If you’d like us to build one, reply and tell us.' },
+];
 ---
 <PageLayout
   title="Free AI Time Audit for Small Businesses"
@@ -11,8 +17,14 @@ const description = 'Tell us what admin eats most of your time. Within 48 hours 
   heading="Free AI time audit"
   lede="Tell us what admin eats most of your time. Within 48 hours we’ll email you the three jobs we’d automate first. No call, and you keep the list either way."
   adSlot={false}
-  jsonLd={simplePageLd({ name: 'Free AI time audit', path: '/services/ai-time-audit/', description, section: { name: 'Services', path: '/services/' } })}
+  jsonLd={simplePageLd({ name: 'Free AI time audit', path: '/services/ai-time-audit/', description, section: { name: 'Services', path: '/services/' }, faq })}
 >
+  <h2 style="margin-top: 0">What you get</h2>
+  <ul>
+    <li><strong>Three jobs</strong> we’d automate first in your business</li>
+    <li><strong>By email, within 48 hours</strong></li>
+    <li><strong>Free</strong>, with no call</li>
+  </ul>
   <TimeAuditForm />
   <h2>What happens next</h2>
   <ol>
@@ -20,5 +32,8 @@ const description = 'Tell us what admin eats most of your time. Within 48 hours 
     <li>Within 48 hours you get an email listing the three jobs we’d automate first.</li>
     <li>The list is yours. If you’d like us to build and run one of them, the <a href="/services/#founding-client">Founding Client offer</a> explains how. Letting agents have <a href="/ai-for-letting-agents/#offer">their own offer and terms</a>.</li>
   </ol>
+  <h2>Common questions</h2>
+  {faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
+  <p>Would you sooner work it out yourself? The free <a href="/services/automation-calculator/">Opportunity Finder</a> ranks your jobs in a few minutes, and you don’t need to give us your email to see the answer.</p>
   <p>See examples for <a href="/ai-for-trades/">trades</a>. If you want to ask about a one-off service instead, use the <a href="/services/consultation/">consultation form</a>.</p>
 </PageLayout>

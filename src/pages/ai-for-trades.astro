@@ -11,6 +11,7 @@ const monthly = SERVICE_TIERS.find((t) => t.slug === 'ai-operations-retainer')!.
 const faq = [
   { q: 'Will it price jobs for me?', a: 'No. It can gather what you need to price a job and put it in one place. The figure on the quote is yours.' },
   { q: 'I run everything from my phone. Is that a problem?', a: 'It shouldn’t be. Say so in the form, and list what you use, even if it’s just texts, email and a paper diary. If a job can’t sensibly be automated with that, we’ll tell you.' },
+  { q: 'Can AI follow up my quotes?', a: 'It can remind you, or send a short message you’ve approved, a few days after a quote goes out. It should stop as soon as the customer replies. If they want to talk about the price, that comes to you.' },
   { q: 'What about emergency call-outs?', a: 'Those should reach you directly. A workflow can spot words such as “leak” or “no heating” and alert you, but we wouldn’t have it handle an emergency by itself.' },
 ];
 ---
@@ -31,6 +32,19 @@ const faq = [
     <li><strong>Booking.</strong> Customers could choose from the days you’ve left open, then get a reminder the day before.</li>
     <li><strong>Follow-ups.</strong> Quotes go out and nobody chases them. It could send a friendly nudge after a few days, and stop as soon as the customer answers.</li>
   </ul>
+
+  <h2>Missed calls and quote follow-ups</h2>
+  <p>You’re on a roof and the phone rings. By the time you call back, they may have tried someone else. This is the part of AI for tradespeople that’s easiest to picture, and much of it doesn’t need AI at all. As above, these are ideas and not results.</p>
+  <p><strong>When you miss a call.</strong> A workflow can text back straight away to say you’re on a job, ask what’s needed and the postcode, and say when you normally return calls. It should also say what to do in an emergency, and alert you at once if the answer sounds like one. You’ll see this called “missed call text back”. It depends on your phone provider, so check that first.</p>
+  <p>An AI receptionist for tradespeople goes further and answers the call itself. That suits some firms, but it can mishear people or sound odd, so ring it yourself before a customer does.</p>
+  <p><strong>When you’ve sent a quote.</strong> It can keep a list of quotes with no answer and remind you after a few days. Once you trust it, it can send a friendly message that you wrote. It should stop the moment they reply.</p>
+  <p><strong>What stays with you:</strong></p>
+  <ul>
+    <li><strong>Prices.</strong> It never gives one, not even a rough one.</li>
+    <li><strong>Promises.</strong> It doesn’t say you’ll be there on Tuesday unless you’ve opened that slot.</li>
+    <li><strong>Complaints.</strong> An unhappy customer gets you, not a machine.</li>
+  </ul>
+  <p>Not sure this is your biggest problem? The free <a href="/services/automation-calculator/">Opportunity Finder</a> ranks your jobs in a few minutes. To see how this sort of thing works, start with our guide to <a href="/ai-automation/">AI automation for small businesses</a>.</p>
 
   <FoundingOffer id="offer" from="trades" heading="Your worst admin job, off your hands" />
 

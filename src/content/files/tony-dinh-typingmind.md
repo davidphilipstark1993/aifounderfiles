@@ -2,8 +2,8 @@
 title: "Five days in March: how Tony Dinh built TypingMind"
 headline: "How Tony Dinh built TypingMind on other people's AI in five days"
 standfirst: "A developer whose last two AI products earned about $100 between them built a better chat window in five days, charged for it once instead of monthly, and now says it brings in well over a million dollars a year. Here is what he did, why it worked, and what you can copy."
-seoTitle: "How Tony Dinh Built TypingMind on AI — Revenue, Pricing"
-metaDescription: "Tony Dinh says TypingMind made $210K+ in December 2025, the highest month we found. How he built it in five days and priced it: a sourced case study."
+seoTitle: "Tony Dinh and TypingMind: Built in Five Days — Revenue"
+metaDescription: "How Tony Dinh built TypingMind in five days, chose one-off pricing and grew it. Revenue figures with dates and sources, his tools and lessons."
 aiUseCase: "Sells TypingMind, a chat window for other companies' AI models, and builds side projects with Claude Code and Cursor."
 fileNumber: 5
 publishDate: 2026-11-15
@@ -295,6 +295,8 @@ The first two took years. The last two are available to anyone.
 4. **What comes next.** Since late 2025 he has started an email client (Midday)[^nov-2025], shipped small iOS apps built by an AI agent[^jun-2026] and made a game[^aug-2026]. Do any of them become a second business, or does TypingMind remain the whole company?
 
 It took a domain name, one weekend, and a decision to charge once. He had already built two things nobody wanted. The third one fixed a real annoyance, cost him nothing to run, and had its first paying customer before he'd talked himself out of it.
+
+Want to see which jobs in your own business are worth automating? Try the free [AI Automation Opportunity Finder](/services/automation-calculator/). Or compare him with [the other founders we’ve covered](/founders/).
 
 ---
 

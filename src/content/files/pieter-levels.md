@@ -2,8 +2,8 @@
 title: "Pieter Levels and the 40,870-line file"
 headline: "How Pieter Levels uses AI to run his businesses alone"
 standfirst: "A self-taught Dutch developer runs a portfolio of products alone, with no investors, no employees and a way of writing software that most professionals would call reckless. One of those products, he said in March 2026, was making $80,000 of profit a month from a single file. Here is how he works, and what the numbers do and don't show."
-seoTitle: "How Pieter Levels Built Photo AI — Revenue, Tools, Costs"
-metaDescription: "Pieter Levels said in March 2026 that Photo AI made $105,000 a month, $80,000 of it profit. His tools, costs and later figures: a sourced case study."
+seoTitle: "Pieter Levels: How He Built Photo AI Alone — Revenue, Tools"
+metaDescription: "How Pieter Levels runs Photo AI and other products alone. His revenue and profit figures with dates and sources, his tools, costs and working method."
 aiUseCase: "Sells AI photo products, builds new ones by prompting Cursor, and has an AI model moderate his community chat."
 fileNumber: 8
 publishDate: 2026-12-06
@@ -276,6 +276,8 @@ Readers can use the last two straight away. The first two took him a decade.
 5. **A sale.** We found no sign of one. If he ever sells the AI products, that would be a real change.
 
 The AI isn't really the unusual part of this story. Thousands of people have access to the same models. The unusual part is that he has kept the whole thing small enough to run alone for more than ten years.
+
+Want to see which jobs in your own business are worth automating? Try the free [AI Automation Opportunity Finder](/services/automation-calculator/). Or compare him with [the other founders we’ve covered](/founders/).
 
 ---
 

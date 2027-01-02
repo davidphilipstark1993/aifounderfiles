@@ -1,7 +1,7 @@
 ---
 title: "What a Whole Solo Founder Stack Costs: Website, Newsletter and Automation (December 2026)"
-seoTitle: "Solo AI Founder Stack Cost: Site, Newsletter, Automation"
-seoDescription: "What a marketing site, newsletter, and AI workflow stack costs in Dec 2026. Verified vendor pricing for Framer, Webflow, beehiiv, Kit, Make, and n8n."
+seoTitle: "Solo Founder AI Stack Cost: Website, Newsletter, Automation"
+seoDescription: "What a solo founder's website, newsletter and automation tools cost per month. Framer, Webflow, beehiiv, Kit, Make and n8n prices, checked and dated."
 description: "Three layers cover most solo AI founder launches: a marketing site, a newsletter, and workflow automation. Here is what Framer, Webflow, beehiiv, Kit, Make, and n8n actually cost in December 2026 — verified directly against vendor pricing pages."
 publishDate: 2026-12-21
 updatedDate: 2026-12-23
@@ -109,5 +109,7 @@ For step-by-step ways to turn this stack into a business, see our verified guide
 ## How to avoid overpaying in month one
 
 Start on the **$0/month** validation stack until you have real reader or customer pull, then upgrade only the bottleneck you actually hit first. In practice, that usually means paying $10–$15/month for a custom domain before paying anything for newsletter software, and staying on Make Free or Core until multi-step AI loops justify moving to n8n Cloud or a self-hosted Docker instance.
+
+Want to see which jobs in your own business are worth automating? Try the free [AI Automation Opportunity Finder](/services/automation-calculator/).
 
 Want one sourced case study every Sunday showing how real AI founders built and monetised lean businesses? [Subscribe to the free weekly AI Founder Files briefing](/subscribe/).

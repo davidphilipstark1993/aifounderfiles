@@ -48,11 +48,6 @@ const name = bylineName(SITE.name);
   <NewsletterBand slot="after" id="guide-subscribe" source={`guide:${entry.id}`} heading="Get the weekly file" text="One founder, one company, one deep dive, in your inbox every week." />
 </PageLayout>
 
-<script>
-  // On a phone wide tables scroll sideways: let keyboard users reach them.
-  for (const t of document.querySelectorAll<HTMLTableElement>('.prose table')) if (t.scrollWidth > t.clientWidth) t.tabIndex = 0;
-</script>
-
 <style>
   .answer {
     margin-block: 1.5rem 2rem;

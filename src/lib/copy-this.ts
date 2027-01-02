@@ -6,7 +6,7 @@ import { entityUrl, getLive } from './entities';
 const PICKS: Record<string, { idea?: string; solution?: string }> = {
   'danny-postma-headshotpro': { idea: 'ai-micro-saas-wrapper' },
   'hassan-el-mghari': { idea: 'ai-micro-saas-wrapper' },
-  'maarten-road-exemptions': { idea: 'no-code-ai-automation-agency' },
+  'maarten-road-exemptions': { idea: 'no-code-ai-automation-agency', solution: 'invoice-chasing' },
   'maor-shlomo-base44': { idea: 'ai-micro-saas-wrapper' },
   'marc-lou-portfolio': { idea: 'ai-micro-saas-wrapper' },
   'pieter-levels': { idea: 'ai-micro-saas-wrapper' },
